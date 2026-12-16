@@ -6,10 +6,11 @@
 
 Run with uv run check.py. The atlas contains all simple graphs up to order seven.
 """
+from collections import Counter
 from itertools import combinations
 
 import networkx as nx
-from sympy import Matrix, Poly, Symbol, eye, zeros
+from sympy import Matrix, Poly, Rational, Symbol, eye, ones, zeros
 
 x = Symbol("x")
 
@@ -88,9 +89,76 @@ def spectral_rank(a, minimal):
     return Matrix(columns).to_DM().rank()
 
 
+def distance_checks(g, a, rank):
+    """Check the two matrix identities over the rationals, for every center."""
+    n = len(g)
+    dist = dict(nx.all_pairs_shortest_path_length(g))
+    diameter = max(max(row.values()) for row in dist.values())
+    common = {}
+    for u in g:
+        for v in g:
+            counts = Counter((dist[u][t], dist[v][t]) for t in g)
+            if counts != common.setdefault(dist[u][v], counts):
+                return None
+    sizes = [common[0][r, r] for r in range(diameter + 1)]
+    assert sum(sizes) == n
+    lap = sum(a[0, :]) * eye(n) - a
+    diag = zeros(n)
+    for center in g:
+        d = dist[center]
+        green = zeros(n)
+        for r in range(diameter):
+            ball = Matrix([int(d[u] <= r) for u in g])
+            cut = ball - ones(n, 1) * sum(ball) / n
+            edges = sum(d[u] <= r < d[v] or d[v] <= r < d[u] for u, v in g.edges)
+            assert edges > 0
+            green += cut * cut.T / edges
+        projection = Matrix(n, n, lambda i, j:
+                            Rational(int(d[i] == d[j]), sizes[d[i]]))
+        assert lap * green == projection - ones(n) / n
+        assert a * green == green * a
+        diag[center, :] = green.diagonal()
+    last = Matrix(n, n, lambda i, j: int(dist[i][j] == diameter))
+    assert lap * diag == eye(n) + last / sizes[-1] - 2 * ones(n) / n
+    primitive = True
+    for r in range(1, diameter + 1):
+        h = nx.Graph()
+        h.add_nodes_from(g)
+        h.add_edges_from((i, j) for i, j in combinations(g, 2) if dist[i][j] == r)
+        primitive = primitive and nx.is_connected(h)
+    if primitive:
+        assert rank == (1 if n == 2 else n)
+    # The last identity below also tests the stronger kernel formula of Nistal.
+    assert rank == (last + sizes[-1] * eye(n)).to_DM().rank()
+    return (n, diameter, primitive, rank)
+
+
+def additional_graphs():
+    yield "Petersen", nx.petersen_graph()
+    yield "Icosahedron", nx.icosahedral_graph()
+    yield "Dodecahedron", nx.dodecahedral_graph()
+    yield "Heawood", nx.heawood_graph()
+    yield "Desargues", nx.desargues_graph()
+    yield "Cube", nx.cubical_graph()
+    clebsch = nx.Graph()
+    clebsch.add_edges_from((i, i ^ bit) for i in range(16) for bit in (1, 2, 4, 8, 15))
+    yield "Clebsch", clebsch
+    yield "C9", nx.cycle_graph(9)
+    yield "C11", nx.cycle_graph(11)
+    yield "C12", nx.cycle_graph(12)
+    yield "Hamming(2,3)", nx.cartesian_product(nx.complete_graph(3), nx.complete_graph(3))
+    triples = list(combinations(range(7), 3))
+    odd = nx.Graph()
+    odd.add_edges_from((u, v) for u, v in combinations(triples, 2) if set(u).isdisjoint(v))
+    yield "Odd graph O4", odd
+
+
 def main():
+    if not __debug__:
+        raise RuntimeError("Run without -O so that every assertion is checked.")
     count = 0
     hits = []
+    regular = []
     for g in nx.graph_atlas_g():
         if not g or not nx.is_connected(g):
             continue
@@ -99,6 +167,9 @@ def main():
         predicted = deletion_criterion(a, char)
         walks = walk_criterion(a, char)
         rank = spectral_rank(a, char.sqf_part())
+        result = distance_checks(g, a, rank)
+        if result is not None:
+            regular.append((g.name, *result))
         if predicted != (rank == 2) or walks != predicted:
             raise AssertionError((g.name, predicted, walks, rank))
         if nx.is_tree(g) and predicted != (len(g) in (3, 4) and max(dict(g.degree()).values()) == 2):
@@ -112,6 +183,22 @@ def main():
     print(f"{count} connected graphs checked, {len(hits)} rank-two graphs, 0 disagreements")
     for hit in hits:
         print(*hit)
+    print()
+    print(f"Distance-regular graphs in the atlas: {len(regular)}")
+    print("Graph | vertices | diameter | primitive | mixing rank")
+    for name, graph in additional_graphs():
+        g = nx.convert_node_labels_to_integers(graph)
+        a = Matrix([[int(g.has_edge(i, j)) for j in g] for i in g])
+        rank = spectral_rank(a, polynomial(a).sqf_part())
+        result = distance_checks(g, a, rank)
+        if result is None:
+            raise AssertionError(name)
+        regular.append((name, *result))
+    for row in regular:
+        print(" | ".join(map(str, row)))
+    print(f"Checked both identities at every center of {len(regular)} distance-regular graphs.")
+    print(f"{sum(row[3] for row in regular)} are primitive by connected distance relations.")
+    print("All ranks agree, including the order-two exception.")
 
 
 if __name__ == "__main__":

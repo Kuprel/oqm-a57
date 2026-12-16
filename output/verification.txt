@@ -1,5 +1,5 @@
-✔ [2655/2656] Built A57 (50s)
-Build completed successfully (2656 jobs).
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Build completed successfully (2661 jobs).
 def A57.modes.{u_1} : {V : Type u_1} →
   [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → A.IsHermitian → A57.Modes A :=
 fun {V} [Fintype V] [DecidableEq V] {A} hA =>
@@ -29,6 +29,25 @@ fun {V} R => ∃ a b, ¬R a b ∧ ∀ (v : V), R v a ∨ R v b
 def A57.RankTwoTest.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V ℝ → Prop :=
 fun {V} [Fintype V] [DecidableEq V] A =>
   A.charpoly.roots.Nodup ∧ A57.OnLine (A57.returns A) ∨ ¬A.charpoly.roots.Nodup ∧ A57.TwoClasses (A57.WalkSwap A)
+def A57.Radial.shell : ℕ → ℕ → ℝ :=
+fun r i => if i = r then 1 else 0
+def A57.Intersections.{u_1} : {V : Type u_1} → [Fintype V] → SimpleGraph V → (ℕ → ℕ → ℕ → ℝ) → Prop :=
+fun {V} [Fintype V] G p =>
+  ∀ (x y : V) (i j : ℕ), ∑ z, A57.Radial.shell i (G.dist x z) * A57.Radial.shell j (G.dist y z) = p i j (G.dist x y)
+def A57.DistanceRegular.{u_1} : {V : Type u_1} → [Fintype V] → SimpleGraph V → Prop :=
+fun {V} [Fintype V] G => G.Connected ∧ ∃ p, A57.Intersections G p
+def A57.distanceGraph.{u_1} : {V : Type u_1} → SimpleGraph V → ℕ → SimpleGraph V :=
+fun {V} G r => { Adj := fun x y => x ≠ y ∧ G.dist x y = r, symm := ⋯, loopless := ⋯ }
+def A57.Primitive.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G => ∀ (r : ℕ), 0 < r → r ≤ G.diam → (A57.distanceGraph G r).Connected
+A57.primitive_full_rank.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] [DecidableEq V]
+  (hG : A57.DistanceRegular G) (hP : A57.Primitive G) (hn : Fintype.card V ≠ 2) :
+  (A57.averageMixing G).rank = Fintype.card V
+A57.order_two.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] [DecidableEq V]
+  (hc : G.Connected) (hn : Fintype.card V = 2) : (A57.averageMixing G).rank = 1
+A57.primitive_rank.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] [DecidableEq V]
+  (hG : A57.DistanceRegular G) (hP : A57.Primitive G) :
+  (A57.averageMixing G).rank = if Fintype.card V = 2 then 1 else Fintype.card V
 A57.symmetric_classification.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {A : Matrix V V ℝ} [Nonempty V]
   (hA : A.IsHermitian) : (A57.modes hA).mixing.rank = 2 ↔ A57.RankTwoTest A
 A57.rank_two.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] [Nonempty V] :
@@ -42,5 +61,14 @@ A57.count_walks.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGrap
 'A57.symmetric_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.count_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Modes.diagonal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Intersections.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Intersections.diagonal_lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Intersections.alternates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.no_alternation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.primitive_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.primitive_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying A57
-All seven axiom checks and the A57 kernel replay passed.
+replaying A57.Distance
+All 15 axiom checks and both A57 kernel replays passed.

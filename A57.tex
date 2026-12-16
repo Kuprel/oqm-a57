@@ -5,7 +5,7 @@
 \definecolor{accent}{HTML}{006A68}
 \definecolor{shade}{HTML}{E1F1EF}
 \hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
-  pdfauthor={Brett Kuprel},pdftitle={Recognizing rank-two average mixing in quantum walks}}
+  pdfauthor={Brett Kuprel},pdftitle={Rank two and full rank in quantum walks}}
 \pagestyle{empty}
 \linespread{1.08}
 \setlength{\parindent}{0pt}
@@ -25,10 +25,10 @@
 \setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{4pt}
-\titleline{Recognizing rank-two average mixing\\in quantum walks}
+\titleline{Rank two and full rank in quantum walks}
 {\sffamily\color{accent}\textbf{Brett Kuprel}\quad$\cdot$\quad \href{https://openquantumproblems.com/p/A57}{Open Quantum Problems A57}\quad$\cdot$\quad 16 December 2026\par}
 
-How much does a quantum walk remember about its starting vertex? In the rank-two case, a single real number determines the entire time-averaged distribution. This note gives a necessary and sufficient condition using counts of ordinary walks on the graph.
+How much does a quantum walk remember about its start? We characterize rank two using ordinary walk counts and a test for repeated eigenvalues. We also prove full rank for primitive distance-regular graphs, with the two-vertex exception (Theorem 2, page 4).
 
 Let $G$ be a nonempty finite simple undirected graph on $n$ vertices with adjacency matrix $A$. Write $A=\sum_\theta\theta E_\theta$ with one orthogonal projector per distinct eigenvalue. For start $u$ and destination $v$, the average transition probability is
 \[
@@ -37,7 +37,7 @@ Let $G$ be a nonempty finite simple undirected graph on $n$ vertices with adjace
 \]
 The last equality follows by averaging each exponential of a nonzero energy difference. Since each row sums to one, the affine dimension of the rows is exactly $\rk\M-1$.
 
-\slab{\lead{Theorem.} The matrix $\M$ has rank two if and only if the applicable test passes.
+\slab{\lead{Theorem 1.} The matrix $\M$ has rank two if and only if the applicable test passes.
 
 \smallskip
 \lead{1.\ Distinct eigenvalues.} Set $r_u=((A^k)_{uu})_{k=0}^{n-1}$. At least two profiles $r_a,r_b$ differ, and every $r_u$ equals $(1-t)r_a+t r_b$ for some real $t$.
@@ -102,25 +102,93 @@ On a nonregular rank-two graph the degree $d_u$ is a nonconstant linear function
 Thus for a random starting vertex the only statistic retained is its mean degree.
 
 \heading{A leaf rules out repeated energies}
-For every real eigenvector $f$ of eigenvalue $\theta$, the number $f_u^2=f^TB_u(\theta)f$ is affine in $d_u$.
+Again suppose $G$ is nonregular and $\rk\M=2$. For every real eigenvector $f$ of eigenvalue $\theta$, the number $f_u^2=f^TB_u(\theta)f$ is affine in $d_u$.
 
 If $x$ is a leaf of a connected graph with $n\ge3$ and $y$ its neighbor, then $d_y>1$ and $f_y=\theta f_x$. If $f_x=0$, the affine function vanishes at two different degrees and $f$ is zero everywhere. Evaluation at $x$ is therefore injective on each eigenspace, forcing simple spectrum.
 
 \heading{Among trees, only two paths qualify}
-For a tree with $n\ge4$, two leaves sharing a neighbor would give an eigenvector at energy zero by subtracting their coordinate vectors. Another leaf exists in this case, contradicting the preceding paragraph. A longest path must therefore begin $x,y,z$ with $d_y=2$, since every neighbor of $y$ off the path would be a leaf. Now $f_z=(\theta^2-1)f_x$. Affineness in the degrees at $x,y,z$ gives
+For a rank-two tree with $n\ge4$, two leaves sharing a neighbor would give an eigenvector at energy zero by subtracting their coordinate vectors. Another leaf exists in this case, contradicting the preceding paragraph. A longest path must therefore begin $x,y,z$ with $d_y=2$, since every neighbor of $y$ off the path would be a leaf. Now $f_z=(\theta^2-1)f_x$. Affineness in the degrees at $x,y,z$ gives
 \[
        (\theta^2-1)^2=1+(d_z-1)(\theta^2-1).
 \]
 There are at most four eigenvalues, all simple, so $n\le4$. Paths have simple spectrum since the first entry of an eigenvector determines the rest by recurrence. The paths $P_3,P_4$ pass by reflection and different degrees, while $P_1,P_2$ have rank one. See also [5, Theorem 5.7] for the simple-spectrum lower bound.
 
 \newpage
-\titleline{Verification and scope}
-\heading{What the formal proof covers}
-The Lean theorem \code{A57.rank\_two} proves the equivalence on page 1 for every finite nonempty simple graph, including disconnected graphs. It starts with the sum of squared entries of the distinct spectral projectors, using Mathlib's real spectral theorem. The proof of \code{A57.symmetric\_classification} applies to any real symmetric matrix. The lemma \code{A57.count\_walks} identifies powers of the adjacency matrix with counts of walks.
+\setlength{\parskip}{5pt}
+\titleline{Full rank from distance layers}
 
-Run \code{./verify.sh} in the project directory after fetching the Mathlib cache. It builds the proof with Lean 4.33.0, audits seven theorems and replays the module in the kernel. The time-average calculation, the higher-multiplicity extension, the corollaries on page 3 and the alternative checks below are outside Lean.
+\slab{\lead{Theorem 2.} If $G$ is primitive and distance-regular, then $\rk\M=n$ for every order except two. At order two, $\rk\M=1$.}
 
-\heading{Two independent ways to check the walk test}
+This is the full-rank question in [1,2]. Nistal [6] previously gave a stronger kernel formula. We give a proof using centered indicators of balls and verify the theorem in Lean. Only the ordinary spectral theorem for real symmetric matrices is needed.
+
+\heading{Distances and the graph Laplacian}
+Write $d$ for graph distance and $D$ for the diameter. A connected graph is distance-regular if the number of vertices $t$ with $d(x,t)=i$ and $d(y,t)=j$ depends only on $i,j,d(x,y)$. It is primitive if, for every $1\le r\le D$, joining precisely the pairs at distance $r$ gives a connected graph [7]. Write $A_r$ for the adjacency matrix of the distance-$r$ graph and put $A_0=I$.
+
+Fix a center $x$. The indicator $s_r$ of the sphere of radius $r$ has sum $k_r$ independent of $x$. In particular $k_0=1$. Write $L=k_1 I-A$ for the graph Laplacian, $\mathbf 1$ for the all-ones vector and $J=\mathbf 1\mathbf 1^T$. For $r<D$ let $w_r$ be the number of edges between spheres $r$ and $r+1$. This is positive by a shortest path of length $D$, and independent of the center by distance-regularity. Set
+\[
+   b_r=\sum_{i=0}^r s_i,\qquad m_r=\frac{1}{n}\sum_{i=0}^r k_i,
+   \qquad c_r=b_r-m_r\mathbf 1,\qquad q_r=s_r/k_r .
+\]
+Then $c_D=0$. A vertex in sphere $r$ has $w_r/k_r$ neighbors in sphere $r+1$, and each vertex there has $w_r/k_{r+1}$ neighbors back. An edge changes distance by at most one. Hence
+\[
+       L c_r=L b_r=w_r(q_r-q_{r+1}) \qquad (0\le r<D).
+\]
+
+\heading{A commuting matrix at each center}
+Define the real symmetric matrix $K_x=\sum_{r=0}^{D-1}c_r c_r^T/w_r$. Set $c_{-1}=0$. Summing the differences, using $c_D=0$, gives
+\[
+\begin{aligned}
+ L K_x
+ &=\sum_{r=0}^{D-1}(q_r-q_{r+1})c_r^T
+   =\sum_{r=0}^D q_r(c_r-c_{r-1})^T \\
+ &=\sum_{r=0}^D q_r(s_r-k_r\mathbf 1/n)^T
+   =\sum_{r=0}^D\frac{s_r s_r^T}{k_r}-\frac Jn .
+\end{aligned}\tag{1}
+\]
+The last expression is symmetric, so $LK_x=K_xL$ and $AK_x=K_xA$. The sum on the right averages the entries within each sphere.
+
+\newpage
+\titleline{Why the last distance decides}
+
+\heading{A second identity}
+Let $H_{xu}=K_x(u,u)$. This entry depends only on $d(x,u)$, so $H$ is symmetric. The two possible values of $c_r(u)$ are $-m_r$ and $1-m_r$. Thus its pointwise square is
+$c_r^{\circ 2}=(1-2m_r)c_r+m_r(1-m_r)\mathbf 1$. Applying $L$ to the diagonal of $K_x$ gives
+\[
+ L\,\mathrm{diag}(K_x)=\sum_{r=0}^{D-1}(1-2m_r)(q_r-q_{r+1})
+        =q_0+q_D-\frac{2}{n}\mathbf 1.
+\]
+Indeed the coefficient of $q_r$ at an interior sphere is $-2k_r/n$. For $D>0$ the two endpoint coefficients are $1-2m_0=1-2k_0/n$ and $2m_{D-1}-1=1-2k_D/n$. At $D=0$ both sides vanish. Collecting the columns over $x$ gives
+\[
+                        LH=I+A_D/k_D-2J/n. \tag{2}
+\]
+
+\heading{A vector in the kernel must alternate}
+Suppose $\M z=0$. The Gram representation on page 2 gives $\sum_u z_u B_u=0$. Taking total traces yields $\mathbf 1^Tz=0$. Also, for every matrix $K$ commuting with $A$,
+\[
+   \sum_u K(u,u)z_u
+     =\sum_\theta \operatorname{tr}\!\left(K\sum_u z_u B_u(\theta)\right)=0,
+\]
+because $K$ preserves each eigenspace and $\sum_\theta E_\theta K E_\theta=K$ [3]. Equation (1) now gives $Hz=0$. Equation (2) and $Jz=0$ imply $(k_D I + A_D)z=0$. Consequently
+\[
+  0=2 z^T(k_D I + A_D)z=\sum_{u,v:\,d(u,v)=D}(z_u+z_v)^2.
+\]
+Thus $z_u=-z_v$ on every pair at maximum distance, even without primitivity.
+
+\heading{Primitivity eliminates this pattern}
+For $n\ge3$ the connected distance-$D$ graph has two distinct vertices $a,b$ with a common neighbor. Let $r=d(a,b)>0$. The intersection count for radii $D,D$ at separation $r$ is positive, so \emph{every} pair at distance $r$ has a common distance-$D$ neighbor. Two sign changes give $z_u=z_v$ for all such pairs. Connectivity of the distance-$r$ graph makes $z$ constant, and $\mathbf 1^Tz=0$ makes that constant zero. Hence $\M$ has full rank.
+
+At $n=1$ we have $\M=[1]$. At $n=2$ the only connected graph is $K_2$, with projectors $(I\pm A)/2$ and $\M=J/2$. It qualifies under the connected-distance convention. Conventions excluding $K_2$ give full rank throughout.\hfill$\square$
+
+\newpage
+\setlength{\parskip}{4.5pt}
+\titleline{Verification and sources}
+
+\heading{What Lean proves}
+The formalization starts with the spectral-projector definition on page 1 and Mathlib's real spectral theorem. \code{A57.rank\_two} proves Theorem 1 and \code{A57.count\_walks} identifies the entries of the powers. \code{A57.primitive\_rank} proves Theorem 2 with the definitions on page 4. The proofs apply to finite graphs of arbitrary order. The integral calculation, the higher-multiplicity extension, page 3 and the supplementary checks below are outside Lean.
+
+Run \code{./verify.sh} after fetching the Mathlib cache. It builds both modules with Lean 4.33.0, audits 15 theorems and replays both modules in the Lean kernel.
+
+\heading{Two independent checks of the rank-two criterion}
 \lead{Vertex deletions.} Write $p,p_u,p_{uv}$ for the characteristic polynomials before deletion, after deleting $u$, and after deleting both $u,v$. For simple spectrum the $p_u$ must span an affine line of dimension exactly one [5]. Indeed,
 \[
   p_u(t)/p(t)=((tI-A)^{-1})_{uu}=\sum_\theta (E_\theta)_{uu}/(t-\theta).
@@ -129,18 +197,20 @@ For repeated spectrum, $u,v$ are strongly cospectral exactly when $p_u=p_v$ and 
 
 \lead{Exact rank.} Let $m$ be the square-free part of $p$. Apply the polynomial $(m(s)-m(t))/(s-t)$ in left and right multiplication by $A$ to every $e_u e_u^T$. Its multiplier on the $(\theta,\eta)$ block is zero when $\theta\ne\eta$ and $m'(\theta)\ne0$ when $\theta=\eta$. Thus the resulting matrices have the same span dimension as the $B_u$.
 
-\slab{The three computations in \code{uv run check.py} agree on all 996 connected graphs in the NetworkX atlas through seven vertices. Six have rank two. Only the four-cycle among those six has a repeated energy.}
+\slab{All three methods in \code{uv run check.py} agree on the 996 connected graphs through seven vertices. Six have rank two. The script also verifies (1) and (2) at every center of 25 distance-regular graphs, including $K_1$, $K_2$ and the Petersen graph.}
 
 \heading{Context and sources}
 {\small
-The result is a recognition criterion for the rank-two question in [1]. It does not enumerate families up to isomorphism. The finiteness question in [2] already has claimed negative answers by \href{https://doi.org/10.5281/zenodo.24995075}{Liu} and \href{https://github.com/n1stal/conjecture-lab/tree/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/rank-two-average-mixing}{Nistal}. The distance-regular problem is separate.
+Theorem 1 characterizes membership in the rank-two class. The older finiteness question [2] already has negative answers proposed by \href{https://doi.org/10.5281/zenodo.24995075}{Liu} and \href{https://github.com/n1stal/conjecture-lab/tree/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/rank-two-average-mixing}{Nistal}. Theorem 2 gives another proof of a result in [6].
 
 {}[1]\enspace \href{https://openquantumproblems.com/p/A57}{Open Quantum Problems, A57}. Catalogue consulted 16 December 2026.\\
 {}[2]\enspace Coutinho and Guo, \href{https://doi.org/10.1515/spma-2024-0025}{Selected open problems in continuous-time quantum walks}, \S4.\\
 {}[3]\enspace Coutinho, Godsil, Guo and Zhan, \href{https://arxiv.org/abs/1709.03591v1}{A new perspective on the average mixing matrix}.\\
 {}[4]\enspace Godsil and Smith, \href{https://arxiv.org/abs/1709.07975v1}{Strongly cospectral vertices}, Lemma 5.4 and Corollary 8.4.\\
-{}[5]\enspace Godsil, Guo and Sinkovic, \href{https://arxiv.org/abs/1709.07907v1}{Average mixing matrix of trees}, \S5.
+{}[5]\enspace Godsil, Guo and Sinkovic, \href{https://arxiv.org/abs/1709.07907v1}{Average mixing matrix of trees}, \S5.\\
+{}[6]\enspace J. Nistal, \href{https://github.com/n1stal/conjecture-lab/blob/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/distance-regular-average-mixing-rank/PROOF.md}{Complete average-mixing rank theorem for distance-regular graphs}, 9 Dec 2026.\\
+{}[7]\enspace Van Dam, Koolen and Tanaka, \href{https://arxiv.org/abs/1410.6294}{Distance-regular graphs}, Eq.\ (5) and \S2.9.
 
-\lead{AI use.} OpenAI Codex searched the literature, developed the argument, wrote and ran the Lean and Python checks, and drafted the text. Independent review is pending.
+\lead{AI use.} OpenAI Codex searched the literature, developed the arguments after reading the cited work, wrote and ran the Lean and Python checks, and drafted the text. Independent review is pending.
 }
 \end{document}

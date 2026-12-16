@@ -6,3 +6,34 @@ G16 4 repeated
 G17 4 simple
 G128 6 simple
 G152 6 simple
+
+Distance-regular graphs in the atlas: 13
+Graph | vertices | diameter | primitive | mixing rank
+G1 | 1 | 0 | True | 1
+G3 | 2 | 1 | True | 1
+G7 | 3 | 1 | True | 3
+G16 | 4 | 2 | False | 2
+G18 | 4 | 1 | True | 4
+G38 | 5 | 2 | True | 5
+G52 | 5 | 1 | True | 5
+G105 | 6 | 3 | False | 3
+G175 | 6 | 2 | False | 6
+G204 | 6 | 2 | False | 3
+G208 | 6 | 1 | True | 6
+G353 | 7 | 3 | True | 7
+G1252 | 7 | 1 | True | 7
+Petersen | 10 | 2 | True | 10
+Icosahedron | 12 | 3 | False | 6
+Dodecahedron | 20 | 5 | False | 10
+Heawood | 14 | 3 | False | 13
+Desargues | 20 | 5 | False | 10
+Cube | 8 | 3 | False | 4
+Clebsch | 16 | 2 | True | 16
+C9 | 9 | 4 | False | 9
+C11 | 11 | 5 | True | 11
+C12 | 12 | 6 | False | 6
+Hamming(2,3) | 9 | 2 | True | 9
+Odd graph O4 | 35 | 3 | True | 35
+Checked both identities at every center of 25 distance-regular graphs.
+14 are primitive by connected distance relations.
+All ranks agree, including the order-two exception.
