@@ -21,7 +21,7 @@ The three-vertex path and the four-cycle illustrate the two branches. The endpoi
 
 Let $A$ be the adjacency matrix of an $n$-vertex graph. Use the first $n$ matrices $I,A,\ldots,A^{n-1}$. Write $e_u$ for the coordinate vector at vertex $u$. The average mixing matrix $\widehat M=\sum_\theta E_\theta\circ E_\theta$, summed over the distinct spectral projectors, has rank two if and only if the applicable condition holds.
 
-- **Distinct eigenvalues.** The vectors $r_u=((A^k)_{uu})_{k=0}^{n-1}$ lie on one affine line and at least two are distinct.
+- **Distinct eigenvalues.** The vectors $`r_u=((A^k)_{uu})_{k=0}^{n-1}`$ lie on one affine line and at least two are distinct.
 - **A repeated eigenvalue.** There are exactly two equivalence classes for the following relation. Two vertices $u,v$ are related when there are real coefficients $c_k$ such that $F=\sum_{k=0}^{n-1}c_kA^k$ sends $e_u$ to $e_v$ and $e_v$ to $e_u$. This means finding one set of coefficients for both directions, separately for each pair.
 
 The second relation is strong cospectrality. In a spectral block the swap acts by a sign on the two projected vectors if they are nonzero. Conversely, interpolate the chosen signs on the distinct eigenvalues with a polynomial of degree below $n$. This gives the required swap. For integer adjacency matrices all consistency tests can be done over the rationals.
@@ -47,7 +47,7 @@ For a connected graph of diameter $D$, write $A_r$ for the matrix indicating pai
 
 ### Why the last distance matters
 
-Fix a center $x$. Let $s_r$ be the indicator vector of sphere $r$, let $k_r$ be its size and let $w_r$ count the edges from sphere $r$ to sphere $r+1$. For $r<D$, put
+Fix a center $x$. Let $s_r$ be the indicator vector of sphere $r$, let $k_r$ be its size and let $w_r$ count the edges from sphere $r$ to sphere $r+1$. For $r\lt D$, put
 
 $$
 m_r=\frac{1}{n}\sum_{i=0}^r k_i,\qquad
@@ -62,7 +62,7 @@ LK_x=\sum_{r=0}^D q_r(c_r-c_{r-1})^T
 =\sum_{r=0}^D\frac{s_r s_r^T}{k_r}-\frac{J}{n}.
 $$
 
-This is symmetric, so $K_x$ commutes with $A$. Form $H$ with $H_{xu}=K_x(u,u)$. Its entries depend only on distance. Squaring $c_r$ entrywise gives $(1-2m_r)c_r$ plus a constant vector. Therefore $L$ applied to the diagonal of $K_x$ gives $\sum_{r<D}(1-2m_r)(q_r-q_{r+1})=q_0+q_D-2\mathbf 1/n$. Since $H$ is symmetric, this proves
+This is symmetric, so $K_x$ commutes with $A$. Form $H$ with $H_{xu}=K_x(u,u)$. Its entries depend only on distance. Squaring $c_r$ entrywise gives $(1-2m_r)c_r$ plus a constant vector. Therefore $L$ applied to the diagonal of $K_x$ gives $\sum_{r\lt D}(1-2m_r)(q_r-q_{r+1})=q_0+q_D-2\mathbf 1/n$. Since $H$ is symmetric, this proves
 
 $$
 LH=I+\frac{A_D}{k_D}-\frac{2J}{n}.
@@ -70,7 +70,7 @@ $$
 
 If $\widehat M z=0$, the Gram representation gives $\sum_u z_u B_u=0$. Thus $z$ sums to zero and is orthogonal to the diagonal of any matrix commuting with $A$. To see this, let $K$ commute with $A$. Then $K=\sum_\theta E_\theta K E_\theta$. Multiply each block equation $\sum_u z_u B_u(\theta)=0$ by $K$, take traces and sum over $\theta$. Cyclicity of the trace gives $\sum_u z_u K(u,u)=0$. In particular $Hz=0$. The displayed identity forces $(k_D I+A_D)z=0$. Its quadratic form is half the sum of $(z_u+z_v)^2$ over ordered pairs at distance $D$. Every such pair has opposite values.
 
-When $n\ge3$, the connected distance-$D$ graph has two distinct vertices with a common neighbor. If their original distance is $r$, the intersection count at radii $D,D$ shows that **every** distance-$r$ pair has a common distance-$D$ neighbor. The two sign changes force equality along the distance-$r$ graph. Its connectivity makes $z$ constant. Its sum is zero, so it vanishes.
+For $n\ge 3$, the graph joining pairs at distance $D$ is connected and has two distinct vertices with a common neighbor. Let $r$ be their distance in the original graph. By distance regularity, **every** pair at distance $r$ has a vertex at distance $D$ from both. Two sign changes give equal values on each such pair. The graph joining pairs at distance $r$ is connected, so $z$ is constant. Its zero sum forces $z=0$.
 
 | Declaration in [A57/Distance.lean](A57/Distance.lean) | Role |
 | --- | --- |
@@ -111,13 +111,12 @@ $$
 B_u=\big((E_\theta e_u)(E_\theta e_u)^T\big)_\theta.
 $$
 
-In the sum of the Frobenius inner products, $\langle B_u,B_v\rangle=\sum_\theta (E_\theta)_{uv}^2=\widehat M_{uv}$. Thus the rank is the dimension of the span of the tuples. Their total traces all equal one, so their affine dimension is exactly one less than the rank. Rank two means that the tuples lie on a line and are not all equal.
+In the sum of the Frobenius inner products, $`\langle B_u,B_v\rangle=\sum_\theta (E_\theta)_{uv}^2=\widehat M_{uv}`$. Thus the rank is the dimension of the span of the tuples. Their total traces all equal one, so their affine dimension is exactly one less than the rank. Rank two means that the tuples lie on a line and are not all equal.
 
-**Simple spectrum.** Each block is $(E_\theta)_{uu}E_\theta$. The diagonal resolvent identity
-$$
-\frac{p_u(t)}{p(t)}=((tI-A)^{-1})_{uu}
-=\sum_\theta\frac{(E_\theta)_{uu}}{t-\theta}
-$$
+**Simple spectrum.** Each block is $`(E_\theta)_{uu}E_\theta`$. The diagonal resolvent identity
+
+$$\frac{p_u(t)}{p(t)}=((tI-A)^{-1})_{uu}=\sum_\theta\frac{(E_\theta)_{uu}}{t-\theta}$$
+
 follows by cofactors and spectral decomposition. Taking residues recovers every coefficient of the tuple. Hence the polynomials and the tuples have the same affine dimension. This proves case 1.
 
 **Repeated eigenvalue.** Suppose the rank is two. If there are three or more distinct tuples on the line, choose two endpoints and a third tuple strictly between them. In a repeated block the middle matrix is a strictly positive convex combination of two positive semidefinite matrices and has rank at most one. The range of this combination is the sum of their ranges, because its kernel is the intersection of their kernels. Thus both endpoints in this block have range in one common space of dimension at most one. This holds for every point on the line. Yet the sum of the blocks over all vertices equals $E_\theta$, of rank at least two. This contradiction forces exactly two distinct tuples. Conversely two distinct tuples of total trace one are linearly independent, giving rank two.
