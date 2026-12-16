@@ -68,7 +68,7 @@ $$
 LH=I+\frac{A_D}{k_D}-\frac{2J}{n}.
 $$
 
-If $\widehat M z=0$, the Gram representation gives $\sum_u z_u B_u=0$. Thus $z$ sums to zero and is orthogonal to the diagonal of any matrix commuting with $A$. Indeed such a matrix $K$ satisfies $K=\sum_\theta E_\theta K E_\theta$, so $\sum_u z_u K(u,u)=\sum_\theta\operatorname{tr}(K\sum_u z_uB_u(\theta))=0$. In particular $Hz=0$. The displayed identity forces $(k_D I+A_D)z=0$. Its quadratic form is half the sum of $(z_u+z_v)^2$ over ordered pairs at distance $D$. Every such pair has opposite values.
+If $\widehat M z=0$, the Gram representation gives $\sum_u z_u B_u=0$. Thus $z$ sums to zero and is orthogonal to the diagonal of any matrix commuting with $A$. To see this, let $K$ commute with $A$. Then $K=\sum_\theta E_\theta K E_\theta$. Multiply each block equation $\sum_u z_u B_u(\theta)=0$ by $K$, take traces and sum over $\theta$. Cyclicity of the trace gives $\sum_u z_u K(u,u)=0$. In particular $Hz=0$. The displayed identity forces $(k_D I+A_D)z=0$. Its quadratic form is half the sum of $(z_u+z_v)^2$ over ordered pairs at distance $D$. Every such pair has opposite values.
 
 When $n\ge3$, the connected distance-$D$ graph has two distinct vertices with a common neighbor. If their original distance is $r$, the intersection count at radii $D,D$ shows that **every** distance-$r$ pair has a common distance-$D$ neighbor. The two sign changes force equality along the distance-$r$ graph. Its connectivity makes $z$ constant. Its sum is zero, so it vanishes.
 
