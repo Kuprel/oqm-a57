@@ -1,0 +1,8 @@
+Walk counts, vertex deletions and spectral rank, exact arithmetic
+996 connected graphs checked, 6 rank-two graphs, 0 disagreements
+G6 3 simple
+G14 4 simple
+G16 4 repeated
+G17 4 simple
+G128 6 simple
+G152 6 simple

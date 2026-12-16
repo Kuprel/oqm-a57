@@ -1,0 +1,46 @@
+✔ [2655/2656] Built A57 (50s)
+Build completed successfully (2656 jobs).
+def A57.modes.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → A.IsHermitian → A57.Modes A :=
+fun {V} [Fintype V] [DecidableEq V] {A} hA =>
+  { energy := hA.eigenvalues, Q := ↑hA.eigenvectorUnitary, cols := ⋯, rows := ⋯, decomp := ⋯ }
+def A57.Modes.proj.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → A57.Modes A → ℝ → V → V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {A} D r u v => ∑ i with D.energy i = r, D.Q u i * D.Q v i
+def A57.Modes.mixing.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → A57.Modes A → Matrix V V ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {A} D =>
+  Matrix.of fun u v => ∑ r ∈ Finset.image D.energy Finset.univ, D.proj r u v ^ 2
+def A57.averageMixing.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Matrix V V ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] => (A57.modes ⋯).mixing
+def A57.OnLine.{u_1, u_2} : {V : Type u_1} → {W : Type u_2} → (V → W → ℝ) → Prop :=
+fun {V} {W} f => ∃ a b, f a ≠ f b ∧ ∀ (v : V), ∃ t, ∀ (i : W), f v i = (1 - t) * f a i + t * f b i
+def A57.returns.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → Matrix V V ℝ → V → Fin (Fintype.card V) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] A v k => (A ^ ↑k) v v
+def A57.WalkSwap.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V ℝ → V → V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] A u v =>
+  ∃ c,
+    (∀ (z : V), ∑ k ∈ Finset.range (Fintype.card V), c k * (A ^ k) z u = 1 z v) ∧
+      ∀ (z : V), ∑ k ∈ Finset.range (Fintype.card V), c k * (A ^ k) z v = 1 z u
+def A57.TwoClasses.{u_1} : {V : Type u_1} → (V → V → Prop) → Prop :=
+fun {V} R => ∃ a b, ¬R a b ∧ ∀ (v : V), R v a ∨ R v b
+def A57.RankTwoTest.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] A =>
+  A.charpoly.roots.Nodup ∧ A57.OnLine (A57.returns A) ∨ ¬A.charpoly.roots.Nodup ∧ A57.TwoClasses (A57.WalkSwap A)
+A57.symmetric_classification.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {A : Matrix V V ℝ} [Nonempty V]
+  (hA : A.IsHermitian) : (A57.modes hA).mixing.rank = 2 ↔ A57.RankTwoTest A
+A57.rank_two.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] [Nonempty V] :
+  (A57.averageMixing G).rank = 2 ↔ A57.RankTwoTest (SimpleGraph.adjMatrix ℝ G)
+A57.count_walks.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (u v : V)
+  (k : ℕ) : (SimpleGraph.adjMatrix ℝ G ^ k) u v = ↑(Fintype.card ↑{p | p.length = k})
+'A57.Modes.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Modes.repeated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Modes.swap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Modes.simple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.symmetric_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.count_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying A57
+All seven axiom checks and the A57 kernel replay passed.

@@ -1,0 +1,7 @@
+.lake/
+.venv/
+__pycache__/
+*.aux
+*.log
+*.out
+tmp/

@@ -1,0 +1,146 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.01in,bottom=1.02in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{E1F1EF}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdfauthor={Brett Kuprel},pdftitle={Recognizing rank-two average mixing in quantum walks}}
+\pagestyle{empty}
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt plus 1pt minus 1pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}}
+\newcommand{\heading}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\M}{\widehat M}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\slab}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{10pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-20pt}{#1}}\endgroup\par}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\titleline{Recognizing rank-two average mixing\\in quantum walks}
+{\sffamily\color{accent}\textbf{Brett Kuprel}\quad$\cdot$\quad \href{https://openquantumproblems.com/p/A57}{Open Quantum Problems A57}\quad$\cdot$\quad 16 December 2026\par}
+
+How much does a quantum walk remember about its starting vertex? In the rank-two case, a single real number determines the entire time-averaged distribution. This note gives a necessary and sufficient condition using counts of ordinary walks on the graph.
+
+Let $G$ be a nonempty finite simple undirected graph on $n$ vertices with adjacency matrix $A$. Write $A=\sum_\theta\theta E_\theta$ with one orthogonal projector per distinct eigenvalue. For start $u$ and destination $v$, the average transition probability is
+\[
+ \M_{uv}=\lim_{T\to\infty}\frac1T\int_0^T |(e^{itA})_{uv}|^2\,\dd t
+       =\sum_\theta (E_\theta)_{uv}^2 .
+\]
+The last equality follows by averaging each exponential of a nonzero energy difference. Since each row sums to one, the affine dimension of the rows is exactly $\rk\M-1$.
+
+\slab{\lead{Theorem.} The matrix $\M$ has rank two if and only if the applicable test passes.
+
+\smallskip
+\lead{1.\ Distinct eigenvalues.} Set $r_u=((A^k)_{uu})_{k=0}^{n-1}$. At least two profiles $r_a,r_b$ differ, and every $r_u$ equals $(1-t)r_a+t r_b$ for some real $t$.
+
+\smallskip
+\lead{2.\ A repeated eigenvalue.} There are exactly two classes under the following relation. Vertices $u,v$ are related if one matrix $F=\sum_{k=0}^{n-1}c_k A^k$ satisfies both $Fe_u=e_v$ and $Fe_v=e_u$. Here $e_u$ denotes the coordinate vector of $u$.}
+
+Each entry $(A^k)_{uv}$ counts walks of length $k$. The second test solves one linear system per pair with the same $n$ unknowns in both directions. Rational arithmetic suffices. The characteristic polynomial has a repeated root exactly when it has a nonconstant common factor with its derivative.
+
+\heading{The smallest examples}
+On the three-vertex path the two return profiles are $(1,0,1)$ and $(1,0,2)$. On the four-cycle all return profiles agree, yet $A^2/2-I$ swaps each opposite pair. No polynomial in $A$ swaps adjacent vertices, since their projections onto the zero eigenspace are nonzero and orthogonal.
+
+\newpage
+\setlength{\parskip}{5pt}
+\titleline{Why the two tests work}
+
+\heading{A common representation}
+For each vertex $u$, form a tuple of matrices $B_u$ with one block per distinct energy,
+\[
+    B_u(\theta)=(E_\theta e_u)(E_\theta e_u)^T.
+\]
+In the sum of the Frobenius inner products, $\langle B_u,B_v\rangle=\sum_\theta(E_\theta)_{uv}^2=\M_{uv}$, since $E_\theta^TE_\theta=E_\theta$. Thus $\rk\M=\dim\operatorname{span}\{B_u\}$. Every tuple has total trace one. It follows that rank two is equivalent to the tuples lying on an affine line and taking at least two different values. This is the average-state description of [3,4] in spectral coordinates.
+
+\heading{Distinct energies}
+For a one-dimensional eigenspace, $B_u(\theta)=(E_\theta)_{uu}E_\theta$. Its only free coefficient is $w_u(\theta)=(E_\theta)_{uu}$. The return profiles satisfy
+\[
+      r_u(k)=\sum_\theta \theta^k w_u(\theta),\qquad 0\le k<n .
+\]
+With $n$ distinct energies the Vandermonde matrix is invertible. Hence the $B_u$ and the $r_u$ have precisely the same affine relations, which proves the first test. A vertex-deletion version of this rank formula appears in [5, Corollary 5.2].
+
+\heading{A repeated energy forces exactly two values}
+Suppose $\rk\M=2$. Fix a repeated energy and two orthonormal eigenvectors $x,y$ in its eigenspace. Write $z_u=(x_u,y_u)^T$. Since $x,y$ are independent there are vertices $a,b$ for which $\det[z_a,z_b]\ne0$. The compression of $B_u(\theta)$ to this plane is $z_u z_u^T$, so $B_a\ne B_b$. For each $u$ there is a real $t$ with $B_u=(1-t)B_a+tB_b$. Taking the determinant after compression gives
+\[
+    0=\det(z_u z_u^T)=t(1-t)\det[z_a,z_b]^2 .
+\]
+Thus $t$ is zero or one. Conversely, if exactly two different tuples occur, their common total trace of one makes them linearly independent. This proves rank two.
+
+\heading{Why a polynomial swap is the right equivalence}
+Two tuples coincide precisely when $E_\theta e_v=s_\theta E_\theta e_u$ for signs $s_\theta\in\{-1,1\}$, separately at each energy. This is strong cospectrality [4]. Interpolate the signs on the distinct energies by a real polynomial of degree less than $n$. Its value at $A$ swaps both vectors. Conversely, projecting a polynomial swap onto each eigenspace gives $f(\theta)E_\theta e_u=E_\theta e_v$ and the reverse equation. Either both vectors vanish or $f(\theta)^2=1$. This proves the second test and completes the theorem.\hfill$\square$
+
+\heading{An extension to higher multiplicities}
+An eigenspace of dimension $m$ gives $\rk\M\ge m$, with equality precisely for $m$ strong cospectrality classes. Choose $m$ vertices whose projections form a basis there. By congruence their outer products become the diagonal matrix units, proving independence. At equality the selected tuples span. In any linear combination representing a vertex, at most one coefficient is nonzero since this diagonal block has rank at most one. Total trace before congruence makes that coefficient one. The converse follows by counting tuples.
+
+\newpage
+\setlength{\parskip}{6.5pt}
+\titleline{What the graph must look like}
+
+\heading{Why each class has even size}
+Assume $G$ is connected, $\rk\M=2$ and some energy repeats. Write $S,T$ for the two classes. In any repeated block let the two outer products be $aa^T$ and $bb^T$. Summing over the vertices gives
+\[
+          |S|aa^T+|T|bb^T=E_\theta .
+\]
+The left side has rank at most two, so the multiplicity is exactly two. The two columns $\sqrt{|S|}a,\sqrt{|T|}b$ are an orthonormal basis of the block, since their matrix times its transpose is the projection onto that plane.
+
+For $u\in S$ we have $E_\theta e_u=\pm a$, so $a_u=\langle a,E_\theta e_u\rangle=\pm1/|S|$. For $u\in T$ this entry vanishes. Thus $|S|a$ is a sign vector on $S$, extended by zero, and similarly for $|T|b$. Applying the integer matrix $A$ at a nonzero coordinate shows that $\theta$ is integral. The positive Perron eigenvector is constant on each class because its block is the same within a class. Orthogonality to the Perron vector forces the signs in each class to balance. In particular, \emph{both class sizes are even}.
+
+\heading{The walk remembers the starting degree}
+On a nonregular rank-two graph the degree $d_u$ is a nonconstant linear functional of $B_u$, since $d_u=(A^2)_{uu}=\sum_\theta\theta^2\operatorname{tr}B_u(\theta)$. It therefore parametrizes the entire line. Let $w$ be the vector of degrees minus their mean. The column space of the Gram matrix is $\operatorname{span}\{\mathbf{1},w\}$. Symmetry, positivity and unit row sums give
+\[
+                    \M=\frac{1}{n}\mathbf{1}\mathbf{1}^T+cww^T,\qquad c>0 .
+\]
+Thus for a random starting vertex the only statistic retained is its mean degree.
+
+\heading{A leaf rules out repeated energies}
+For every real eigenvector $f$ of eigenvalue $\theta$, the number $f_u^2=f^TB_u(\theta)f$ is affine in $d_u$.
+
+If $x$ is a leaf of a connected graph with $n\ge3$ and $y$ its neighbor, then $d_y>1$ and $f_y=\theta f_x$. If $f_x=0$, the affine function vanishes at two different degrees and $f$ is zero everywhere. Evaluation at $x$ is therefore injective on each eigenspace, forcing simple spectrum.
+
+\heading{Among trees, only two paths qualify}
+For a tree with $n\ge4$, two leaves sharing a neighbor would give an eigenvector at energy zero by subtracting their coordinate vectors. Another leaf exists in this case, contradicting the preceding paragraph. A longest path must therefore begin $x,y,z$ with $d_y=2$, since every neighbor of $y$ off the path would be a leaf. Now $f_z=(\theta^2-1)f_x$. Affineness in the degrees at $x,y,z$ gives
+\[
+       (\theta^2-1)^2=1+(d_z-1)(\theta^2-1).
+\]
+There are at most four eigenvalues, all simple, so $n\le4$. Paths have simple spectrum since the first entry of an eigenvector determines the rest by recurrence. The paths $P_3,P_4$ pass by reflection and different degrees, while $P_1,P_2$ have rank one. See also [5, Theorem 5.7] for the simple-spectrum lower bound.
+
+\newpage
+\titleline{Verification and scope}
+\heading{What the formal proof covers}
+The Lean theorem \code{A57.rank\_two} proves the equivalence on page 1 for every finite nonempty simple graph, including disconnected graphs. It starts with the sum of squared entries of the distinct spectral projectors, using Mathlib's real spectral theorem. The proof of \code{A57.symmetric\_classification} applies to any real symmetric matrix. The lemma \code{A57.count\_walks} identifies powers of the adjacency matrix with counts of walks.
+
+Run \code{./verify.sh} in the project directory after fetching the Mathlib cache. It builds the proof with Lean 4.33.0, audits seven theorems and replays the module in the kernel. The time-average calculation, the higher-multiplicity extension, the corollaries on page 3 and the alternative checks below are outside Lean.
+
+\heading{Two independent ways to check the walk test}
+\lead{Vertex deletions.} Write $p,p_u,p_{uv}$ for the characteristic polynomials before deletion, after deleting $u$, and after deleting both $u,v$. For simple spectrum the $p_u$ must span an affine line of dimension exactly one [5]. Indeed,
+\[
+  p_u(t)/p(t)=((tI-A)^{-1})_{uu}=\sum_\theta (E_\theta)_{uu}/(t-\theta).
+\]
+For repeated spectrum, $u,v$ are strongly cospectral exactly when $p_u=p_v$ and the reduced denominator of $p_{uv}/p$ is square-free [4, Corollary 8.4].
+
+\lead{Exact rank.} Let $m$ be the square-free part of $p$. Apply the polynomial $(m(s)-m(t))/(s-t)$ in left and right multiplication by $A$ to every $e_u e_u^T$. Its multiplier on the $(\theta,\eta)$ block is zero when $\theta\ne\eta$ and $m'(\theta)\ne0$ when $\theta=\eta$. Thus the resulting matrices have the same span dimension as the $B_u$.
+
+\slab{The three computations in \code{uv run check.py} agree on all 996 connected graphs in the NetworkX atlas through seven vertices. Six have rank two. Only the four-cycle among those six has a repeated energy.}
+
+\heading{Context and sources}
+{\small
+The result is a recognition criterion for the rank-two question in [1]. It does not enumerate families up to isomorphism. The finiteness question in [2] already has claimed negative answers by \href{https://doi.org/10.5281/zenodo.24995075}{Liu} and \href{https://github.com/n1stal/conjecture-lab/tree/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/rank-two-average-mixing}{Nistal}. The distance-regular problem is separate.
+
+{}[1]\enspace \href{https://openquantumproblems.com/p/A57}{Open Quantum Problems, A57}. Catalogue consulted 16 December 2026.\\
+{}[2]\enspace Coutinho and Guo, \href{https://doi.org/10.1515/spma-2024-0025}{Selected open problems in continuous-time quantum walks}, \S4.\\
+{}[3]\enspace Coutinho, Godsil, Guo and Zhan, \href{https://arxiv.org/abs/1709.03591v1}{A new perspective on the average mixing matrix}.\\
+{}[4]\enspace Godsil and Smith, \href{https://arxiv.org/abs/1709.07975v1}{Strongly cospectral vertices}, Lemma 5.4 and Corollary 8.4.\\
+{}[5]\enspace Godsil, Guo and Sinkovic, \href{https://arxiv.org/abs/1709.07907v1}{Average mixing matrix of trees}, \S5.
+
+\lead{AI use.} OpenAI Codex searched the literature, developed the argument, wrote and ran the Lean and Python checks, and drafted the text. Independent review is pending.
+}
+\end{document}
