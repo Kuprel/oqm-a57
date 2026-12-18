@@ -1,0 +1,9 @@
+Commutant rank, polynomial rank and both criteria agree on 1,252 nonempty atlas graphs.
+Rank two: 6 connected classes, 3 disconnected classes.
+Both ranks agree on all 566 census candidates, including the same nine hits.
+One integer table on 16 vertices, four selected words:
+  01011001110000  edges=44  triangles=16
+  01011011110000  edges=52  triangles=24
+  01110101110000  edges=52  triangles=40
+  01110111110000  edges=60  triangles=56
+Four pairwise nonisomorphic graphs, commuting adjacencies, identical rank-two averages.

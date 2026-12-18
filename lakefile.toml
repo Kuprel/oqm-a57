@@ -8,5 +8,9 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.33.0"
 
 [[lean_lib]]
+name = "math"
+globs = ["math.+"]
+
+[[lean_lib]]
 name = "A57"
-roots = ["A57", "A57.Distance"]
+roots = ["A57", "A57.Distance", "A57.Construction", "A57.Consequences", "A57.Statement"]

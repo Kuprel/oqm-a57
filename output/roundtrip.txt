@@ -1,0 +1,12 @@
+BW  dimension=3  bits=1  skew dimension=3  connected words=1
+CU  dimension=4  bits=11  skew dimension=6  connected words=1
+C]  dimension=4  bits=01  skew dimension=5  connected words=1
+C^  dimension=4  bits=01  skew dimension=5  connected words=1
+EEj_  dimension=6  bits=0111  skew dimension=15  connected words=4
+EQzO  dimension=6  bits=0101  skew dimension=15  connected words=4
+G?ovD_  dimension=8  bits=001011  skew dimension=28  connected words=6
+GEhf`w  dimension=8  bits=001100  skew dimension=24  connected words=4
+GQzVvg  dimension=8  bits=010111  skew dimension=28  connected words=6
+All nine labelled graphs recovered exactly.
+All 245 words agree by pencil, linear exclusions and local powers across 12 tables.
+Disconnected controls 2K1, K1 + K2 and 2K2 passed.

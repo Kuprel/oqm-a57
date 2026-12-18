@@ -1,0 +1,9 @@
+Zero-based loop positions (0, 2)
+Free edge positions [(0, 1), (0, 2)]
+All pairs covered True
+Dimension of the skew space 5
+00 singular
+01 injective
+10 singular
+11 singular
+01  graph6=C]  edges=[(0, 2), (0, 3), (1, 2), (1, 3)]

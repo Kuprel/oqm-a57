@@ -1,0 +1,21 @@
+p=1 q=2 slopes=[0/1] bits=1 graph6=Bo
+  selected pairs [(0, 1)]
+p=2 q=2 slopes=[0/1 -] bits=01 graph6=C]
+  selected pairs [(0, 1), (0, 2)]
+p=2 q=2 slopes=[1/1 1/1] bits=11 graph6=Ck
+  selected pairs [(0, 1), (0, 3)]
+p=2 q=2 slopes=[1/2 -] bits=11 graph6=C}
+  selected pairs [(0, 1), (0, 2)]
+p=2 q=4 slopes=[0/1 0/1] bits=1010 graph6=EkU_
+  selected pairs [(0, 1), (0, 2), (0, 3), (2, 3)]
+p=2 q=4 slopes=[-1/1 0/1] bits=0010 graph6=EK]o
+  selected pairs [(0, 1), (0, 2), (0, 3), (2, 3)]
+p=4 q=4 slopes=[1/1 1/1 1/1 1/1] bits=011001 graph6=G]CaSG
+  selected pairs [(0, 1), (0, 2), (0, 3), (0, 5), (0, 6), (0, 7)]
+p=4 q=4 slopes=[1/2 - - 1/2] bits=011100 graph6=G]dbSg
+  selected pairs [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (4, 5)]
+p=4 q=4 slopes=[1/3 1/1 1/1 -1/1] bits=011011 graph6=G]]uvG
+  selected pairs [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6)]
+3717 sign patterns tried, 38 with connected outputs
+160 accepted seeds, at most 6 in a single pattern
+9 connected isomorphism classes

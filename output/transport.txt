@@ -1,0 +1,7 @@
+n=3  tables=2  codes=2  matching triples=8
+n=4  tables=6  codes=6  matching triples=56
+n=6  tables=4  codes=16  matching triples=512
+n=8  tables=6  codes=32  matching triples=1664
+56 codes, 41,472,888 ordered code-pair/permutation triples.
+512 space transports, 2240 matching triples, 1120 between distinct tables.
+Parameter transport agrees exactly with graph isomorphism for every triple.

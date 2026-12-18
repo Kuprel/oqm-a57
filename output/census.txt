@@ -1,0 +1,23 @@
+n    connected    screened in    rank two    with a repeated eigenvalue
+ 1            1              1           0          0
+ 2            1              1           0          0
+ 3            2              2           1          0
+ 4            6              5           3          1
+ 5           21              8           0          0
+ 6          112             23           2          0
+ 7          853             22           0          0
+ 8        11117             84           3          0
+ 9       261080             91           0          0
+10     11716571            215           0          0
+11   1006700565            114           0          0
+All 1,018,690,329 connected isomorphism classes through order 11
+Exact rank for 566 survivors, 9 hits, 1 repeated
+graph6 BW  n=3  simple  x*(x**2 - 2)
+graph6 CU  n=4  simple  (x**2 - x - 1)*(x**2 + x - 1)
+graph6 C]  n=4  repeated  x**2*(x - 2)*(x + 2)
+graph6 C^  n=4  simple  x*(x + 1)*(x**2 - x - 4)
+graph6 EEj_  n=6  simple  (x - 1)*(x + 1)*(x**2 - 2*x - 1)*(x**2 + 2*x - 1)
+graph6 EQzO  n=6  simple  x*(x + 2)*(x**2 - 2)*(x**2 - 2*x - 2)
+graph6 G?ovD_  n=8  simple  (x**2 - 3*x + 1)*(x**2 - x - 1)*(x**2 + x - 1)*(x**2 + 3*x + 1)
+graph6 GEhf`w  n=8  simple  x*(x - 1)*(x + 1)*(x + 2)*(x**2 - 3*x - 2)*(x**2 + x - 4)
+graph6 GQzVvg  n=8  simple  (x**2 - 3*x - 7)*(x**2 - x - 1)*(x**2 + x - 1)*(x**2 + 3*x + 1)

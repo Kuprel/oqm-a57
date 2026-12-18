@@ -1,147 +1,113 @@
-# Rank two and full rank in quantum walks
+# A construction for rank-two average mixing
 
-**Brett Kuprel** · [Six-page paper](output/pdf/A57.pdf) · [Lean audit](output/verification.txt) · [Exact checks](output/atlas.txt) · [Open Quantum Problems A57](https://openquantumproblems.com/p/A57)
+**Brett Kuprel** · [Main paper](output/pdf/Construction.pdf) · [Companion note](output/pdf/A57.pdf) · [Lean statements](A57/Statement.lean) · [Rational calculation](math/MixingRecipe.lean) · [Page-by-page proof index](PAPER.md) · [Verification log](output/verification.txt)
 
-This project gives proofs for both stated targets of A57. Both main theorems have passed local Lean 4 kernel replay. Independent assessment of the claims and their novelty is pending.
+This is a proposed full solution of [Open Quantum Problems A57](https://openquantumproblems.com/p/A57). The [17 December 2026 review of #146](https://github.com/jpbruneton/open_quantum_problems/issues/146#issuecomment-7814379331) recorded the earlier walk-count criterion and a second proof of the primitive distance-regular result. It left A57 **Improved** and asked for a structural description of the connected rank-two graphs. The construction below is the new claim. Independent review of this revision is pending.
 
-| Question | Answer | Formal statement |
-| --- | --- | --- |
-| Which connected graphs have rank-two average mixing? | The characteristic polynomial and ordinary walk counts give an if-and-only-if test. The result also covers disconnected graphs. | [`A57.rank_two`](A57.lean#L508) |
-| Does a primitive distance-regular graph have full rank? | Yes, with the sole exception of the two-vertex graph if it is called primitive. | [`A57.primitive_rank`](A57/Distance.lean#L592) |
+## What is classified
 
-The rank-two theorem characterizes membership in the class. It does not enumerate graphs up to isomorphism. The full-rank theorem was previously claimed in a stronger form by [Jaime Nistal, 9 December 2026](https://github.com/n1stal/conjecture-lab/blob/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/distance-regular-average-mixing-rank/PROOF.md). The proof below uses centered indicators of balls. We make no priority claim for the full-rank conclusion.
+For every finite vertex set the [integer recipe](output/pdf/Construction.pdf#page=2) generates exactly the connected simple undirected graphs for which the time-averaged matrix of transition probabilities has rank two. There is no assumption on the order, spectrum, degrees or number of distinct average states. The construction is finite at each order and can be large.
 
-## What information survives?
+The enumeration is empty at orders zero and one. For $n\geq 2$ the recipe has three steps.
 
-Start the continuous-time quantum walk at a single vertex and average the destination probabilities over time. Rank two means that the resulting probability vectors lie on a line and at least two are different. A line can contain many distinct points. The key step here is that a repeated eigenvalue forces exactly two distinct vectors when the rank is two.
+1. Choose $n$ independent commuting symmetric matrices with integer entries from $-1$ through $n^{n-1}$. Use their real span. Require coverage of every vertex pair. The diagonal labels must lie on a line and take at least two values.
+2. Choose two distinct loop labels and extend them to coordinates using $n-2$ pairs incident to the marks. Fixing the marked loops to zero makes all entries rational linear functions of these free bits.
+3. Use the integer layers alone to prepare the [matrix pencil](output/pdf/Construction.pdf#page=6). Each set bit adds one fixed matrix. Require the sum to have independent columns and the edge scores to be binary. Draw precisely the pairs of score one.
 
-The three-vertex path and the four-cycle illustrate the two branches. The endpoints of the path give the same averaged distribution. On the cycle all vertices have the same number of closed walks of every length, yet opposite vertices form two different pairs. Thus closed walks alone would miss the cycle.
+The [finite calculation in Lean](output/pdf/Construction.pdf#page=11) checks raw data before accepting any word. The input contains digits, two vertices, the coordinate positions and a subset of the skew generators. It supplies no proof of validity. The program tests the chosen basis, solves the interpolation equations by Cramer’s rule and checks column independence with rational Gram determinants. It never takes a graph or computes a mixing rank.
 
-## The rank-two theorem
+Each labelled output determines one layer space by the [linear inverse](output/pdf/Construction.pdf#page=9). Each space generates at most $2^{n-2}$ labelled graphs with commuting adjacency matrices and the same full average mixing matrix. A vertex permutation identifies two codes exactly when it transports the space and matches the target free coordinates. Taking the quotient yields a bijection with isomorphism classes.
 
-Let $A$ be the adjacency matrix of an $n$-vertex graph. Use the first $n$ matrices $I,A,\ldots,A^{n-1}$. Write $e_u$ for the coordinate vector at vertex $u$. The average mixing matrix $\widehat M=\sum_\theta E_\theta\circ E_\theta$, summed over the distinct spectral projectors, has rank two if and only if the applicable condition holds.
+## Main theorem statements
 
-- **Distinct eigenvalues.** The vectors $`r_u=((A^k)_{uu})_{k=0}^{n-1}`$ lie on one affine line and at least two are distinct.
-- **A repeated eigenvalue.** There are exactly two equivalence classes for the following relation. Two vertices $u,v$ are related when there are real coefficients $c_k$ such that $F=\sum_{k=0}^{n-1}c_kA^k$ sends $e_u$ to $e_v$ and $e_v$ to $e_u$. This means finding one set of coefficients for both directions, separately for each pair.
-
-The second relation is strong cospectrality. In a spectral block the swap acts by a sign on the two projected vectors if they are nonzero. Conversely, interpolate the chosen signs on the distinct eigenvalues with a polynomial of degree below $n$. This gives the required swap. For integer adjacency matrices all consistency tests can be done over the rationals.
-
-The proof of the repeated branch is short. On a two-dimensional plane in a repeated eigenspace, choose projected vectors $x,y$ which are linearly independent. If the average states lie on a line then each compressed state is $(1-t)xx^T+t yy^T$. Its determinant is $t(1-t)\det[x,y]^2$. The compression has rank at most one, so $t$ can be only zero or one. Conversely two distinct tuples of total trace one span a two-dimensional space. The paper develops the details.
-
-| Declaration in [A57.lean](A57.lean) | Role |
+| Result | Location |
 | --- | --- |
-| `modes` and `Modes.mixing` | Use Mathlib's orthogonal diagonalization of a real symmetric matrix and sum the squared entries of the full projectors. |
-| `Modes.gram` and `Modes.mixing_line` | Turn rank two into a line of normalized outer-product tuples. |
-| `Modes.repeated_iff` and `Modes.swap_iff` | Prove the two-value argument, both directions of the simultaneous swap and the finite interpolation bound. |
-| `Modes.simple_iff` | Use the invertible Vandermonde matrix to transfer affine relations to return counts. |
-| `symmetric_classification` and `rank_two` | Establish both directions for arbitrary nonempty finite real symmetric matrices and specialize to simple graphs. |
-| `count_walks` | Identify entries of adjacency powers with counts of walks. |
+| Both targets with the integral, squared norm, convergence and rank written together. The second starts from counts and connected distance graphs. | [`A57.enumeration_walk`](A57/Statement.lean#L141) and [`A57.primitive_walk`](A57/Statement.lean#L177) |
+| The matrix exponential has the claimed Cesàro limit, retaining all equal-energy cross terms. | [`A57.continuous_time_limit`](A57/Statement.lean#L23) |
+| The finite computation returns precisely the adjacency matrices of connected rank-two graphs, starting from the vertex set alone. | [`A57.exact_classification`](A57/Statement.lean#L94) and [`A57.exact_outputs`](A57/Statement.lean#L103) |
+| The equivalent description uses rational comparisons or a matrix pencil. | [`A57.classification`](A57/Statement.lean#L30) and [`A57.pencil_classification`](A57/Statement.lean#L48) |
+| The integer basis and two marked rows suffice. A single space has a common physical average. | [`A57.coordinates`](A57/Statement.lean#L39) and [`A57.same_family`](A57/Statement.lean#L65) |
+| Each graph determines its space by linear equations. | [`A57.unique_layer_space`](A57/Construction.lean#L59) and [`A57.recover_layers`](A57/Construction.lean#L72) |
+| Tables that share an output have the same space. Changing coordinates preserves the family, and each family has at most $2^{n-2}$ labelled outputs. | [`Layers.Table.Valid.common_space`](math/MixingPartition.lean#L45), [`Layers.Table.Valid.same_outputs`](math/MixingPartition.lean#L53), [`Layers.Table.Valid.eq_or_disjoint`](math/MixingPartition.lean#L59) and [`Layers.Table.Valid.size_bound`](math/MixingPartition.lean#L97) |
+| Parameter equivalence and the bijection up to graph isomorphism. | [`A57.codes_iso`](A57/Statement.lean#L74) and [`A57.unlabelled_classification`](A57/Statement.lean#L80) |
+| A second finite construction by signed patterns. | [`A57.connected_rank_two`](A57/Construction.lean#L26) |
+| Primitive distance-regular graphs have full rank except at order two, where the rank is one. | [`A57.primitive_time_rank`](A57/Statement.lean#L85) and [`A57.primitive_rank`](A57/Distance.lean#L18) |
+| The earlier criterion and the companion note’s multiplicity, parity, degree, leaf and tree results. | [`A57.rank_two`](A57.lean#L9) and [`A57/Consequences.lean`](A57/Consequences.lean) |
 
-Lean starts from the catalogue's projector formula for average mixing. The Cesàro integral, consequences for trees, degrees and higher multiplicities, the equivalent deletion test and the Python computation are outside Lean.
+## Reproduce the Lean verification
 
-## Full rank on primitive distance-regular graphs
+This repository is a standalone Lake project. The [Lake configuration](lakefile.toml) declares Mathlib as its only direct package dependency. All 29 modules imported under `math.` are included in the `math/` directory alongside the five A57 proof modules. The [manifest](lake-manifest.json) pins every dependency to a Git revision. No parent checkout is required.
 
-For a connected graph of diameter $D$, write $A_r$ for the matrix indicating pairs at distance $r$, with $A_0=I$. The graph is **distance-regular** when the number of vertices simultaneously at distances $i,j$ from $x,y$ depends only on $i,j,d(x,y)$. It is **primitive** when every distance graph $A_r$ with $1\le r\le D$ is connected. These are the actual [Lean hypotheses](A57/Distance.lean#L145-L162). See [van Dam, Koolen and Tanaka, Eq. (5) and §2.9](https://arxiv.org/abs/1410.6294).
-
-**Theorem.** In this convention the rank is $n$ for $n\ne 2$ and one for $n=2$. The exception is $K_2$, whose two projectors $(I\pm A)/2$ give $\widehat M=J/2$. The one-vertex graph has rank one.
-
-### Why the last distance matters
-
-Fix a center $x$. Let $s_r$ be the indicator vector of sphere $r$, let $k_r$ be its size and let $w_r$ count the edges from sphere $r$ to sphere $r+1$. For $r\lt D$, put
-
-$$
-m_r=\frac{1}{n}\sum_{i=0}^r k_i,\qquad
-c_r=\sum_{i=0}^r s_i - m_r\mathbf 1,\qquad
-K_x=\sum_{r=0}^{D-1}\frac{c_r c_r^T}{w_r}.
-$$
-
-The $k_r,w_r$ are independent of the center by distance-regularity. Write $J$ for the all-ones matrix. Each $w_r$ is positive by a shortest path of length $D$. Set $L=k_1I-A$ and $q_r=s_r/k_r$. Only the two boundary spheres contribute to $Lc_r$, giving $Lc_r=w_r(q_r-q_{r+1})$. Summing the differences with $c_{-1}=c_D=0$ yields
-
-$$
-LK_x=\sum_{r=0}^D q_r(c_r-c_{r-1})^T
-=\sum_{r=0}^D\frac{s_r s_r^T}{k_r}-\frac{J}{n}.
-$$
-
-This is symmetric, so $K_x$ commutes with $A$. Form $H$ with $H_{xu}=K_x(u,u)$. Its entries depend only on distance. Squaring $c_r$ entrywise gives $(1-2m_r)c_r$ plus a constant vector. Therefore $L$ applied to the diagonal of $K_x$ gives $\sum_{r\lt D}(1-2m_r)(q_r-q_{r+1})=q_0+q_D-2\mathbf 1/n$. Since $H$ is symmetric, this proves
-
-$$
-LH=I+\frac{A_D}{k_D}-\frac{2J}{n}.
-$$
-
-If $\widehat M z=0$, the Gram representation gives $\sum_u z_u B_u=0$. Thus $z$ sums to zero and is orthogonal to the diagonal of any matrix commuting with $A$. To see this, let $K$ commute with $A$. Then $K=\sum_\theta E_\theta K E_\theta$. Multiply each block equation $\sum_u z_u B_u(\theta)=0$ by $K$, take traces and sum over $\theta$. Cyclicity of the trace gives $\sum_u z_u K(u,u)=0$. In particular $Hz=0$. The displayed identity forces $(k_D I+A_D)z=0$. Its quadratic form is half the sum of $(z_u+z_v)^2$ over ordered pairs at distance $D$. Every such pair has opposite values.
-
-For $n\ge 3$, the graph joining pairs at distance $D$ is connected and has two distinct vertices with a common neighbor. Let $r$ be their distance in the original graph. By distance regularity, **every** pair at distance $r$ has a vertex at distance $D$ from both. Two sign changes give equal values on each such pair. The graph joining pairs at distance $r$ is connected, so $z$ is constant. Its zero sum forces $z=0$.
-
-| Declaration in [A57/Distance.lean](A57/Distance.lean) | Role |
-| --- | --- |
-| `Modes.diagonal_zero` | Every row relation of the Gram factor annihilates the diagonal of every commuting matrix. |
-| `Intersections.flux`, `Intersections.green_lap`, `Intersections.commutes` | Derive the boundary counts and prove the first matrix identity and commutation. |
-| `Intersections.diagonal_lap`, `Intersections.alternates` | Prove the second identity and the sign change at maximum distance. |
-| `no_alternation`, `primitive_full_rank`, `order_two`, `primitive_rank` | Finish the connectivity argument and handle all orders. |
-
-## Reproduce the proofs
-
-Lean 4.33.0 and [Mathlib v4.33.0](https://github.com/leanprover-community/mathlib4/commit/db584cd6d46c92f209a44c0f1c829460d327499d) are pinned. With Elan available, run the following from this directory.
+Check the files with `shasum -a 256 -c SHA256SUMS`. Lean 4.33.0 and [Mathlib v4.33.0](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d) are pinned. Run the following commands in this directory with Elan and Git available.
 
 ```sh
 lake exe cache get
 ./verify.sh
 ```
 
-The [script](verify.sh) builds `A57` and `A57.Distance`, prints the definitions and theorem statements via [Audit.lean](Audit.lean), checks all 15 axiom reports against `[propext, Classical.choice, Quot.sound]` and replays both modules using `leanchecker`. Run `uv run check.py` for the independent graph computations and `uv run render.py` with Tectonic installed to rebuild the [paper](A57.tex).
+[verify.sh](verify.sh) builds the actual statement file, runs [Audit.lean](Audit.lean), replays every proof module using `leanchecker`, runs [DependencyAudit.lean](DependencyAudit.lean) and executes [the four-vertex example](Demo.lean). It checks all of the following.
 
-## Equivalent deletion test and its proof
+- All 178 named axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`. The separate declaration scan covers every declaration in the 34 project proof modules, including private and generated helpers.
+- The 59 theorem references and 115 proof dependencies marked in the two TeX sources resolve in the project. The [proof index](PAPER.md) describes the hypotheses and conclusions. Reading the prose against the formal statements is still a human review step.
+- Code inputs, validity rules and comparison have no dependency on the graph type or mixing target. The matrix pencil itself needs no spectral frame. A separate dependency check on the [enumerator](math/MixingRecipe.lean#L121) also rules out the real numbers, the graph type and the abstract spaces used in the proof. The correctness proofs use the spectral theorem.
+- The audit compares the three foundational axioms with a separate import of Lean’s `Init`. It replays the transitive closure of the safe declarations in an initially empty Lean kernel at trust level zero and compares the types and bodies. Two compiler-generated recursion helpers are inspected separately. No theorem depends on them.
 
-Let $G$ be a finite connected simple undirected graph with adjacency matrix $A$. Write $p$ for its characteristic polynomial, $p_u$ for the characteristic polynomial after deleting vertex $u$, and $p_{uv}$ for the one after deleting both $u$ and $v$. Use the value 1 for the empty graph.
+The expected last line is `A57 verification passed.` The [captured log](output/verification.txt) reports 1,028 project declarations, 729 theorem declarations and 49,953 declarations replayed in the empty kernel. The mathematical proofs use classical choice. The [integer recipe](math/MixingRecipe.lean) is executable in Lean. The Python and C++ programs and their empirical results are separate checks.
 
-**Claim.** The average mixing matrix has rank two exactly in the following cases.
+## Reproduce the examples
 
-1. **All eigenvalues distinct.** The polynomials $p_u$ lie on a single affine line, and at least two differ. Equivalently, pick $a,b$ with $p_a \ne p_b$. Every $p_u-p_a$ must be a scalar multiple of $p_b-p_a$.
-2. **Some eigenvalue repeated.** The vertices split into exactly two classes under this test. Distinct vertices $u,v$ are in the same class if $p_u=p_v$ and the denominator of $p_{uv}/p$ in lowest terms is square-free.
+Run `lake env lean --run Demo.lean` to check the empty outputs at orders zero and one, seven malformed inputs and all four words of the example, including the exact adjacency matrix. This is also the last test in `./verify.sh`. The [proof for this example](math/MixingFour.lean#L220) is independent of the execution check.
 
-In case 2, each class has even size. Every repeated eigenvalue is an integer of multiplicity two. Each such eigenspace has a basis of two vectors with disjoint supports, one per class, with equal numbers of $+1$ and $-1$ on their supports.
+Run `uv run layers.py` with [four.json](four.json) as the default input. The only accepted word is `01`, giving the four-cycle. Supply another JSON list of $n$ symmetric integer $n$-by-$n$ matrices as the sole argument to try your own table.
 
-For a nonregular graph in case 1, the scalar above is forced to be $(d_u-d_a)/(d_b-d_a)$ when the anchors have different degrees. Indeed the coefficient of $t^{n-3}$ in $p_u$ is $d_u-|E(G)|$, by the two-vertex principal minors. Equivalently, every closed-walk count at a vertex must be affine in its degree. To see this, expand $p_u(t)/p(t)$ at infinity as $\sum_{k\ge0}(A^k)_{uu}t^{-k-1}$.
+Run `./verify-computations.sh` with uv and Clang or GCC supporting C++17, `__int128` and the bit-count builtins for the following exact checks. It compares the output with every listed record.
 
-### Argument
+| Command | Recorded result |
+| --- | --- |
+| `uv run layers.py` | [Four words and their outcome](output/four.txt) by the [pencil](pencil.py). |
+| `uv run check.py` | [996 connected graphs through order seven and 25 distance-regular graphs](output/atlas.txt). |
+| `uv run census.py` | [Exact spectral rank](output/census.txt) for all 566 [stored candidates](output/candidates.g6). |
+| `uv run generate.py` | [3,717 sign patterns, 160 accepted words and nine isomorphism classes](output/generation.txt). This is a small generation independent of the census. |
+| `uv run compare.py` | [The two sets of nine classes coincide](output/comparison.txt). |
+| `uv run layers.py --roundtrip` | [All nine labelled graphs recovered by the inverse](output/roundtrip.txt). The pencil, local power test and a separate factorization check agree on all 245 words of 12 tables, including three disconnected controls. |
+| `uv run transport.py` | [56 codes on 18 tables](output/transport.txt). The parameter test agrees with graph isomorphism on 41,472,888 ordered triples of two same-order codes and a permutation. |
+| `uv run crosscheck.py` | [Independent commutant ranks](output/crosscheck.txt) on 1,252 nonempty atlas graphs and all 566 census candidates, plus four nonisomorphic outputs from a single 16-vertex table. |
 
-For each distinct eigenvalue $\theta$, let $E_\theta$ be its real orthogonal projector and $e_u$ the coordinate vector at $u$. Form the tuple of real matrices
+The fast check reruns the [screen](screen.cpp) on the stored candidates only. For the complete first stage, run `GENG=/path/to/geng ./reproduce-census.sh` using nauty 2.9.3. It streams one representative of each of 1,018,690,329 connected classes through order 11 and compares [counts](output/counts.txt) and retained graph6 strings. Finite checks are supplementary evidence. The proofs have no computational assumptions.
 
-$$
-B_u=\big((E_\theta e_u)(E_\theta e_u)^T\big)_\theta.
-$$
+## Why the computational rank tests work
 
-In the sum of the Frobenius inner products, $`\langle B_u,B_v\rangle=\sum_\theta (E_\theta)_{uv}^2=\widehat M_{uv}`$. Thus the rank is the dimension of the span of the tuples. Their total traces all equal one, so their affine dimension is exactly one less than the rank. Rank two means that the tuples lie on a line and are not all equal.
+In the space of real symmetric matrices, the Frobenius orthogonal projection onto the matrices commuting with $A$ is $`X\mapsto\sum_\theta E_\theta X E_\theta`$, with one block per distinct eigenvalue. Applied to the diagonal units $`E_{uu}`$, the images have Gram matrix $\widehat M$ by page 4. This is the commutant viewpoint of [Coutinho, Godsil, Guo and Zhan](https://arxiv.org/abs/1709.03591v1).
 
-**Simple spectrum.** Each block is $`(E_\theta)_{uu}E_\theta`$. The diagonal resolvent identity
+* [The polynomial calculation](check.py) uses the square-free part $m$ of the characteristic polynomial. Apply $(m(s)-m(t))/(s-t)$ to each $`E_{uu}`$, with $s,t$ acting by left and right multiplication by $A$. This kills the off-diagonal blocks in an eigenbasis. It multiplies each remaining block by $m'(\theta)\ne0$, preserving the dimension of the span of the projected units.
+* [The commutant calculation](crosscheck.py) solves $AB=BA$ for a symmetric matrix $B$ directly. On this solution space taking the diagonal is the adjoint of projecting diagonal matrices onto the space. The ranks agree. If $C$ is the constraint matrix with diagonal variables first and $C_0$ deletes those columns, the diagonal image has dimension $`\dim\ker C-\dim\ker C_0=n+\operatorname{rank}C_0-\operatorname{rank}C`$. The calculation uses exact integer matrices.
+* The [initial screen](screen.cpp) only discards graphs whose closed-walk profiles have affine dimension greater than one. Indeed $\operatorname{diag}(A^k)$ is a diagonal of a commuting symmetric matrix, as is the all-ones vector from $I$. At rank two, subtracting the first vertex's profile leaves rank at most one. Constant profiles must also be retained, as the four-cycle illustrates.
 
-$$\frac{p_u(t)}{p(t)}=((tI-A)^{-1})_{uu}=\sum_\theta\frac{(E_\theta)_{uu}}{t-\theta}$$
+### Four graphs from one table
 
-follows by cofactors and spectral decomposition. Taking residues recovers every coefficient of the tuple. Hence the polynomials and the tuples have the same affine dimension. This proves case 1.
+The [additional example](crosscheck.py) builds one integer table on two copies of the eight binary triples. It tests four selected words. Two graphs have 52 edges but different triangle counts, 24 and 40. The other two have 44 and 60 edges. All four pass the pencil test. Computing the orthogonal projection directly with the Frobenius Gram matrix of a basis of the symmetric commutant gives the common average $(J+(673/2405)\sigma\sigma^T)/16$, where $J$ is all ones and $\sigma$ has eight entries $+1$ followed by eight $-1$. This is a computational illustration. The theorem and its proof use no particular table.
 
-**Repeated eigenvalue.** Suppose the rank is two. If there are three or more distinct tuples on the line, choose two endpoints and a third tuple strictly between them. In a repeated block the middle matrix is a strictly positive convex combination of two positive semidefinite matrices and has rank at most one. The range of this combination is the sum of their ranges, because its kernel is the intersection of their kernels. Thus both endpoints in this block have range in one common space of dimension at most one. This holds for every point on the line. Yet the sum of the blocks over all vertices equals $E_\theta$, of rank at least two. This contradiction forces exactly two distinct tuples. Conversely two distinct tuples of total trace one are linearly independent, giving rank two.
+## Typesetting
 
-**Identifying the classes.** Equality of tuples is strong cospectrality, since the projected vectors must agree up to sign separately in each eigenspace. The deletion test is the criterion of [Godsil and Smith](https://arxiv.org/abs/1709.07975v1). To verify it, equality of $p_u$ and $p_v$ says precisely that the corresponding vectors have the same length in every block. By the complementary minor identity, the determinant of the two-by-two principal submatrix of $(tI-A)^{-1}$ at $u,v$ equals $p_{uv}/p$. The coefficient of $(t-\theta)^{-2}$ is the Gram determinant of $E_\theta e_u,E_\theta e_v$. No higher pole is possible. Thus the reduced denominator is square-free exactly when each pair is linearly dependent. Equal lengths then give equality up to sign, including zero vectors.
+To typeset the manuscripts, install Tectonic (tested with 0.17.0) and run `uv run render.py`. The sources are [Construction.tex](Construction.tex) and [A57.tex](A57.tex). Page footers name the first proof reference on the page.
 
-**Structure of the repeated blocks.** Let the two classes be $S,T$. In a repeated block the two outer products are $aa^T,bb^T$. Their weighted sum $|S|aa^T+|T|bb^T=E_\theta$ forces rank two and makes $\sqrt{|S|}a,\sqrt{|T|}b$ an orthonormal basis of its range. Consequently the entries of $a$ on $S$ are $\pm 1/|S|$, and those on $T$ vanish, by taking inner products with the projected coordinate vectors. The same holds for $b$ with the roles reversed. Scaling gives the stated sign vectors. Applying the integer matrix $A$ to either vector shows $\theta$ is integral. The positive Perron eigenvector is constant on each class by equality of the Perron blocks. Its orthogonality to both sign vectors forces the two sign counts to balance in each class.
+## Priority and extent of the earlier review
 
-## Independent finite check
+The first branch of the criterion restates [Godsil, Guo and Sinkovic, Corollary 5.2](https://arxiv.org/pdf/1709.07907v1#page=11) using closed walks. The [17 December report](https://github.com/jpbruneton/open_quantum_problems/blob/d68c1bb267d008830a1a835ff752b54993f17d71/docs/reviews/2026-12-17-literature-update.md#issue-146-a57-a-second-proof-for-distance-regular-graphs-and-a-rank-two-test-kuprel) identifies the repeated-eigenvalue lemma as the new step. The even class sizes, the degree formula and the classification of rank-two trees on page 3 are paper results in the reviewed version.
 
-Run `uv run check.py` here to compare the walk and deletion tests with a separate exact rank computation over the NetworkX graph atlas through seven vertices. The script uses integer matrices and rational polynomial arithmetic. It does not diagonalize numerically.
+[Jaime Nistal's note of 9 December](https://github.com/n1stal/conjecture-lab/blob/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/distance-regular-average-mixing-rank/PROOF.md) has priority for the full-rank result and states a stronger kernel formula. Section 5 contains the spectral form of equation (2). Our proof derives the identity by counting edges across boundaries of balls.
 
-All three methods agreed on all 996 connected graphs. The six rank-two graphs have atlas identifiers G6, G14, G16, G17, G128 and G152. Only G16, the four-cycle, has a repeated eigenvalue. Its two classes are the pairs of opposite vertices.
-
-For the independent computation let $m$ be the square-free part of $p$, and let $L,R$ act on matrices by left and right multiplication by $A$. Apply the polynomial $(m(s)-m(t))/(s-t)$ at $(L,R)$ to each $e_ue_u^T$. In spectral block $(\theta,\eta)$ its multiplier is zero for $\theta\ne\eta$ and $m'(\theta)\ne0$ for $\theta=\eta$. The resulting matrices therefore have the same span dimension as the tuples $B_u$. The check tests the argument on small graphs. The proof above applies to every finite order.
-
-The same script checks both matrix identities over the rationals at every center of all 13 distance-regular graphs in the atlas and 12 further graphs through 35 vertices. All 14 primitive examples agree with the theorem, including the two-vertex exception. The computations also agree with Nistal’s stronger rank formula in all 25 examples.
+The catalogue checked both proofs by hand and inspected the Lean sources at [`b4097af`](https://github.com/Kuprel/oqm-a57/tree/b4097afc161076627dab81bcf77303238e5efa63) without rebuilding them. It assigned no Lean badge. The [local audit](output/verification.txt) covers this revision.
 
 ## AI-use statement
 
-Brett Kuprel selected A57 and directed this project. OpenAI Codex searched the literature, read Nistal’s earlier note, developed the arguments presented here, wrote the Lean formalizations and exact checks, ran the local verification and drafted the manuscript. Independent review is pending.
+Brett Kuprel selected A57 and directed this work. OpenAI Codex searched the literature and prior submissions, read the cited work including Jaime Nistal’s notes, developed the arguments, wrote and ran the Lean proofs and computational checks, and drafted and revised the manuscripts and this documentation.
 
 ## Sources and prior results
 
-- [Coutinho and Guo, Section 4](https://doi.org/10.1515/spma-2024-0025) asked whether the class is finite. The catalogue credits [Liu](https://doi.org/10.5281/zenodo.24995075) and [Nistal](https://github.com/n1stal/conjecture-lab/tree/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/rank-two-average-mixing) with infinite families. The recognition question here is the follow-up posed by [A57](https://openquantumproblems.com/p/A57).
+- [Coutinho and Guo, Section 4](https://doi.org/10.1515/spma-2024-0025) asked whether the class is finite. The catalogue credits [Liu](https://doi.org/10.5281/zenodo.24995075) and [Nistal](https://github.com/n1stal/conjecture-lab/tree/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/rank-two-average-mixing) with infinite families. The follow-up posed by [A57](https://openquantumproblems.com/p/A57) asks which connected graphs occur. The criterion decides membership for an individual graph.
 - [Coutinho, Godsil, Guo and Zhan](https://arxiv.org/abs/1709.03591v1) study average mixing via the commutant. [Godsil and Smith](https://arxiv.org/abs/1709.07975v1), Lemma 5.4 and Corollary 8.4, relate strong cospectrality to equal average states and give the deletion test.
 - [Godsil, Guo and Sinkovic](https://arxiv.org/abs/1709.07907v1), Corollary 5.2, already prove the rank formula using deletion coefficients in the simple-spectrum case. Their Theorem 5.7 concerns trees with simple spectrum. The repeated-eigenvalue implication is the key additional step in the recognition theorem.
-- [Jaime Nistal](https://github.com/n1stal/conjecture-lab/blob/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/distance-regular-average-mixing-rank/PROOF.md) previously claimed the stronger equality of kernels for all distance-regular graphs. The Lean proof here proves the direction needed for A57 and the full primitive result. It does not assume the earlier note or formalize the converse for arbitrary imprimitive graphs.
+- [Jaime Nistal](https://github.com/n1stal/conjecture-lab/blob/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/distance-regular-average-mixing-rank/PROOF.md) earlier stated the stronger equality of kernels for all connected distance-regular graphs. The Lean proof here proves the direction needed for A57 and the full primitive result. It does not assume the earlier note or formalize the converse for arbitrary imprimitive graphs.
+- [Breen et al., Proposition 3.1](https://arxiv.org/pdf/2007.09235#page=7) recover a Hadamard-diagonalizable Laplacian from the first row and fixed basis. See also [Johnston and Plosker](https://arxiv.org/abs/2308.15611) on restricted sign alphabets for Laplacians.
+- McKay and Piperno, [Practical graph isomorphism, II](https://doi.org/10.1016/j.jsc.2013.09.003), for nauty and graph generation.
