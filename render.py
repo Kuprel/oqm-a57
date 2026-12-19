@@ -45,7 +45,7 @@ def graph(c, vertices, edges, colors=None):
         c.drawCentredString(x, y - 3.2, chr(ord("A") + i))
 
 
-def marks(page_no, titles, theorem):
+def marks(page_no, titles, theorem, *, show_bits=False):
     buf = BytesIO()
     c = Canvas(buf, pagesize=(612, 792))
     c.setFillColor(HexColor(GREEN))
@@ -69,7 +69,7 @@ def marks(page_no, titles, theorem):
     else:
         c.drawString(72, 42, "Research supplement    /    Outside the formal proof")
     c.drawRightString(540, 42, f"{page_no}   /   {len(titles)}")
-    if titles is CONSTRUCTION and page_no == 3:
+    if (titles is CONSTRUCTION or show_bits) and page_no == 3:
         bit_examples(c)
     if titles is ORIGINAL and page_no == 1:
         c.setFillColor(HexColor("#EFF5F5"))
@@ -151,7 +151,7 @@ def bit_examples(c):
         c.drawCentredString(center, 94, "ACCEPT" if valid else "REJECT")
 
 
-def render(stem, titles, title, subject):
+def render(stem, titles, title, subject, *, show_bits=False):
     folder = ROOT / "tmp/pdfs"
     folder.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=folder) as scratch:
@@ -168,7 +168,7 @@ def render(stem, titles, title, subject):
                       if s.startswith("% proof ")), None)
         if titles is not RESEARCH and not proof:
             raise ValueError(f"No proof reference for {stem} page {i}")
-        writer.add_page(page).merge_page(marks(i, titles, proof))
+        writer.add_page(page).merge_page(marks(i, titles, proof, show_bits=show_bits))
         writer.add_outline_item(title=titles[i-1], page_number=i-1)
     writer.add_metadata({"/Author": "Brett Kuprel", "/Title": title,
                          "/Subject": "Open Quantum Problems A57, " + subject})

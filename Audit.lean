@@ -1,4 +1,4 @@
-import A57.Statement
+import A57.Structure
 
 #print SpectralMixing.modes
 #print SpectralMixing.Modes.proj
@@ -363,6 +363,308 @@ import A57.Statement
 #print axioms A57.counted_intersections
 #print axioms A57.primitive_walk
 
+
+/- The structural classification and its executable search. -/
+#print A57.Marked.Leader
+#print A57.Marked.Atom
+#print A57.Marked.Clique
+#print A57.Reduction.coefficient
+#print A57.Order.Shape
+#print A57.Order.spectrum
+#print A57.Order.geometry
+#print A57.Order.difference
+#print A57.Order.Pool.Closed
+#print A57.Order.Pool.SelfDual
+#print A57.Order.Diagram
+#print A57.Order.RootCode.pieces
+#print A57.Order.RootCode.obstruction
+#print A57.Order.RootCode.selected
+#print A57.Order.heights
+#print A57.Order.slopes
+#print A57.Order.Seed
+#print A57.Order.Seed.magnitude
+#print A57.Order.Seed.factor
+#print A57.Order.Seed.Ring
+#print A57.Order.Seed.basic
+#print A57.Order.Seed.signed
+#print A57.Order.Seed.Places
+#print A57.Order.Seed.roots
+#print A57.Order.Seed.mass
+#print A57.Order.Seed.scale
+#print A57.Order.Seed.Makes
+#print A57.Order.Seed.slot
+#print A57.Order.Seed.rows
+#print A57.Order.Seed.load
+#print A57.Order.Seed.Screen
+#print A57.Order.Seed.choices
+#print A57.Order.Seed.diagrams
+#print A57.Order.scalarList
+#print A57.Order.bases
+#print A57.Order.emit
+#print A57.Order.Packet.Equivalent
+#print A57.Order.Packet.realize
+#print A57.Search.Key
+#print A57.Compute.GoodQ
+#print A57.Compute.walk
+#print A57.Compute.stream
+#print A57.Compute.valid
+#print A57.Compute.inputs
+#print A57.Compute.Small
+#print A57.Compute.pairs
+#print A57.Compute.pieces
+#print A57.Compute.grow
+#print A57.Compute.Line
+#print A57.Compute.Covers
+#print A57.Compute.Include
+#print A57.Compute.family
+#print A57.Compute.records
+#print A57.Compute.listAll
+#print A57.Compute.work
+
+#check A57.catalogue
+#check A57.scalar_outputs
+#check A57.factors
+#check A57.Order.Seed.determines
+#check A57.Order.Seed.degree_sum
+#check A57.Order.Seed.roots_bound
+#check A57.Order.Seed.separates
+#check A57.Order.Seed.row_sign
+#check A57.Order.block_mass
+#check A57.Order.Seed.capacity
+#check A57.Order.Seed.room
+#check A57.Order.Seed.row_bound
+#check A57.Order.Seed.screen
+#check A57.Order.Seed.finite_pools
+#check A57.Order.Seed.finite_makes
+#check A57.Order.RootCode.height_mem
+#check A57.Order.RootCode.slope_mem
+#check A57.Order.RootCode.recover_field
+#check A57.Order.RootCode.fieldProjection_bijective
+#check A57.Order.RootCode.degree_seed
+#check A57.Order.RootCode.realPlace_bijective
+#check A57.Order.RootCode.basic_square
+#check A57.Order.RootCode.all_roots
+#check A57.Order.RootCode.all_scales
+#check A57.Order.Diagram.from_levels
+#check A57.Order.scalar_diagrams
+#check A57.Order.scalarList_eq
+#check A57.Order.scalarList_frames
+#check A57.Order.scalarList_graphs
+#check A57.Order.equal_degrees
+#check A57.Order.nonregular_bound
+#check A57.Order.regular_root
+#check A57.Order.reducible
+#print A57.Order.OneBlock
+#print A57.Order.InBlocks
+#check A57.arbitrary_basis
+#check A57.Order.all_energies
+#check A57.FourFrame.cycle_bases
+#check A57.FourFrame.coefficient_cycle
+#check A57.FourFrame.coefficient_both
+#check A57.listing
+#check A57.rational_walk
+#check A57.rational_outputs
+#check A57.which_bases
+#check A57.Order.coefficient_test
+#check A57.Order.basis_criterion
+#check A57.Order.all_for_basis
+#check A57.Order.count_basis
+#check A57.Order.physical
+#check A57.Order.Packet.bijection
+#check A57.Order.Packet.isomorphic
+#check A57.Order.width
+#check A57.Marked.assembly
+#check A57.Marked.atom_iff
+#check A57.Marked.Nearest.same_class
+#check A57.Marked.reduction
+#check A57.Order.clique_iff
+#check A57.Order.Pool.nonsingular
+#check A57.Order.Pool.integral
+#check A57.Order.Pool.lift_encode
+#check A57.Order.Diagram.frames
+#check A57.Order.Diagram.finite_parameters
+#check A57.Order.Diagram.arithmetic
+#check A57.Order.RootCode.orthogonal
+#check A57.Order.RootCode.recovered
+#check A57.Order.RootCode.subgroup_good
+#check A57.Order.RootCode.point_defined
+#check A57.Order.RootCode.rational_levels
+#check A57.Order.RootCode.mem_pieces
+#check A57.Order.RootCode.selected_eq
+#check A57.Order.RootCode.factorization
+#check A57.Order.RootCode.radical_field
+#check A57.Order.RootCode.trace_average
+#check A57.Order.RootCode.trace_read
+#check A57.Order.RootCode.independent_signs
+#check A57.Order.RootCode.generates
+#check A57.Order.RootCode.family_iff
+#check A57.Order.RootCode.field_iso_iff
+#check A57.Order.RootCode.Interior.simple
+#check A57.Order.eigenvalue_degree
+#check A57.Order.free_action
+#check A57.Order.order_two_power
+#check A57.Order.order_dvd_level
+#check A57.Order.RootCode.balance
+#check A57.Order.RootCode.class_levels
+#check A57.Order.RootCode.power_two
+#check A57.Search.count_forks
+#check A57.Search.four_bound
+#check A57.Search.Test.extensions
+#check A57.Search.Plan.visits_bound
+#check A57.Search.trials_bound
+#check A57.Search.Profile.listed
+#check A57.Order.RootCode.shifted_whole
+#check A57.Order.RootCode.shifted_injective
+#check A57.Search.keys_iff
+#check A57.Search.generates
+#check A57.Compute.keys_eq
+#check A57.Compute.walk_eq
+#check A57.Compute.chart_key
+#check A57.Compute.chart_exists
+#check A57.Compute.ball_complete
+#check A57.Compute.piece_complete
+#check A57.Compute.sums_iff
+#check A57.Compute.grow_subset
+#check A57.Compute.local_iff_test
+#check A57.Compute.line_iff
+#check A57.Compute.covers_iff
+#check A57.Compute.family_eq
+#check A57.Compute.frames
+#check A57.Compute.listed_eq
+#check A57.Compute.list_length
+#check A57.Compute.work_bound
+#check A57.Compute.leading
+#check A57.Compute.beats
+#check A57.Compute.Comparison.census
+#check A57.Compute.fewer_than_census
+#check A57.FourFrame.integral
+#check A57.FourFrame.atoms
+#check A57.FourFrame.obstruction
+#check A57.FourFrame.occurs
+#check A57.FourFrame.extracted
+
+#print axioms A57.catalogue
+#print axioms A57.scalar_outputs
+#print axioms A57.factors
+#print axioms A57.Order.Seed.determines
+#print axioms A57.Order.Seed.degree_sum
+#print axioms A57.Order.Seed.roots_bound
+#print axioms A57.Order.Seed.separates
+#print axioms A57.Order.Seed.row_sign
+#print axioms A57.Order.block_mass
+#print axioms A57.Order.Seed.capacity
+#print axioms A57.Order.Seed.room
+#print axioms A57.Order.Seed.row_bound
+#print axioms A57.Order.Seed.screen
+#print axioms A57.Order.Seed.finite_pools
+#print axioms A57.Order.Seed.finite_makes
+#print axioms A57.Order.RootCode.height_mem
+#print axioms A57.Order.RootCode.slope_mem
+#print axioms A57.Order.RootCode.recover_field
+#print axioms A57.Order.RootCode.fieldProjection_bijective
+#print axioms A57.Order.RootCode.degree_seed
+#print axioms A57.Order.RootCode.realPlace_bijective
+#print axioms A57.Order.RootCode.basic_square
+#print axioms A57.Order.RootCode.all_roots
+#print axioms A57.Order.RootCode.all_scales
+#print axioms A57.Order.Diagram.from_levels
+#print axioms A57.Order.scalar_diagrams
+#print axioms A57.Order.scalarList_eq
+#print axioms A57.Order.scalarList_frames
+#print axioms A57.Order.scalarList_graphs
+#print axioms A57.Order.equal_degrees
+#print axioms A57.Order.nonregular_bound
+#print axioms A57.Order.regular_root
+#print axioms A57.Order.reducible
+#print axioms A57.arbitrary_basis
+#print axioms A57.Order.all_bases
+#print axioms A57.Order.all_energies
+#print axioms A57.Order.block_iff
+#print axioms A57.FourFrame.cycle_bases
+#print axioms A57.FourFrame.coefficient_cycle
+#print axioms A57.FourFrame.coefficient_both
+#print axioms A57.listing
+#print axioms A57.rational_walk
+#print axioms A57.rational_outputs
+#print axioms A57.which_bases
+#print axioms A57.Order.coefficient_test
+#print axioms A57.Order.basis_criterion
+#print axioms A57.Order.all_for_basis
+#print axioms A57.Order.count_basis
+#print axioms A57.Order.physical
+#print axioms A57.Order.Packet.bijection
+#print axioms A57.Order.Packet.isomorphic
+#print axioms A57.Order.width
+#print axioms A57.Marked.assembly
+#print axioms A57.Marked.atom_iff
+#print axioms A57.Marked.Nearest.same_class
+#print axioms A57.Marked.reduction
+#print axioms A57.Order.clique_iff
+#print axioms A57.Order.Pool.nonsingular
+#print axioms A57.Order.Pool.integral
+#print axioms A57.Order.Pool.lift_encode
+#print axioms A57.Order.Diagram.frames
+#print axioms A57.Order.Diagram.finite_parameters
+#print axioms A57.Order.Diagram.arithmetic
+#print axioms A57.Order.RootCode.orthogonal
+#print axioms A57.Order.RootCode.recovered
+#print axioms A57.Order.RootCode.subgroup_good
+#print axioms A57.Order.RootCode.point_defined
+#print axioms A57.Order.RootCode.rational_levels
+#print axioms A57.Order.RootCode.mem_pieces
+#print axioms A57.Order.RootCode.selected_eq
+#print axioms A57.Order.RootCode.factorization
+#print axioms A57.Order.RootCode.radical_field
+#print axioms A57.Order.RootCode.trace_average
+#print axioms A57.Order.RootCode.trace_read
+#print axioms A57.Order.RootCode.independent_signs
+#print axioms A57.Order.RootCode.generates
+#print axioms A57.Order.RootCode.family_iff
+#print axioms A57.Order.RootCode.field_iso_iff
+#print axioms A57.Order.RootCode.Interior.simple
+#print axioms A57.Order.eigenvalue_degree
+#print axioms A57.Order.free_action
+#print axioms A57.Order.order_two_power
+#print axioms A57.Order.order_dvd_level
+#print axioms A57.Order.RootCode.balance
+#print axioms A57.Order.RootCode.class_levels
+#print axioms A57.Order.RootCode.power_two
+#print axioms A57.Search.count_forks
+#print axioms A57.Search.four_bound
+#print axioms A57.Search.Test.extensions
+#print axioms A57.Search.Plan.visits_bound
+#print axioms A57.Search.trials_bound
+#print axioms A57.Search.Profile.listed
+#print axioms A57.Order.RootCode.shifted_whole
+#print axioms A57.Order.RootCode.shifted_injective
+#print axioms A57.Search.keys_iff
+#print axioms A57.Search.generates
+#print axioms A57.Compute.keys_eq
+#print axioms A57.Compute.walk_eq
+#print axioms A57.Compute.chart_key
+#print axioms A57.Compute.chart_exists
+#print axioms A57.Compute.ball_complete
+#print axioms A57.Compute.piece_complete
+#print axioms A57.Compute.sums_iff
+#print axioms A57.Compute.grow_subset
+#print axioms A57.Compute.local_iff_test
+#print axioms A57.Compute.line_iff
+#print axioms A57.Compute.covers_iff
+#print axioms A57.Compute.family_eq
+#print axioms A57.Compute.frames
+#print axioms A57.Compute.listed_eq
+#print axioms A57.Compute.list_length
+#print axioms A57.Compute.work_bound
+#print axioms A57.Compute.leading
+#print axioms A57.Compute.beats
+#print axioms A57.Compute.Comparison.census
+#print axioms A57.Compute.fewer_than_census
+#print axioms A57.FourFrame.integral
+#print axioms A57.FourFrame.atoms
+#print axioms A57.FourFrame.obstruction
+#print axioms A57.FourFrame.occurs
+#print axioms A57.FourFrame.extracted
+
 /- Scan all project declarations, including private and generated helpers,
 even if a public theorem does not use them. -/
 open Lean Elab Command in
@@ -380,5 +682,5 @@ run_cmd do
       for a in ← collectAxioms n do
         unless #[``propext, ``Classical.choice, ``Quot.sound].contains a do
           throwError "{n} depends on {a}"
-  if nMods != 34 || nDecls == 0 then throwError "Wrong project module count or empty audit"
+  if nMods != 116 || nDecls == 0 then throwError "Wrong project module count or empty audit"
   IO.println s!"Checked {nDecls} declarations in {nMods} modules."

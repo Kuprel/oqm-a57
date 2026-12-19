@@ -1,0 +1,2256 @@
+Fresh project build with pinned dependency cache
+Sat Dec 19 02:28:28 UTC 2026
+Lean toolchain  leanprover/lean4:v4.33.0
+lake build A57.Structure
+✔ [3005/3120] Built A57.Geometry (6.5s)
+✔ [3006/3120] Built math.SpectralMixing (8.8s)
+✔ [3007/3120] Built A57 (6.1s)
+✔ [3008/3120] Built math.MixingAverage (9.1s)
+✔ [3009/3120] Built math.DistanceRegularGraphs (9.5s)
+✔ [3010/3120] Built math.MixingBasis (9.6s)
+✔ [3011/3120] Built math.MixingAlphabet (5.4s)
+✔ [3012/3120] Built A57.Distance (6.1s)
+✔ [3013/3120] Built math.MixingPatterns (4.7s)
+✔ [3014/3120] Built math.MixingSeeds (3.3s)
+✔ [3015/3120] Built math.MixingFamilies (3.0s)
+✔ [3016/3120] Built math.MixingLayers (44s)
+✔ [3017/3120] Built math.MixingLocal (3.3s)
+✔ [3018/3120] Built A57.UnitLattice (3.5s)
+✔ [3019/3120] Built math.MixingIntegers (2.0s)
+✔ [3020/3120] Built math.MixingTables (3.2s)
+✔ [3021/3120] Built math.MixingPartition (3.1s)
+✔ [3022/3120] Built math.MixingRecovery (2.8s)
+✔ [3023/3120] Built math.MixingLinear (4.5s)
+✔ [3024/3120] Built math.MixingCodes (4.3s)
+✔ [3025/3120] Built math.MixingClasses (4.4s)
+✔ [3026/3120] Built A57.Construction (6.4s)
+✔ [3027/3120] Built math.MixingPencil (6.8s)
+✔ [3028/3120] Built math.MixingDegrees (6.9s)
+✔ [3029/3120] Built math.MixingMultiplicity (6.9s)
+✔ [3030/3120] Built math.MixingRational (6.6s)
+✔ [3031/3120] Built math.MixingLeaves (6.6s)
+✔ [3032/3120] Built math.MixingFour (14s)
+✔ [3033/3120] Built math.MixingCoordinates (3.7s)
+✔ [3034/3120] Built math.MixingGram (3.3s)
+✔ [3035/3120] Built math.MixingTrees (7.0s)
+✔ [3036/3120] Built math.MixingRecipe (2.9s)
+✔ [3037/3120] Built A57.Consequences (2.6s)
+✔ [3038/3120] Built math.MixingInputs (3.0s)
+✔ [3039/3120] Built math.MixingExecute (3.0s)
+✔ [3040/3120] Built A57.Statement (3.5s)
+✔ [3041/3120] Built A57.Search.Forks (3.1s)
+✔ [3042/3120] Built A57.Structural (3.2s)
+✔ [3043/3120] Built A57.LatticeList (2.9s)
+✔ [3044/3120] Built A57.Search.Differences (3.7s)
+✔ [3045/3120] Built A57.UnitCodes (3.1s)
+✔ [3046/3120] Built A57.Search.Blocks (3.7s)
+✔ [3047/3120] Built A57.Actions (2.9s)
+✔ [3048/3120] Built A57.Search.Residual (2.9s)
+✔ [3049/3120] Built A57.RootInverse (2.0s)
+✔ [3050/3120] Built A57.Search.Selection (3.3s)
+✔ [3051/3120] Built A57.Obstruction (2.8s)
+✔ [3052/3120] Built A57.Search.Pivots (3.9s)
+✔ [3053/3120] Built A57.Transport (3.6s)
+✔ [3054/3120] Built A57.Search.Branch (3.6s)
+✔ [3055/3120] Built A57.Symmetry (3.5s)
+✔ [3056/3120] Built A57.Search.Prefix (3.1s)
+✔ [3057/3120] Built A57.Descent (3.3s)
+✔ [3058/3120] Built A57.Search.Width (3.3s)
+✔ [3059/3120] Built A57.Arithmetic (2.9s)
+✔ [3060/3120] Built A57.Catalogue (3.2s)
+✔ [3061/3120] Built A57.Search.Mesh (7.8s)
+✔ [3062/3120] Built A57.Discriminant (4.9s)
+✔ [3063/3120] Built A57.Search.Scales (3.3s)
+✔ [3064/3120] Built A57.Perp (3.1s)
+✔ [3065/3120] Built A57.Search.Bands (2.9s)
+✔ [3066/3120] Built A57.Saturation (2.9s)
+✔ [3067/3120] Built A57.Diagram (3.2s)
+✔ [3068/3120] Built A57.Supply (2.9s)
+✔ [3069/3120] Built A57.Short (3.4s)
+✔ [3070/3120] Built A57.Packets (3.1s)
+✔ [3071/3120] Built A57.Search.Ordering (7.3s)
+✔ [3072/3120] Built A57.RationalAlgebra (8.5s)
+✔ [3073/3120] Built A57.Search.Approximation (3.0s)
+✔ [3074/3120] Built A57.Fields (4.9s)
+✔ [3075/3120] Built A57.Search.Rounding (4.4s)
+✔ [3076/3120] Built A57.Trace (9.5s)
+✔ [3077/3120] Built A57.Search.Separator (4.5s)
+✔ [3078/3120] Built A57.Factorization (4.5s)
+✔ [3079/3120] Built A57.Search.Keys (3.2s)
+✔ [3080/3120] Built A57.Generators (4.6s)
+✔ [3081/3120] Built A57.Seeds (4.8s)
+✔ [3082/3120] Built A57.Search.Count (4.9s)
+✔ [3083/3120] Built A57.States (5.5s)
+✔ [3084/3120] Built A57.SeedInverse (5.7s)
+✔ [3085/3120] Built A57.SeedPlaces (5.6s)
+✔ [3086/3120] Built A57.Rational.Grid (5.3s)
+✔ [3087/3120] Built A57.Capacity (4.9s)
+✔ [3088/3120] Built A57.Identification (5.5s)
+✔ [3089/3120] Built A57.SeedCatalogue (5.8s)
+✔ [3090/3120] Built A57.Rational.Lift (5.6s)
+✔ [3091/3120] Built A57.Families (2.0s)
+✔ [3092/3120] Built A57.ScalarList (2.9s)
+✔ [3093/3120] Built A57.Rational.Powers (3.1s)
+✔ [3094/3120] Built A57.StateTheorems (3.1s)
+✔ [3095/3120] Built A57.Rational.Coordinates (2.0s)
+✔ [3096/3120] Built A57.Reducible (3.6s)
+✔ [3097/3120] Built A57.Quadratic (4.2s)
+✔ [3098/3120] Built A57.Rational.Ball (3.0s)
+✔ [3099/3120] Built A57.Classes (3.2s)
+✔ [3100/3120] Built A57.Rational.Atoms (3.2s)
+✔ [3101/3120] Built A57.Balance (3.9s)
+✔ [3102/3120] Built A57.Rational.Sums (3.2s)
+✔ [3103/3120] Built A57.Pieces (3.2s)
+✔ [3104/3120] Built A57.Rational.Profile (3.2s)
+✔ [3105/3120] Built A57.Rational.Span (3.1s)
+✔ [3106/3120] Built A57.Rational.Extract (4.2s)
+✔ [3107/3120] Built A57.Rational.Stream (3.0s)
+✔ [3108/3120] Built A57.FourFrame (10s)
+✔ [3109/3120] Built A57.Rational.List (3.1s)
+✔ [3110/3120] Built A57.FourPieces (3.6s)
+✔ [3111/3120] Built A57.Rational.Attempts (2.9s)
+✔ [3112/3120] Built A57.FourTest (4.6s)
+✔ [3113/3120] Built A57.Rational.Work (4.0s)
+✔ [3114/3120] Built A57.Rational.Growth (3.1s)
+✔ [3115/3120] Built A57.Rational.Saving (4.8s)
+✔ [3116/3120] Built A57.Rational.Comparison (4.7s)
+✔ [3117/3120] Built A57.FourKey (10s)
+✔ [3118/3120] Built A57.AllBases (5.0s)
+✔ [3119/3120] Built A57.CoefficientExample (13s)
+✔ [3120/3120] Built A57.Structure (8.4s)
+Build completed successfully (3120 jobs).
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Mathlib commit  db584cd6d46c92f209a44c0f1c829460d327499d
+lake env lean A57/Statement.lean
+A57/Statement.lean passed.
+lake env lean A57/Structure.lean
+A57/Structure.lean passed.
+Proof-source scan passed.
+lake env lean Audit.lean
+def SpectralMixing.modes.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → A.IsHermitian → SpectralMixing.Modes A :=
+fun {V} [Fintype V] [DecidableEq V] {A} hA =>
+  { energy := hA.eigenvalues, Q := ↑hA.eigenvectorUnitary, cols := ⋯, rows := ⋯, decomp := ⋯ }
+def SpectralMixing.Modes.proj.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → SpectralMixing.Modes A → ℝ → V → V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {A} D r u v => ∑ i with D.energy i = r, D.Q u i * D.Q v i
+def SpectralMixing.Modes.mixing.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → SpectralMixing.Modes A → Matrix V V ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {A} D =>
+  Matrix.of fun u v => ∑ r ∈ Finset.image D.energy Finset.univ, D.proj r u v ^ 2
+def SpectralMixing.averageMixing.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Matrix V V ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] => (SpectralMixing.modes ⋯).mixing
+def SpectralMixing.OnLine.{u_1, u_2} : {V : Type u_1} → {W : Type u_2} → (V → W → ℝ) → Prop :=
+fun {V} {W} f => ∃ a b, f a ≠ f b ∧ ∀ (v : V), ∃ t, ∀ (i : W), f v i = (1 - t) * f a i + t * f b i
+def SpectralMixing.returns.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → Matrix V V ℝ → V → Fin (Fintype.card V) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] A v k => (A ^ ↑k) v v
+def SpectralMixing.WalkSwap.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V ℝ → V → V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] A u v =>
+  ∃ c,
+    (∀ (z : V), ∑ k ∈ Finset.range (Fintype.card V), c k * (A ^ k) z u = 1 z v) ∧
+      ∀ (z : V), ∑ k ∈ Finset.range (Fintype.card V), c k * (A ^ k) z v = 1 z u
+def SpectralMixing.TwoClasses.{u_1} : {V : Type u_1} → (V → V → Prop) → Prop :=
+fun {V} R => ∃ a b, ¬R a b ∧ ∀ (v : V), R v a ∨ R v b
+def SpectralMixing.RankTwoTest.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] A =>
+  A.charpoly.roots.Nodup ∧ SpectralMixing.OnLine (SpectralMixing.returns A) ∨
+    ¬A.charpoly.roots.Nodup ∧ SpectralMixing.TwoClasses (SpectralMixing.WalkSwap A)
+def SpectralMixing.Radial.shell : ℕ → ℕ → ℝ :=
+fun r i => if i = r then 1 else 0
+def SpectralMixing.Intersections.{u_1} : {V : Type u_1} → [Fintype V] → SimpleGraph V → (ℕ → ℕ → ℕ → ℝ) → Prop :=
+fun {V} [Fintype V] G p =>
+  ∀ (x y : V) (i j : ℕ),
+    ∑ z, SpectralMixing.Radial.shell i (G.dist x z) * SpectralMixing.Radial.shell j (G.dist y z) = p i j (G.dist x y)
+def SpectralMixing.DistanceRegular.{u_1} : {V : Type u_1} → [Fintype V] → SimpleGraph V → Prop :=
+fun {V} [Fintype V] G => G.Connected ∧ ∃ p, SpectralMixing.Intersections G p
+def SpectralMixing.distanceGraph.{u_1} : {V : Type u_1} → SimpleGraph V → ℕ → SimpleGraph V :=
+fun {V} G r => { Adj := fun x y => x ≠ y ∧ G.dist x y = r, symm := ⋯, loopless := ⋯ }
+def SpectralMixing.Primitive.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G => ∀ (r : ℕ), 0 < r → r ≤ G.diam → (SpectralMixing.distanceGraph G r).Connected
+def SpectralMixing.Modes.Split.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → SpectralMixing.Modes A → Prop :=
+fun {V} [Fintype V] [DecidableEq V] {A} D =>
+  ∀ (i j : V), i ≠ j → D.energy i = D.energy j → ∀ (u : V), D.Q u i * D.Q u j = 0
+def SpectralMixing.Alphabet.weights.{u_1} : (V : Type u_1) → [Fintype V] → [DecidableEq V] → Finset ℝ :=
+fun V [Fintype V] [DecidableEq V] =>
+  insert 0 ((SpectralMixing.Alphabet.polynomials V).biUnion (SpectralMixing.Alphabet.samples (Fintype.card V)))
+structure SpectralMixing.Pattern.Valid.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (P : SpectralMixing.Pattern V) :
+  Prop
+number of parameters: 4
+fields:
+  SpectralMixing.Pattern.Valid.at_a : P.height P.a = 0
+  SpectralMixing.Pattern.Valid.at_b : P.height P.b = 1
+  SpectralMixing.Pattern.Valid.range : ∀ (u : V), 0 ≤ P.height u ∧ P.height u ≤ 1
+  SpectralMixing.Pattern.Valid.varies : ∃ i, ↑(P.left i) ≠ ↑(P.right i)
+  SpectralMixing.Pattern.Valid.nonneg : ∀ (u i : V), 0 ≤ P.weight u i
+  SpectralMixing.Pattern.Valid.orthogonal : P.frame.transpose * P.frame = 1
+constructor:
+  SpectralMixing.Pattern.Valid.mk.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {P : SpectralMixing.Pattern V}
+    (at_a : P.height P.a = 0) (at_b : P.height P.b = 1) (range : ∀ (u : V), 0 ≤ P.height u ∧ P.height u ≤ 1)
+    (varies : ∃ i, ↑(P.left i) ≠ ↑(P.right i)) (nonneg : ∀ (u i : V), 0 ≤ P.weight u i)
+    (orthogonal : P.frame.transpose * P.frame = 1) : P.Valid
+def SpectralMixing.Pattern.Allowed.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → SpectralMixing.Pattern V → (V → ℝ) → Prop :=
+fun {V} [Fintype V] [DecidableEq V] P z => ∀ (i j : V), i ≠ j → z i = z j → ∀ (u : V), P.frame u i * P.frame u j = 0
+structure SpectralMixing.Pattern.Chart.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (P : SpectralMixing.Pattern V)
+  (B : Finset (V × V)) : Prop
+number of parameters: 5
+fields:
+  SpectralMixing.Pattern.Chart.marked : P.fixed ⊆ B
+  SpectralMixing.Pattern.Chart.independent : LinearIndepOn ℝ P.label ↑B
+  SpectralMixing.Pattern.Chart.spans : Submodule.span ℝ (P.label '' ↑B) = ⊤
+constructor:
+  SpectralMixing.Pattern.Chart.mk.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {P : SpectralMixing.Pattern V}
+    {B : Finset (V × V)} (marked : P.fixed ⊆ B) (independent : LinearIndepOn ℝ P.label ↑B)
+    (spans : Submodule.span ℝ (P.label '' ↑B) = ⊤) : P.Chart B
+def SpectralMixing.Pattern.Chart.Accepts.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {P : SpectralMixing.Pattern V} → {B : Finset (V × V)} → P.Chart B → P.Bits B → Prop :=
+fun {V} [Fintype V] [DecidableEq V] {P} {B} H s =>
+  (∀ (e : V × V), (H.score s) (P.label e) = 0 ∨ (H.score s) (P.label e) = 1) ∧ P.Allowed (H.multiplier s)
+def SpectralMixing.Pattern.Chart.graph.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] →
+      {P : SpectralMixing.Pattern V} → {B : Finset (V × V)} → P.Chart B → P.Valid → P.Bits B → SimpleGraph V :=
+fun {V} [Fintype V] [DecidableEq V] {P} {B} H h s =>
+  { Adj := fun u v => (H.score s) (P.label (u, v)) = 1, symm := ⋯, loopless := ⋯ }
+def SpectralMixing.Pattern.Valid.outputs.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {P : SpectralMixing.Pattern V} → P.Valid → Finset (SimpleGraph V) :=
+fun {V} [Fintype V] [DecidableEq V] {P} h => Finset.image (⋯.graph h) (Finset.filter ⋯.Accepts Finset.univ)
+def SpectralMixing.Pattern.allGraphs.{u_2} : (V : Type u_2) → [Fintype V] → [DecidableEq V] → Finset (SimpleGraph V) :=
+fun V [Fintype V] [DecidableEq V] => Finset.univ.biUnion fun P => ⋯.outputs
+def A57.connectedOutputs.{u_1} : (V : Type u_1) → [Fintype V] → [DecidableEq V] → Finset (SimpleGraph V) :=
+fun V [Fintype V] [DecidableEq V] => Finset.filter SimpleGraph.Connected (SpectralMixing.Pattern.allGraphs V)
+SpectralMixing.Pattern.Chart.bit_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {P : SpectralMixing.Pattern V}
+  {B : Finset (V × V)} (H : P.Chart B) (h : P.Valid) : (B \ P.fixed).card = Fintype.card V - 2
+SpectralMixing.Pattern.Chart.seed_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {P : SpectralMixing.Pattern V}
+  {B : Finset (V × V)} (H : P.Chart B) (h : P.Valid) : Fintype.card (P.Bits B) = 2 ^ (Fintype.card V - 2)
+SpectralMixing.Pattern.mem_allGraphs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] : G ∈ SpectralMixing.Pattern.allGraphs V ↔ (SpectralMixing.averageMixing G).rank = 2
+def SpectralMixing.Layers.alphabet.{u_1} : (V : Type u_1) → [Fintype V] → Finset ℝ :=
+fun V [Fintype V] => insert (-1) (Finset.image (fun d => ↑d) (Finset.range (Fintype.card V ^ (Fintype.card V - 1) + 1)))
+def SpectralMixing.Layers.palette.{u_1} : (V : Type u_1) → [Fintype V] → [DecidableEq V] → Finset (Matrix V V ℝ) :=
+fun V [Fintype V] [DecidableEq V] => Finset.image (fun f => Matrix.of fun i j => ↑(f i j)) Finset.univ
+def SpectralMixing.Layers.spaces.{u_1} : (V : Type u_1) →
+  [Fintype V] → [DecidableEq V] → Finset (SpectralMixing.Layers.Space V) :=
+fun V [Fintype V] [DecidableEq V] =>
+  Finset.image (fun L => Submodule.span ℝ ↑L) (SpectralMixing.Layers.palette V).powerset
+structure SpectralMixing.Layers.Full.{u_1} {V : Type u_1} [Fintype V] (S : SpectralMixing.Layers.Space V) : Prop
+number of parameters: 3
+fields:
+  SpectralMixing.Layers.Full.dimension : Module.finrank ℝ ↥S = Fintype.card V
+  SpectralMixing.Layers.Full.symmetric : ∀ A ∈ S, A.IsSymm
+  SpectralMixing.Layers.Full.commute : ∀ A ∈ S, ∀ B ∈ S, Commute A B
+constructor:
+  SpectralMixing.Layers.Full.mk.{u_1} {V : Type u_1} [Fintype V] {S : SpectralMixing.Layers.Space V}
+    (dimension : Module.finrank ℝ ↥S = Fintype.card V) (symmetric : ∀ A ∈ S, A.IsSymm)
+    (commute : ∀ A ∈ S, ∀ B ∈ S, Commute A B) : SpectralMixing.Layers.Full S
+def SpectralMixing.Layers.Loops.{u_1} : {V : Type u_1} → SpectralMixing.Layers.Space V → V → V → Prop :=
+fun {V} S a b => (∃ B ∈ S, B a a ≠ B b b) ∧ ∀ (u : V), ∃ t, ∀ B ∈ S, B u u = (1 - t) * B a a + t * B b b
+def SpectralMixing.Layers.Local.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → SpectralMixing.Layers.Space V → Matrix V V ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] S A =>
+  ∀ (u : V), ∀ B ∈ S, ∃ c, ∀ (v : V), SpectralMixing.Layers.combine A c v u = B v u
+structure SpectralMixing.Layers.Table.Valid.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (T : SpectralMixing.Layers.Table V) : Prop
+number of parameters: 4
+fields:
+  SpectralMixing.Layers.Table.Valid.full : SpectralMixing.Layers.Full T.S
+  SpectralMixing.Layers.Table.Valid.loops : SpectralMixing.Layers.Loops T.S T.a T.b
+  SpectralMixing.Layers.Table.Valid.marked : T.fixed ⊆ T.pairs
+  SpectralMixing.Layers.Table.Valid.stars : ∀ e ∈ T.pairs \ T.fixed, (e.1 = T.a ∨ e.1 = T.b) ∧ e.1 ≠ e.2
+  SpectralMixing.Layers.Table.Valid.size : T.pairs.card = Fintype.card V
+  SpectralMixing.Layers.Table.Valid.independent : Function.Injective ⇑T.restrict
+constructor:
+  SpectralMixing.Layers.Table.Valid.mk.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+    {T : SpectralMixing.Layers.Table V} (full : SpectralMixing.Layers.Full T.S)
+    (loops : SpectralMixing.Layers.Loops T.S T.a T.b) (marked : T.fixed ⊆ T.pairs)
+    (stars : ∀ e ∈ T.pairs \ T.fixed, (e.1 = T.a ∨ e.1 = T.b) ∧ e.1 ≠ e.2) (size : T.pairs.card = Fintype.card V)
+    (independent : Function.Injective ⇑T.restrict) : T.Valid
+def SpectralMixing.Layers.Table.Valid.complete.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → T.Bits → Matrix V V ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {T} h w => ↑(h.coordinates.symm (T.assignment w))
+def SpectralMixing.Layers.Table.Valid.Keep.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → T.Bits → Prop :=
+fun {V} [Fintype V] [DecidableEq V] {T} h w =>
+  (∀ (u v : V), h.complete w u v = 0 ∨ h.complete w u v = 1) ∧ SpectralMixing.Layers.Local T.S (h.complete w)
+def SpectralMixing.Layers.Table.Valid.graph.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → T.Bits → SimpleGraph V :=
+fun {V} [Fintype V] [DecidableEq V] {T} h w => { Adj := fun u v => h.complete w u v = 1, symm := ⋯, loopless := ⋯ }
+def SpectralMixing.Layers.Table.Valid.outputs.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → Finset (SimpleGraph V) :=
+fun {V} [Fintype V] [DecidableEq V] {T} h => Finset.image h.graph (Finset.filter h.Keep Finset.univ)
+def SpectralMixing.Layers.allGraphs.{u_2} : (V : Type u_2) → [Fintype V] → [DecidableEq V] → Finset (SimpleGraph V) :=
+fun V [Fintype V] [DecidableEq V] => Finset.univ.biUnion fun T => ⋯.outputs
+def SpectralMixing.Layers.Table.Covers.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → SpectralMixing.Layers.Table V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] T => ∀ (u v : V), ∃ B ∈ T.S, B u v ≠ 0
+def SpectralMixing.Layers.Table.total.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Bits → (T.Free → ℚ) → ℚ :=
+fun {V} [Fintype V] [DecidableEq V] {T} w weights => ∑ e, if w e = true then weights e else 0
+structure SpectralMixing.Layers.Table.Rules.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (T : SpectralMixing.Layers.Table V) : Type u_1
+number of parameters: 4
+fields:
+  SpectralMixing.Layers.Table.Rules.edge : V → V → T.Free → ℚ
+  SpectralMixing.Layers.Table.Rules.value : V → T.Free → ℚ
+  SpectralMixing.Layers.Table.Rules.compare : Finset (V × V)
+constructor:
+  SpectralMixing.Layers.Table.Rules.mk.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+    {T : SpectralMixing.Layers.Table V} (edge : V → V → T.Free → ℚ) (value : V → T.Free → ℚ)
+    (compare : Finset (V × V)) : T.Rules
+def SpectralMixing.Layers.Table.Rules.Accept.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Rules → T.Bits → Prop :=
+fun {V} [Fintype V] [DecidableEq V] {T} R w =>
+  (∀ (u v : V),
+      SpectralMixing.Layers.Table.total w (R.edge u v) = 0 ∨ SpectralMixing.Layers.Table.total w (R.edge u v) = 1) ∧
+    ∀ (i j : V),
+      (i, j) ∈ R.compare →
+        SpectralMixing.Layers.Table.total w (R.value i) ≠ SpectralMixing.Layers.Table.total w (R.value j)
+def SpectralMixing.Layers.Table.Valid.Realizes.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → T.Rules → Prop :=
+fun {V} [Fintype V] [DecidableEq V] {T} h R =>
+  (∀ (w : T.Bits), h.Keep w ↔ R.Accept w) ∧
+    (∀ (w : T.Bits) (u v : V), h.complete w u v = 0 ↔ SpectralMixing.Layers.Table.total w (R.edge u v) = 0) ∧
+      ∀ (w : T.Bits) (u v : V), h.complete w u v = 1 ↔ SpectralMixing.Layers.Table.total w (R.edge u v) = 1
+def SpectralMixing.Layers.Table.Valid.draw.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → T.Bits → SimpleGraph V :=
+fun {V} [Fintype V] [DecidableEq V] {T} h w =>
+  { Adj := fun u v => SpectralMixing.Layers.Table.total w (h.rules.edge u v) = 1, symm := ⋯, loopless := ⋯ }
+def SpectralMixing.Layers.Table.Valid.linearOutputs.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → Finset (SimpleGraph V) :=
+fun {V} [Fintype V] [DecidableEq V] {T} h => Finset.image h.draw (Finset.filter h.rules.Accept Finset.univ)
+def SpectralMixing.Layers.coveredOutputs.{u_2} : (V : Type u_2) →
+  [Fintype V] → [DecidableEq V] → Finset (SimpleGraph V) :=
+fun V [Fintype V] [DecidableEq V] => Finset.univ.biUnion fun T => ⋯.linearOutputs
+A57.components.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {T : SpectralMixing.Layers.Table V}
+  (h : T.Valid) (hg : G ∈ h.outputs) (u v : V) : G.Reachable u v ↔ ∃ B ∈ T.S, B u v ≠ 0
+A57.linear_words.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {T : SpectralMixing.Layers.Table V} (h : T.Valid) :
+  ∃ R, h.Realizes R
+def A57.integerOutputs.{u_2} : (V : Type u_2) → [Fintype V] → [DecidableEq V] → Finset (SimpleGraph V) :=
+fun V [Fintype V] [DecidableEq V] => SpectralMixing.Layers.coveredOutputs V
+SpectralMixing.Layers.Table.Valid.word_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  {T : SpectralMixing.Layers.Table V} (h : T.Valid) : Fintype.card T.Bits = 2 ^ (Fintype.card V - 2)
+SpectralMixing.Layers.Table.Valid.same_mixing.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  {T : SpectralMixing.Layers.Table V} {G H : SimpleGraph V} (h : T.Valid) [DecidableRel G.Adj] [DecidableRel H.Adj]
+  (hg : G ∈ h.outputs) (hh : H ∈ h.outputs) : SpectralMixing.averageMixing G = SpectralMixing.averageMixing H
+SpectralMixing.Layers.Table.Valid.commute.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  {T : SpectralMixing.Layers.Table V} {G H : SimpleGraph V} (h : T.Valid) [DecidableRel G.Adj] [DecidableRel H.Adj]
+  (hg : G ∈ h.outputs) (hh : H ∈ h.outputs) : Commute (SimpleGraph.adjMatrix ℝ G) (SimpleGraph.adjMatrix ℝ H)
+SpectralMixing.Layers.Table.Valid.eq_or_disjoint.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  {T U : SpectralMixing.Layers.Table V} (h : T.Valid) (k : U.Valid) :
+  h.outputs = k.outputs ∨ Disjoint h.outputs k.outputs
+SpectralMixing.Layers.Table.Valid.size_bound.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  {T : SpectralMixing.Layers.Table V} (h : T.Valid) : h.outputs.card ≤ 2 ^ (Fintype.card V - 2)
+A57.integer_classification.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  G ∈ A57.integerOutputs V ↔ G.Connected ∧ (SpectralMixing.averageMixing G).rank = 2
+A57.unique_layer_space.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  G.Connected ∧ (SpectralMixing.averageMixing G).rank = 2 ↔
+    G.Connected ∧ ∃! S, ∃ T, ∃ (h : T.Valid), T.S = S ∧ G ∈ h.outputs
+A57.recover_layers.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  {T : SpectralMixing.Layers.Table V} (h : T.Valid) (hg : G ∈ h.outputs) (M : Matrix V V ℝ) :
+  M ∈ T.S ↔
+    Commute (SimpleGraph.adjMatrix ℝ G) M ∧
+      ∀ (u : V), ∃ c, ∀ (v : V), SpectralMixing.Layers.combine (SimpleGraph.adjMatrix ℝ G) c v u = M v u
+A57.connected_rank_two.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  G ∈ A57.connectedOutputs V ↔ G.Connected ∧ (SpectralMixing.averageMixing G).rank = 2
+A57.primitive_full_rank.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] [DecidableEq V]
+  (hG : SpectralMixing.DistanceRegular G) (hP : SpectralMixing.Primitive G) (hn : Fintype.card V ≠ 2) :
+  (SpectralMixing.averageMixing G).rank = Fintype.card V
+SpectralMixing.order_two.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] [DecidableEq V]
+  (hc : G.Connected) (hn : Fintype.card V = 2) : (SpectralMixing.averageMixing G).rank = 1
+A57.primitive_rank.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] [DecidableEq V]
+  (hG : SpectralMixing.DistanceRegular G) (hP : SpectralMixing.Primitive G) :
+  (SpectralMixing.averageMixing G).rank = if Fintype.card V = 2 then 1 else Fintype.card V
+SpectralMixing.symmetric_classification.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {A : Matrix V V ℝ} [Nonempty V]
+  (hA : A.IsHermitian) : (SpectralMixing.modes hA).mixing.rank = 2 ↔ SpectralMixing.RankTwoTest A
+A57.rank_two.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] [Nonempty V] :
+  (SpectralMixing.averageMixing G).rank = 2 ↔ SpectralMixing.RankTwoTest (SimpleGraph.adjMatrix ℝ G)
+SpectralMixing.count_walks.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (u v : V) (k : ℕ) : (SimpleGraph.adjMatrix ℝ G ^ k) u v = ↑(Fintype.card ↑{p | p.length = k})
+def SpectralMixing.Modes.feature.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → SpectralMixing.Modes A → Matrix V (V × V) ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {A} D =>
+  Matrix.of fun u ij => if D.energy ij.1 = D.energy ij.2 then D.Q u ij.1 * D.Q u ij.2 else 0
+def SpectralMixing.centeredDegree.{u_1} : {V : Type u_1} →
+  [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → V → ℝ :=
+fun {V} [Fintype V] G [DecidableRel G.Adj] v => ↑(G.degree v) - (∑ u, ↑(G.degree u)) / ↑(Fintype.card V)
+def SpectralMixing.meanWalk.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → V → V → ℝ → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] u v T =>
+  T⁻¹ * ∫ (t : ℝ) in 0..T, Complex.normSq (NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v)
+def SpectralMixing.timeAverage.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Matrix V V ℝ :=
+fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] =>
+  Matrix.of fun u v => Filter.atTop.limUnder (SpectralMixing.meanWalk G u v)
+def SpectralMixing.Layers.integralPart.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → SpectralMixing.Layers.Space V → SpectralMixing.Layers.Space V :=
+fun {V} [Fintype V] [DecidableEq V] S => Submodule.span ℝ {M | M ∈ SpectralMixing.Layers.palette V ∧ M ∈ S}
+structure SpectralMixing.Layers.Table.{u_2} (V : Type u_2) [Fintype V] [DecidableEq V] : Type u_2
+number of parameters: 3
+fields:
+  SpectralMixing.Layers.Table.layers : ↥(SpectralMixing.Layers.spaces V)
+  SpectralMixing.Layers.Table.a : V
+  SpectralMixing.Layers.Table.b : V
+  SpectralMixing.Layers.Table.pairs : Finset (V × V)
+constructor:
+  SpectralMixing.Layers.Table.mk.{u_2} {V : Type u_2} [Fintype V] [DecidableEq V]
+    (layers : ↥(SpectralMixing.Layers.spaces V)) (a b : V) (pairs : Finset (V × V)) : SpectralMixing.Layers.Table V
+def SpectralMixing.Layers.Table.S.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → SpectralMixing.Layers.Table V → SpectralMixing.Layers.Space V :=
+fun {V} [Fintype V] [DecidableEq V] T => ↑T.layers
+def SpectralMixing.Layers.Table.fixed.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → SpectralMixing.Layers.Table V → Finset (V × V) :=
+fun {V} [Fintype V] [DecidableEq V] T => {(T.a, T.a), (T.b, T.b)}
+@[reducible] def SpectralMixing.Layers.Table.Bits.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → SpectralMixing.Layers.Table V → Type u_1 :=
+fun {V} [Fintype V] [DecidableEq V] T => ↥(T.pairs \ T.fixed) → Bool
+def SpectralMixing.Layers.Table.restrict.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (T : SpectralMixing.Layers.Table V) → ↥T.S →ₗ[ℝ] ↥T.pairs → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] T => { toFun := fun M e => ↑M (↑e).1 (↑e).2, map_add' := ⋯, map_smul' := ⋯ }
+def SpectralMixing.Layers.Table.bits.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (T : SpectralMixing.Layers.Table V) → T.Bits → T.Values :=
+fun {V} [Fintype V] [DecidableEq V] T w i => if w i = true then 1 else 0
+def SpectralMixing.Layers.Table.Valid.extend.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → T.Values →ₗ[ℝ] Matrix V V ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {T} h => Submodule.subtype T.S ∘ₗ ↑h.coordinates.symm ∘ₗ T.pad
+def SpectralMixing.Layers.Table.Valid.score.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → V → V → T.Values →ₗ[ℝ] ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {T} h u v => { toFun := fun x => h.extend x u v, map_add' := ⋯, map_smul' := ⋯ }
+def SpectralMixing.Layers.Table.Valid.multiplier.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → Matrix V V ℝ → V → T.Values →ₗ[ℝ] ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {T} h Q i =>
+  { toFun := fun x => (Q.transpose * h.extend x * Q) i i, map_add' := ⋯, map_smul' := ⋯ }
+def SpectralMixing.Layers.Table.Valid.basis.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → Matrix V V ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {T} h => ⋯.choose
+def SpectralMixing.Layers.Table.Valid.scalars.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → Finset ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {T} h =>
+  have Q := h.basis;
+  have E := Finset.image (fun p => (h.score p.2.1 p.2.2) (T.bits p.1)) Finset.univ;
+  have Z := Finset.image (fun p => (h.multiplier Q p.2) (T.bits p.1)) Finset.univ;
+  insert 0 (insert 1 (E ∪ Z))
+def SpectralMixing.Layers.Table.Valid.project.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → Module.Dual ℚ ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {T} h => ⋯.choose
+def SpectralMixing.Layers.Table.Valid.weights.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → (T.Values →ₗ[ℝ] ℝ) → T.Free → ℚ :=
+fun {V} [Fintype V] [DecidableEq V] {T} h r e => h.project (r (Pi.single e 1))
+def SpectralMixing.Layers.Table.Valid.rules.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {T : SpectralMixing.Layers.Table V} → T.Valid → T.Rules :=
+fun {V} [Fintype V] [DecidableEq V] {T} h =>
+  { edge := fun u v => h.weights (h.score u v), value := fun i => h.weights (h.multiplier h.basis i),
+    compare := {p | p.1 ≠ p.2 ∧ ∃ u, h.basis u p.1 * h.basis u p.2 ≠ 0} }
+def SpectralMixing.Layers.Compatible.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → Matrix V V ℝ → Matrix V V ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] A B =>
+  Commute A B ∧ ∀ (u : V), ∃ c, ∀ (v : V), SpectralMixing.Layers.combine A c v u = B v u
+structure SpectralMixing.Layers.Code.{u_2} (V : Type u_2) [Fintype V] [DecidableEq V] : Type u_2
+number of parameters: 3
+fields:
+  SpectralMixing.Layers.Code.table : SpectralMixing.Layers.Table V
+  SpectralMixing.Layers.Code.valid : self.table.Valid
+  SpectralMixing.Layers.Code.covered : self.table.Covers
+  SpectralMixing.Layers.Code.word : self.table.Bits
+  SpectralMixing.Layers.Code.accepted : ⋯.rules.Accept self.word
+constructor:
+  SpectralMixing.Layers.Code.mk.{u_2} {V : Type u_2} [Fintype V] [DecidableEq V] (table : SpectralMixing.Layers.Table V)
+    (valid : table.Valid) (covered : table.Covers) (word : table.Bits) (accepted : valid.rules.Accept word) :
+    SpectralMixing.Layers.Code V
+def SpectralMixing.Layers.Code.graph.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → SpectralMixing.Layers.Code V → SimpleGraph V :=
+fun {V} [Fintype V] [DecidableEq V] x => ⋯.draw x.word
+def SpectralMixing.Layers.Code.matrix.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → SpectralMixing.Layers.Code V → Matrix V V ℝ :=
+fun {V} [Fintype V] [DecidableEq V] x => ⋯.complete x.word
+def SpectralMixing.Layers.Code.Carries.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → SpectralMixing.Layers.Code V → SpectralMixing.Layers.Code V → Equiv.Perm V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] x y e =>
+  (∀ (B : Matrix V V ℝ), B ∈ x.table.S ↔ (Matrix.reindexAlgEquiv ℝ ℝ e) B ∈ y.table.S) ∧
+    ∀ (k : y.table.Free), x.matrix ((Equiv.symm e) (↑k).1) ((Equiv.symm e) (↑k).2) = y.table.bits y.word k
+def SpectralMixing.Layers.Code.Equivalent.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → SpectralMixing.Layers.Code V → SpectralMixing.Layers.Code V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] x y => ∃ e, x.Carries y e
+@[reducible] def SpectralMixing.Layers.Target.{u_2} : (V : Type u_2) →
+  [Fintype V] → [DecidableEq V] → Type (max 0 u_2) :=
+fun V [Fintype V] [DecidableEq V] => { G // G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2 }
+def SpectralMixing.Layers.codeSetoid.{u_2} : (V : Type u_2) →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → Setoid (SpectralMixing.Layers.Code V) :=
+fun V [Fintype V] [DecidableEq V] => { r := SpectralMixing.Layers.Code.Equivalent, iseqv := ⋯ }
+def SpectralMixing.Layers.graphSetoid.{u_2} : (V : Type u_2) →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → Setoid (SpectralMixing.Layers.Target V) :=
+fun V [Fintype V] [DecidableEq V] => { r := fun X Y => Nonempty (↑X ≃g ↑Y), iseqv := ⋯ }
+def SpectralMixing.Layers.realize.{u_2} : (V : Type u_2) →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] →
+      Quotient (SpectralMixing.Layers.codeSetoid V) → Quotient (SpectralMixing.Layers.graphSetoid V) :=
+fun V [Fintype V] [DecidableEq V] => Quotient.map (fun c => ⟨c.graph, ⋯⟩) ⋯
+SpectralMixing.timeAverage_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] : SpectralMixing.timeAverage G = SpectralMixing.averageMixing G
+A57.continuous_time_limit.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (u v : V) :
+  Filter.Tendsto
+    (fun T =>
+      T⁻¹ * ∫ (t : ℝ) in 0..T, Complex.normSq (NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v))
+    Filter.atTop (nhds (SpectralMixing.averageMixing G u v))
+A57.multiplicity.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] [Nonempty V]
+  (r : ℝ) :
+  Polynomial.rootMultiplicity r (SimpleGraph.adjMatrix ℝ G).charpoly ≤ (SpectralMixing.averageMixing G).rank ∧
+    ((SpectralMixing.averageMixing G).rank = Polynomial.rootMultiplicity r (SimpleGraph.adjMatrix ℝ G).charpoly ↔
+      ∃ a,
+        (∀ (i j : Fin (Polynomial.rootMultiplicity r (SimpleGraph.adjMatrix ℝ G).charpoly)),
+            SpectralMixing.WalkSwap (SimpleGraph.adjMatrix ℝ G) (a i) (a j) ↔ i = j) ∧
+          ∀ (u : V), ∃ i, SpectralMixing.WalkSwap (SimpleGraph.adjMatrix ℝ G) u (a i))
+A57.repeated_structure.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (hc : G.Connected) (hr : (SpectralMixing.averageMixing G).rank = 2) (r : ℝ)
+  (hrep : 1 < Polynomial.rootMultiplicity r (SimpleGraph.adjMatrix ℝ G).charpoly) :
+  Polynomial.rootMultiplicity r (SimpleGraph.adjMatrix ℝ G).charpoly = 2 ∧
+    (∃ z, r = ↑z) ∧ ∀ (a : V), Even {u | SpectralMixing.WalkSwap (SimpleGraph.adjMatrix ℝ G) u a}.card
+A57.degree_formula.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] {a b : V}
+  (hne : G.degree a ≠ G.degree b) (hr : (SpectralMixing.averageMixing G).rank = 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ (u v : V),
+        SpectralMixing.averageMixing G u v =
+          1 / ↑(Fintype.card V) + c * SpectralMixing.centeredDegree G u * SpectralMixing.centeredDegree G v
+A57.leaf_simple.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (hc : G.Connected) (hn : 3 ≤ Fintype.card V) (hr : (SpectralMixing.averageMixing G).rank = 2) {x : V}
+  (hx : G.degree x = 1) : (SimpleGraph.adjMatrix ℝ G).charpoly.roots.Nodup
+A57.rank_two_trees.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (ht : G.IsTree) :
+  (SpectralMixing.averageMixing G).rank = 2 ↔
+    Nonempty (G ≃g SimpleGraph.pathGraph 3) ∨ Nonempty (G ≃g SimpleGraph.pathGraph 4)
+SpectralMixing.Layers.Table.Valid.rules_spec.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  {T : SpectralMixing.Layers.Table V} (h : T.Valid) : h.Realizes h.rules
+SpectralMixing.Layers.realize_bijective.{u_2} (V : Type u_2) [Fintype V] [DecidableEq V] :
+  Function.Bijective (SpectralMixing.Layers.realize V)
+A57.classification.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  (∃ x, x.graph = G) ↔
+    G.Connected ∧
+      (Matrix.of fun u v =>
+            Filter.atTop.limUnder fun T =>
+              T⁻¹ *
+                ∫ (t : ℝ) in 0..T,
+                  Complex.normSq (NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v)).rank =
+        2
+A57.codes_iso.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (x y : SpectralMixing.Layers.Code V) :
+  (∃ e, x.Carries y e) ↔ Nonempty (x.graph ≃g y.graph)
+A57.unlabelled_classification.{u_2} (W : Type u_2) [Fintype W] [DecidableEq W] :
+  Function.Bijective (SpectralMixing.Layers.realize W)
+A57.primitive_time_rank.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (hr : SpectralMixing.DistanceRegular G) (hp : SpectralMixing.Primitive G) :
+  (Matrix.of fun u v =>
+        Filter.atTop.limUnder fun T =>
+          T⁻¹ *
+            ∫ (t : ℝ) in 0..T,
+              Complex.normSq (NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v)).rank =
+    if Fintype.card V = 2 then 1 else Fintype.card V
+def SpectralMixing.Layers.alternating.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → V → Matrix V V ℝ → Matrix V V ℝ → Matrix V V ℝ :=
+fun {V} [Fintype V] [DecidableEq V] u B C =>
+  B * Matrix.diagonal (Pi.single u 1) * C - C * Matrix.diagonal (Pi.single u 1) * B
+def SpectralMixing.Layers.alternatingSpace.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → Set (Matrix V V ℝ) → SpectralMixing.Layers.Space V :=
+fun {V} [Fintype V] [DecidableEq V] S =>
+  Submodule.span ℝ {X | ∃ u, ∃ B ∈ S, ∃ C ∈ S, SpectralMixing.Layers.alternating u B C = X}
+def SpectralMixing.Layers.Separated.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → SpectralMixing.Layers.Space V → Matrix V V ℝ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] S M => ∀ X ∈ SpectralMixing.Layers.alternatingSpace ↑S, Commute M X → X = 0
+def SpectralMixing.Layers.Table.Valid.pencil.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] →
+      {T : SpectralMixing.Layers.Table V} →
+        T.Valid → T.Values →ₗ[ℝ] ↥(SpectralMixing.Layers.alternatingSpace ↑T.S) →ₗ[ℝ] Matrix V V ℝ :=
+fun {V} [Fintype V] [DecidableEq V] {T} h =>
+  { toFun := fun x => { toFun := fun Z => h.extend x * ↑Z - ↑Z * h.extend x, map_add' := ⋯, map_smul' := ⋯ },
+    map_add' := ⋯, map_smul' := ⋯ }
+def SpectralMixing.Layers.Four.block : ℝ → ℝ → ℝ → ℝ → SpectralMixing.Layers.Four.Mat :=
+fun a b x y => !![a, x, y, y; x, a, y, y; y, y, b, x + a - b; y, y, x + a - b, b]
+def SpectralMixing.Layers.Four.layer : (SpectralMixing.Layers.Four.I → ℝ) →ₗ[ℝ] SpectralMixing.Layers.Four.Mat :=
+{ toFun := fun z => SpectralMixing.Layers.Four.block (z 0) (z 1) (z 2) (z 3),
+  map_add' := SpectralMixing.Layers.Four.layer._proof_2, map_smul' := SpectralMixing.Layers.Four.layer._proof_3 }
+def SpectralMixing.Layers.Four.T : SpectralMixing.Layers.Table SpectralMixing.Layers.Four.I :=
+{ layers := ⟨SpectralMixing.Layers.Four.S, SpectralMixing.Layers.Four.T._proof_1⟩, a := 0, b := 2,
+  pairs := {(0, 0), (2, 2), (0, 1), (0, 2)} }
+def SpectralMixing.Layers.Four.X : SpectralMixing.Layers.Four.T.Free :=
+⟨(0, 1), SpectralMixing.Layers.Four.X._proof_1⟩
+def SpectralMixing.Layers.Four.Y : SpectralMixing.Layers.Four.T.Free :=
+⟨(0, 2), SpectralMixing.Layers.Four.Y._proof_1⟩
+def SpectralMixing.Layers.Four.word : SpectralMixing.Layers.Four.T.Bits :=
+fun k => decide (↑k = (0, 2))
+def SpectralMixing.Layers.Four.exampleCode : SpectralMixing.Layers.Code SpectralMixing.Layers.Four.I :=
+{ table := SpectralMixing.Layers.Four.T, valid := SpectralMixing.Layers.Four.valid,
+  covered := SpectralMixing.Layers.Four.covers, word := SpectralMixing.Layers.Four.word,
+  accepted := SpectralMixing.Layers.Four.exampleCode._proof_1 }
+SpectralMixing.Layers.alternating_span.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : Set (Matrix V V ℝ)) :
+  SpectralMixing.Layers.alternatingSpace ↑(Submodule.span ℝ S) = SpectralMixing.Layers.alternatingSpace S
+SpectralMixing.Layers.Table.Valid.pencil_sum.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  {T : SpectralMixing.Layers.Table V} (h : T.Valid) (w : T.Bits) :
+  h.pencil (T.bits w) = ∑ e, if w e = true then h.pencil (Pi.single e 1) else 0
+SpectralMixing.Layers.Table.Valid.accept_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  {T : SpectralMixing.Layers.Table V} (h : T.Valid) (w : T.Bits) :
+  h.rules.Accept w ↔
+    (∀ (u v : V), h.complete w u v = 0 ∨ h.complete w u v = 1) ∧ Function.Injective ⇑(h.pencil (T.bits w))
+SpectralMixing.Layers.Table.Valid.score_exact.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  {T : SpectralMixing.Layers.Table V} (h : T.Valid) (w : T.Bits) (u v : V) :
+  h.complete w u v = ↑(SpectralMixing.Layers.Table.total w (h.rules.edge u v))
+SpectralMixing.Layers.Table.Valid.rational_unit.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  {T : SpectralMixing.Layers.Table V} (h : T.Valid) (k : T.Free) (u v : V) :
+  h.extend (Pi.single k 1) u v = ↑(h.rules.edge u v k)
+SpectralMixing.Layers.Four.word_iff (w : SpectralMixing.Layers.Four.T.Bits) :
+  SpectralMixing.Layers.Four.valid.rules.Accept w ↔
+    w SpectralMixing.Layers.Four.X = false ∧ w SpectralMixing.Layers.Four.Y = true
+SpectralMixing.Layers.Four.unique_word (w : SpectralMixing.Layers.Four.T.Bits) :
+  SpectralMixing.Layers.Four.valid.rules.Accept w ↔ w = SpectralMixing.Layers.Four.word
+SpectralMixing.Layers.Four.example_result :
+  SpectralMixing.Layers.Four.exampleCode.graph.Connected ∧
+    (SpectralMixing.timeAverage SpectralMixing.Layers.Four.exampleCode.graph).rank = 2 ∧
+      Nonempty (SpectralMixing.Layers.Four.exampleCode.graph ≃g SimpleGraph.cycleGraph 4)
+A57.pencil_classification.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  (∃ T,
+      ∃ (h : T.Valid),
+        ∃ w,
+          T.Covers ∧
+            (∀ (u v : V), h.complete w u v = 0 ∨ h.complete w u v = 1) ∧
+              Function.Injective ⇑(h.pencil (T.bits w)) ∧ h.graph w = G) ↔
+    G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2
+A57.same_family.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (x y : SpectralMixing.Layers.Code V)
+  (h : x.table.S = y.table.S) :
+  Commute (SimpleGraph.adjMatrix ℝ x.graph) (SimpleGraph.adjMatrix ℝ y.graph) ∧
+    SpectralMixing.timeAverage x.graph = SpectralMixing.timeAverage y.graph
+A57.coordinates.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {S : SpectralMixing.Layers.Space V}
+  (h : SpectralMixing.Layers.Full S) (hs : S ∈ SpectralMixing.Layers.spaces V) {a b : V}
+  (hl : SpectralMixing.Layers.Loops S a b) :
+  (∃ B,
+      LinearIndependent ℝ B ∧ (∀ (i : V), B i ∈ SpectralMixing.Layers.palette V) ∧ Submodule.span ℝ (Set.range B) = S) ∧
+    ∃ T, T.Valid ∧ T.S = S ∧ T.a = a ∧ T.b = b
+SpectralMixing.Layers.Full.two_rows.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {S : SpectralMixing.Layers.Space V}
+  {a b : V} (h : SpectralMixing.Layers.Full S) (hl : SpectralMixing.Layers.Loops S a b) (M : ↥S)
+  (hm : ∀ (u v : V), u = a ∨ u = b → ↑M u v = 0) : M = 0
+@[reducible] def SpectralMixing.Layers.Exact.Digit.{u_1} : (V : Type u_1) → [Fintype V] → Type :=
+fun V [Fintype V] => Option (Fin (Fintype.card V ^ (Fintype.card V - 1) + 1))
+def SpectralMixing.Layers.Exact.readDigit.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → SpectralMixing.Layers.Exact.Digit V → ℚ :=
+fun {V} [Fintype V] x =>
+  match x with
+  | none => -1
+  | some k => ↑↑k
+structure SpectralMixing.Layers.Exact.Recipe.{u_1} (V : Type u_1) [Fintype V] : Type u_1
+number of parameters: 2
+fields:
+  SpectralMixing.Layers.Exact.Recipe.data : V → V → V → SpectralMixing.Layers.Exact.Digit V
+  SpectralMixing.Layers.Exact.Recipe.a : V
+  SpectralMixing.Layers.Exact.Recipe.b : V
+  SpectralMixing.Layers.Exact.Recipe.cell : V → V × V
+  SpectralMixing.Layers.Exact.Recipe.pick : Finset (V × V × V)
+constructor:
+  SpectralMixing.Layers.Exact.Recipe.mk.{u_1} {V : Type u_1} [Fintype V]
+    (data : V → V → V → SpectralMixing.Layers.Exact.Digit V) (a b : V) (cell : V → V × V) (pick : Finset (V × V × V)) :
+    SpectralMixing.Layers.Exact.Recipe V
+def SpectralMixing.Layers.Exact.Recipe.layer.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → SpectralMixing.Layers.Exact.Recipe V → V → Matrix V V ℚ :=
+fun {V} [Fintype V] D i => Matrix.of fun u v => SpectralMixing.Layers.Exact.readDigit (D.data i u v)
+def SpectralMixing.Layers.Exact.Recipe.positions.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → SpectralMixing.Layers.Exact.Recipe V → Finset (V × V) :=
+fun {V} [Fintype V] [DecidableEq V] D => Finset.image D.cell Finset.univ
+def SpectralMixing.Layers.Exact.Recipe.fixed.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → SpectralMixing.Layers.Exact.Recipe V → Finset (V × V) :=
+fun {V} [Fintype V] [DecidableEq V] D => {(D.a, D.a), (D.b, D.b)}
+@[reducible] def SpectralMixing.Layers.Exact.Recipe.Bits.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → SpectralMixing.Layers.Exact.Recipe V → Type u_1 :=
+fun {V} [Fintype V] [DecidableEq V] D => ↥(D.positions \ D.fixed) → Bool
+def SpectralMixing.Layers.Exact.Recipe.rows.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → SpectralMixing.Layers.Exact.Recipe V → Matrix V V ℚ :=
+fun {V} [Fintype V] D => Matrix.of fun k i => D.layer i (D.cell k).1 (D.cell k).2
+def SpectralMixing.Layers.Exact.Recipe.delta.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → SpectralMixing.Layers.Exact.Recipe V → V → V → ℚ :=
+fun {V} [Fintype V] D i u => D.layer i u u - D.layer i D.a D.a
+def SpectralMixing.Layers.Exact.Recipe.LoopTest.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → SpectralMixing.Layers.Exact.Recipe V → Prop :=
+fun {V} [Fintype V] D =>
+  (∃ i, D.delta i D.b ≠ 0) ∧ ∀ (i j u : V), D.delta i u * D.delta j D.b = D.delta j u * D.delta i D.b
+def SpectralMixing.Layers.Exact.Recipe.skew.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → SpectralMixing.Layers.Exact.Recipe V → V × V × V → Matrix V V ℚ :=
+fun {V} [Fintype V] D p =>
+  Matrix.of fun i j => D.layer p.2.1 i p.1 * D.layer p.2.2 p.1 j - D.layer p.2.2 i p.1 * D.layer p.2.1 p.1 j
+def SpectralMixing.Layers.Exact.columns.{u_1, u_2} : {V : Type u_1} →
+  {I : Type u_2} → (I → Matrix V V ℚ) → (s : Finset I) → Matrix (V × V) ↥s ℚ :=
+fun {V} {I} Z s => Matrix.of fun p k => Z (↑k) p.1 p.2
+def SpectralMixing.Layers.Exact.withEntries.{u_3, u_4} : {J : Type u_3} →
+  {α : Type u_4} → [Fintype J] → [DecidableEq J] → Matrix J J ℚ → (Matrix J J ℚ → α) → α :=
+fun {J} {α} [Fintype J] [DecidableEq J] A f =>
+  Trunc.lift
+    (fun e =>
+      have rows := SpectralMixing.Layers.Exact.packRows✝ ((Matrix.reindex e e) A);
+      f ((Matrix.reindex e.symm e.symm) (SpectralMixing.Layers.Exact.unpack✝ rows)))
+    ⋯ (Fintype.truncEquivFin J)
+def SpectralMixing.Layers.Exact.rowDet : (n : ℕ) → Matrix (Fin n) (Fin n) ℚ → ℚ :=
+fun x x_1 => Nat.brecOn (motive := fun x => Matrix (Fin x) (Fin x) ℚ → ℚ) x SpectralMixing.Layers.Exact.rowDet._f x_1
+def SpectralMixing.Layers.Exact.exactDet.{u_3} : {J : Type u_3} → [Fintype J] → [DecidableEq J] → Matrix J J ℚ → ℚ :=
+fun {J} [Fintype J] [DecidableEq J] A =>
+  Trunc.lift
+    (fun e =>
+      have rows := SpectralMixing.Layers.Exact.packRows✝ ((Matrix.reindex e e) A);
+      SpectralMixing.Layers.Exact.rowDet (Fintype.card J) (SpectralMixing.Layers.Exact.unpack✝ rows))
+    ⋯ (Fintype.truncEquivFin J)
+def SpectralMixing.Layers.Exact.gramDet.{u_1, u_2} : {V : Type u_1} →
+  {I : Type u_2} → [Fintype V] → [DecidableEq I] → (I → Matrix V V ℚ) → Finset I → ℚ :=
+fun {V} {I} [Fintype V] [DecidableEq I] Z s =>
+  SpectralMixing.Layers.Exact.exactDet
+    ((SpectralMixing.Layers.Exact.columns Z s).transpose * SpectralMixing.Layers.Exact.columns Z s)
+def SpectralMixing.Layers.Exact.BasisTest.{u_1, u_2} : {V : Type u_1} →
+  {I : Type u_2} → [Fintype V] → [DecidableEq I] → (I → Matrix V V ℚ) → Finset I → Prop :=
+fun {V} {I} [Fintype V] [DecidableEq I] Z s =>
+  SpectralMixing.Layers.Exact.gramDet Z s ≠ 0 ∧ ∀ i ∉ s, SpectralMixing.Layers.Exact.gramDet Z (insert i s) = 0
+def SpectralMixing.Layers.Exact.Recipe.Ready.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → SpectralMixing.Layers.Exact.Recipe V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] D =>
+  (∀ (i : V), (D.layer i).transpose = D.layer i) ∧
+    (∀ (i j : V), D.layer i * D.layer j = D.layer j * D.layer i) ∧
+      (∀ (u v : V), ∃ i, D.layer i u v ≠ 0) ∧
+        D.LoopTest ∧
+          D.fixed ⊆ D.positions ∧
+            (∀ p ∈ D.positions \ D.fixed, (p.1 = D.a ∨ p.1 = D.b) ∧ p.1 ≠ p.2) ∧
+              SpectralMixing.Layers.Exact.exactDet D.rows ≠ 0 ∧ SpectralMixing.Layers.Exact.BasisTest D.skew D.pick
+def SpectralMixing.Layers.Exact.Recipe.pad.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (D : SpectralMixing.Layers.Exact.Recipe V) → D.Bits → V → ℚ :=
+fun {V} [Fintype V] [DecidableEq V] D w k =>
+  if h : D.cell k ∈ D.positions \ D.fixed then if w ⟨D.cell k, h⟩ = true then 1 else 0 else 0
+def SpectralMixing.Layers.Exact.Recipe.weights.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (D : SpectralMixing.Layers.Exact.Recipe V) → D.Bits → V → ℚ :=
+fun {V} [Fintype V] [DecidableEq V] D w =>
+  (SpectralMixing.Layers.Exact.exactDet D.rows)⁻¹ • fun i =>
+    SpectralMixing.Layers.Exact.exactDet (D.rows.updateCol i (D.pad w))
+def SpectralMixing.Layers.Exact.Recipe.scores.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (D : SpectralMixing.Layers.Exact.Recipe V) → D.Bits → Matrix V V ℚ :=
+fun {V} [Fintype V] [DecidableEq V] D w => ∑ i, D.weights w i • D.layer i
+def SpectralMixing.Layers.Exact.Recipe.response.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → SpectralMixing.Layers.Exact.Recipe V → Matrix V V ℚ → V × V × V → Matrix V V ℚ :=
+fun {V} [Fintype V] D M p => M * D.skew p - D.skew p * M
+def SpectralMixing.Layers.Exact.Recipe.WordTest.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → SpectralMixing.Layers.Exact.Recipe V → Matrix V V ℚ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] D M =>
+  (∀ (u v : V), M u v = 0 ∨ M u v = 1) ∧ SpectralMixing.Layers.Exact.gramDet (D.response M) D.pick ≠ 0
+def SpectralMixing.Layers.Exact.Recipe.run.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → (D : SpectralMixing.Layers.Exact.Recipe V) → D.Bits → Option (Matrix V V ℚ) :=
+fun {V} [Fintype V] [DecidableEq V] D =>
+  if D.Ready then fun w =>
+    SpectralMixing.Layers.Exact.withEntries (D.scores w) fun M => if D.WordTest M then some M else none
+  else fun x => none
+def SpectralMixing.Layers.Exact.enumerate.{u_1} : (V : Type u_1) →
+  [Fintype V] → [DecidableEq V] → Finset (Matrix V V ℚ) :=
+fun V [Fintype V] [DecidableEq V] => Finset.univ.biUnion fun D => Finset.univ.biUnion fun w => (D.run w).toFinset
+SpectralMixing.Layers.Exact.gramDet_iff.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype V] [DecidableEq I]
+  (Z : I → Matrix V V ℚ) (s : Finset I) :
+  SpectralMixing.Layers.Exact.gramDet Z s ≠ 0 ↔ LinearIndepOn ℝ (SpectralMixing.Layers.Exact.liftMatrix ∘ Z) ↑s
+SpectralMixing.Layers.Exact.basisTest_iff.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype V] [DecidableEq I]
+  (Z : I → Matrix V V ℚ) (s : Finset I) :
+  SpectralMixing.Layers.Exact.BasisTest Z s ↔
+    LinearIndepOn ℝ (SpectralMixing.Layers.Exact.liftMatrix ∘ Z) ↑s ∧
+      Submodule.span ℝ (SpectralMixing.Layers.Exact.liftMatrix ∘ Z '' ↑s) =
+        Submodule.span ℝ (Set.range (SpectralMixing.Layers.Exact.liftMatrix ∘ Z))
+SpectralMixing.Layers.Exact.basis_exists.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype V] [DecidableEq I]
+  [Fintype I] (Z : I → Matrix V V ℚ) : ∃ s, SpectralMixing.Layers.Exact.BasisTest Z s
+SpectralMixing.Layers.Exact.image_iff.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype V] [DecidableEq I]
+  {Z : I → Matrix V V ℚ} {s : Finset I} (hb : SpectralMixing.Layers.Exact.BasisTest Z s)
+  (L : Matrix V V ℝ →ₗ[ℝ] Matrix V V ℝ) (Y : I → Matrix V V ℚ)
+  (he : ∀ (i : I), SpectralMixing.Layers.Exact.liftMatrix (Y i) = L (SpectralMixing.Layers.Exact.liftMatrix (Z i))) :
+  SpectralMixing.Layers.Exact.gramDet Y s ≠ 0 ↔
+    ∀ X ∈ Submodule.span ℝ (Set.range (SpectralMixing.Layers.Exact.liftMatrix ∘ Z)), L X = 0 → X = 0
+SpectralMixing.Layers.Exact.Recipe.det_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (D : SpectralMixing.Layers.Exact.Recipe V) :
+  D.rows.det ≠ 0 ↔ LinearIndependent ℝ D.realLayer ∧ Function.Injective ⇑D.table.restrict
+SpectralMixing.Layers.Exact.Recipe.ready_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (D : SpectralMixing.Layers.Exact.Recipe V) :
+  D.Ready ↔
+    D.table.Valid ∧
+      D.table.Covers ∧ LinearIndependent ℝ D.realLayer ∧ SpectralMixing.Layers.Exact.BasisTest D.skew D.pick
+SpectralMixing.Layers.Exact.Recipe.encode.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  {T : SpectralMixing.Layers.Table V} (h : T.Valid) (hc : T.Covers) : ∃ D, D.Ready ∧ D.table = T
+SpectralMixing.Layers.Exact.Recipe.solves.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (D : SpectralMixing.Layers.Exact.Recipe V) (hd : D.rows.det ≠ 0) (w : D.Bits) : D.rows.mulVec (D.weights w) = D.pad w
+SpectralMixing.Layers.Exact.Recipe.complete_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (D : SpectralMixing.Layers.Exact.Recipe V) (hd : D.Ready) (h : D.table.Valid) (w : D.Bits) :
+  SpectralMixing.Layers.Exact.liftMatrix (D.scores w) = h.complete w
+SpectralMixing.Layers.Exact.Recipe.gram_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (D : SpectralMixing.Layers.Exact.Recipe V) (hd : D.Ready) (M : Matrix V V ℚ) :
+  SpectralMixing.Layers.Exact.gramDet (D.response M) D.pick ≠ 0 ↔
+    SpectralMixing.Layers.Separated D.table.S (SpectralMixing.Layers.Exact.liftMatrix M)
+SpectralMixing.Layers.Exact.Recipe.test_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (D : SpectralMixing.Layers.Exact.Recipe V) (hd : D.Ready) (h : D.table.Valid) (w : D.Bits) :
+  D.WordTest (D.scores w) ↔ h.Keep w
+SpectralMixing.Layers.Exact.Recipe.outputs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (M : Matrix V V ℚ) :
+  (∃ D w, D.run w = some M) ↔ ∃ x, SpectralMixing.Layers.Exact.liftMatrix M = x.matrix
+SpectralMixing.Layers.Exact.Recipe.generates.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] :
+  (∃ R w, R.run w = some (SimpleGraph.adjMatrix ℚ G)) ↔ G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2
+SpectralMixing.Layers.Exact.mem_enumerate.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (M : Matrix V V ℚ) :
+  M ∈ SpectralMixing.Layers.Exact.enumerate V ↔ ∃ D w, D.run w = some M
+A57.exact_classification.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  SimpleGraph.adjMatrix ℚ G ∈ SpectralMixing.Layers.Exact.enumerate V ↔
+    G.Connected ∧
+      (Matrix.of fun u v =>
+            Filter.atTop.limUnder fun T =>
+              T⁻¹ *
+                ∫ (t : ℝ) in 0..T,
+                  Complex.normSq (NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v)).rank =
+        2
+A57.exact_outputs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (M : Matrix V V ℚ) :
+  M ∈ SpectralMixing.Layers.Exact.enumerate V ↔
+    ∃ H, M = SimpleGraph.adjMatrix ℚ H ∧ H.Connected ∧ (SpectralMixing.timeAverage H).rank = 2
+A57.walk_rank_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ) :
+  (SpectralMixing.timeAverage G).rank = r ↔
+    ∃! M,
+      (∀ (u v : V),
+          Filter.Tendsto
+            (fun T => (∫ (t : ℝ) in 0..T, ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) / T)
+            Filter.atTop (nhds (M u v))) ∧
+        M.rank = r
+A57.enumeration_walk.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (A : Matrix V V ℚ) :
+  A ∈ SpectralMixing.Layers.Exact.enumerate V ↔
+    ∃ H,
+      A = SimpleGraph.adjMatrix ℚ H ∧
+        H.Connected ∧
+          ∃! M,
+            (∀ (u v : V),
+                Filter.Tendsto
+                  (fun T =>
+                    (∫ (t : ℝ) in 0..T, ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ H) u v‖ ^ 2) / T)
+                  Filter.atTop (nhds (M u v))) ∧
+              M.rank = 2
+A57.counted_intersections.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (hc : G.Connected)
+  (hi :
+    ∀ (x y x' y' : V),
+      G.dist x y = G.dist x' y' →
+        ∀ (i j : ℕ), {z | G.dist x z = i ∧ G.dist y z = j}.card = {z | G.dist x' z = i ∧ G.dist y' z = j}.card) :
+  SpectralMixing.DistanceRegular G
+A57.primitive_walk.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (hc : G.Connected)
+  (hi :
+    ∀ (x y x' y' : V),
+      G.dist x y = G.dist x' y' →
+        ∀ (i j : ℕ), {z | G.dist x z = i ∧ G.dist y z = j}.card = {z | G.dist x' z = i ∧ G.dist y' z = j}.card)
+  (hp : ∀ (r : ℕ), 0 < r → r ≤ G.diam → (SimpleGraph.fromRel fun x y => G.dist x y = r).Connected) :
+  ∃! M,
+    (∀ (u v : V),
+        Filter.Tendsto
+          (fun T => (∫ (t : ℝ) in 0..T, ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) / T)
+          Filter.atTop (nhds (M u v))) ∧
+      M.rank = if Fintype.card V = 2 then 1 else Fintype.card V
+'SpectralMixing.Modes.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.repeated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.swap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.simple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.symmetric_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.count_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.diagonal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Intersections.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Intersections.diagonal_lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Intersections.alternates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.no_alternation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.primitive_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.primitive_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.mixing_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.exists_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Alphabet.square_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.pattern_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.pattern_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Valid.one_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Valid.no_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Valid.choose_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Chart.bit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Chart.seed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Chart.graph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Chart.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Chart.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.mem_allGraphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.connected_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.Split.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Valid.same_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Valid.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Valid.eq_or_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.unique_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Full.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.full_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.rank_of_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.sign_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.integer_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.word_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.mem_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.table_of_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.equality_of_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.mem_allGraphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.common_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.eq_or_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.same_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.graph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.unique_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.connected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.extend_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.linear_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.rational_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.draw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.linearOutputs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.mem_coveredOutputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.linear_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.integer_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.unique_layer_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.recover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.recover_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.mean_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.meanWalk_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.timeAverage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.continuous_time_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.full_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.independent_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.represented_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.connected_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.Split.multiplicity_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.Split.integer_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.Split.even_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.repeated_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.repeated_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.sum_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.degree_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.degree_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.degree_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.degree_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.at_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.leaf_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.arm_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.arm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.simple_at_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.leaf_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.same_degree_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Leaf.no_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Leaf.two_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Leaf.path_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Leaf.tree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.rank_two_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.rules_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.same_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.compatible_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Code.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Code.correct_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Code.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Code.matrix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Code.at_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Code.carries_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Code.equivalent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.realize_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.codes_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.unlabelled_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.primitive_time_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.cross_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.Split.match_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Modes.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Pattern.Valid.two_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Alphabet.charpoly_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Alphabet.proj_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.power_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.alternating_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.alternating_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.separated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.separated_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.pencil_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.pencil_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.accept_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.project_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.score_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Table.Valid.rational_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Four.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Four.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Four.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Four.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Four.completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Four.word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Four.unique_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Four.example_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Four.example_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Four.example_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.pencil_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.same_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Full.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Full.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Full.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Full.two_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Full.stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Full.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Full.bounded_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.gramDet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.basisTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.basis_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.image_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.Recipe.det_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.Recipe.ready_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.Recipe.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.Recipe.solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.Recipe.complete_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.Recipe.gram_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.Recipe.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.Recipe.outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.Recipe.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralMixing.Layers.Exact.mem_enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.exact_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.exact_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.walk_rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.enumeration_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.counted_intersections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.primitive_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+def A57.Marked.Leader.{u_1} : {I : Type u_1} → [inst : Fintype I] → A57.Marked I → (I → ℝ) → Prop :=
+fun {I} [Fintype I] D x => x ≠ 0 ∧ ∀ y ∈ D.lattice, y ≠ 0 → y ≠ x → x ⬝ᵥ x < (x - (y + y)) ⬝ᵥ (x - (y + y))
+def A57.Marked.Atom.{u_1} : {I : Type u_1} → [inst : Fintype I] → A57.Marked I → (I → ℝ) → Prop :=
+fun {I} [Fintype I] D x => D.Nearest x ∧ D.Leader x
+def A57.Marked.Clique.{u_1} : {I : Type u_1} → [inst : Fintype I] → A57.Marked I → Finset (I → ℝ) → Prop :=
+fun {I} [Fintype I] D s => (∀ x ∈ s, D.Atom x) ∧ (↑s).Pairwise fun x y => x ⬝ᵥ y = 0
+def A57.Reduction.coefficient.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} → [Fintype J] → [DecidableEq J] → [DecidableEq I] → (J → I → ℝ) → Finset I → ℝ :=
+fun {I} {J} [Fintype J] [DecidableEq J] [DecidableEq I] w s =>
+  ∑ f ∈ Fintype.piFinset fun x => s with Finset.image f Finset.univ = s, ∏ j, w j (f j)
+structure A57.Order.Shape.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (Q : Matrix V V ℝ) : Prop
+number of parameters: 4
+fields:
+  A57.Order.Shape.positive : ∃ i, ∀ (u v : V), 0 < Q u i * Q v i
+  A57.Order.Shape.line : ∃ a b, SpectralMixing.Layers.Loops (SpectralMixing.Layers.space Q) a b
+constructor:
+  A57.Order.Shape.mk.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {Q : Matrix V V ℝ}
+    (positive : ∃ i, ∀ (u v : V), 0 < Q u i * Q v i)
+    (line : ∃ a b, SpectralMixing.Layers.Loops (SpectralMixing.Layers.space Q) a b) : A57.Order.Shape Q
+def A57.Order.spectrum.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V ℝ → AddSubgroup (V → ℝ) :=
+fun {V} [Fintype V] [DecidableEq V] Q =>
+  {
+    carrier :=
+      {z |
+        (∀ (u : V), (SpectralMixing.Layers.form Q) z u u = 0) ∧
+          ∀ (u v : V), A57.Order.whole ((SpectralMixing.Layers.form Q) z u v)},
+    add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+def A57.Order.geometry.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {Q : Matrix V V ℝ} → Q.transpose * Q = 1 → A57.Marked V :=
+fun {V} [Fintype V] [DecidableEq V] {Q} hq =>
+  { lattice := A57.Order.spectrum Q, mark := A57.Order.squaredSums Q, integral := ⋯, support := ⋯ }
+def A57.Order.difference.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (Q : Matrix V V ℝ) → ↥(A57.Order.visible Q) → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] Q j x => x (↑j).1 - x (↑j).2
+structure A57.Order.Pool.Closed.{u_1} {V : Type u_1} [Fintype V] (P : A57.Order.Pool V) : Prop
+number of parameters: 3
+fields:
+  A57.Order.Pool.Closed.one : P.rationalPart 1
+  A57.Order.Pool.Closed.weight : P.rationalPart (P.p * P.p)
+  A57.Order.Pool.Closed.mul : ∀ x ∈ P.X, ∀ y ∈ P.X, P.rationalPart (x * y)
+  A57.Order.Pool.Closed.saturated : ∀ (x : V → ℝ), P.rationalPart x → (∃ y ∈ P.X, A57.Order.SameSquare x y) → x ∈ P.X
+constructor:
+  A57.Order.Pool.Closed.mk.{u_1} {V : Type u_1} [Fintype V] {P : A57.Order.Pool V} (one : P.rationalPart 1)
+    (weight : P.rationalPart (P.p * P.p)) (mul : ∀ x ∈ P.X, ∀ y ∈ P.X, P.rationalPart (x * y))
+    (saturated : ∀ (x : V → ℝ), P.rationalPart x → (∃ y ∈ P.X, A57.Order.SameSquare x y) → x ∈ P.X) : P.Closed
+def A57.Order.Pool.SelfDual.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → (P : A57.Order.Pool V) → AddSubgroup P.Group → Prop :=
+fun {V} [Fintype V] P H => ∀ (a : P.Group), a ∈ H ↔ ∀ b ∈ H, P.Perp a b
+structure A57.Order.Diagram.{u_2} (V : Type u_2) [Fintype V] : Type u_2
+number of parameters: 2
+fields:
+  A57.Order.Diagram.P : A57.Order.Pool V
+  A57.Order.Diagram.closed : self.P.Closed
+  A57.Order.Diagram.H : AddSubgroup self.P.Group
+  A57.Order.Diagram.perp : self.P.SelfDual self.H
+  A57.Order.Diagram.place : V
+  A57.Order.Diagram.label : V ≃ ↑(self.P.Oriented self.H self.place)
+  A57.Order.Diagram.full : ∀ x ∈ self.P.X, ∃ u, A57.Order.SameSquare x ↑(self.label u)
+  A57.Order.Diagram.a : V
+  A57.Order.Diagram.b : V
+  A57.Order.Diagram.pivot : ∀ (i : V),
+      ↑(self.label self.a) i = 1 ∨ ↑(self.label self.a) i = 0 ∧ ↑(self.label self.b) i = 1
+  A57.Order.Diagram.varies : ∃ i, ↑(self.label self.a) i ^ 2 ≠ ↑(self.label self.b) i ^ 2
+  A57.Order.Diagram.level : ∀ (u : V),
+      ∃ t,
+        0 ≤ t ∧
+          t ≤ 1 ∧
+            ∀ (i : V), ↑(self.label u) i ^ 2 = (1 - ↑t) * ↑(self.label self.a) i ^ 2 + ↑t * ↑(self.label self.b) i ^ 2
+constructor:
+  A57.Order.Diagram.mk.{u_2} {V : Type u_2} [Fintype V] (P : A57.Order.Pool V) (closed : P.Closed)
+    (H : AddSubgroup P.Group) (perp : P.SelfDual H) (place : V) (label : V ≃ ↑(P.Oriented H place))
+    (full : ∀ x ∈ P.X, ∃ u, A57.Order.SameSquare x ↑(label u)) (a b : V)
+    (pivot : ∀ (i : V), ↑(label a) i = 1 ∨ ↑(label a) i = 0 ∧ ↑(label b) i = 1)
+    (varies : ∃ i, ↑(label a) i ^ 2 ≠ ↑(label b) i ^ 2)
+    (level :
+      ∀ (u : V),
+        ∃ t, 0 ≤ t ∧ t ≤ 1 ∧ ∀ (i : V), ↑(label u) i ^ 2 = (1 - ↑t) * ↑(label a) i ^ 2 + ↑t * ↑(label b) i ^ 2) :
+    A57.Order.Diagram V
+def A57.Order.RootCode.pieces.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → A57.Order.RootCode V → Finset (V → ℝ) :=
+fun {V} [Fintype V] [DecidableEq V] C => {x ∈ C.pairs | C.mark ⬝ᵥ x = x ⬝ᵥ x}
+def A57.Order.RootCode.obstruction.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → A57.Order.RootCode V → Finset (Finset (V → ℝ)) :=
+fun {V} [Fintype V] [DecidableEq V] C =>
+  {s ∈ C.supports | A57.Reduction.coefficient (A57.Order.difference (Matrix.of C.point)) s ≠ 0}
+def A57.Order.RootCode.selected.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → A57.Order.RootCode V → Finset (V → ℝ) :=
+fun {V} [Fintype V] [DecidableEq V] C => Finset.filter C.distinctValues C.sums
+def A57.Order.heights.{u_1} : (V : Type u_1) → [Fintype V] → [DecidableEq V] → Set ℚ :=
+fun V [Fintype V] [DecidableEq V] => {q | 0 ≤ q ∧ q ≤ 1 ∧ ↑q ∈ SpectralMixing.Alphabet.levels V}
+def A57.Order.slopes.{u_1} : (V : Type u_1) → [Fintype V] → [DecidableEq V] → Finset (Option ℝ) :=
+fun V [Fintype V] [DecidableEq V] => insert none (Finset.image (fun x => some (x ^ 2)) (A57.Order.RootCode.ratios V))
+structure A57.Order.Seed.{u_1} (V : Type u_1) [Fintype V] [DecidableEq V] : Type u_1
+number of parameters: 3
+fields:
+  A57.Order.Seed.size : Fin (Fintype.card V + 1)
+  A57.Order.Seed.t : V → ↑(A57.Order.heights V)
+  A57.Order.Seed.r : Fin ↑self.size → ↥(A57.Order.slopes V)
+constructor:
+  A57.Order.Seed.mk.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (size : Fin (Fintype.card V + 1))
+    (t : V → ↑(A57.Order.heights V)) (r : Fin ↑size → ↥(A57.Order.slopes V)) : A57.Order.Seed V
+def A57.Order.Seed.magnitude.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (S : A57.Order.Seed V) → S.Index → V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] S b u => √(A57.Order.RootCode.radicand ↑(S.r b) ↑(S.t u))
+def A57.Order.Seed.factor.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (S : A57.Order.Seed V) → S.Index → IntermediateField ℚ ℝ :=
+fun {V} [Fintype V] [DecidableEq V] S b => IntermediateField.adjoin ℚ (Set.range (S.magnitude b))
+@[reducible] def A57.Order.Seed.Ring.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → A57.Order.Seed V → Type :=
+fun {V} [Fintype V] [DecidableEq V] S => (b : S.Index) → ↥(S.factor b)
+def A57.Order.Seed.basic.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (S : A57.Order.Seed V) → V → S.Ring :=
+fun {V} [Fintype V] [DecidableEq V] S u b => ⟨S.magnitude b u, ⋯⟩
+def A57.Order.Seed.signed.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (S : A57.Order.Seed V) → V → (S.Index → Bool) → S.Ring :=
+fun {V} [Fintype V] [DecidableEq V] S u s b => if s b = true then -S.basic u b else S.basic u b
+@[reducible] def A57.Order.Seed.Places.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → A57.Order.Seed V → Type (max 0 u_1) :=
+fun {V} [Fintype V] [DecidableEq V] S => V ≃ (S.Ring →ₐ[ℚ] ℝ)
+def A57.Order.Seed.roots.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (S : A57.Order.Seed V) → S.Places → Finset (V → ℝ) :=
+fun {V} [Fintype V] [DecidableEq V] S e =>
+  Finset.image
+    (fun x i =>
+      match x with
+      | (u, s) => (e i) (S.signed u s))
+    Finset.univ
+def A57.Order.Seed.mass.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (S : A57.Order.Seed V) → S.Places → V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] S e i => ∑ u, (e i) (S.basic u) ^ 2
+def A57.Order.Seed.scale.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (S : A57.Order.Seed V) → S.Places → (V → Bool) → V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] S e s i => if s i = true then -√(S.mass e i)⁻¹ else √(S.mass e i)⁻¹
+def A57.Order.Seed.Makes.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → A57.Order.Seed V → A57.Order.Diagram V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] S E =>
+  Module.Finite ℚ S.Ring ∧
+    Module.finrank ℚ S.Ring = Fintype.card V ∧
+      ↑(S.t E.a) = 0 ∧
+        ↑(S.t E.b) = 1 ∧
+          ∃ e s, E.P.p = S.scale e s ∧ E.P.X = S.roots e ∧ ∀ (u i : V), E.code.point u i ^ 2 = (e i) (S.basic u) ^ 2
+def A57.Order.Seed.slot.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (S : A57.Order.Seed V) → (S.Ring →ₐ[ℚ] ℝ) → S.Index :=
+fun {V} [Fintype V] [DecidableEq V] S f => Exists.choose ⋯
+def A57.Order.Seed.rows.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → A57.Order.Seed V → V → Finset V :=
+fun {V} [Fintype V] [DecidableEq V] S u => {v | S.t v = S.t u}
+def A57.Order.Seed.load.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (S : A57.Order.Seed V) → S.Places → V → S.Index → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] S e u b =>
+  ∑ i with S.slot (e i) = b, (S.scale e (fun x => false) i * (e i) (S.basic u)) ^ 2
+def A57.Order.Seed.Screen.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → A57.Order.Seed V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] S =>
+  Module.Finite ℚ S.Ring ∧
+    ∑ b, Module.finrank ℚ ↥(S.factor b) = Fintype.card V ∧
+      Nonempty S.Places ∧
+        (∀ (u : V), (S.rows u).card ≤ ↑S.size) ∧
+          ∀ (e : S.Places) (u : V),
+            ∑ b, S.load e u b = 1 ∧
+              (S.rows u).card ≤ (S.active e u).card ∧ ∀ (b : S.Index), ↑(S.rows u).card * S.load e u b ≤ 1
+def A57.Order.Seed.choices.{u_2} : (V : Type u_2) →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → Finset (A57.Order.Seed V) :=
+fun V [Fintype V] [DecidableEq V] => Finset.filter A57.Order.Seed.Screen ⋯.toFinset
+def A57.Order.Seed.diagrams.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → A57.Order.Seed V → Finset (A57.Order.Diagram V) :=
+fun {V} [Fintype V] [DecidableEq V] S => ⋯.toFinset
+def A57.Order.scalarList.{u_2} : (V : Type u_2) → [inst : Fintype V] → [DecidableEq V] → Finset (A57.Order.Diagram V) :=
+fun V [Fintype V] [DecidableEq V] =>
+  (A57.Order.Seed.choices V).biUnion fun S => {E ∈ S.diagrams | E.code.obstruction.Nonempty}
+def A57.Order.bases.{u_2} : (V : Type u_2) → [inst : Fintype V] → [DecidableEq V] → Finset (A57.Order.Diagram V) :=
+fun V [Fintype V] [DecidableEq V] => {D ∈ ⋯.toFinset | D.code.obstruction.Nonempty}
+def A57.Order.emit.{u_2} : (V : Type u_2) → [Fintype V] → [DecidableEq V] → Finset (Matrix V V ℝ) :=
+fun V [Fintype V] [DecidableEq V] => (A57.Order.bases V).biUnion fun D => Finset.image D.code.read D.code.selected
+def A57.Order.Packet.Equivalent.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → A57.Order.Packet V → A57.Order.Packet V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] p q => ∃ e, p.code.Matches q.code p.value q.value e
+def A57.Order.Packet.realize.{u_2} : (V : Type u_2) →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] →
+      Quotient (A57.Order.Packet.relation V) → Quotient (SpectralMixing.Layers.graphSetoid V) :=
+fun V [Fintype V] [DecidableEq V] => Quotient.map (fun p => ⟨p.graph, ⋯⟩) ⋯
+structure A57.Search.Key.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (Z : Matrix V V ℝ) : Type u_1
+number of parameters: 4
+fields:
+  A57.Search.Key.Q : Matrix V V ℝ
+  A57.Search.Key.orth : self.Q.transpose * self.Q = 1
+  A57.Search.Key.y : V → ℝ
+  A57.Search.Key.simple : Function.Injective self.y
+  A57.Search.Key.eqn : Z = (SpectralMixing.Layers.form self.Q) self.y
+constructor:
+  A57.Search.Key.mk.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {Z : Matrix V V ℝ} (Q : Matrix V V ℝ)
+    (orth : Q.transpose * Q = 1) (y : V → ℝ) (simple : Function.Injective y)
+    (eqn : Z = (SpectralMixing.Layers.form Q) y) : A57.Search.Key Z
+def A57.Compute.GoodQ.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → {K : ℕ} → A57.Search.Param V K → ℕ → ℕ → A57.Compute.Signs V → Prop :=
+fun {V} [Fintype V] {K} p k j x =>
+  (∀ i ∈ Finset.range j,
+      ∀ (v : V), A57.Compute.magQ p k i v = 0 → (if h : i < Fintype.card V then x ⟨i, h⟩ v else true) = true) ∧
+    (∀ i ∈ Finset.range j, ∀ (v : V), |A57.Compute.entry p k x i v| ≤ 1) ∧
+      (∀ i ∈ Finset.range j,
+          i < A57.Search.first V → ∀ (v : V), ↑(Fintype.card V) * A57.Compute.entry p k x i v ^ 2 ≤ 4) ∧
+        ∀ i ∈ Finset.range j,
+          ∀ l ∈ Finset.range j,
+            |∑ v, A57.Compute.entry p k x i v * A57.Compute.entry p k x l v - if i = l then 1 else 0| ≤
+              A57.Compute.tol (Fintype.card V) k
+def A57.Compute.walk.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → {K : ℕ} → A57.Search.Param V K → ℕ → ℕ → Multiset (A57.Compute.Signs V) :=
+fun {V} [Fintype V] [DecidableEq V] {K} p k x => Nat.brecOn x (A57.Compute.walk._f p k)
+def A57.Compute.stream.{u_2} : (V : Type u_2) → [Fintype V] → [DecidableEq V] → ℕ → Multiset (Matrix V V ℚ) :=
+fun V [Fintype V] [DecidableEq V] K => Finset.univ.val.bind fun p => (Finset.range K).val.bind (A57.Compute.leaves p)
+def A57.Compute.valid.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → Matrix V V ℚ → A57.Compute.Slots V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] Z p =>
+  Z.transpose = Z ∧ SpectralMixing.Layers.Exact.exactDet (A57.Compute.chart Z p) ≠ 0
+def A57.Compute.inputs.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [DecidableEq V] → A57.Compute.Slots V → Finset (A57.Compute.Input V) :=
+fun {V} [Fintype V] [DecidableEq V] p => {b | ∀ (i : A57.Compute.Index V), (p i).1 = (p i).2 → A57.Compute.rhs b i = 0}
+def A57.Compute.Small.{u_1} : {V : Type u_1} → [Fintype V] → Matrix V V ℚ → Prop :=
+fun {V} [Fintype V] X =>
+  (∀ (u : V), X u u = 0) ∧
+    (∀ (u v : V), X u v = ↑⌊X u v⌋) ∧ A57.Compute.sizeSq X ≤ ↑(Fintype.card V) * (↑(Fintype.card V) - 1)
+def A57.Compute.pairs.{u_1} : {V : Type u_1} → [Fintype V] → Finset (Matrix V V ℚ) → Finset (Matrix V V ℚ) :=
+fun {V} [Fintype V] B =>
+  {X ∈ B | X ≠ 0 ∧ ∀ Y ∈ B, Y ≠ 0 → Y ≠ X → A57.Compute.sizeSq X < A57.Compute.sizeSq (X - (Y + Y))}
+def A57.Compute.pieces.{u_1} : {V : Type u_1} → [Fintype V] → Finset (Matrix V V ℚ) → Finset (Matrix V V ℚ) :=
+fun {V} [Fintype V] B => {X ∈ A57.Compute.pairs B | A57.Compute.total X = A57.Compute.sizeSq X}
+def A57.Compute.grow.{u_1} : {V : Type u_1} → [Fintype V] → Finset (Matrix V V ℚ) → ℕ → Finset (Matrix V V ℚ) :=
+fun {V} [Fintype V] P x => Nat.brecOn x (A57.Compute.grow._f P)
+def A57.Compute.Line.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V ℚ → V → V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] Z a b =>
+  (∃ i, A57.Compute.delta Z a i b ≠ 0) ∧
+    ∀ (i j : A57.Compute.Index V) (u : V),
+      A57.Compute.delta Z a i u * A57.Compute.delta Z a j b = A57.Compute.delta Z a j u * A57.Compute.delta Z a i b
+def A57.Compute.Covers.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V ℚ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] X => ∀ (u v : V), ∃ i, (X ^ ↑i) u v ≠ 0
+def A57.Compute.Include.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → Matrix V V ℚ → Matrix V V ℚ → V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] Z X u =>
+  ∃ s,
+    SpectralMixing.Layers.Exact.BasisTest (A57.Compute.block X u) s ∧
+      ∀ (i : A57.Compute.Index V), A57.Compute.dependent (A57.Compute.block X u) s (A57.Compute.block Z u i)
+def A57.Compute.family.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V ℚ → Finset (Matrix V V ℚ) :=
+fun {V} [Fintype V] [DecidableEq V] Z => Finset.univ.biUnion (A57.Compute.part Z)
+def A57.Compute.records.{u_2} : (V : Type u_2) → [Fintype V] → [DecidableEq V] → ℕ → Multiset (A57.Compute.Record V) :=
+fun V [Fintype V] [DecidableEq V] K =>
+  if 2 ≤ Fintype.card V then
+    Multiset.filter (fun r => r.2.Nonempty) (Multiset.map (fun Z => (Z, A57.Compute.family Z)) (A57.Compute.stream V K))
+  else 0
+def A57.Compute.listAll.{u_2} : (V : Type u_2) → [Fintype V] → [DecidableEq V] → ℕ → Multiset (Matrix V V ℚ) :=
+fun V [Fintype V] [DecidableEq V] K => (A57.Compute.records V K).bind fun r => r.2.val
+def A57.Compute.work.{u_2} : (V : Type u_2) → [Fintype V] → [DecidableEq V] → ℕ → ℕ :=
+fun V [Fintype V] [DecidableEq V] K =>
+  A57.Compute.totalAttempts V K + (Multiset.map A57.Compute.keyTrials (A57.Compute.stream V K)).sum
+A57.catalogue.{u_2} (V : Type u_2) [Fintype V] [DecidableEq V] :
+  (∀ (Q : Matrix V V ℝ) (hq : Q.transpose * Q = 1),
+      (A57.Order.Shape Q ∧ (A57.Order.geometry hq).Nonzero (A57.Order.difference Q) ↔
+          ∃ E ∈ A57.Order.scalarList V, E.code.frame = Q) ∧
+        ((∃ E ∈ A57.Order.scalarList V, E.code.frame = Q) ↔
+            ∃ Z T, (Z, T) ∈ A57.Compute.records V 245760 ∧ ∃ a, a.Q = Q) ∧
+          ((∃ Z T, (Z, T) ∈ A57.Compute.records V 245760 ∧ ∃ a, a.Q = Q) ↔
+            ∃ G D,
+              G.Connected ∧
+                (∃! M,
+                    (∀ (u v : V),
+                        Filter.Tendsto
+                          (fun T =>
+                            (∫ (t : ℝ) in 0..T,
+                                ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) /
+                              T)
+                          Filter.atTop (nhds (M u v))) ∧
+                      M.rank = 2) ∧
+                  D.Split ∧ D.Q = Q)) ∧
+    (∀ (Q : Matrix V V ℝ),
+        Q.transpose * Q = 1 →
+          ((∃ p, A57.Order.OneBlock p.code.frame Q p.value) ↔
+            ∃ G D,
+              G.Connected ∧
+                (∃! M,
+                    (∀ (u v : V),
+                        Filter.Tendsto
+                          (fun T =>
+                            (∫ (t : ℝ) in 0..T,
+                                ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) /
+                              T)
+                          Filter.atTop (nhds (M u v))) ∧
+                      M.rank = 2) ∧
+                  D.Q = Q)) ∧
+      (∀ (E : A57.Order.Diagram V) (X : Matrix V V ℝ),
+          X ∈ Finset.image E.code.read E.code.selected ↔
+            ∃ G D,
+              SimpleGraph.adjMatrix ℝ G = X ∧
+                G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2 ∧ D.Split ∧ D.Q = E.code.frame) ∧
+        (∀ (X : Matrix V V ℝ),
+            (∃ E ∈ A57.Order.scalarList V, ∃ z ∈ E.code.selected, E.code.read z = X) ↔
+              ∃ G,
+                SimpleGraph.adjMatrix ℝ G = X ∧
+                  G.Connected ∧
+                    ∃! M,
+                      (∀ (u v : V),
+                          Filter.Tendsto
+                            (fun T =>
+                              (∫ (t : ℝ) in 0..T,
+                                  ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) /
+                                T)
+                            Filter.atTop (nhds (M u v))) ∧
+                        M.rank = 2) ∧
+          Function.Bijective (A57.Order.Packet.realize V) ∧
+            (∀ (X : Matrix V V ℚ),
+                X ∈ A57.Compute.listAll V 245760 ↔
+                  ∃ G,
+                    X = SimpleGraph.adjMatrix ℚ G ∧
+                      G.Connected ∧
+                        ∃! M,
+                          (∀ (u v : V),
+                              Filter.Tendsto
+                                (fun T =>
+                                  (∫ (t : ℝ) in 0..T,
+                                      ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) /
+                                    T)
+                                Filter.atTop (nhds (M u v))) ∧
+                            M.rank = 2) ∧
+              ∀ (G : SimpleGraph V) [inst : DecidableRel G.Adj],
+                G.Connected →
+                  (∀ (x y x' y' : V),
+                      G.dist x y = G.dist x' y' →
+                        ∀ (i j : ℕ),
+                          {z | G.dist x z = i ∧ G.dist y z = j}.card = {z | G.dist x' z = i ∧ G.dist y' z = j}.card) →
+                    (∀ (r : ℕ), 0 < r → r ≤ G.diam → (SimpleGraph.fromRel fun x y => G.dist x y = r).Connected) →
+                      ∃! M,
+                        (∀ (u v : V),
+                            Filter.Tendsto
+                              (fun T =>
+                                (∫ (t : ℝ) in 0..T,
+                                    ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) /
+                                  T)
+                              Filter.atTop (nhds (M u v))) ∧
+                          M.rank = if Fintype.card V = 2 then 1 else Fintype.card V
+A57.scalar_outputs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (X : Matrix V V ℝ) :
+  (∃ E ∈ A57.Order.scalarList V, ∃ z ∈ E.code.selected, E.code.read z = X) ↔
+    ∃ G,
+      SimpleGraph.adjMatrix ℝ G = X ∧
+        G.Connected ∧
+          ∃! M,
+            (∀ (u v : V),
+                Filter.Tendsto
+                  (fun T =>
+                    (∫ (t : ℝ) in 0..T, ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) / T)
+                  Filter.atTop (nhds (M u v))) ∧
+              M.rank = 2
+A57.factors.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (hc : G.Connected)
+  (hr :
+    ∃! M,
+      (∀ (u v : V),
+          Filter.Tendsto
+            (fun T => (∫ (t : ℝ) in 0..T, ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) / T)
+            Filter.atTop (nhds (M u v))) ∧
+        M.rank = 2) :
+  ¬Irreducible (SimpleGraph.adjMatrix ℚ G).charpoly
+A57.Order.Seed.determines.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : A57.Order.Seed V)
+  {E D : A57.Order.Diagram V} (hE : S.Makes E) (hD : S.Makes D) :
+  ∃ π,
+    (∀ (i : V), D.P.p (π i) ^ 2 = E.P.p i ^ 2) ∧
+      (∀ (x : V → ℝ), x ∈ D.P.X ↔ x ∘ ⇑π ∈ E.P.X) ∧ ∀ (u i : V), D.code.point u (π i) ^ 2 = E.code.point u i ^ 2
+A57.Order.Seed.degree_sum.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : A57.Order.Seed V)
+  {E : A57.Order.Diagram V} (h : S.Makes E) : ∑ b, Module.finrank ℚ ↥(S.factor b) = Fintype.card V
+A57.Order.Seed.roots_bound.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : A57.Order.Seed V) (e : S.Places) :
+  (S.roots e).card ≤ Fintype.card V * 2 ^ ↑S.size
+A57.Order.Seed.separates.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : A57.Order.Seed V) (e : S.Places)
+  {x y : S.Ring} (h : ∀ (i : V), (e i) x = (e i) y) : x = y
+A57.Order.Seed.row_sign.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : A57.Order.Seed V) (e : S.Places)
+  {E : A57.Order.Diagram V} (hx : E.P.X = S.roots e) (hv : ∀ (u i : V), E.code.point u i ^ 2 = (e i) (S.basic u) ^ 2)
+  {u v : V} (ht : S.t v = S.t u) (b : S.Index) :
+  ∃ w, w ^ 2 = 1 ∧ ∀ (i : V), S.slot (e i) = b → E.code.frame v i = w * E.code.frame u i
+A57.Order.block_mass.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (Q : Matrix V V ℝ) (ho : Q.transpose * Q = 1)
+  (u : V) (U I : Finset V) (h : ∀ v ∈ U, ∃ w, w ^ 2 = 1 ∧ ∀ i ∈ I, Q v i = w * Q u i) : ↑U.card * ∑ i ∈ I, Q u i ^ 2 ≤ 1
+A57.Order.Seed.capacity.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : A57.Order.Seed V)
+  {E : A57.Order.Diagram V} (h : S.Makes E) (e : S.Places) (u : V) (b : S.Index) : ↑(S.rows u).card * S.load e u b ≤ 1
+A57.Order.Seed.room.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : A57.Order.Seed V) {E : A57.Order.Diagram V}
+  (h : S.Makes E) (e : S.Places) (u : V) : (S.rows u).card ≤ (S.active e u).card
+A57.Order.Seed.row_bound.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : A57.Order.Seed V)
+  {E : A57.Order.Diagram V} (h : S.Makes E) (u : V) : (S.rows u).card ≤ ↑S.size
+A57.Order.Seed.screen.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : A57.Order.Seed V) {E : A57.Order.Diagram V}
+  (h : S.Makes E) : S.Screen
+A57.Order.Seed.finite_pools.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : A57.Order.Seed V) : S.pools.Finite
+A57.Order.Seed.finite_makes.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (S : A57.Order.Seed V) :
+  {E | S.Makes E}.Finite
+A57.Order.RootCode.height_mem.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) (u : V) : A57.Order.RootCode.levels h u ∈ A57.Order.heights V
+A57.Order.RootCode.slope_mem.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) (i : V) : C.ratio i ∈ A57.Order.slopes V
+A57.Order.RootCode.recover_field.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) {d : ℕ} (g : Fin d ≃ C.Blocks) (b : Fin d) :
+  A57.Order.RootCode.field h (Quotient.out (g b)) = (A57.Order.RootCode.record h g).factor b
+A57.Order.RootCode.fieldProjection_bijective.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V}
+  {z : V → ℝ} (h : C.Keep z) {d : ℕ} (g : Fin d ≃ C.Blocks) :
+  Function.Bijective ⇑(A57.Order.RootCode.fieldProjection h g)
+A57.Order.RootCode.degree_seed.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) {d : ℕ} (g : Fin d ≃ C.Blocks) :
+  Module.Finite ℚ (A57.Order.RootCode.record h g).Ring ∧
+    Module.finrank ℚ (A57.Order.RootCode.record h g).Ring = Fintype.card V
+A57.Order.RootCode.realPlace_bijective.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V}
+  {z : V → ℝ} (h : C.Keep z) {d : ℕ} (g : Fin d ≃ C.Blocks) : Function.Bijective (A57.Order.RootCode.realPlace h g)
+A57.Order.RootCode.basic_square.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) {d : ℕ} (g : Fin d ≃ C.Blocks) (u : V) :
+  (A57.Order.RootCode.radicalEquiv h g) (A57.Order.RootCode.qpoint h u) ^ 2 =
+    (A57.Order.RootCode.record h g).basic u ^ 2
+A57.Order.RootCode.all_roots.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) {d : ℕ} (g : Fin d ≃ C.Blocks) :
+  C.pool.X = (A57.Order.RootCode.record h g).roots (A57.Order.RootCode.places h g)
+A57.Order.RootCode.all_scales.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) {d : ℕ} (g : Fin d ≃ C.Blocks) :
+  ∃ s, C.p = (A57.Order.RootCode.record h g).scale (A57.Order.RootCode.places h g) s
+A57.Order.Diagram.from_levels.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (E : A57.Order.Diagram V) {z : V → ℝ}
+  (h : E.code.Keep z) : ∃ S, S.Makes E
+A57.Order.scalar_diagrams.{u_2} (V : Type u_2) [Fintype V] [DecidableEq V] :
+  A57.Order.fromScalars V = ↑(A57.Order.bases V)
+A57.Order.scalarList_eq.{u_2} (V : Type u_2) [Fintype V] [DecidableEq V] : A57.Order.scalarList V = A57.Order.bases V
+A57.Order.scalarList_frames.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (Q : Matrix V V ℝ) :
+  (∃ E ∈ A57.Order.scalarList V, E.code.frame = Q) ↔
+    ∃ G D, G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2 ∧ D.Split ∧ D.Q = Q
+A57.Order.scalarList_graphs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (M : Matrix V V ℝ) :
+  (∃ E ∈ A57.Order.scalarList V, ∃ z ∈ E.code.selected, E.code.read z = M) ↔
+    ∃ G, SimpleGraph.adjMatrix ℝ G = M ∧ G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2
+A57.Order.equal_degrees.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] (hc : G.Connected)
+  (hn : 2 ≤ Fintype.card V) : ∃ u v, u ≠ v ∧ G.degree u = G.degree v
+A57.Order.nonregular_bound.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  (hc : G.Connected) (hr : (SpectralMixing.timeAverage G).rank = 2) {a b : V} (hne : G.degree a ≠ G.degree b) :
+  (Finset.image (SpectralMixing.timeAverage G).row Finset.univ).card < Fintype.card V
+A57.Order.regular_root.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {k : ℕ}
+  (hc : G.Connected) (h : ∀ (u : V), G.degree u = k) : (SimpleGraph.adjMatrix ℚ G).charpoly.IsRoot ↑k
+A57.Order.reducible.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  (hc : G.Connected) (hr : (SpectralMixing.timeAverage G).rank = 2) : ¬Irreducible (SimpleGraph.adjMatrix ℚ G).charpoly
+def A57.Order.OneBlock.{u_1} : {V : Type u_1} → [Fintype V] → Matrix V V ℝ → Matrix V V ℝ → (V → ℝ) → Prop :=
+fun {V} [Fintype V] P Q z => ∀ (i k j : V), (P.transpose * Q) i j ≠ 0 → (P.transpose * Q) k j ≠ 0 → z i = z k
+def A57.Order.InBlocks.{u_1} : {V : Type u_1} → [Fintype V] → Matrix V V ℝ → Matrix V V ℝ → (V → ℝ) → (V → ℝ) → Prop :=
+fun {V} [Fintype V] P Q z w => ∀ (i j : V), (P.transpose * Q) i j ≠ 0 → z i = w j
+A57.arbitrary_basis.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (Q : Matrix V V ℝ) (hq : Q.transpose * Q = 1) :
+  (∃ p, A57.Order.OneBlock p.code.frame Q p.value) ↔
+    ∃ G D,
+      G.Connected ∧
+        (∃! M,
+            (∀ (u v : V),
+                Filter.Tendsto
+                  (fun T =>
+                    (∫ (t : ℝ) in 0..T, ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) / T)
+                  Filter.atTop (nhds (M u v))) ∧
+              M.rank = 2) ∧
+          D.Q = Q
+A57.Order.all_energies.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {Q : Matrix V V ℝ} (hq : Q.transpose * Q = 1)
+  (w : V → ℝ) :
+  (∃ p, A57.Order.InBlocks p.code.frame Q p.value w) ↔
+    ∃ G,
+      SimpleGraph.adjMatrix ℝ G = (SpectralMixing.Layers.form Q) w ∧
+        G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2
+A57.FourFrame.cycle_bases {a b : ℝ} (h : a ^ 2 + b ^ 2 = 1 / 2) :
+  (∃ p, A57.Order.InBlocks p.code.frame (A57.FourFrame.Q a b) p.value (A57.FourFrame.z 0 1)) ∧
+    ((∃ G D, G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2 ∧ D.Split ∧ D.Q = A57.FourFrame.Q a b) ↔ a * b = 0)
+A57.FourFrame.coefficient_cycle {a b : ℝ} (ha : a ^ 2 + b ^ 2 = 1 / 2) :
+  A57.Reduction.coefficient (A57.Order.difference (A57.FourFrame.Q a b)) {A57.FourFrame.z 0 1} =
+    if a * b = 0 then -4096 else 0
+A57.FourFrame.coefficient_both {a b : ℝ} (ha : a ^ 2 + b ^ 2 = 1 / 2) :
+  A57.Reduction.coefficient (A57.Order.difference (A57.FourFrame.Q a b)) {A57.FourFrame.z 1 0, A57.FourFrame.z 0 1} =
+    if a * b = 0 then 4096 else 0
+A57.listing (K : ℕ) (hK : 245760 ≤ K) :
+  (∀ (n : ℕ),
+      (Multiset.map SpectralMixing.Layers.Exact.liftMatrix (A57.Compute.listAll (Fin n) K)).toFinset =
+        A57.Order.emit (Fin n)) ∧
+    (∀ (n : ℕ), (A57.Compute.listAll (Fin n) K).card ≤ A57.Compute.work (Fin n) K) ∧
+      (∀ n ≥ 2,
+          A57.Compute.work (Fin n) K ^ 245760 ≤ A57.Compute.factor n K ^ 245760 * 2 ^ (122879 * n * n + 123264 * n)) ∧
+        (∃ c, ∀ n ≥ 2, A57.Compute.work (Fin n) K ^ 245760 ≤ n ^ (c * n) * 2 ^ (122879 * n * n)) ∧
+          ∀ (d : ℕ),
+            ∃ N,
+              ∀ n ≥ N,
+                ∀ (C : Finset (SimpleGraph (Fin n))),
+                  (∀ (G : SimpleGraph (Fin n)), G.Connected → ∃ H ∈ C, Nonempty (G ≃g H)) →
+                    A57.Compute.work (Fin n) K * n ^ (d * n) < C.card
+A57.rational_walk.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {K : ℕ} (hK : 245760 ≤ K) (G : SimpleGraph V)
+  [DecidableRel G.Adj] :
+  SimpleGraph.adjMatrix ℚ G ∈ A57.Compute.listAll V K ↔
+    G.Connected ∧
+      ∃! M,
+        (∀ (u v : V),
+            Filter.Tendsto
+              (fun T =>
+                (∫ (t : ℝ) in 0..T, ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) / T)
+              Filter.atTop (nhds (M u v))) ∧
+          M.rank = 2
+A57.rational_outputs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {K : ℕ} (hK : 245760 ≤ K) (X : Matrix V V ℚ) :
+  X ∈ A57.Compute.listAll V K ↔
+    ∃ G,
+      X = SimpleGraph.adjMatrix ℚ G ∧
+        G.Connected ∧
+          ∃! M,
+            (∀ (u v : V),
+                Filter.Tendsto
+                  (fun T =>
+                    (∫ (t : ℝ) in 0..T, ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) / T)
+                  Filter.atTop (nhds (M u v))) ∧
+              M.rank = 2
+A57.which_bases.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {K : ℕ} (hK : 245760 ≤ K) (Q : Matrix V V ℝ)
+  (hq : Q.transpose * Q = 1) :
+  (A57.Order.Shape Q ∧ (A57.Order.geometry hq).Nonzero (A57.Order.difference Q) ↔
+      ∃ E ∈ A57.Order.scalarList V, E.code.frame = Q) ∧
+    ((∃ E ∈ A57.Order.scalarList V, E.code.frame = Q) ↔ ∃ Z T, (Z, T) ∈ A57.Compute.records V K ∧ ∃ a, a.Q = Q) ∧
+      ((∃ Z T, (Z, T) ∈ A57.Compute.records V K ∧ ∃ a, a.Q = Q) ↔
+        ∃ G D,
+          G.Connected ∧
+            (∃! M,
+                (∀ (u v : V),
+                    Filter.Tendsto
+                      (fun T =>
+                        (∫ (t : ℝ) in 0..T, ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) /
+                          T)
+                      Filter.atTop (nhds (M u v))) ∧
+                  M.rank = 2) ∧
+              D.Split ∧ D.Q = Q)
+A57.Order.coefficient_test.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (Q : Matrix V V ℝ)
+  (hq : Q.transpose * Q = 1) :
+  A57.Order.Shape Q ∧ (A57.Order.geometry hq).Nonzero (A57.Order.difference Q) ↔
+    ∃ G D, G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2 ∧ D.Split ∧ D.Q = Q
+A57.Order.basis_criterion.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (Q : Matrix V V ℝ) :
+  (∃ E ∈ A57.Order.bases V, E.code.frame = Q) ↔
+    ∃ G D, G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2 ∧ D.Split ∧ D.Q = Q
+A57.Order.all_for_basis.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (E : A57.Order.Diagram V) (M : Matrix V V ℝ) :
+  M ∈ Finset.image E.code.read E.code.selected ↔
+    ∃ G D,
+      SimpleGraph.adjMatrix ℝ G = M ∧
+        G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2 ∧ D.Split ∧ D.Q = E.code.frame
+A57.Order.count_basis.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (E : A57.Order.Diagram V) :
+  (Finset.image E.code.read E.code.selected).card = E.code.selected.card
+A57.Order.physical.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  SimpleGraph.adjMatrix ℝ G ∈ A57.Order.emit V ↔
+    G.Connected ∧
+      ∃! M,
+        (∀ (u v : V),
+            Filter.Tendsto
+              (fun T =>
+                (∫ (t : ℝ) in 0..T, ‖NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ G) u v‖ ^ 2) / T)
+              Filter.atTop (nhds (M u v))) ∧
+          M.rank = 2
+A57.Order.Packet.bijection.{u_2} (V : Type u_2) [Fintype V] [DecidableEq V] :
+  Function.Bijective (A57.Order.Packet.realize V)
+A57.Order.Packet.isomorphic.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (p q : A57.Order.Packet V) :
+  p.Equivalent q ↔ Nonempty (p.graph ≃g q.graph)
+A57.Order.width.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {Q : Matrix V V ℝ} (hq : Q.transpose * Q = 1)
+  {s : Finset (V → ℝ)} (hp : A57.Order.Shape Q)
+  (hb : SpectralMixing.Layers.integralPart (SpectralMixing.Layers.space Q) = SpectralMixing.Layers.space Q)
+  (hs : ∀ z ∈ s, (A57.Order.geometry hq).Nearest z) : s.card ≤ 2 ^ (Fintype.card V - 2)
+A57.Marked.assembly.{u_1} {I : Type u_1} [Fintype I] {D : A57.Marked I} {x : I → ℝ} : D.Built x ↔ D.Nearest x
+A57.Marked.atom_iff.{u_1} {I : Type u_1} [Fintype I] {D : A57.Marked I} {x : I → ℝ} :
+  D.Atom x ↔ D.Nearest x ∧ D.Indivisible x
+A57.Marked.Nearest.same_class.{u_1} {I : Type u_1} [Fintype I] {D : A57.Marked I} {x y : I → ℝ} (hx : D.Nearest x)
+  (hy : D.Nearest y) {z : I → ℝ} (hz : z ∈ D.lattice) (he : x = y + (z + z)) : x = y
+A57.Marked.reduction.{u_1, u_2} {V : Type u_1} {J : Type u_2} [Fintype V] [Fintype J] [DecidableEq J] (D : A57.Marked V)
+  (w : J → (V → ℝ) → ℝ) : D.Nonzero w ↔ ∃ s, D.Clique s ∧ A57.Reduction.evaluate w s ≠ 0
+A57.Order.clique_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {Q : Matrix V V ℝ} (hq : Q.transpose * Q = 1)
+  (z : V → ℝ) :
+  (A57.Order.geometry hq).Built z ↔
+    (∀ (u : V), (SpectralMixing.Layers.form Q) z u u = 0) ∧
+      ∀ (u v : V), (SpectralMixing.Layers.form Q) z u v = 0 ∨ (SpectralMixing.Layers.form Q) z u v = 1
+A57.Order.Pool.nonsingular.{u_1} {V : Type u_1} [Fintype V] (P : A57.Order.Pool V) (a : P.Group) :
+  (∀ (b : P.Group), P.Perp a b) ↔ a = 0
+A57.Order.Pool.integral.{u_1} {V : Type u_1} [Fintype V] (P : A57.Order.Pool V) {H : AddSubgroup P.Group}
+  (hh : P.SelfDual H) : A57.Order.integralOn P.p (P.lift H)
+A57.Order.Pool.lift_encode.{u_1} {V : Type u_1} [Fintype V] (P : A57.Order.Pool V) (M : AddSubgroup (V → ℝ))
+  (hm : M ≤ P.R) (hs : ∀ (x : V → ℝ), x ∈ M ↔ ∀ y ∈ M, A57.Order.whole (A57.Order.pairing P.p x y)) :
+  P.lift (P.encode M) = M
+A57.Order.Diagram.frames.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (Q : Matrix V V ℝ) :
+  (∃ E ∈ A57.Order.Diagram.catalogue V, E.code.frame = Q) ↔
+    ∃ G D, G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2 ∧ D.Split ∧ D.Q = Q
+A57.Order.Diagram.finite_parameters.{u_2} (V : Type u_2) [Fintype V] [DecidableEq V] :
+  (A57.Order.Diagram.parameters V).Finite
+A57.Order.Diagram.arithmetic.{u_1} {V : Type u_1} [Fintype V] (E : A57.Order.Diagram V) [DecidableEq V] :
+  E.code.Arithmetic
+A57.Order.RootCode.orthogonal.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (C : A57.Order.RootCode V) :
+  C.frame.transpose * C.frame = 1
+A57.Order.RootCode.recovered.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (C : A57.Order.RootCode V) {z : V → ℝ}
+  (h : C.Keep z) (i : V) (hi : ∀ (u : V), 0 < C.point u i) : (C.recover h i hi).code = C
+A57.Order.RootCode.subgroup_good.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (C : A57.Order.RootCode V) :
+  C.pool.SelfDual C.subgroup
+A57.Order.RootCode.point_defined.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) (u : V) : C.Defined (C.point u)
+A57.Order.RootCode.rational_levels.{u_1} {V : Type u_1} [Fintype V] {C : A57.Order.RootCode V} [DecidableEq V]
+  {z : V → ℝ} (h : C.Keep z) (u : V) : ∃ t, 0 ≤ t ∧ t ≤ 1 ∧ C.At u ↑t
+A57.Order.RootCode.mem_pieces.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (C : A57.Order.RootCode V) (x : V → ℝ) :
+  x ∈ C.pieces ↔ C.data.Atom x
+A57.Order.RootCode.selected_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (C : A57.Order.RootCode V) :
+  C.selected = C.elements
+A57.Order.RootCode.factorization.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) : ↥C.K ≃ₐ[ℚ] A57.Order.RootCode.Products h
+A57.Order.RootCode.radical_field.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) (i : V) :
+  A57.Order.RootCode.field h i =
+    IntermediateField.adjoin ℚ
+      (Set.range fun u => √(A57.Order.RootCode.radicand (C.ratio i) (A57.Order.RootCode.levels h u)))
+A57.Order.RootCode.trace_average.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) {G : SimpleGraph V} [DecidableRel G.Adj] (he : C.read z = SimpleGraph.adjMatrix ℝ G) (u v : V) :
+  SpectralMixing.timeAverage G u v =
+    ↑((Algebra.trace ℚ ↥C.K)
+        (A57.Order.RootCode.weight h ^ 2 * A57.Order.RootCode.qpoint h u ^ 2 * A57.Order.RootCode.qpoint h v ^ 2))
+A57.Order.RootCode.trace_read.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) (u v : V) :
+  ↑((Algebra.trace ℚ ↥C.K)
+        (A57.Order.RootCode.weight h * A57.Order.RootCode.energy h * A57.Order.RootCode.qpoint h u *
+          A57.Order.RootCode.qpoint h v)) =
+    C.read z u v
+A57.Order.RootCode.independent_signs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V}
+  {z : V → ℝ} (h : C.Keep z) (x : ↥C.K) (s : C.Blocks → Bool) :
+  ∃! y,
+    A57.Order.SameSquare ↑y ↑x ∧
+      ∀ (b : C.Blocks),
+        (A57.Order.RootCode.factorization h) y b =
+          if s b = true then -(A57.Order.RootCode.factorization h) x b else (A57.Order.RootCode.factorization h) x b
+A57.Order.RootCode.generates.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) : C.Generates z
+A57.Order.RootCode.family_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C D : A57.Order.RootCode V}
+  {z w : V → ℝ} (hz : C.Keep z) (hw : D.Keep w) (e : Equiv.Perm V) : A57.Order.RootCode.SameRoots hz hw e ↔ C.Family D e
+A57.Order.RootCode.field_iso_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C D : A57.Order.RootCode V}
+  {z w : V → ℝ} (hz : C.Keep z) (hw : D.Keep w) {G H : SimpleGraph V} [DecidableRel G.Adj] [DecidableRel H.Adj]
+  (he : C.read z = SimpleGraph.adjMatrix ℝ G) (hf : D.read w = SimpleGraph.adjMatrix ℝ H) :
+  (∃ e, A57.Order.RootCode.Identified hz hw e) ↔ Nonempty (G ≃g H)
+A57.Order.RootCode.Interior.simple.{u_1} {V : Type u_1} [Fintype V] {C : A57.Order.RootCode V} [DecidableEq V]
+  {z : V → ℝ} (h : C.Interior) (hz : C.Keep z) : Function.Injective z
+A57.Order.eigenvalue_degree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  (hc : G.Connected) (hr : (SpectralMixing.timeAverage G).rank = 2) {r : ℝ}
+  (he : r ∈ spectrum ℝ (SimpleGraph.adjMatrix ℝ G)) :
+  IsIntegral ℚ r ∧ (minpoly ℚ r).natDegree ≤ (Finset.image (SpectralMixing.timeAverage G).row Finset.univ).card
+A57.Order.free_action.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  (hc : G.Connected) (hr : (SpectralMixing.timeAverage G).rank = 2)
+  (ht : 2 < (Finset.image (SpectralMixing.timeAverage G).row Finset.univ).card) :
+  (∀ (e : ↥(A57.Order.symmetries G)), e ^ 2 = 1) ∧
+    (∀ (e f : ↥(A57.Order.symmetries G)), e * f = f * e) ∧
+      (∀ (e : ↥(A57.Order.symmetries G)) (v : V), ↑e v = v → e = 1) ∧
+        ∀ (e : ↥(A57.Order.symmetries G)) (v : V),
+          (SpectralMixing.timeAverage G).row (↑e v) = (SpectralMixing.timeAverage G).row v
+A57.Order.order_two_power.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  (hc : G.Connected) (hr : (SpectralMixing.timeAverage G).rank = 2)
+  (ht : 2 < (Finset.image (SpectralMixing.timeAverage G).row Finset.univ).card) :
+  ∃ d, Nat.card ↥(A57.Order.symmetries G) = 2 ^ d
+A57.Order.order_dvd_level.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  (hc : G.Connected) (hr : (SpectralMixing.timeAverage G).rank = 2)
+  (ht : 2 < (Finset.image (SpectralMixing.timeAverage G).row Finset.univ).card) (v : V) :
+  Nat.card ↥(A57.Order.symmetries G) ∣
+    {u | (SpectralMixing.timeAverage G).row u = (SpectralMixing.timeAverage G).row v}.card
+A57.Order.RootCode.balance.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) (i : V) (y : ↥(A57.Order.RootCode.field h i)) (hn : y ≠ 0) (hy : y ^ 2 ∈ A57.Order.RootCode.base h i) :
+  ↑(Module.finrank ↥(A57.Order.RootCode.base h i) ↥(A57.Order.RootCode.field h i)) *
+      ∑ u ∈ A57.Order.Quadratic.part (A57.Order.RootCode.base h i) (A57.Order.RootCode.root h i) y,
+        A57.Order.RootCode.root h i u ^ 2 =
+    ∑ u, A57.Order.RootCode.root h i u ^ 2
+A57.Order.RootCode.class_levels.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) (i : V) (y : ↥(A57.Order.RootCode.field h i)) (hn : y ≠ 0) (hy : y ^ 2 ∈ A57.Order.RootCode.base h i) :
+  Module.finrank ℚ ↥(A57.Order.RootCode.base h i) ≤
+    (Finset.image (A57.Order.RootCode.levels h)
+        (A57.Order.Quadratic.part (A57.Order.RootCode.base h i) (A57.Order.RootCode.root h i) y)).card
+A57.Order.RootCode.power_two.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (h : C.Keep z) (i : V) : ∃ d, Module.finrank ↥(A57.Order.RootCode.base h i) ↥(A57.Order.RootCode.field h i) = 2 ^ d
+A57.Search.count_forks.{u_1, u_2, u_3} {E : Type u_1} {X : Type u_2} {Y : Type u_3} [Fintype E] [Fintype X] [Fintype Y]
+  (x : E → X) (y : E → Y) (hi : ∀ (a b : E), x a = x b → y a = y b → a = b) :
+  2 * Fintype.card E ≤ (A57.Search.forks x y).card + (A57.Search.forks y x).card
+A57.Search.four_bound.{u_1, u_2, u_3, u_4, u_5} {E : Type u_1} {I : Type u_2} {J : Type u_3} {L : Type u_4}
+  {M : Type u_5} [Fintype E] [Fintype I] [Fintype J] [Fintype L] [Fintype M] (x : E → I → Bool) (y : E → J → Bool)
+  (z : E → L → Bool) (w : E → M → Bool) (hi : ∀ (a b : E), x a = x b → y a = y b → z a = z b → w a = w b → a = b)
+  (hx : A57.Search.Pairs x y (A57.Search.both z w)) (hy : A57.Search.Pairs y x (A57.Search.both z w))
+  (hz : A57.Search.Pairs z w (A57.Search.both x y)) (hw : A57.Search.Pairs w z (A57.Search.both x y)) {r : ℕ}
+  (h1 : Fintype.card I = r) (h2 : Fintype.card J = r) (h3 : Fintype.card L = r) (h4 : Fintype.card M = r) :
+  Fintype.card E ≤ 6 ^ r
+A57.Search.Test.extensions.{u_1, u_2} {J : Type u_1} {V : Type u_2} [Fintype J] [Fintype V] [DecidableEq J]
+  [DecidableEq V] {w : V → J → ℝ} {a ε : ℝ} {m : V → ℝ} {s : Finset (V → Bool)} (h : A57.Search.Test w a ε)
+  (hs : A57.Search.fits w m ε s) (b : ℕ) (he : Fintype.card J < b → A57.Search.Early w) :
+  s.card ^ 15 * 2 ^ (15 * Fintype.card J + if Fintype.card J < b then Fintype.card J else 0) ≤
+    2 ^ (15 * (Fintype.card V + (A57.Search.band m a).card))
+A57.Search.Plan.visits_bound.{u_1} {V : Type u_1} [Fintype V] (P : A57.Search.Plan V) (h : P.Regular) (hs : P.sparse) :
+  P.visits ^ 245760 ≤ ((Fintype.card V + 1) * 2 ^ Fintype.card V) ^ 245760 * 2 ^ A57.Search.limit (Fintype.card V)
+A57.Search.trials_bound.{u_1} {V : Type u_1} [Fintype V] (hn : 2 ≤ Fintype.card V) (K : ℕ) :
+  A57.Search.trials V K ^ 245760 ≤
+    A57.Search.overhead (Fintype.card V) K ^ 245760 * 2 ^ A57.Search.limit (Fintype.card V)
+A57.Search.Profile.listed.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {K : ℕ} (P : A57.Search.Profile V)
+  (hn : 2 ≤ Fintype.card V) (hK : 245760 ≤ K) {z : V → ℝ} (hz : ∀ (i : V), |z i| ≤ ↑(Fintype.card V) ^ 3)
+  (hw : ∀ (u v : V), A57.Order.whole ((SpectralMixing.Layers.form P.Q) z u v)) :
+  (SpectralMixing.Layers.form P.Q) z ∈ A57.Search.search V K
+A57.Order.RootCode.shifted_whole.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V} {z : V → ℝ}
+  (hz : C.Keep z) (u v : V) : A57.Order.whole ((SpectralMixing.Layers.form C.frame) (C.shifted z) u v)
+A57.Order.RootCode.shifted_injective.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C : A57.Order.RootCode V}
+  {z : V → ℝ} (hz : C.Keep z) : Function.Injective (C.shifted z)
+A57.Search.keys_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {K : ℕ} (hn : 2 ≤ Fintype.card V) (hK : 245760 ≤ K)
+  (Q : Matrix V V ℝ) (hq : Q.transpose * Q = 1) :
+  (∃ Z ∈ A57.Search.search V K, ∃ a, a.Q = Q ∧ (A57.Search.extract Z).Nonempty) ↔
+    A57.Order.Shape Q ∧ (A57.Order.geometry hq).Nonzero (A57.Order.difference Q)
+A57.Search.generates.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {K : ℕ} (hn : 2 ≤ Fintype.card V)
+  (hK : 245760 ≤ K) : A57.Search.outputs V K = A57.Order.emit V
+A57.Compute.keys_eq.{u_2} (V : Type u_2) [Fintype V] [DecidableEq V] (K : ℕ) :
+  Finset.image SpectralMixing.Layers.Exact.liftMatrix (A57.Compute.keys V K) = A57.Search.search V K
+A57.Compute.walk_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {K : ℕ} (p : A57.Search.Param V K) (k j : ℕ) :
+  A57.Compute.walk p k j = (A57.Compute.steps p k j).val
+A57.Compute.chart_key.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {Z : Matrix V V ℚ} {p : A57.Compute.Slots V}
+  [Nonempty V] (h : A57.Compute.valid Z p) : Nonempty (A57.Search.Key (SpectralMixing.Layers.Exact.liftMatrix Z))
+A57.Compute.chart_exists.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {Z : Matrix V V ℚ} [Nonempty V]
+  (a : A57.Search.Key (SpectralMixing.Layers.Exact.liftMatrix Z)) : ∃ p, A57.Compute.valid Z p
+A57.Compute.ball_complete.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {Z : Matrix V V ℚ} {p : A57.Compute.Slots V}
+  {x : V → ℝ} [Nonempty V] (a : A57.Search.Key (SpectralMixing.Layers.Exact.liftMatrix Z)) (h : A57.Compute.valid Z p)
+  (hx : x ∈ A57.Order.spectrum a.Q) (he : x ⬝ᵥ x ≤ A57.Order.RootCode.limit V) :
+  ∃ X ∈ A57.Compute.ball Z p, SpectralMixing.Layers.Exact.liftMatrix X = (SpectralMixing.Layers.form a.Q) x
+A57.Compute.piece_complete.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {Z : Matrix V V ℚ} {p : A57.Compute.Slots V}
+  {x : V → ℝ} [Nonempty V] (a : A57.Search.Key (SpectralMixing.Layers.Exact.liftMatrix Z)) (h : A57.Compute.valid Z p)
+  (hm : (A57.Order.geometry ⋯).Atom x) :
+  ∃ X ∈ A57.Compute.pieces (A57.Compute.ball Z p),
+    SpectralMixing.Layers.Exact.liftMatrix X = (SpectralMixing.Layers.form a.Q) x
+A57.Compute.sums_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {Z X : Matrix V V ℚ} {p : A57.Compute.Slots V}
+  [Nonempty V] (a : A57.Search.Key (SpectralMixing.Layers.Exact.liftMatrix Z)) (h : A57.Compute.valid Z p) :
+  X ∈ A57.Compute.sums Z p ↔
+    ∃ x, SpectralMixing.Layers.Exact.liftMatrix X = (SpectralMixing.Layers.form a.Q) x ∧ (A57.Order.geometry ⋯).Built x
+A57.Compute.grow_subset.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {Z : Matrix V V ℚ} {p : A57.Compute.Slots V}
+  [Nonempty V] (a : A57.Search.Key (SpectralMixing.Layers.Exact.liftMatrix Z)) (h : A57.Compute.valid Z p) (j : ℕ) :
+  A57.Compute.grow (A57.Compute.pieces (A57.Compute.ball Z p)) j ⊆ A57.Compute.ball Z p
+A57.Compute.local_iff_test.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (Z X : Matrix V V ℚ) :
+  (∀ (u : V), A57.Compute.Include Z X u) ↔
+    SpectralMixing.Layers.Local (A57.Compute.generated (SpectralMixing.Layers.Exact.liftMatrix Z))
+      (SpectralMixing.Layers.Exact.liftMatrix X)
+A57.Compute.line_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (Z : Matrix V V ℚ) (a b : V) :
+  A57.Compute.Line Z a b ↔
+    SpectralMixing.Layers.Loops (A57.Compute.generated (SpectralMixing.Layers.Exact.liftMatrix Z)) a b
+A57.Compute.covers_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {X : Matrix V V ℚ} {Q : Matrix V V ℝ}
+  {x : V → ℝ} [Nonempty V] (hq : Q.transpose * Q = 1)
+  (hx : SpectralMixing.Layers.Exact.liftMatrix X = (SpectralMixing.Layers.form Q) x)
+  (hb : (A57.Order.geometry hq).Built x)
+  (hl : SpectralMixing.Layers.Local (SpectralMixing.Layers.space Q) (SpectralMixing.Layers.Exact.liftMatrix X)) :
+  A57.Compute.Covers X ↔ ∃ i, ∀ (u v : V), 0 < Q u i * Q v i
+A57.Compute.family_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] [Nonempty V] (Z : Matrix V V ℚ) :
+  Finset.image SpectralMixing.Layers.Exact.liftMatrix (A57.Compute.family Z) =
+    A57.Search.extract (SpectralMixing.Layers.Exact.liftMatrix Z)
+A57.Compute.frames.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {K : ℕ} (hK : 245760 ≤ K) (Q : Matrix V V ℝ) :
+  (∃ Z T, (Z, T) ∈ A57.Compute.records V K ∧ ∃ a, a.Q = Q) ↔
+    ∃ G D, G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2 ∧ D.Split ∧ D.Q = Q
+A57.Compute.listed_eq.{u_2} {K : ℕ} (V : Type u_2) [Fintype V] [DecidableEq V] (hK : 245760 ≤ K) :
+  (Multiset.map SpectralMixing.Layers.Exact.liftMatrix (A57.Compute.listAll V K)).toFinset = A57.Order.emit V
+A57.Compute.list_length.{u_2} (V : Type u_2) [Fintype V] [DecidableEq V] (K : ℕ) :
+  (A57.Compute.listAll V K).card ≤ A57.Compute.work V K
+A57.Compute.work_bound.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (hn : 2 ≤ Fintype.card V) (K : ℕ) :
+  A57.Compute.work V K ^ 245760 ≤ A57.Compute.factor (Fintype.card V) K ^ 245760 * 2 ^ A57.Search.limit (Fintype.card V)
+A57.Compute.leading (K : ℕ) : ∃ c, ∀ n ≥ 2, A57.Compute.work (Fin n) K ^ 245760 ≤ n ^ (c * n) * 2 ^ (122879 * n * n)
+A57.Compute.beats (K d : ℕ) :
+  ∃ N, ∀ n ≥ N, A57.Compute.work (Fin n) K * n ^ (d * n) * n.factorial < 2 ^ (n - 1).choose 2
+A57.Compute.Comparison.census {n : ℕ} (hn : 1 ≤ n) (C : Finset (SimpleGraph (Fin n)))
+  (hC : ∀ (G : SimpleGraph (Fin n)), G.Connected → ∃ H ∈ C, Nonempty (G ≃g H)) :
+  2 ^ (n - 1).choose 2 ≤ C.card * n.factorial
+A57.Compute.fewer_than_census (K d : ℕ) :
+  ∃ N,
+    ∀ n ≥ N,
+      ∀ (C : Finset (SimpleGraph (Fin n))),
+        (∀ (G : SimpleGraph (Fin n)), G.Connected → ∃ H ∈ C, Nonempty (G ≃g H)) →
+          A57.Compute.work (Fin n) K * n ^ (d * n) < C.card
+A57.FourFrame.integral {a b : ℝ} (ha : a ^ 2 + b ^ 2 = 1 / 2) (hd : a ^ 2 ≠ b ^ 2) (v : A57.FourFrame.I → ℝ) :
+  v ∈ A57.Order.spectrum (A57.FourFrame.Q a b) ↔ ∃ x y, v = A57.FourFrame.z ↑x ↑y
+A57.FourFrame.atoms {a b : ℝ} (ha : a ^ 2 + b ^ 2 = 1 / 2) (hd : a ^ 2 ≠ b ^ 2) (w : A57.FourFrame.I → ℝ) :
+  (A57.Order.geometry ⋯).Atom w ↔ w = A57.FourFrame.z 1 0 ∨ w = A57.FourFrame.z 0 1
+A57.FourFrame.obstruction {a b : ℝ} (ha : a ^ 2 + b ^ 2 = 1 / 2) (hd : a ^ 2 ≠ b ^ 2) :
+  (A57.Order.geometry ⋯).Nonzero (A57.Order.difference (A57.FourFrame.Q a b)) ↔ a * b = 0
+A57.FourFrame.occurs {a b : ℝ} (ha : a ^ 2 + b ^ 2 = 1 / 2) :
+  (∃ G D, G.Connected ∧ (SpectralMixing.timeAverage G).rank = 2 ∧ D.Split ∧ D.Q = A57.FourFrame.Q a b) ↔ a * b = 0
+A57.FourFrame.extracted : A57.Compute.family A57.FourFrame.key = {A57.FourFrame.cycle}
+'A57.catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.scalar_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Seed.determines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Seed.degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Seed.roots_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Seed.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Seed.row_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.block_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Seed.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Seed.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Seed.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Seed.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Seed.finite_pools' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Seed.finite_makes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.height_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.slope_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.recover_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.fieldProjection_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.degree_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.realPlace_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.basic_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.all_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Diagram.from_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.scalar_diagrams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.scalarList_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.scalarList_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.scalarList_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.equal_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.nonregular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.regular_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.reducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.arbitrary_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.all_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.all_energies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.FourFrame.cycle_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.FourFrame.coefficient_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.FourFrame.coefficient_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.listing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.rational_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.rational_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.which_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.coefficient_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.basis_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.all_for_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.count_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Packet.bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Packet.isomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Marked.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Marked.atom_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Marked.Nearest.same_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Marked.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.clique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Pool.nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Pool.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Pool.lift_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Diagram.frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Diagram.finite_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.Diagram.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.subgroup_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.point_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.rational_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.mem_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.selected_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.radical_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.trace_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.trace_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.independent_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.field_iso_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.Interior.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.eigenvalue_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.free_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.order_two_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.order_dvd_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.class_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.power_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Search.count_forks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Search.four_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Search.Test.extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Search.Plan.visits_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Search.trials_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Search.Profile.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.shifted_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Order.RootCode.shifted_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Search.keys_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Search.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.keys_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.walk_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.chart_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.chart_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.ball_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.piece_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.sums_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.grow_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.local_iff_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.family_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.listed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.list_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.work_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.beats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.Comparison.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Compute.fewer_than_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.FourFrame.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.FourFrame.atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.FourFrame.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.FourFrame.occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.FourFrame.extracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+auditing A57.Geometry
+auditing math.SpectralMixing
+auditing math.MixingBasis
+auditing math.MixingAlphabet
+auditing math.MixingPatterns
+auditing math.MixingSeeds
+auditing math.MixingFamilies
+auditing math.MixingLayers
+auditing A57.UnitLattice
+auditing math.MixingLocal
+auditing math.MixingIntegers
+auditing math.MixingTables
+auditing math.MixingPartition
+auditing math.MixingRecovery
+auditing math.MixingLinear
+auditing math.MixingAverage
+auditing math.MixingCodes
+auditing A57.Construction
+auditing A57
+auditing math.DistanceRegularGraphs
+auditing A57.Distance
+auditing math.MixingClasses
+auditing math.MixingMultiplicity
+auditing math.MixingDegrees
+auditing math.MixingLeaves
+auditing math.MixingTrees
+auditing A57.Consequences
+auditing math.MixingPencil
+auditing math.MixingRational
+auditing math.MixingCoordinates
+auditing math.MixingGram
+auditing math.MixingRecipe
+auditing math.MixingInputs
+auditing math.MixingExecute
+auditing math.MixingFour
+auditing A57.Statement
+auditing A57.Structural
+auditing A57.LatticeList
+auditing A57.UnitCodes
+auditing A57.Actions
+auditing A57.RootInverse
+auditing A57.Obstruction
+auditing A57.Transport
+auditing A57.Symmetry
+auditing A57.Descent
+auditing A57.Arithmetic
+auditing A57.Catalogue
+auditing A57.Discriminant
+auditing A57.Perp
+auditing A57.Saturation
+auditing A57.Diagram
+auditing A57.Supply
+auditing A57.Short
+auditing A57.Packets
+auditing A57.RationalAlgebra
+auditing A57.Fields
+auditing A57.Trace
+auditing A57.Factorization
+auditing A57.Generators
+auditing A57.States
+auditing A57.Identification
+auditing A57.Families
+auditing A57.StateTheorems
+auditing A57.Quadratic
+auditing A57.Classes
+auditing A57.Balance
+auditing A57.Pieces
+auditing A57.FourFrame
+auditing A57.FourPieces
+auditing A57.FourTest
+auditing A57.Search.Forks
+auditing A57.Search.Differences
+auditing A57.Search.Blocks
+auditing A57.Search.Residual
+auditing A57.Search.Selection
+auditing A57.Search.Pivots
+auditing A57.Search.Branch
+auditing A57.Search.Prefix
+auditing A57.Search.Width
+auditing A57.Search.Mesh
+auditing A57.Search.Scales
+auditing A57.Search.Bands
+auditing A57.Search.Ordering
+auditing A57.Search.Approximation
+auditing A57.Search.Rounding
+auditing A57.Search.Separator
+auditing A57.Search.Keys
+auditing A57.Search.Count
+auditing A57.Rational.Grid
+auditing A57.Rational.Lift
+auditing A57.Rational.Powers
+auditing A57.Rational.Coordinates
+auditing A57.Rational.Ball
+auditing A57.Rational.Atoms
+auditing A57.Rational.Sums
+auditing A57.Rational.Profile
+auditing A57.Rational.Span
+auditing A57.Rational.Extract
+auditing A57.Rational.Stream
+auditing A57.Rational.List
+auditing A57.Rational.Attempts
+auditing A57.Rational.Work
+auditing A57.Rational.Growth
+auditing A57.Rational.Saving
+auditing A57.Rational.Comparison
+auditing A57.FourKey
+auditing A57.AllBases
+auditing A57.CoefficientExample
+auditing A57.Seeds
+auditing A57.SeedInverse
+auditing A57.SeedCatalogue
+auditing A57.SeedPlaces
+auditing A57.Capacity
+auditing A57.ScalarList
+auditing A57.Reducible
+auditing A57.Structure
+Checked 2846 declarations in 116 modules.
+All 299 named axiom checks and all 116 module scans passed.
+lake env leanchecker -v math A57
+replaying A57.Pieces
+replaying A57.Fields
+replaying A57.Generators
+replaying A57.AllBases
+replaying A57.Saturation
+replaying A57.FourPieces
+replaying A57.Classes
+replaying A57.Obstruction
+replaying A57.Catalogue
+replaying A57.Short
+replaying A57.UnitLattice
+replaying A57.FourKey
+replaying A57.RationalAlgebra
+replaying A57.Factorization
+replaying A57.CoefficientExample
+replaying A57.Seeds
+replaying A57.SeedCatalogue
+replaying A57.Supply
+replaying A57.Geometry
+replaying A57.Balance
+replaying A57.SeedPlaces
+replaying A57.Identification
+replaying A57.SeedInverse
+replaying A57.Trace
+replaying A57.Reducible
+replaying A57.Structure
+replaying A57.Distance
+replaying A57.Discriminant
+replaying A57.LatticeList
+replaying A57.Quadratic
+replaying A57.Structural
+replaying A57.UnitCodes
+replaying A57.Capacity
+replaying A57.Packets
+replaying A57.Statement
+replaying A57.Diagram
+replaying A57.Arithmetic
+replaying A57.Descent
+replaying A57.Consequences
+replaying A57.Search.Scales
+replaying A57.Search.Blocks
+replaying A57.Search.Ordering
+replaying A57.Search.Prefix
+replaying A57.Search.Selection
+replaying A57.Search.Forks
+replaying A57.Search.Rounding
+replaying A57.Search.Differences
+replaying A57.Search.Keys
+replaying A57.Search.Width
+replaying A57.Search.Separator
+replaying A57.Search.Bands
+replaying A57.Search.Branch
+replaying A57.Search.Approximation
+replaying A57.Search.Residual
+replaying A57.Search.Mesh
+replaying A57.Search.Pivots
+replaying A57.Search.Count
+replaying A57.Actions
+replaying A57.RootInverse
+replaying A57.StateTheorems
+replaying A57.Rational.Coordinates
+replaying A57.Rational.Lift
+replaying A57.Rational.Sums
+replaying A57.Rational.Span
+replaying A57.Rational.Grid
+replaying A57.Rational.Comparison
+replaying A57.Rational.Attempts
+replaying A57.Rational.Atoms
+replaying A57.Rational.Growth
+replaying A57.Rational.Work
+replaying A57.Rational.Profile
+replaying A57.Rational.Extract
+replaying A57.Rational.Stream
+replaying A57.Rational.Saving
+replaying A57.Rational.Powers
+replaying A57.Rational.List
+replaying A57.Rational.Ball
+replaying A57.Transport
+replaying A57.Construction
+replaying A57.Families
+replaying A57.FourTest
+replaying A57.Perp
+replaying A57.Symmetry
+replaying A57.States
+replaying A57.FourFrame
+replaying A57.ScalarList
+replaying A57
+replaying math.SpectralMixing
+replaying math.MixingPencil
+replaying math.MixingTrees
+replaying math.MixingRecovery
+replaying math.MixingCoordinates
+replaying math.MixingInputs
+replaying math.MixingMultiplicity
+replaying math.MixingSeeds
+replaying math.MixingRational
+replaying math.MixingPartition
+replaying math.MixingClasses
+replaying math.MixingRecipe
+replaying math.MixingAlphabet
+replaying math.MixingTables
+replaying math.MixingLeaves
+replaying math.MixingIntegers
+replaying math.MixingExecute
+replaying math.DistanceRegularGraphs
+replaying math.MixingLocal
+replaying math.MixingFour
+replaying math.MixingLinear
+replaying math.MixingAverage
+replaying math.MixingDegrees
+replaying math.MixingGram
+replaying math.MixingFamilies
+replaying math.MixingPatterns
+replaying math.MixingCodes
+replaying math.MixingLayers
+replaying math.MixingBasis
+All 116 module replays passed.
+lake env lean --run DependencyAudit.lean
+Lean 4.33.0
+Init declaration matches propext
+Init declaration matches Classical.choice
+Init declaration matches Quot.sound
+Project: 116 modules, 2846 declarations, 2009 theorems
+Structure.tex: checked 156 theorem references and 293 proof links on 32 pages.
+Construction.tex: checked 44 theorem references and 81 proof links on 12 pages.
+A57.tex: checked 15 theorem references and 34 proof links on 6 pages.
+A57.classification: 47136 reachable constants, 35270 theorems, 9608 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.pencil_classification: 47166 reachable constants, 35296 theorems, 9612 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.unlabelled_classification: 47175 reachable constants, 35295 theorems, 9622 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.primitive_time_rank: 45858 reachable constants, 34279 theorems, 9366 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.exact_classification: 47755 reachable constants, 35740 theorems, 9746 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.exact_outputs: 47758 reachable constants, 35743 theorems, 9746 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.enumeration_walk: 47763 reachable constants, 35748 theorems, 9746 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.primitive_walk: 45882 reachable constants, 34299 theorems, 9369 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+Code parameters, rules and transport have no graph or average-mixing dependency.
+The pencil uses no modes, common frame or compressed rules.
+The finite enumeration uses rational arithmetic with no Real, graph, abstract table or mixing target.
+Generated recursion helpers outside replay: 7
+The structural data, tests, output matrices and comparison use no graph, mixing, modes, old integer tables or signed patterns.
+The scalar screen and pool formulas precede any subgroup choice. The scalar list does not call the earlier pool search.
+Rational listing and charge use no Real, graph, spectrum, mixing target, earlier enumeration or abstract catalogue.
+A57.scalar_outputs: 48280 reachable constants, 36145 theorems, 9848 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.factors: 48517 reachable constants, 36307 theorems, 9918 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.Seed.determines: 18456 reachable constants, 12121 theorems, 4960 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.scalarList_eq: 48129 reachable constants, 36038 theorems, 9811 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.listing: 49031 reachable constants, 36733 theorems, 9999 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.FourFrame.extracted: 46708 reachable constants, 34890 theorems, 9588 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.FourFrame.atoms: 19538 reachable constants, 12976 theorems, 5196 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.arbitrary_basis: 47583 reachable constants, 35609 theorems, 9698 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.FourFrame.cycle_bases: 47731 reachable constants, 35718 theorems, 9736 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.FourFrame.coefficient_both: 13752 reachable constants, 8818 theorems, 3807 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.catalogue: 49759 reachable constants, 37300 theorems, 10152 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Compute.listed_eq: 48656 reachable constants, 36429 theorems, 9933 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Compute.work_bound: 35599 reachable constants, 25700 theorems, 7945 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.basis_criterion: 47506 reachable constants, 35556 theorems, 9674 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.physical: 47568 reachable constants, 35600 theorems, 9692 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.Packet.bijection: 47614 reachable constants, 35628 theorems, 9709 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.independent_signs: 47137 reachable constants, 35273 theorems, 9602 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.trace_average: 47067 reachable constants, 35244 theorems, 9571 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.field_iso_iff: 47258 reachable constants, 35400 theorems, 9606 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.family_iff: 47322 reachable constants, 35446 theorems, 9624 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.eigenvalue_degree: 48381 reachable constants, 36192 theorems, 9897 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.order_dvd_level: 47670 reachable constants, 35676 theorems, 9718 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.balance: 51227 reachable constants, 38533 theorems, 10366 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.class_levels: 51203 reachable constants, 38513 theorems, 10362 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+All project declarations, including generated code: 56925 reachable constants, 42909 theorems, 11585 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+All project theorem roots: 56811 reachable constants, 42909 theorems, 11483 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+No project theorem depends on partial or unsafe code.
+2839 safe project roots: 56918 reachable constants, 42909 theorems, 11578 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+Replaying in an empty kernel, trust level 0
+All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
+Replay verified every one of 56918 declarations.
+lake env lean --run Demo.lean
+The entire enumerations at orders 0 and 1 are empty.
+Rejected all seven altered inputs.
+00 rejected
+01 accepted, exact four-cycle matrix
+10 rejected
+11 rejected
+The rational calculation agrees on all four words.
+lake env lean --run research/structure/Demo.lean
+Full listings at orders zero and one are empty.
+One parameter recovers the shifted four-cycle key at band zero.
+The full sign search for this parameter retains 128 leaves including the key.
+The shifted key passes. The unshifted key and a singular chart fail.
+The ball has 9 elements, 2 oriented pieces and 4 sums. Only the four-cycle survives.
+A57 verification passed.

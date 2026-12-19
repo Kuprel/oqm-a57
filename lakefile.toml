@@ -1,5 +1,5 @@
 name = "A57"
-version = "2.0.0"
+version = "3.0.0"
 defaultTargets = ["A57"]
 
 [[require]]
@@ -13,4 +13,4 @@ globs = ["math.+"]
 
 [[lean_lib]]
 name = "A57"
-roots = ["A57", "A57.Distance", "A57.Construction", "A57.Consequences", "A57.Statement"]
+roots = ["A57", "A57.Distance", "A57.Construction", "A57.Consequences", "A57.Statement", "A57.Structure"]

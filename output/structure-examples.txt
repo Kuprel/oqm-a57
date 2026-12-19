@@ -1,0 +1,24 @@
+Counts give atoms, cliques, distinct sums, nonzero coefficients and outputs.
+Rejected before subgroup choice. Two rows need 2 times 3/4 on one field.
+sqrt2 invariants () coefficients [-32] counts (1, 2, 2, 1, 1)
+golden invariants () coefficients [400] counts (2, 3, 3, 1, 1)
+rational invariants (2, 2) coefficients [-4096, 4096] counts (2, 4, 4, 2, 1)
+empty invariants (3, 3) coefficients [] counts (1, 2, 2, 0, 0)
+interior invariants (21, 21) coefficients [] counts (1, 2, 2, 0, 0)
+Pages 3 and 21 agree. The cycle gives -4096, both pieces give 4096, the full sum fails.
+BW (1, 2, 2, 1, 1)
+CU (2, 3, 3, 1, 1)
+C] (2, 4, 4, 2, 1)
+C^ (2, 3, 3, 1, 1)
+EEj_ (4, 12, 12, 6, 4)
+EQzO (6, 11, 9, 8, 4)
+G?ovD_ (6, 27, 27, 12, 6)
+GEhf`w (8, 39, 30, 10, 4)
+GQzVvg (6, 20, 20, 9, 6)
+All nine reference families agree, 28 outputs counted with visits.
+Sixteen vertices, pairing order 1048576 counts (15, 324, 308, 30, 8) 4 isomorphism classes
+n 3 range (-2, -1, 0, 1, 2) spaces 210 shape 126 productive 3 graphs 3 missing 0
+n 4 range (-1, 0, 1) spaces 216 shape 90 productive 18 graphs 18 missing 3
+n 4 range (0, 1, 2) spaces 249 shape 249 productive 21 graphs 21 missing 0
+Matching family computations on 675 spaces counted across the three boxes.
+Exact examples passed.
