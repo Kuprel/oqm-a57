@@ -1,0 +1,332 @@
+% page | Shorter column codes
+% proof A57.four_state_bound A57.Witness.JointLift.improved A57.Witness.JointLift.formula A57.Witness.all_orders
+% proof A57.four_state_asymptotic A57.Witness.JointLift.asymptotic A57.Witness.JointLift.multiplier
+\pstart{A smaller power of two}{Recovering the Hadamard column in three steps}
+\label{joint}
+\slab{\lead{Theorem J.} Let $d$ be positive and odd and $g=\lceil\log_2 d\rceil$.
+There exists a connected simple graph of order $d\,2^k$ with $\rk\M=2$,
+four distinct average states and simple quartic spectrum whenever
+\[
+ k\ \ge\
+ \begin{cases}
+ 7g+17 & g\le15,\\
+ 144-g &16\le g\le23,\\
+ 3g+18+2\lceil 2g/3\rceil &g\ge24.
+ \end{cases}
+\]
+Moreover, given any $\varepsilon>0$, for all sufficiently large $g$ the same
+conclusion holds for every $k\ge(5/3+\varepsilon)g$.}
+
+These are sufficient bounds. The decrease in the middle range occurs
+because the second construction requires a minimum Hadamard size.
+For example, at $g=30$ the first bound of Theorem H is 227.
+Theorem J gives 148. Both assertions of J are proved in \code{Witness.lean}.
+
+\heading{Why three words help}
+In Theorem H the common diagonal shift has to distinguish all the
+columns of a Hadamard matrix. Its signed supports need about two free
+binary coordinates per bit of the column number, in addition to an address
+for that column. Here we use the shift and the two signals $S,T$ of Q.
+Each carries about a third of the bits. The old frequency must still be
+recoverable. A useful modulus is one quarter of the \emph{whole}
+Hadamard order, including its odd part.
+
+The first five pages of J derive the order bound from a given Hadamard
+matrix. The remaining three give a self-contained way to make the exponent
+of two in the auxiliary matrix sublinear in $g$. The graph construction
+uses no assumption about the Hadamard conjecture.
+
+\newpage
+% page | Selecting the points
+% proof A57.Witness.JointLift.packet A57.Witness.JointLift.Chain.fibers A57.Witness.JointLift.Allocation.absolute A57.Witness.JointLift.decode
+% proof A57.Witness.JointLift.presence A57.Witness.JointLift.put_code A57.Witness.Tiles.bent_sum
+% proof A57.Witness.JointLift.Allocation.capacity A57.Witness.JointLift.total A57.Witness.JointLift.reserve
+\pstart{Selecting the points for a column}{How to read a short word from a restricted sign}
+\tightpage
+Take a normalized Hadamard matrix with $h$ columns, $256\mid h$.
+Suppose $b\ge50$ and $2^{b-1}\le h\le2^b$. Choose $j=0,1,2,3$ and put
+\[
+ \ell=\lceil b/3\rceil,\quad r=b+j,\quad m=r+2(\ell+2),\qquad N=m+4 .
+\]
+Use Q on $m$ signal bits and four seed bits. Write $c_i$ for the sign
+columns, $c_0=\one$. Assign to each column a distinct triple of $\ell$-bit
+words $(a_i,b_i,d_i)$. This is possible since $3\ell\ge b$.
+
+\heading{Two assignments}
+For $S$, give each $i\ge2$ a distinct nonzero address on the oldest $r$
+signal bits. On each such address the last $\ell+2$ pairs see just $\epsilon$
+times a sign. Indeed each reversal requires \emph{all} older bits to vanish.
+Use the following subset on those pairs for word $a_i$.
+
+Start at length zero with the singleton zero on two pairs.
+At bit $k=0,\ldots,\ell-1$ add one pair. Retain the old set at 00.
+If the bit is one include the entire slice 10 with the $k+2$ older pairs
+free. This defines the points assigned to $i$. Give every unused point to
+column 1. For $T$ use the same rule with $b_i$. Neither assignment uses
+column 0. Denote the maps by $J_S,J_T$.
+
+\heading{The two restricted transforms}
+Write $X_i=\widehat{S[J_S=i]}$ and $Y_i=\widehat{T[J_T=i]}$. For $i\ge2$
+at fixed frequency $q$,
+\[
+ |X_i(q)|=\left|1+\sum_{k=0}^{\ell-1}2^{k+2}\eta_k
+                    \operatorname{bit}_k(a_i)\right|,\qquad \eta_k=\pm1 .
+\]
+The free pairs contribute twice a sign each, and the address contributes
+an overall sign. The $\eta_k$ are common to all columns. The expression
+inside has residue one modulo four, so the absolute value determines
+its sign. A first differing bit changes the value modulo $2^{k+3}$.
+Thus the magnitude identifies $a_i$. The same argument reads $b_i$.
+
+\newpage
+% page | Changing the cross connections
+% proof A57.Witness.JointLift.Channels.crossings A57.Witness.JointLift.Channels.first A57.Witness.JointLift.Channels.second A57.Witness.Seed.table
+% proof A57.Witness.JointLift.materialize A57.Witness.JointLift.weighted A57.Witness.JointLift.restrict_mix A57.Witness.JointLift.bits A57.Witness.JointLift.response
+% proof A57.Witness.JointLift.Channels.agreement A57.Witness.Seed.compatible_big A57.Witness.Seed.compatible_small
+\pstart{Changing the cross connections}{All entries stay binary}
+\tightpage
+Use $h$ labels per vertex of Q. In the four cross formulas on page 19,
+replace the constant 1 by the all-ones matrix $J$ on the labels.
+At displacement $z$ in the signal coordinates replace the two signs by
+\[
+ S(z)(2I-c_{J_S(z)}c_{J_S(z)}^\top),\qquad
+ T(z)(2I-c_{J_T(z)}c_{J_T(z)}^\top).
+\]
+Both matrices are symmetric signs. The seed selects just one sign in each
+cross formula, so taking half the sum with $J$ gives binary entries.
+
+Use the normalized Walsh characters tensored with the normalized columns.
+In column $i$ the first replacement acts by
+$S(z)(2-h[J_S(z)=i])$, and similarly for $T$. Write
+\[
+ K=h/4,\quad s_i=s-KX_i,\quad t_i=t-KY_i,\qquad
+ z_0=K2^N[p=q=i=0].
+\]
+Here $s,t$ are the original half-transforms of Q and $p,q$ the seed
+and signal frequencies. The four new cross entries in the block are
+\[
+ 2(z_0+\widehat x s_i\pm\widehat u t_i),\qquad
+ 2(z_0+\widehat y t_i\pm\widehat v s_i).
+\]
+The factor of two outside the parentheses is important. After taking it
+out, $s_i,t_i$ are odd since $K$ is even. At the trivial frequency
+they are $1,3$.
+
+\heading{Irreducibility and the common profile}
+Apply the table on page 20 with $s_i,t_i$ and $L=K2^N+15$.
+Use its first row only at $(p,q,i)=(0,0,0)$ and its second row at all
+other $p=0$. The radicands for the \emph{actual} block are four times
+the tabulated entries. Scaling preserves the three nonsquares, the
+relation between the two differences of squares, and their nonvanishing.
+The shift can be any integer. Each block is therefore irreducible with
+the same direction for the squared eigenvectors as in Q.
+
+\newpage
+% page | Reading all three words
+% proof A57.Witness.JointLift.read_both A57.Witness.JointLift.Channels.read A57.Witness.JointLift.twice_key A57.Witness.Seed.Compatible.read
+% proof A57.Witness.JointLift.Channels.read A57.Witness.JointLift.Channels.large A57.Witness.JointLift.reduced A57.Witness.Seed.recover_small
+% proof A57.Witness.JointLift.registered A57.Witness.Tiles.encode A57.Witness.Placement.constant_sum
+\pstart{Reading the frequency and column}{Separation even at the two exceptional columns}
+\tightpage
+The signal recurrence gives $|s|,|t|<2^{\lfloor m/2\rfloor+1}$. This holds
+after the first pair and the bound doubles at every step. Since
+$\lfloor m/2\rfloor+4\le b-1$, both $2|s|$ and $2|t|$ are below $K$.
+Also $2|X_i|,2|Y_i|<2^m$. Indeed $X_0=0$ and $|X_i|\le4\cdot2^\ell$
+for $i\ge2$. Since $\sum_i X_i=2s$,
+\[
+ |X_1|\le 2^r(1+4\cdot2^\ell)<2^{m-1},
+\]
+and the same holds for $Y_1$. Hence $18|s_i|,18|t_i|<L$. This makes
+the trivial pair of radicands recognizable by size.
+
+\heading{Reading the signal and seed frequencies}
+Obtain the unordered pair of radicands from the centered polynomial
+and divide by four. Unless trivial, their square-free parts give the
+unordered magnitudes of $s_i,t_i$, and their order once $p$ is known.
+For any original entries $x,y$ a congruence $x\equiv\pm y\bmod K$
+implies $x=\pm y$, since $|x|+|y|<K$. Thus the modified magnitudes
+give the original ones. The shift modulo 256 together with these data
+recovers $(p,q)$ by pages 21--24. At this fixed frequency the signed
+original entries are nonzero. Two equal modified magnitudes of the same
+type must have the same sign, as a reversal would force $2x\equiv0\bmod K$.
+Consequently the corresponding $X_i$ or $Y_i$ agree.
+
+\heading{Reading the shift}
+Keep the original internal edges at equal labels. Apply (H2) with its
+parameter $L=1$ and words of length $\ell+1$. Give column 1 a word
+beginning with zero, and columns $i\ge2$ the words $1d_i$.
+The addresses are distinct even when the words coincide.
+The shift added to $e$ is divisible by $h$, hence by 256 as required.
+In units of $h$ its parity identifies column 0. Otherwise the argument
+of page 30 identifies the word, so it distinguishes column 1 as well.
+For ordinary columns all three words are now known.
+
+\newpage
+% page | Counting the coordinates
+% proof A57.Witness.JointLift.layout A57.Witness.JointLift.prepare A57.Witness.JointLift.fit A57.Witness.JointLift.place A57.Witness.JointLift.realize
+% proof A57.Witness.JointLift.realize A57.Witness.JointLift.twice_valid A57.Witness.JointLift.Crossings.graph_four A57.Witness.JointLift.inside
+% proof A57.Witness.JointLift.interval A57.Witness.JointLift.fixed A57.Witness.JointLift.rise
+\pstart{Counting the coordinates}{A uniform transition between Hadamard orders}
+
+The width of the signed sets used in (H2) here is $w=2\ell+5$.
+This leaves $N-w=b+j+3$ bits for the addresses. As $w\ge16$, page 28
+supplies these bits with no conflict with the internal edges.
+The permutation to put them first acts on the entire construction,
+including all four cross connections and the frequency coordinates.
+Their earlier arrangement into signal and seed bits need not coincide
+with the coordinate split for the new internal edges.
+
+The block polynomials are distinct by the preceding recovery. The flat
+basis on the labels and characters therefore gives simple quartic spectrum,
+rank two and four distinct rows as on page 20, with $M$ there replaced by
+$h\,2^N$. The trivial block has a positive eigenvector and no other block
+shares its top eigenvalue. This again gives connectedness.
+
+\heading{The exponent for a given auxiliary order}
+Suppose a Hadamard matrix of order $h=d\,2^s$ is available with $s\ge8$.
+For $b=g+s\ge50$ the four choices of $j$ give every exponent from
+\[
+             B(g,s)=s+b+2\lceil b/3\rceil+10                    \tag{J1}
+\]
+through $B(g,s)+3$, since the order is $h\,2^{N+2}$. Doubling the
+matrix raises $B$ by two or four. Thus \emph{every} exponent at least
+$B(g,s)$ works.
+
+\heading{An explicit choice}
+For $g\ge16$ use the construction of H, with auxiliary exponent at
+most $g+3$, and double up to
+$s=\max(g+3,50-g)$. If $16\le g\le23$, then $b=50$ and
+$B=144-g$. At $g\ge24$, $s=g+3$ gives the third line in Theorem J.
+For smaller $g$ use H directly. This proves the first bound.
+
+We next supply a different $s$ for (J1), using longer complementary pairs
+to fill the same interval as in H.
+
+\newpage
+% page | Longer complementary pairs
+% proof A57.Witness.Golay.factor A57.Witness.Golay.powers A57.Witness.Golay.Paired.place
+% proof A57.Witness.Golay.times_ten A57.Witness.Golay.gram_mix A57.Witness.Golay.backwards A57.Witness.Golay.parallel A57.Witness.Golay.ten_coeff
+% proof A57.Witness.Golay.Paired.ten A57.Witness.Golay.blend_support A57.Witness.Golay.times_ten
+\pstart{Longer complementary pairs}{A product with the ten-term pair}
+\tightpage
+
+The product rule for Golay pairs goes back to Turyn.\footnote{R. Turyn,
+\emph{Hadamard matrices, Baumert--Hall units, four-symbol sequences, pulse
+compression and surface wave encodings}, J. Combin. Theory A 16 (1974),
+313--333.} Here is the special case needed in the argument. All sequences
+are padded by zeros in $\Z/d\Z$, and the final length must fit in $d$.
+Write $U,V$ for the circulants of two sign sequences $u,v$ supported on
+the first $n$ positions. Assume $UU^\top+VV^\top=2nI$.
+
+Write $x,y$ for the length ten pair on page 32. Put
+$\alpha=(x+y)/2$ and $\beta=(x-y)/2$. At every position one entry is
+zero and the other $\pm1$. Form two sequences of length $10n$.
+For $0\le i<10$ their $i$th blocks of length $n$ are
+\[
+                 \alpha_i u+\beta_i v,\qquad
+                 -\beta_{9-i}u+\alpha_{9-i}v .
+\]
+Each block consists of signs.
+
+\heading{Gram sum}
+Let $D$ translate by $n$ and write $a=\sum_i\alpha_i D^i$,
+$b=\sum_i\beta_i D^i$. The two circulants are
+\[
+             aU+bV,\qquad D^9(-b^\top U+a^\top V).
+\]
+All these cyclic operators commute. On expanding the two Gram matrices,
+the two mixed terms cancel and their sum is
+\[
+                (aa^\top+bb^\top)(UU^\top+VV^\top).
+\]
+The first factor equals $10I$, since its coefficient at lag $i-j$ sums
+$(x_i x_j+y_i y_j)/2$ over that lag. The nineteen coefficients already
+checked on page 32 suffice even if some translates agree. This proves
+the required identity at length $10n$.
+
+By iteration and doubling we have pairs of length $10^i2^j$.
+Two disjoint consecutive copies of the support, one for each sequence,
+therefore fill an interval of length $2^k5^i$ whenever $i<k$.
+They contribute precisely the length times $I$ in (H3).
+
+\newpage
+% page | Removing low bits
+% proof A57.Witness.Golay.cover_five A57.Witness.Golay.toggle_five A57.Witness.Golay.lift_five A57.Witness.Golay.either_bit
+% proof A57.Witness.Golay.summand A57.Witness.Golay.cover_five
+% proof A57.Witness.Golay.thin A57.Witness.Golay.sparse A57.Witness.Golay.chunk A57.Witness.Golay.shorter A57.Witness.Golay.high_bits
+\pstart{Removing several bits at once}{An elementary sparse expansion}
+\tightpage
+Let $w\ge0$ and set $t=2^w$. We show how to fill any interval of length
+$m<2^g$ using at most
+\[
+                    4\lfloor g/(w+2)\rfloor+4t+6                 \tag{J2}
+\]
+sequences. The key is to remove $w+2$ bits using two allowed lengths.
+They can be larger than the digit they replace.
+
+\heading{A residue calculation}
+The powers $5^i$, $0\le i<2^w$, cover every residue congruent to one
+modulo four, taken modulo $2^{w+2}$. This starts at $w=0$. By squaring,
+\[
+                    5^{2^w}=1+2^{w+2}u_w,\qquad u_w\ \text{odd}.
+\]
+Adding $2^w$ to the exponent therefore toggles precisely the next bit
+modulo $2^{w+3}$. This proves the claim inductively.
+
+\heading{The expansion}
+First fill the bottom $t+1$ bits of $m$ at cost at most $t+4$ by
+the four-bit grouping on page 32. The remaining length is $2^k M$
+with $k=t+1$ initially. While $M\ge2^{3t}$, halve an even $M$ and
+increase $k$ by one. For odd $M$ choose $e=0$ or 2 so $M-e\equiv1\bmod4$.
+By the residue calculation
+\[
+          M=5^i+e+2^{w+2}R,\qquad 0\le i<t,\quad R\ge0 .
+\]
+Indeed $5^i+2\le8^{i+1}\le2^{3t}$. Use two sequences for $2^k5^i$,
+and at most two for $2^k e$. Replace $M$ by $R$ and add $w+2$ to $k$.
+There are at most $\lfloor g/(w+2)\rfloor$ odd steps since each removes
+at least $w+2$ bits and $3t\ge w+2$.
+
+For $M<2^{3t}$ the same four-bit grouping fills $2^k M$ at cost
+at most $3t+2$. The positions are already above the bottom two bits.
+Adding the three contributions gives (J2).
+
+\newpage
+% page | The asymptotic exponent
+% proof A57.Witness.JointLift.multiplier A57.Witness.Golay.thin A57.Witness.Jordan.Operators.ortho_matrix
+% proof A57.Witness.JointLift.asymptotic A57.Witness.JointLift.sparse_orders A57.Witness.JointLift.tradeoff A57.Witness.JointLift.cost
+\pstart{The asymptotic exponent}{Uniformity in the odd part}
+
+Take $g\ge50$. Use (J2) to fill the interval of length $(d-1)/2$
+in (H3). The construction on pages 33--34 uses at most one more bit
+than the number of sequences, and we may always double. Hence we can
+take the auxiliary exponent to be
+\[
+             s=4\lfloor g/(w+2)\rfloor+4\cdot 2^w+7 .
+\]
+It meets the two hypotheses $s\ge8$ and $g+s\ge50$ of (J1). Thus
+\[
+  3B(g,s)\le 5g+8s+34
+         =5g+32\lfloor g/(w+2)\rfloor+32\cdot 2^w+90 .
+\]
+Given $\varepsilon>0$, first choose $w$ with $64\le3\varepsilon(w+2)$.
+For all $g$ large enough that $2(32\cdot 2^w+90)\le3\varepsilon g$,
+the last two error terms together are at most $3\varepsilon g$.
+This gives $B(g,s)\le(5/3+\varepsilon)g$ and proves J. \done
+
+\heading{How many orders does this give?}
+As a consequence, for any fixed $\delta>0$ and sufficiently large $X$,
+at least $X^{3/8-\delta}$ distinct orders up to $X$ work. Indeed choose
+$\varepsilon>0$ small enough that $1/(8/3+\varepsilon)>3/8-\delta$.
+Take the largest $g$ with $(8/3+\varepsilon)g+1\le\log_2 X$.
+Each of the $2^{g-2}$ odd integers in $(2^{g-1},2^g]$ works with the
+same exponent $\lceil(5/3+\varepsilon)g\rceil$. This counting observation
+also follows from the stronger Theorem M on page 57.
+
+\heading{Related work on the auxiliary matrices}
+J. Mark's \href{https://aixiv.online/pdf/2611.00465}{November 2026 preprint}
+combines sparse expansions using $2^a10^b$ with complementary sequences.
+A. Kolpakov's \href{https://hexagonmath.org/pdf/2612.00445v2}{December 2026 preprint}
+gives a stronger bound for the Hadamard multiplier itself.
+The elementary expansion here lets us verify the graph bound in Lean
+without assuming either preprint.

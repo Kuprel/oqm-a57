@@ -1,0 +1,31 @@
+32768 distinct irreducible quartics. Vertex degrees (43733, 43709, 43715, 43727).
+Build completed successfully (3106 jobs).
+Lean 4.33.0
+Init declaration matches propext
+Init declaration matches Classical.choice
+Init declaration matches Quot.sound
+Checking A57.Questions.four_and_four
+Checking A57.Questions.beyond_cycle
+Checking A57.Questions.count_test
+Checking A57.Questions.binary
+Checking A57.Questions.triple
+Checking A57.Questions.eventual
+Checking A57.Questions.orders
+Checking A57.Witness.all_orders
+Checking A57.powers_of_two
+Checking A57.three_orders
+Checking A57.which_orders
+Checking A57.four_state_witness
+Identical generated proof in A57.Walk: SpectralMixing.averageMixing.eq_1
+Identical generated proof in A57.Spin.Translate: A57.Witness.Flat.walsh.eq_1
+Identical generated proof in A57.Sizes.Differences: SpectralMixing.timeAverage.congr_simp
+Imported 154 project modules for the four questions.
+Questions.tex: checked 42 theorem references and 73 proof links on 11 pages.
+The focused build omits the old occurrence test and the marked-vertex criteria.
+Used 2934 project declarations in 143 project modules.
+Four questions, including dependencies: 51282 reachable constants, 38346 theorems, 10591 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+Replaying in an empty kernel, trust level 0
+All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
+Replay verified every one of 51282 declarations.
+A57 short proof replay passed.

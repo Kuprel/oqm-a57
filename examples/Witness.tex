@@ -1,0 +1,83 @@
+% page | A graph checked in Lean
+% proof A57.four_state_witness A57.Witness.Example.solution A57.continuous_time_limit
+% proof A57.Witness.Example.solution A57.Witness.Masks.Valid.connected A57.Witness.Masks.Valid.state_count A57.Witness.Masks.Valid.rank A57.Witness.Masks.Valid.quartic A57.Witness.Masks.Valid.simple_roots
+% proof A57.Witness.Example.degrees A57.Witness.Masks.Valid.valency A57.Witness.trivial_entry
+% proof A57.Witness.Block.minimal A57.Witness.NonSquares.four
+% proof A57.Witness.Block.Good.valid A57.Witness.Block.Good.nonsquare
+\pstart{The first example in Lean}{An independent proof for the five connection sets at $r=5$}
+\label{witness}
+\slab{\lead{Theorem Q$_5$.} A connected simple graph on $131\,072$ vertices
+has exactly four distinct rows in its continuous-time average, of rank two.
+Every adjacency eigenvalue is simple and of degree four over $\Q$.}
+
+The vertices are pairs consisting of a 15-bit word and a part in
+$\{0,1,2,3\}$. Five bit strings in \code{Witness/Example.lean} give the
+four cross connections and the common internal set. The construction on
+page \pageref*{quartic} specifies their use. The degrees in order are
+$43\,733$, $43\,709$, $43\,715$ and $43\,727$. This case can be checked
+without the general decoding argument of Theorem Q.
+
+\heading{Three residue tests}
+In a block with entries $a',b',c',d'$ and shift $e$, put
+\[
+ s=a'^2+b'^2+c'^2+d'^2,\qquad t=|a'd'-b'c'|.
+\]
+The polynomial in the centered variable $x=z-e$ is $x^4-sx^2+t^2$.
+The verification checks in every block that
+\[
+ s+2t\equiv s-2t\equiv 8\pmod {16},\qquad
+ s^2-4t^2\equiv320\pmod {512}.
+\]
+All three integers are nonsquares. Thus $x^2$ has degree two.
+If $x$ belonged to its quadratic field, writing $x=u+vx^2$ with rational
+$u,v$ and squaring would give
+\[
+ u^2=v^2t^2,\qquad 2uv+sv^2=1.
+\]
+Then $(s\pm2t)v^2=1$, a contradiction. Hence the displayed quartic,
+translated by $e$, is the minimal polynomial. Its cubic, quadratic and
+constant coefficients recover $(e,s,t)$ in that order. All $32\,768$
+triples are distinct. Separability and uniqueness of the minimal polynomial
+give a simple spectrum.
+
+\newpage
+% page | Checking the certificate
+% proof A57.Witness.Masks.verify_sound A57.Witness.fft_correct A57.Witness.inspect_correct A57.Witness.collect_sound
+% proof A57.Witness.Example.valid A57.Witness.Example.verified A57.Witness.Masks.verify_sound
+% proof A57.Witness.Masks.Valid.rank A57.Witness.Block.profile A57.Witness.Transform.columns A57.Witness.Transform.action
+% proof A57.Witness.Masks.Valid.connected A57.Witness.FourTypes.interior Modes.moments_zero
+\pstart{How to check $32\,768$ blocks}{Exact integer calculations inside the Lean kernel}
+
+\lead{Transforms.} For a transform on $m$ bits store all the entries,
+each increased by $2^m$, as digits of one integer in base $2^{17}$.
+Each digit lies between zero and $2^{m+1}$, so there is room up to
+$m=15$. From the two packed halves $L,R$ form the low half $L+R$ and
+the high half $L+2^m U-R$, with $U$ the integer whose digits are all one.
+These are exactly the shifted Walsh sums and differences. The range proof
+justifies extraction of each half by a remainder or quotient.
+
+\lead{Distinct triples.} Assign each triple a bit position by a fixed
+function. Each leaf checks the common direction and the three residues.
+On success it sets its bit. Merge two sets only if they are both nonempty
+and disjoint, returning the empty set on any failure. An induction proves
+that nonempty output implies all checks passed and all triples are distinct.
+This implication holds for \emph{every} assignment function. A collision
+between unequal triples would only cause rejection.
+
+The source gives intermediate integers for batches of $1\,024$ frequencies.
+Lean checks the calculations by kernel reduction. The external generator
+can be discarded after it writes the five strings and the proof hints.
+
+\heading{From the certificate to the walk}
+Within each block the diagonals of powers zero through three obey the
+affine relation with parameters $0,1,3/4,1/4$. The diagonal of the square
+distinguishes the first two parts. Vandermonde inversion gives the same
+relation for squared eigenvector entries. Normalized Walsh characters
+multiply those squares by $1/32\,768$. The Gram formula now gives rank
+two and four distinct states.
+
+An interior vertex sees every eigenvector. Otherwise the affine relation
+would make the entire column zero. If some vertex were unreachable from
+it, all walk counts between them would vanish. A second Vandermonde
+inversion would then give a zero row in the orthogonal matrix. This proves
+connectivity and completes the verification of Theorem Q$_5$.\done

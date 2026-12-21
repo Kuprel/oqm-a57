@@ -1,0 +1,274 @@
+% page | An order formula
+% proof A57.which_orders A57.Sizes.positive A57.Sizes.number_eq A57.walk_rank_iff
+% proof A57.order_count A57.Sizes.number_eq A57.continuous_time_limit
+% proof A57.Sizes.below_eq A57.Sizes.coefficient_eq A57.Sizes.zeros_eq A57.Sizes.joint_bound
+\pstart{Which orders work?}{An arithmetic formula in the order alone}
+\label{sizes}
+\tightpage
+
+\slab{\lead{Theorem U.} For every $n,r\ge0$, the integer $U(n,r)$ defined
+on this page and the next counts the connected simple graphs on the
+labelled vertices $0,\ldots,n-1$ with $\rk\M=r$. In particular the orders
+in A57 are precisely those with $U(n,2)>0$.}
+
+Six ordinary integer determinants of size $n^2$ suffice for \emph{all}
+the ranks at one order. There are no input words, graphs or spectral data.
+The formula uses a polynomial number of arithmetic operations on
+integers of enormous size. See page \pageref*{sizecost} for the distinction
+between arithmetic and bit costs.
+
+\heading{One array at each order}
+Set $U(0,r)=0$. For $n>0$ let $E=\{(i,j):0\le i<j<n\}$, $m=\binom n2$.
+Use the following positive integers.
+\[
+\begin{aligned}
+ N&=n^2+n+1, & H&=3\cdot 2^N N!\,(4N)^N,\\
+ L&=(H+1)(m+1),& d&=2NL,\\
+ R&=2(2H+1)^L(d+2)^m+2,& w_{ij}&=(d+1)^{ni+j}.
+\end{aligned}
+\]
+Let $X$ be the symmetric array with zero diagonal and $X_{ij}=R^{w_{ij}}$
+for $i<j$. Also form
+\[
+ T=d\sum_{e\in E}w_e,\qquad
+ F=\prod_{e\in E}\left(\frac{X_e^{d+1}-1}{X_e-1}+X_e^d\right).
+\]
+Write $\bmod b$ for the least nonnegative residue. The scalar function
+used on the next page is
+\[
+ \begin{aligned}
+ P(y)&=(H+1-y)^L F,\\
+ Z(y)&=\left\lfloor\frac{
+    \left(\left\lfloor(2P(y)+R^T)/(2R^T)\right\rfloor\bmod R\right)
+    }{(H+1)^L}\right\rfloor .
+ \end{aligned}
+\]
+The inner division rounds to the nearest integer. The outer division
+counts exact zeros. The proof handles negative coefficients and shows
+that no tie in rounding can occur.
+
+\newpage
+% page | Six determinants
+% proof A57.Sizes.number_eq A57.Sizes.numberAt_eq A57.Sizes.count_cell
+% proof A57.Sizes.count_cell A57.Sizes.count_rowBelow A57.Sizes.count_connectedBelow A57.Sizes.count_below A57.Sizes.physical_gain A57.Sizes.anchored_rank
+% proof A57.Sizes.shortcut A57.repeated_gap A57.repeated_order A57.Sizes.repeated_eq A57.Sizes.simple_eq A57.Sizes.cross_max
+\pstart{Six determinants}{The rest of the formula}
+\label{sixdet}
+\tightpage
+
+All three matrices have rows indexed by ordered pairs $ij$ of vertices,
+including $i=j$. Write $\delta$ for the Kronecker symbol. Form
+\[
+\begin{aligned}
+ C_{ij,uv}&=X_{iu}\delta_{jv}-\delta_{iu} X_{jv},
+ &D_{ij,v}&=\delta_{iv}\delta_{jv},\\
+ W&=[\,C\ \ D\,],
+ &B_{ij,v}&=\begin{cases}
+ \delta_{0v}&i=j,\\
+ X_{ij}(\delta_{iv}-\delta_{jv})&i\ne j .
+ \end{cases}
+\end{aligned}
+\]
+For each $M=C,W,B$ use the two integers
+\[
+       b_M=1+\det(I+MM^\top),\qquad
+       s_M=\det(I+b_M MM^\top).
+\]
+For $k\ge0$ put $h_M(k)=\lfloor s_M/b_M^k\rfloor\bmod b_M$. Now define
+\[
+\begin{aligned}
+ J(a,b,c)&=Z\big(h_C(a)+h_W(b)+h_B(c)\big),\\
+ K(a,b)&=J(a,b,n+1)-J(a,b,n),\\
+ V(a,b)&=K(a+1,b+1)-K(a,b+1)\\
+       &\hspace{17mm}{}-K(a+1,b)+K(a,b),\\
+ U(n,r)&=\sum_{a=0}^{n^2} V(a,a+r).
+\end{aligned}
+\]
+
+\heading{Meaning of the differences}
+We will show that $J$ counts all labelled graphs for which the three
+ranks of $C,W,B$, formed instead with their adjacency, are respectively
+less than $a,b,c$. The difference $K$ retains exactly the connected
+graphs. Then $V$ specifies the first two ranks, and their difference is
+the desired average rank. The pivot $0$ imposes no marking multiplicity.
+
+\slab{\lead{Shorter test.} Put $a_*=n(n-1)$. For $n>0$ the number with
+simple adjacency spectrum is $V(a_*,a_*+r)$. At $r=2$ this one term
+suffices whenever $4\nmid n$ or $n<128$ with $n\ne4$.}
+
+\newpage
+% page | The meaning of the ranks
+% proof A57.Sizes.physical_gain A57.Sizes.rank_gain A57.Sizes.compress_ker A57.Sizes.compress_diag A57.Sizes.gain
+% proof A57.Sizes.cross_max A57.Sizes.ties_card A57.Sizes.tie_min A57.Sizes.tied_ker A57.Sizes.onto
+% proof A57.Sizes.anchored_rank A57.Sizes.anchor_zero A57.Sizes.anchor_eq
+\pstart{The meaning of the ranks}{The argument includes every repeated eigenvalue}
+\tightpage
+
+Temporarily replace $X$ by a real adjacency matrix $A$. Then $B$ kills
+a vector exactly when it is constant on every connected component and
+zero at vertex $0$. Thus $\rk B=n$ is equivalent to connectivity.
+
+\heading{The dimension added by the diagonal}
+On vectorized matrices $C$ acts by $Y\mapsto AY-YA$. The columns of
+$D$ are the diagonal matrix units. Write $A=Q\diag(\lambda)Q^\top$ with
+$Q$ real orthogonal. In those coordinates $C$ acts by multiplying entry
+$ij$ by $\lambda_i-\lambda_j$. Its range consists precisely of the
+matrices that vanish at all pairs $ij$ with $\lambda_i=\lambda_j$.
+
+Thus the increase in rank on adjoining $D$ is the dimension spanned by
+the diagonal units after conjugation by $Q$ and restriction to the equal
+pairs. The resulting vectors are
+\[
+       f_v=\big(Q_{vi}Q_{vj}\big)_{\lambda_i=\lambda_j}.
+\]
+For each two vertices $u,v$ their inner product is
+\[
+ \sum_{\theta}\left(\sum_{i:\lambda_i=\theta} Q_{ui}Q_{vi}\right)^2
+ = \M_{uv}.
+\]
+Taking the rank of the Gram matrix gives
+$\rk W-\rk C=\rk\M$. This is the commutant projection description of
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v25i4p14/0}{Coutinho, Godsil, Guo and Zhan}
+in coordinates. Page 3 proves agreement with the physical limit.
+
+\heading{Where the simple spectra occur}
+The first rank equals $n^2-\sum_\theta m_\theta^2$, where
+$m_\theta$ is the multiplicity of $\theta$. It reaches $a_*$ exactly
+when every multiplicity is one. This proves the simple-spectrum
+assertion once the count for $J$ is established. Theorems G and S
+give the stated shortcut. At order four the repeated contribution is
+three, one for each labelled four-cycle.
+
+\newpage
+% page | Counting zeros
+% proof A57.Sizes.coefficient_eq A57.Sizes.value_eq A57.Sizes.digit_base A57.Sizes.digits A57.Sizes.volume_coeff
+% proof A57.Sizes.volume_zero A57.Sizes.row_basis A57.Sizes.independent_full A57.Sizes.sub_nonneg
+% proof A57.Sizes.joint_bound A57.Sizes.volume_bound A57.Sizes.Bound.det A57.Sizes.Bound.mul
+% proof A57.Sizes.weight_count A57.Sizes.remainder_lt A57.Sizes.binomial
+\pstart{Counting zeros}{Nonnegative coefficients at every real input}
+\tightpage
+
+For any matrix $M$ with $n^2$ rows let $h_M(k)$ denote the coefficient of
+$t^k$ in $\det(I+tMM^\top)$. This is the sum of all principal minors of
+size $k$ in the Gram matrix. Each is nonnegative for real inputs. A
+positive one exists exactly when some $k$ rows of $M$ are independent.
+This includes $k=0$ and gives zero for $k>n^2$. For integer inputs
+the sum of all coefficients is $b_M-1$. Hence the base-$b_M$ digits of
+$s_M$ are precisely these coefficients, as claimed on page \pageref*{sixdet}.
+
+\heading{A polynomial of controlled size}
+Let the upper entries $x_e$ now be indeterminates and consider
+\[
+       f(x)=h_C(a)+h_W(b)+h_B(c).
+\]
+The sum of absolute coefficients of each matrix entry is at most two.
+For a Gram entry it is at most $4N$ by multiplication and addition.
+Expanding a minor costs at most $N!$ products of at most $N$ such
+entries, and there are at most $2^N$ principal minors. Thus $f$ has
+sum of absolute coefficients at most $H$ and degree at most $2N$ in
+each variable. On binary inputs $f$ takes integer values in $[0,H]$.
+It vanishes exactly at the three simultaneous strict rank bounds.
+
+\heading{An exact gap}
+Put $g(x)=(H+1-f(x))^L$. A zero contributes $(H+1)^L$ to the sum of
+$g$ over the binary cube. All other inputs together contribute at most
+$2^m H^L<(H+1)^L$. Indeed the first two terms of the binomial expansion
+give $(H+1)^{H+1}\ge2H^{H+1}$. Raise this to power $m+1$. Therefore
+\[
+ J(a,b,c)=\left\lfloor
+ \frac{\sum_{x\in\{0,1\}^E} g(x)}{(H+1)^L}\right\rfloor
+\]
+provided the inner digit in $Z$ recovers that sum. We verify this next.
+
+\newpage
+% page | The selected digit
+% proof A57.Sizes.zeros_eq A57.Sizes.collect_eq A57.Sizes.weight_count
+% proof A57.Sizes.window_bound A57.Sizes.window_term A57.Sizes.Window.power A57.Sizes.hit_iff A57.Sizes.filter_mono A57.Sizes.total_mono A57.Sizes.sum_wt
+% proof A57.Sizes.collect_eq A57.Sizes.Window.exact_read A57.Sizes.window_bound
+\pstart{The selected digit}{Why other powers and negative signs cause no error}
+\tightpage
+
+The polynomial $g$ has degree at most $d$ in each variable. Replace
+each $x_e$ by $u^{w_e}$ and multiply by
+\[
+     \prod_{e\in E}\left(\sum_{j=0}^{d} u^{jw_e}+u^{dw_e}\right).
+\]
+Denote the resulting univariate polynomial by $P_*(u)$. Its value at
+$R$ is exactly $P(f(X))$ of page \pageref*{sizes}.
+
+\heading{The coefficient at $T$}
+Consider one monomial $\prod_e x_e^{i_e}$, $0\le i_e\le d$.
+A choice of powers $j_e$ from the product contributes at $T$ just if
+\[
+    \sum_e (i_e+j_e-d)(d+1)^{ni+j}=0,\qquad e=(i,j).
+\]
+Every signed digit has magnitude at most $d$. If there were any nonzero
+digit, divide by the smallest power at such a digit and reduce modulo
+$d+1$. This would force that digit to vanish. The positions $ni+j$ are
+distinct, so we must have $j_e=d-i_e$ for all $e$.
+
+Its coefficient is two for each $i_e=0$ and one otherwise, multiplied
+over $E$. This is exactly the sum of the monomial over the binary cube.
+Linearity gives the desired sum as $[u^T]P_*(u)$.
+
+\heading{Extracting it from a single integer}
+The sum of absolute coefficients of $P_*$ is at most
+\[
+       (2H+1)^L(d+2)^m < R/2 .
+\]
+In $P_*(R)/R^T$ the lower powers therefore have total magnitude less
+than $1/2$. The higher powers give a multiple of $R$. The coefficient
+at $T$ is nonnegative and less than $R$, so rounding and taking the
+least residue recover it exactly. This proves the formula for $J$ and
+completes Theorem U.\done
+
+\newpage
+% page | Arithmetic and bit costs
+% proof A57.Sizes.simple_eq A57.Sizes.cross_max A57.Sizes.count_cell
+% proof A57.Sizes.repeated_eq A57.Sizes.simple_eq A57.Sizes.number_eq
+\pstart{How large is the formula?}{Cost and independent checks}
+\label{sizecost}
+\tightpage
+
+\heading{Arithmetic cost}
+Count each integer addition, subtraction, multiplication and Euclidean
+division once, including those with very large operands. For $n\ge2$,
+$\log(2+H)$, $\log(2+L)$ and $\log(2+d)$ are $O(n^2\log n)$.
+Repeated squaring forms $R$. Starting with $R$, raise to power $d+1$
+successively to obtain all required samples in $O(n^4\log n)$ operations.
+The product $F$ has the same bound. For $R^T$ use $(\prod_e X_e)^d$.
+
+Matrix products and the six determinants take $O(n^6)$ operations
+by ordinary multiplication and rational elimination. Rational numbers
+can be stored as numerator--denominator pairs. Even computing all ranks
+$r=0,\ldots,n$ takes only $O(n^3)$ calls to $J$, each with
+$O(n^2\log n)$ additional operations. Thus the total is $O(n^6)$ in
+this convention. These cost estimates are written arguments.
+
+\heading{Bit cost}
+The exponent $w_{n-2,n-1}$ alone has order $2^{\Theta(n^4\log n)}$.
+The corresponding entry $X_{n-2,n-1}$ has at least that many bits.
+This use of \href{https://arxiv.org/abs/0712.4046}{Kronecker substitution}
+encodes a sum over all binary inputs. It gives no polynomial bound in
+the bit model or practical speed advantage over a census.
+
+\heading{Checks on small inputs}
+The script \code{examples/sizes.py} checks the formula at $n=1$ and
+a version with sharper constants at $n=2$. It tests the digit argument
+on 124 inputs. The table comes from a separate calculation on graph
+atlas representatives, weighted by $n!/|\Aut G|$. It compares the
+three ranks with connectivity and a minimal-polynomial test on all
+1,252 nonempty representatives through order seven. It checks the six
+determinants on 87 of them.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Order & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+\midrule
+All connected & 1 & 1 & 4 & 38 & 728 & 26\,704 & 1\,866\,256 \\
+Rank two & 0 & 0 & 3 & 21 & 0 & 360 & 0 \\
+With simple spectrum at rank two & 0 & 0 & 3 & 18 & 0 & 360 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}

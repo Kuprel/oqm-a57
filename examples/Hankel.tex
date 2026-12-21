@@ -1,0 +1,175 @@
+% page | Executable counting
+% proof A57.Hankel.criterion A57.Hankel.total_eq A57.Boundary.criterion
+% proof A57.Hankel.labelled_count A57.Hankel.evaluate_eq A57.Boundary.labelled_count
+% proof A57.Hankel.short_pivot A57.Hankel.short_basis A57.Hankel.Prefix.pair
+% proof A57.Hankel.recover A57.Hankel.gram A57.Hankel.next_gram A57.Hankel.port_gram
+\pstart{Counting at a word without eigenvalues}{Theorem C \quad / \quad A rational algorithm formalized in Lean}
+\label{executable}
+\tightpage
+
+\slab{\lead{Theorem C.} For every bounded word $w$, the rational calculation
+on these four pages returns exactly the number of marked classes in
+Theorem B. It needs at most $n+1$ determinant tests to choose coordinates
+and at most one search over sets of residues.}
+
+Write $H_i(u,v)$ for a word entry, with $u,v$ among $a,b,j$. In a graph
+the three vectors would be the two marked coordinate vectors and the
+all-ones vector. The algorithm also accepts a word as input when its
+matrices are asymmetric or $H_0$ has the wrong form. Its answer for such a
+word is zero.
+
+\heading{Choosing the columns}
+For $0\le r\le n$ take the first $r$ powers applied to $a$ and the first
+$n-r$ applied to $b$, starting at power zero. Denote each formal column
+$T^{k_i}u_i$ by the pair $(u_i,k_i)$. Form the matrices
+\[
+ B_{il}=H_{k_i+k_l}(u_i,u_l),\qquad
+ C_{il}=H_{k_i+k_l+1}(u_i,u_l).
+\]
+Use the first split with $\det B\ne0$, trying the most balanced lengths
+first. If none succeeds return zero.
+
+To see sufficiency, suppose a marked graph exists. Its two walk sequences
+jointly span by page 3. Take the first $r$ walks from $a$ up to the first
+dependence. Their span is invariant, since applying the adjacency takes
+each column to the next and the last to a linear combination. Modulo this
+span the walks from $b$ generate the quotient. By the same argument their
+first $n-r$ terms span it. Thus one choice has invertible walk matrix $X$
+and $B=X^\top X$. This argument applies to every realization of the word.
+
+\heading{The shift and three initial vectors}
+Solve $BT=C$ and $Bu=(H_{k_i}(u_i,u))_i$ for each of the three ports $u$.
+In every realization $C=X^\top A X$, so $XT=AX$ and $Xu$ is the
+corresponding initial vector. The calculation uses only the word.
+
+\newpage
+% page | Projecting away unequal energies
+% proof A57.Hankel.point_map A57.Hankel.kernel A57.Hankel.directions_span
+% proof A57.Hankel.profile A57.Hankel.affine A57.Hankel.between_iff
+% proof A57.Hankel.spectral_iff A57.Hankel.carry_iff A57.Hankel.diagonal_iff
+% proof A57.Hankel.Model.mixing A57.Hankel.Model.segment_iff A57.Hankel.row_affine
+\pstart{A rational test for the segment}{Keep every product within a common eigenspace}
+\tightpage
+
+Consider the linear map on $n$ by $n$ matrices
+\[
+                 \Delta_T(Y)=TY-YT^\top .
+\]
+Apply it to the matrix units. Orthogonalize the resulting list for the
+ordinary Frobenius product, skipping zero directions. Rational projection
+away from this span defines $P$. No normalization by square roots is
+needed. Projecting away $D$ subtracts
+$D\,\pair{D}{Z}/\pair{D}{D}$ from a matrix $Z$. Each step also projects
+the remaining directions. By induction the real kernel of the resulting
+operator is exactly $\operatorname{im}\Delta_T$ over $\R$. Put
+\[
+                        p(x)=P(xx^\top).
+\]
+The same list of directions works for every $x$.
+
+\heading{Why this gives precisely the state relations}
+Suppose $XT=AX$ with $X$ invertible and $A$ symmetric. Congruence by $X$
+takes $\Delta_T(Y)$ to $\Delta_A(XYX^\top)$. Further congruence by an
+orthogonal diagonalizing matrix takes this last map to multiplication of
+entry $i,l$ by $\theta_i-\theta_l$. Its image consists exactly of the
+matrices zero wherever $\theta_i=\theta_l$. Thus for $Xx=e_v$ the class
+of $xx^\top$ modulo this image records precisely the outer products of
+the projections of $e_v$ inside each eigenspace.
+
+These products are the features on page 3. Their Gram matrix is $\M$.
+Any linear relation on the features holds on the rows of $\M$ and
+conversely, since a combination orthogonal to every feature is orthogonal
+to itself. Hence $p(x)$ preserves and reflects the affine relations of the
+states. This argument retains the off-diagonal products at a double root.
+
+\heading{The interval test}
+Require $p(a)\ne p(b)$. For a candidate $x$ put $D=p(b)-p(a)$ and
+$t=\pair D{p(x)-p(a)}/\pair DD$. Test $0\le t\le1$ and
+$p(x)=p(a)+tD$. If the point belongs to the real segment, this rational
+$t$ is necessarily its parameter. The two tests therefore agree exactly.
+
+\newpage
+% page | Selecting the residues
+% proof A57.Hankel.Space.in_pool A57.Hankel.solve_unique A57.Hankel.Space.pool_eq
+% proof A57.Hankel.Space.pair A57.Hankel.residue_test A57.Hankel.orthogonal A57.Hankel.positive_iff
+% proof A57.Hankel.Space.capacity A57.Hankel.Space.independent
+% proof A57.Hankel.Model.validate A57.Hankel.Model.anchored A57.Hankel.Model.linked_iff
+\pstart{Selecting the residues}{Two integral pairings and a weight bound}
+\tightpage
+
+Write $B(x,y)=x^\top By$ and similarly for $C$. Test that $B,C$ are
+symmetric integral matrices, $B$ is positive definite, $BT=C$ and
+\[
+                 \tr T=0,\qquad \tr T^2=C(j,j).
+\]
+Check that $T^{k_i}u_i=e_i$ for each pivot and that $B(u,T^kv)=H_k(u,v)$
+for every input entry. Require some $H_k(a,b)\ne0$ and the distinctness
+test of the previous page. A failed test gives zero. A marked realization
+passes, since the two marks are connected and the trace of $A^2$ is the
+sum of all entries of $A$.
+
+\heading{Pool}
+Solve $Bx=s$ for all integer vectors $0\le s_i\le n^{k_i}$. Keep $x$ if
+$Cx$ is integral, $B(x,x)=B(j,x)=1$ and $p(x)$ lies on the marked segment.
+Use the fractional parts of the coordinates of $x$ as its residue $[x]$.
+The weight of each residue is its number of distinct retained vectors.
+These are coordinates in the chosen walk basis. The lattice of all walks
+used on page 5 can be larger, so these weights can differ from those in B.
+
+\heading{Compatibility}
+For residues $g,h$ require both $B(g,h)$ and $C(g,h)$ to be integral.
+These conditions are unchanged on replacing $g,h$ by their retained lifts
+$x,y$. Indeed $B,C$ and $Bx,By,Cx,Cy$ are integral, and the changes to
+the coordinates are integral.
+
+For any mutually compatible set, including each residue with itself, take
+all its retained vectors. They have integral $B$-pairings and unit norm.
+Two distinct ones cannot be negatives since both pair to one with $j$.
+Positivity on their sum and difference then forces their pairing strictly
+between $-1$ and $1$, hence zero. The weight is at most $n$.
+
+\slab{\lead{Count} the subsets of occupied residues passing these tests
+whose lifts include $a,b$ and whose total weight is $n$.}
+
+\newpage
+% page | Correctness of the algorithm
+% proof A57.Hankel.Model.realize A57.Hankel.Model.binary A57.Hankel.Model.time_rank A57.Hankel.Model.connected
+% proof A57.Hankel.Choices.injective A57.Hankel.Model.fixed A57.Hankel.Space.support_eq
+% proof A57.Hankel.everything A57.Hankel.Model.exhausted A57.Hankel.Model.belongs A57.Hankel.recover
+% proof A57.Hankel.evaluate_eq A57.Hankel.short_pivot A57.Hankel.count_eq A57.Hankel.labelled
+\pstart{Exactly one count per marked class}{Realization, recovery and a direct execution}
+\tightpage
+
+\lead{From a successful set.} Label its vectors arbitrarily and put them
+into the columns of $F$. Then $F^\top BF=I$. Put $X=F^{-1}=F^\top B$
+and $A=F^\top C F$. We have $X^\top X=B$, $XT=AX$, $Xj=\one$, and
+$Xa,Xb$ are the coordinate vectors at the marked columns. Compatibility
+makes $A$ integral. The two trace identities give
+\[
+       \tr A=0,\qquad \sum_{i,l}A_{il}^2=\tr A^2=\one^\top A\one .
+\]
+Thus $A$ is binary and loopless by page 6. The word is reproduced. Each
+column $Xe_i=XT^{k_i}u_i$ is the prescribed walk column. Every vertex
+reaches a mark because $X$ has no zero row, and the nonzero cross moment
+joins the marks. The segment test gives two distinct endpoints and average
+rank two.
+
+\lead{From a marked graph.} For the chosen split $X$ is invertible in
+every realization. Set $F=X^{-1}$. For $x=Fe_v$, the entries of
+$Bx=X^\top e_v$ count walks of lengths $k_i$ to $v$, within the sampling
+bounds. Those of $Cx=X^\top A e_v$ count walks one step longer. The unit,
+total and segment tests hold. Pairings of these columns are entries of $I$
+and $A$, so their residues are compatible. The $n$ columns already reach
+the weight bound. Their residues select exactly these columns, including
+the marks.
+
+\lead{Uniqueness.} The labelled graph and marks fix $X$, hence $F$, the
+selected residues and their labelling. Each success therefore contributes
+$n!$ distinct labelled marked objects. By page 7 each marked class has
+this same size. Cancelling gives Theorem C, including empty fibres.\done
+
+\heading{Running the program}
+Run \code{lake env lean --run examples/Calc.lean}. For the four-cycle on
+page 11 the first split is $2+2$. Four vectors occupy one residue and the
+answer is one. Increasing $H_7(j,j)$ by one gives zero. The program is a
+reference calculation. The full sum over words is finite and grows rapidly.

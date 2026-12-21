@@ -1,4 +1,6 @@
-# Worked examples for the classification
+# Worked examples for the earlier occurrence test
+
+> This is the worked examples for [submission #161](https://github.com/jpbruneton/open_quantum_problems/issues/161). The coefficient gives a finite test for one basis. The claim that it alone determines which bases occur has been withdrawn. See the [current results](README.md) and [proof guide](BOUNDARY.md).
 
 [Manuscript](output/pdf/Structure.pdf) · [Proof guide](STRUCTURE.md) · [Exact arithmetic transcript](output/structure-examples.txt)
 

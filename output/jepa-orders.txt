@@ -1,0 +1,7 @@
+Order 12, 2752 records, none with simple spectrum.
+Records by number of distinct eigenvalues [(2, 2), (3, 18), (4, 106), (5, 364), (6, 614), (7, 714), (8, 687), (9, 198), (10, 45), (11, 4)]
+1491 canonical graphs. Exact ranks [(3, 20), (4, 57), (5, 188), (6, 580), (7, 36), (8, 191), (9, 121), (10, 79), (11, 54), (12, 165)]
+Order 13, 1440 records, none with simple spectrum.
+Records by number of distinct eigenvalues [(4, 54), (5, 242), (6, 436), (7, 398), (8, 277), (9, 33)]
+164 canonical graphs. Exact ranks [(6, 4), (7, 38), (8, 13), (9, 26), (10, 12), (11, 8), (12, 6), (13, 57)]
+Order 12 and 13 survivor checks passed.

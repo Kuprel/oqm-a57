@@ -1,8 +1,8 @@
-# The two earlier submissions
+# The first two submissions
 
 [Current result](README.md) · [Construction](output/pdf/Construction.pdf) · [Companion note](output/pdf/A57.pdf) · [Earlier proof index](PAPER.md)
 
-The two earlier manuscripts cover the walk-count criterion and the integer parametrization. Their mathematical results are used in the [new proof](STRUCTURE.md). The new search takes a separate route to generate the bases. The [review of issue 157](https://github.com/jpbruneton/open_quantum_problems/issues/157#issuecomment-7848262439) identifies the gap addressed in this revision.
+The first two manuscripts cover the walk-count criterion and the integer parametrization. The [review of #157](https://github.com/jpbruneton/open_quantum_problems/issues/157#issuecomment-7848262439) asked which bases occur. [Submission #161](https://github.com/jpbruneton/open_quantum_problems/issues/161) gave a test for a single basis and several structural restrictions. The [latest paper](output/pdf/Questions.pdf) corrects the interpretation of that test and answers questions from the subsequent review.
 
 ## Parametrization reviewed in issue 157
 
@@ -22,16 +22,16 @@ Each labelled output determines one layer space by the [linear inverse](output/p
 
 | Result | Location |
 | --- | --- |
-| The enumeration and primitive distance-regular theorems include the integral, squared norm, convergence and rank. The second starts from counts and connected distance graphs. | [`A57.enumeration_walk`](A57/Statement.lean#L141) and [`A57.primitive_walk`](A57/Statement.lean#L177) |
-| The matrix exponential has the claimed Cesàro limit, retaining all equal-energy cross terms. | [`A57.continuous_time_limit`](A57/Statement.lean#L23) |
-| The finite computation returns precisely the adjacency matrices of connected rank-two graphs, starting from the vertex set alone. | [`A57.exact_classification`](A57/Statement.lean#L94) and [`A57.exact_outputs`](A57/Statement.lean#L103) |
-| The equivalent description uses rational comparisons or a matrix pencil. | [`A57.classification`](A57/Statement.lean#L30) and [`A57.pencil_classification`](A57/Statement.lean#L48) |
-| The integer basis and two marked rows suffice. A single space has a common physical average. | [`A57.coordinates`](A57/Statement.lean#L39) and [`A57.same_family`](A57/Statement.lean#L65) |
+| The enumeration and primitive distance-regular theorems include the integral, squared norm, convergence and rank. The second starts from counts and connected distance graphs. | [`A57.enumeration_walk`](A57/Statement.lean#L113) and [`A57.primitive_walk`](A57/Statement.lean#L149) |
+| The matrix exponential has the claimed Cesàro limit, retaining all equal-energy cross terms. | [`A57.continuous_time_limit`](A57/Walk.lean#L17) |
+| The finite computation returns precisely the adjacency matrices of connected rank-two graphs, starting from the vertex set alone. | [`A57.exact_classification`](A57/Statement.lean#L89) and [`A57.exact_outputs`](A57/Statement.lean#L98) |
+| The equivalent description uses rational comparisons or a matrix pencil. | [`A57.classification`](A57/Statement.lean#L25) and [`A57.pencil_classification`](A57/Statement.lean#L43) |
+| The integer basis and two marked rows suffice. A single space has a common physical average. | [`A57.coordinates`](A57/Statement.lean#L34) and [`A57.same_family`](A57/Statement.lean#L60) |
 | Each graph determines its space by linear equations. | [`A57.unique_layer_space`](A57/Construction.lean#L59) and [`A57.recover_layers`](A57/Construction.lean#L72) |
 | Tables that share an output have the same space. Changing coordinates preserves the family, and each family has at most $2^{n-2}$ labelled outputs. | [`Layers.Table.Valid.common_space`](math/MixingPartition.lean#L45), [`Layers.Table.Valid.same_outputs`](math/MixingPartition.lean#L53), [`Layers.Table.Valid.eq_or_disjoint`](math/MixingPartition.lean#L59) and [`Layers.Table.Valid.size_bound`](math/MixingPartition.lean#L97) |
-| Parameter equivalence and the bijection up to graph isomorphism. | [`A57.codes_iso`](A57/Statement.lean#L74) and [`A57.unlabelled_classification`](A57/Statement.lean#L80) |
+| Parameter equivalence and the bijection up to graph isomorphism. | [`A57.codes_iso`](A57/Statement.lean#L69) and [`A57.unlabelled_classification`](A57/Statement.lean#L75) |
 | A second finite construction by signed patterns. | [`A57.connected_rank_two`](A57/Construction.lean#L26) |
-| Primitive distance-regular graphs have full rank except at order two, where the rank is one. | [`A57.primitive_time_rank`](A57/Statement.lean#L85) and [`A57.primitive_rank`](A57/Distance.lean#L18) |
+| Primitive distance-regular graphs have full rank except at order two, where the rank is one. | [`A57.primitive_time_rank`](A57/Statement.lean#L80) and [`A57.primitive_rank`](A57/Distance.lean#L18) |
 | The earlier criterion and the companion note’s multiplicity, parity, degree, leaf and tree results. | [`A57.rank_two`](A57.lean#L9) and [`A57/Consequences.lean`](A57/Consequences.lean) |
 
 ## Reproduce the examples

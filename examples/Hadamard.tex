@@ -1,0 +1,347 @@
+% page | Orders with any odd part
+% proof A57.four_state_orders A57.Witness.all_orders A57.Witness.scale_exists A57.Witness.general
+% proof A57.Witness.all_powers A57.Witness.Short.Start.powers A57.Witness.Short.Start.distinct
+% proof A57.Witness.triple A57.Witness.Has.twelve A57.Witness.extend_order
+\pstart{Orders with any prescribed odd part}{A uniform construction checked in Lean}
+\label{hadamard}
+\slab{\lead{Theorem H.} Let $d$ be odd and positive. For every integer $k$
+at least the following bound there is a connected simple graph of order
+$d\,2^k$ with average mixing rank two, four distinct average states and
+simple spectrum consisting entirely of quartic eigenvalues.
+\[
+ K(d)=7\lceil\log_2 d\rceil+17 .
+\]}
+
+Every odd part occurs, and once the sufficient bound is reached
+\emph{every} higher exponent works. The bound can be improved for particular
+odd parts when smaller Hadamard matrices are known. This family alone
+leaves infinitely many orders undecided.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+odd part $d$ & $g$ & all exponents starting at\\
+\midrule
+1 & 0 & 17\\
+3 & 2 & 31\\
+5, 7 & 3 & 38\\
+9, 11, 13, 15 & 4 & 45\\
+17 through 31, odd & 5 & 52\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Plan of proof}
+Theorem Q resolves $d=1$. In that graph the two radicands and the shift
+modulo 256 determine each frequency. Take $h$ copies of a graph of Q.
+A Hadamard matrix of order $h$ lets us join the copies by adding multiples
+of 256 to the shifts. We have to realize these multiples by binary edges and
+prevent all collisions.
+
+The next page explains how to find space for the new edges and gives an
+alternative base graph for large odd exponents. Pages 29--31 describe the
+change of order. Finally we construct the required Hadamard matrices using
+complementary sequences. All inputs to \code{A57.four\_state\_orders} are
+numerical, including the bound.
+
+\newpage
+% page | A shift on fifteen coordinates
+% proof A57.Witness.Short.Start.supply A57.Witness.Short.Start.enough A57.Witness.Short.Start.free_inner A57.Witness.Short.Start.distinct
+% proof A57.Witness.Seed.distinct A57.Witness.Signals.separate A57.Witness.Seed.Normalized.read
+% proof A57.Witness.Signals.separate A57.Witness.Signals.last_back A57.Witness.Signals.track_eq A57.Witness.Signals.early_exact
+% proof A57.Witness.Long.constructed A57.Witness.Pivots.make A57.Witness.Seed.equation A57.Witness.Seed.agreement
+% proof A57.Witness.quartic_powers A57.Witness.Long.constructed A57.Witness.Base.four
+\pstart{Finding unused bits}{Two internal connections with the same decoding property}
+\label{parities}
+\tightpage
+
+Use $N$ bits within each part, for $2^{N+2}$ vertices. At every $N\ge15$,
+Theorem Q and the calculation on page 24 give
+\[
+             \big(e(u)\bmod256,\ \{A(u),C(u)\}\big)
+                      \quad\text{determines }u.                       \tag{H1}
+\]
+Here $u$ includes the four seed bits. In the original coordinates $E$ does
+not use the $r-5$ skipped pairs. Thus for any $N=w+t$ with $w\ge16$ we may
+move $t$ of these $2(r-5)\ge N-16$ bits to the front. Every displacement
+with nonzero prefix is available. These are the graphs used in H.
+
+\heading{An alternative without a permutation table}
+For $N=2r+5$ and $r\ge10$ keep the cross edges of Q.
+The seven address bits in order from low to high are
+$v_r,\xi,u_r,p_0,p_1,p_2,p_3$. Use eight further frequency bits
+$k_i=u_i+v_i$ for $i=r-8,\ldots,r-1$. All eight pairs are ordinary.
+The fifteen linear forms are independent. In the spatial domain use the
+transpose of this map. Thus a parity coordinate changes both corresponding
+spatial bits together, and the first $r-9$ pairs are untouched.
+
+\lead{The new set $E$.}
+At pivot zero use just the unit of the lowest address bit. At pivot
+$l=1,\ldots,6$ fix address bit $l$ to one and all higher bits to zero.
+Of the eight parity coordinates followed by the $l$ lower address bits,
+in order of increasing significance, use the first $2(l+1)$ freely. Set
+the rest to zero. Include exactly those free words with $\epsilon=-1$,
+using the two-bit signs of Q. The sets are disjoint and avoid zero.
+
+The transform contribution at each pivot is $2^l$ times an odd integer,
+with a sign from its own address bit. Indeed at $l>0$ the free transform
+is $2^{2l+1}[0]-2^l\epsilon$. Reduce the sum $e$ modulo four to read $v_r$.
+Applying the first observation of Q to eight ordinary pairs now gives their
+parities from the unordered magnitudes. Now read successive bits after subtracting earlier
+terms and reducing modulo $2^{l+2}$. The next contribution has fixed
+residue and all later ones vanish. The full address and ordered magnitudes
+then recover the entire frequency.
+
+The radicands are unchanged, proving (H1) for this second choice of $E$
+as well. See \code{A57.Witness.quartic\_powers} for a separate Lean proof.
+
+\newpage
+% page | Multiplying the order
+% proof A57.Witness.Base.multiplication A57.Witness.Base.unique A57.Witness.Resolution.simple A57.Witness.FourTypes.connected
+% proof A57.Witness.Base.action A57.Witness.Displacements.eigen A57.Witness.Hadamard.action
+\pstart{Multiplying the order}{New edges change only the scalar shifts}
+
+Let $H$ be a Hadamard matrix of even order $h$ with sign columns
+$c_0=\one,c_1,\ldots,c_{h-1}$. Row sign changes give this normalization.
+First take $h$ disjoint copies of the preceding graph. The new label runs
+over the rows of $H$. We add edges within each of the four parts according
+to displacements in $\F_2^N$ and symmetric matrices on the labels.
+
+For each $j>0$ choose a set of nonzero displacements outside $E$ and
+a sign $f(x)$ at each selected point. At displacement $x$ use
+\[
+                  \tfrac12\big(J+f(x)c_jc_j^\top\big)
+\]
+where $J$ is all ones. These entries are zero or one. The same rule is used
+in every part. Require the sets for different $j$ to be disjoint.
+No old edge is duplicated and $x\ne0$ prevents loops.
+
+\heading{The action on eigenvectors}
+Use normalized characters tensored with $c_i/\sqrt h$. Only $c_0$ and $c_j$
+see the new matrix at $x$, with eigenvalues $h/2$ and $f(x)h/2$ respectively.
+Multiply by the character at $x$ and sum over displacements. These are
+the shifts $\delta_i(u)$. The new block is
+\[
+                    (e(u)+\delta_i(u))I+K(u).
+\]
+Suppose the shifts are multiples of 256 and at each $u$ they are all
+distinct. Each translated quartic remains irreducible. Its coefficients
+recover the new shift and the unordered radicands. By (H1) the frequency
+is determined, and then the shift identifies the column. Hence the
+spectrum is simple with all eigenvalues of degree four.
+
+Each squared entry of an old eigenvector is copied $h$ times and divided
+by $h$, with $h$ column choices per frequency. The Gram formula gives
+$\M_{\rm new}=\M_{\rm old}\otimes(J/h)$ up to vertex order. This preserves
+the rank and the four states. Connectivity follows from the positive
+eigenvector at the trivial frequency and constant column, as in Q.
+
+\newpage
+% page | Choosing the extra edges
+% proof A57.Witness.Tiles.encode A57.Witness.Tiles.bent_sum A57.Witness.Tiles.next
+% proof A57.Witness.Placement.constant_sum A57.Witness.Tiles.even_sum A57.Witness.Word.separate
+% proof A57.Witness.Base.hadamard A57.Witness.Placement.exists_of_card A57.Witness.Encoded.distinct A57.Witness.Placement.clear
+\pstart{Disjoint sets of displacements}{How to encode a column in a shift}
+\label{address}
+
+Write $h=d\,2^s$ with $s\ge1$. Take $g=\lceil\log_2d\rceil$ and $b=g+s$
+so $h\le2^b$.
+Reserve $t\ge b$ of the unused bits. For column $j>0$ fix them to the
+$t$-bit word for $j$. This gives disjoint sets outside $E$.
+
+\heading{One choice of supports for all columns}
+Put $L=\max(1,9-s)$ and take $w=2(L+b)+1$ remaining bits.
+Since $L+s\ge9$ we have $w\ge19$, as needed on page 28.
+Treat these as a nonnegative
+integer and use the following aligned intervals
+\[
+ D_0=[0,4^L),\qquad
+ D_\ell=[4^{L+\ell},2\cdot4^{L+\ell})\quad(1\le\ell\le b).
+\]
+They fit and are disjoint. Each has $2(L+\ell)$ low bits free.
+On $D_0$ take $f=\epsilon$ on the free pairs. On every $D_{i+1}$ use
+$f=(2\operatorname{bit}_i(j-1)-1)\epsilon$. Thus only the signs depend on
+the column inside a reserved prefix.
+
+The reserved bits supply an overall sign $\sigma_j$. Each free pair
+gives twice a sign in the transform, and each fixed bit gives a sign.
+Thus for $j>0$ the shift at frequency $u$ is
+\[
+ \delta_j(u)=\frac h2\,2^L\sigma_j
+  \left(\eta_0+\sum_{i=0}^{b-1}2^{i+1}\eta_{i+1}
+       (2\operatorname{bit}_i(j-1)-1)\right).                               \tag{H2}
+\]
+The signs $\eta_\ell$ depend on the frequency and are common to all $j$.
+In units of $(h/2)2^L$ these shifts are odd. The expressions in parentheses
+have the same odd residue modulo four, so they cannot be negatives.
+At the first differing bit $i$ the difference is $\pm 2^{i+2}$ modulo
+$2^{i+3}$, which prevents equality.
+
+The constant column uses unsigned intervals. Their character sums are
+zero or signed powers $4^{L+\ell}$. Its shift is therefore even in the
+same units. All shifts are distinct and divisible by 256 since $s-1+L\ge8$.
+
+\newpage
+% page | The order bound
+% proof A57.Witness.all_orders A57.Witness.extend_order A57.Witness.general A57.Witness.scale_exists
+% proof A57.Witness.extend_order A57.Witness.Has.apply A57.Witness.Short.Start.supply
+% proof A57.Witness.scale_exists A57.Witness.Jordan.construct A57.Witness.Golay.best
+\pstart{From the shifts to the orders}{All surplus bits can go into the prefix}
+
+Write $g=\lceil\log_2d\rceil$. Given a Hadamard matrix of order $h=d\,2^s$
+with $s\ge1$, the constructed order and smallest permitted exponent are
+\[
+  h\,2^{w+t+2}=d\,2^k,\qquad k_s=s+w+b+2=3g+4s+2L+3.
+\]
+For any $k\ge k_s$ choose $t=b+k-k_s$. This works also when $t$ is odd.
+The base graph exists at every required order, using either one or two
+initial bits in Q. The first example with $d=3$ obtained from a matrix of
+order 12 has $g=2$, $s=2$, $L=7$, $w=23$ and $k_s=31$.
+
+\heading{Which size of matrix suffices?}
+Substituting $L=\max(1,9-s)$ gives
+\[
+             k_s=\max(3g+4s+5,\,3g+2s+21).
+\]
+The first term is at most $7g+17$ if $s\le g+3$, the second if $s\le2g-2$.
+For $d>1$, the next three pages give the required matrix with
+\[
+                 1\le s\le\min(2g-2,g+3).
+\]
+Together with Q for $d=1$ this proves the stated uniform bound.
+
+\heading{Two ways to fill an interval}
+The matrix construction uses one bit per complementary sequence, plus
+one shared bit. Filling the positive half of a cyclic group by powers of
+two alone gives the first upper bound on $s$. A length-ten pair also lets
+us cover the sum of two powers of two whose exponents differ by two.
+Using the shorter list of sequences gives both bounds simultaneously.
+
+\newpage
+% page | Complementary sequences
+% proof A57.Witness.Golay.fill A57.Witness.Golay.pair A57.Witness.Golay.Full.append
+% proof A57.Witness.Golay.golay A57.Witness.Golay.concatenate A57.Witness.Golay.shift_gram
+% proof A57.Witness.Golay.best A57.Witness.Golay.fill A57.Witness.Golay.shorter A57.Witness.Golay.high_bits A57.Witness.Golay.compact
+% proof A57.Witness.Golay.compact A57.Witness.Golay.grow_ten A57.Witness.Golay.ten A57.Witness.Golay.transfer A57.Witness.Golay.ten_coeff
+\pstart{An auxiliary Hadamard construction}{Disjoint complementary sequences on a cyclic group}
+\label{golay}
+
+\tightpage
+See Craigen [C] for Hadamard matrices from signed groups and complementary
+sequences. We detail our auxiliary construction for the Lean verification.
+
+\slab{\lead{Lemma.} If $d=2m+1>1$ and $d\le2^g$ with $g\ge2$, there is
+a real Hadamard matrix of order $d\,2^s$ for some $1\le s\le\min(2g-2,g+3)$.}
+
+Fill $\{1,\ldots,m\}\subset\Z/d\Z$ by disjoint signed sequences
+$f_1,\ldots,f_p$, each zero elsewhere. For $C_i(x,y)=f_i(x-y)$ we need
+\[
+                   \sum_i C_iC_i^\top=mI .                            \tag{H3}
+\]
+Circulants commute, including with their transposes. Translating a
+sequence permutes its columns and preserves its contribution to (H3).
+
+\heading{Starting lengths one and ten}
+Use the pair $(1),(1)$ or the following pair, with entries written as signs
+\[
+                 ++-+-+--++ \qquad ++-+++++-- .
+\]
+For each starting length $q$, the two Gram matrices sum to $2qI$.
+Indeed for each nonzero lag the two sums of products over overlapping
+positions add to zero. For length ten the nine positive lags give
+$(-3,0,-1,0,1,-2,-1,2,1)$ for the first sequence and their negatives for
+the second. Zero padding and reduction of lags modulo $d$ preserve the sum.
+
+Double by replacing $u,v$ with $(u,v),(u,-v)$ as in the Golay recursion [G].
+The circulants become $U+V',U-V'$ with $V'$ a translation. Their Gram sum
+doubles. Place the two length-$q$ sequences consecutively to cover $2q$.
+
+\heading{Counting the sequences}
+In binary, each nonunit bit of $m<2^{g-1}$ takes two sequences and the
+unit takes one, so $p\le2g-3$. Alternatively use at most three sequences
+for the lowest two bits. In groups of four higher bits every digit from
+0 to 15 is a sum of two elements of $\{0,1,2,4,5,8,10\}$. Each nonzero
+summand, scaled by $4\cdot16^i$, uses one pair. A final group of $l<4$
+bits costs at most $l+2$ sequences, hence $p\le3+(g-3)+2=g+2$ for
+$g\ge3$. For $g=2$ the binary bound suffices.
+
+\newpage
+% page | Anticommuting matrices
+% proof A57.Witness.Jordan.Operators.op_ortho A57.Witness.Jordan.Operators.sum_square A57.Witness.Jordan.Operators.diagonal
+% proof A57.Witness.Jordan.System.exists_system A57.Witness.Jordan.extend
+\pstart{The orthogonality calculation}{One bit per sequence and one shared bit}
+
+Use $p$ binary coordinates, followed by one more bit. Put
+\[
+ N=\begin{pmatrix}1&-1\\1&-1\end{pmatrix},\quad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ W=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Let $D_i$ be the tensor product of $X$ in the coordinates before $i$,
+$N$ in coordinate $i$, and the identity thereafter up to $p$.
+On all $p+1$ bits use
+\[
+                         U_i=\tfrac12 D_i\otimes W.
+\]
+This is a real Jordan--Wigner construction. Directly,
+$N^2=0$, $NN^\top+N^\top N=4I$, and $X$ anticommutes with both
+$N,N^\top$. Since $X^2=I$ and $W^2=2I$ we get
+\[
+ U_i^2=0,\quad U_iU_i^\top+U_i^\top U_i=2I,\qquad
+ U_iU_j=-U_jU_i,\quad U_iU_j^\top=-U_j^\top U_i\quad (i\ne j).
+\]
+
+\heading{Combine with the circulants}
+On the cyclic coordinate and all the bits put
+\[
+ S_i=C_i\otimes U_i-C_i^\top\otimes U_i^\top,\qquad S=\sum_i S_i.
+\]
+The matrices $S_i$ are skew-symmetric and anticommute for distinct $i$,
+by the identities above and commutation of the circulants. Also
+$S_i^2=-2C_iC_i^\top\otimes I$. Consequently (H3) gives
+\[
+                 (I+S)(I+S)^\top=I-S^2=(1+2m)I=dI .
+\]
+It remains to turn the blocks into sign matrices. The factor $1/2$ in
+$U_i$ will be cancelled exactly by summing over the final bit.
+
+\newpage
+% page | Turning the entries into signs
+% proof A57.Witness.Jordan.construct A57.Witness.Jordan.Operators.ortho_matrix A57.Witness.Jordan.Operators.signs_matrix A57.Witness.Jordan.normalize
+% proof A57.Witness.Jordan.Operators.signs_matrix A57.Witness.Jordan.Operators.entry
+% proof A57.Witness.Jordan.grow_sign A57.Witness.Jordan.half_sum
+\pstart{Turning the entries into signs}{Completing the auxiliary lemma and Theorem H}
+
+Let $\pi(x)$ be the parity of a $p$-bit word. Use the following matrix
+on the binary coordinates, with the final bits shown separately
+\[
+                 B_{(x,a),(y,b)}=(-1)^{x\cdot y+a(\pi(x)+b)} .
+\]
+It is the ordinary Walsh matrix with some row signs changed.
+Thus $BB^\top=2^{p+1}I$. Every entry of $U_iB$ is a sign. Indeed the
+entry at $(x,a),(y,b)$ is
+\[
+ \frac12\sum_z D_i(x,z)(-1)^{z\cdot y}
+        \sum_{c=0}^1(-1)^{c(a+\pi(z)+b)} .
+\]
+The inner sum is two when $\pi(z)=a+b$ and zero otherwise. Each row
+of $D_i$ has two nonzero entries, both signs, in columns differing exactly
+in coordinate $i$. Exactly one survives. The same argument works for
+$U_i^\top B$.
+
+\heading{The final matrix}
+Set $H_0=(I+S)(I\otimes B)$. This has order $d\,2^{p+1}$ and row
+Gram matrix $d\,2^{p+1}I$. Its diagonal blocks are $B$. At a positive
+cyclic difference exactly one $f_i$ is nonzero, so the block is
+$\pm U_iB$. At a negative difference the opposite half gives
+$\pm U_i^\top B$. All entries are therefore signs.
+
+Taking its transpose and multiplying rows by their first entries gives a
+Hadamard matrix with constant first column. We used $s=p+1\le\min(2g-2,g+3)$,
+as required. This proves the lemma and completes Theorem H.\done
+
+\lead{Checks.} In \code{examples/}, \code{large.py} checks the shift
+and the reversal argument, and \code{hadamard.py} checks the added edges
+and the arithmetic of the bound. The script \code{cyclic.py} checks row
+orthogonality for odd parts through 31. The full proof is in
+\code{Witness/Infinite.lean} and its imports.

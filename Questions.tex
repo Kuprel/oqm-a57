@@ -1,0 +1,681 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.02in,bottom=1.04in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{EAF4F1}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdfauthor={Brett Kuprel},pdftitle={Four questions about rank-two average mixing}}
+\pagestyle{empty}
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}}
+\newcommand{\heading}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\claim}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\M}{\widehat M}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\review}{\href{https://github.com/jpbruneton/open_quantum_problems/issues/161\#issuecomment-7897698777}{review of issue 161}}
+\newcommand{\setups}{\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\begin{document}
+\color{ink}
+\setups
+% page | The four questions
+% proof A57.Questions.orders A57.Questions.eventual A57.Questions.count_test
+% proof A57.Questions.four_and_four A57.Witness.Example.verified A57.Witness.Masks.Valid.states A57.Witness.Example.degrees
+% proof A57.Questions.beyond_cycle A57.Witness.Double.powers
+\titleline{Four questions about rank-two average mixing}
+{\sffamily\color{accent} Brett Kuprel \quad / \quad Open Quantum Problems A57 \quad / \quad December 2026\par}
+
+A graph can have a rank-two average mixing matrix and four different rows.
+In one example every adjacency eigenvalue has degree four over $\Q$.
+We also construct regular graphs with repeated eigenvalues at infinitely
+many orders. Both constructions use the same observation about the
+squares of eigenvector entries.
+
+\heading{The problem}
+Let $A$ be the adjacency matrix of a finite connected simple undirected
+graph. The average mixing matrix of its continuous-time quantum walk is
+\[
+    \M_{xy}=\lim_{T\to\infty}\frac1T\int_0^T
+                 \big|(\exp(itA))_{xy}\big|^2\,dt .
+\]
+An \emph{average state} is a row of $\M$. The \emph{order} is the number
+of vertices. We ask which graphs have $\rk\M=2$.
+
+\heading{Answers to the four questions in the \review}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}p{.365\linewidth}@{\hspace{.035\linewidth}}p{.6\linewidth}@{}}
+\toprule
+\lead{Question} & \lead{Result at rank two}\\
+\midrule
+Can there be three or more states? &
+\textbf{Yes.} Four states, each shared by $32\,768$ vertices, occur in a
+graph of order $131\,072$ (p.~3).\\[3pt]
+Can an eigenvalue have degree at least three over $\Q$? &
+\textbf{Yes.} Every eigenvalue of that graph is simple and quartic.
+Both state counts and degrees are unbounded (p.~10).\\[3pt]
+Is $C_4$ the only graph with a repeated eigenvalue? &
+\textbf{No.} There are regular examples at every $2^k$ with
+$k\ge51$ (pp.~4--6).\\[3pt]
+Which orders work? &
+\textbf{Partial answer.} Every power of two from four, every
+$3\cdot2^k$ from 192 and every fixed odd part times a sufficiently
+large power of two work (pp.~7--10).\\
+\bottomrule
+\end{tabular}
+
+\claim{\lead{What remains open.} We give explicit sufficient bounds and an
+exact but impractical counting test. A simple description of all orders
+is still missing. In particular, the constructions do not settle all
+even orders or decide whether an odd order greater than three works.}
+
+The main proofs use small spectral blocks. The technical supplement
+gives the auxiliary constructions, further bounds and a proposed
+parametrization. Page 11 explains the correction to the earlier work
+and where to find the proofs and data.
+
+\newpage
+% page | A common proof of rank two
+% proof A57.continuous_time_limit meanWalk_tendsto
+% proof Modes.mixing_line Modes.gram
+% proof A57.Witness.Masks.Valid.rank A57.Witness.Block.profile
+% proof A57.Witness.Double.Design.rank A57.Witness.Double.Design.same_side
+\titleline{What the walk sees}
+The limit has a useful exact form. It lets us study two or four layers
+of vertices by diagonalizing blocks of size two or four.
+
+\heading{A Gram matrix, including the case of repeated roots}
+Write $A=Q\diag(\lambda_i)Q^\top$ with $Q$ real orthogonal. In the
+integrand, the term indexed by $i,j$ has phase $e^{it(\lambda_i-\lambda_j)}$.
+Its average tends to zero unless the two eigenvalues agree, in which
+case the phase is one. Thus, for columns indexed by ordered pairs,
+\[
+  B_{x,ij}=\one_{\lambda_i=\lambda_j}Q_{xi}Q_{xj},
+    \qquad \M=BB^\top .
+\]
+The Gram matrix has the same rank and the same row equalities as $B$,
+since $\ker(BB^\top)=\ker B^\top$. Every row of $B$ has sum one over
+the diagonal columns $ii$. Consequently $\rk\M=2$ exactly when the
+rows of $B$ lie on an affine line and at least two differ.
+
+When the spectrum is simple, only the squares $Q_{xi}^2$ remain. The
+same is true when the only ties are pairs of columns with disjoint
+supports. We arrange precisely this in the repeated case. Dropping
+cross terms for an arbitrary repeated eigenvalue would be invalid.
+
+\heading{Flat bases and small blocks}
+Take $q$ layers with the same $m$ labels. Use an orthogonal matrix $U$
+on the labels, with every entry of modulus $1/\sqrt m$. Suppose the
+matrix of edges for each pair of layers is diagonalized by $U$. At
+column $u$ the $q^2$ eigenvalues of those matrices give a $q\times q$
+block $B_u$. If $w$ is a unit eigenvector of $B_u$, the corresponding
+full eigenvector at label $x$ and layer $i$ is $U_{xu}w_i$. Its square
+is $w_i^2/m$, independent of $x$. For example, with four layers the
+whole question of row equality reduces to the four lists of squares,
+provided every tie is of the disjoint kind just described.
+
+\claim{\lead{Two layers.} Under the condition on ties above, there are
+at most two states. Different vertex degrees force two, because
+$\deg x=(A^2)_{xx}=\sum_i\lambda_i^2 Q_{xi}^2$. A scalar block also
+forces two when its two eigenvectors are supported on separate layers.}
+
+\heading{The basis used below}
+On binary words use $U_{xu}=(-1)^{x\cdot u}/\sqrt m$. A matrix with
+entries $f(x+y)$ acts on column $u$ by the Walsh sum
+$\wh f(u)=\sum_z(-1)^{u\cdot z}f(z)$. All word arithmetic is over
+$\F$. The transform of a product on disjoint groups of bits factors.
+For $\epsilon(w)=(-1)^{w_1w_2+w_3w_4+\cdots}$ on $2b$ bits, this gives
+$\wh\epsilon=2^b\epsilon$ by checking one pair.
+
+\newpage
+% page | Questions 1 and 2
+% proof A57.Questions.four_and_four A57.layer_size A57.Witness.Example.solution A57.Witness.Example.degrees
+% proof A57.four_state_witness A57.walk_property A57.Witness.Example.solution A57.continuous_time_limit
+% proof A57.Witness.Example.valid A57.Witness.Example.verified A57.Witness.Masks.verify_sound
+% proof A57.Witness.Example.degrees A57.Witness.Masks.Valid.valency
+% proof A57.Witness.Block.minimal A57.Witness.NonSquares.four
+% proof A57.Witness.Masks.Valid.connected A57.Witness.FourTypes.interior
+\titleline{One graph answers two questions}
+\claim{\lead{Theorem 1.} There is a connected graph of order $131\,072$
+with average rank two, four distinct states and simple adjacency spectrum
+consisting entirely of quartic eigenvalues.}
+
+Use four layers of $15$-bit words. Five integers \code{srca} through
+\code{srce} in \code{Witness/Example.lean} specify the graph. Bit $z$,
+counting from zero at the least significant bit, gives the indicator for
+displacement $z=x+y$. Use the first four masks between layers
+$13,14,23,24$ respectively, the fifth within every layer, and no other
+edges. The fifth mask has bit zero clear. The degrees in layer order
+are $43\,733,43\,709,43\,715,43\,727$.
+
+\heading{The finite calculation}
+Write $a,b,c,d,e$ for the five Walsh sums at a frequency. The block is
+$eI+K$ with
+\[
+ K=\begin{pmatrix}0&R\\ R^\top&0\end{pmatrix},
+ \qquad R=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+ \qquad s=a^2+b^2+c^2+d^2,\quad t=|ad-bc|.
+\]
+For all $32\,768$ frequencies the following tests pass, and the
+triples $(e,s,t)$ are distinct.
+\[
+ b^2-c^2=3(a^2-d^2)\ne0,\quad
+ s\pm2t\equiv8\pmod {16},\quad s^2-4t^2\equiv320\pmod {512}.
+\]
+These tests take only pairwise sums and differences for the transforms
+and integer arithmetic thereafter. Lean checks them by kernel reduction.
+The independent script \code{examples/jepa-witness.py} reads just the inputs.
+
+\heading{Why the tests suffice}
+The characteristic polynomial of $K$ is $x^4-sx^2+t^2$. The three residues exclude
+integer squares, hence rational squares. For a root $x$, the field
+$\Q(x^2)$ is quadratic. If $x$ had degree below four, the tower law
+would give $x\in\Q(x^2)$. Writing
+$x=u+vx^2$ for $u,v\in\Q$ and squaring gives $u^2=v^2t^2$ and
+$2uv+sv^2=1$. Then $(s\pm2t)v^2=1$, impossible. Thus the translated
+quartic is irreducible. Its coefficients recover $e,s,t$, so different
+blocks share no root. Each block has simple spectrum.
+
+The diagonals of $I,K,K^2,K^3$ are respectively $\one,0$,
+$(s/2)\one+(a^2-d^2)(2,-2,-1,1)^\top,0$. Each eigenprojection is
+a polynomial of degree at most three in $K$. Thus all squared columns
+have this common affine form across layers. The four degree values distinguish
+the rows. Page 2 now gives rank two.
+
+In layer 3 the parameter $-1$ lies strictly between $-2$ and $2$. A squared
+entry vanishing there would force both endpoints of a nonnegative affine
+column to vanish. Thus every eigenvector is nonzero at each vertex of
+layer 3. If a vertex lay in a different component, all spectral projections
+would vanish between it and layer 3. Simplicity would force a zero row in
+$Q$, proving connectivity by contradiction.\done
+
+\newpage
+% page | Question 3 · Two layers
+% proof A57.Questions.beyond_cycle A57.Witness.Double.powers A57.Witness.Double.family
+% proof A57.Witness.Double.W_mark A57.Witness.Double.W_bits
+% proof A57.Witness.Double.Design.read_back A57.Witness.Double.score_prefix A57.Witness.Double.number_pair
+\titleline{How to allow repeated eigenvalues}
+\claim{\lead{Theorem 2.} For every $k\ge51$ there is a connected regular
+graph of order $2^k$ with average rank two, two states and at least
+$3\cdot2^{\lfloor k/2\rfloor}$ distinct eigenvalues of multiplicity two.}
+
+\heading{Keep ties inside individual blocks}
+Use two layers of words $(v,z,t,p)$ of lengths $r,r,2,c$, where
+$r\ge23$, $c\in\{2,3\}$ and $k=2r+3+c$. Denote the frequencies by
+$(\alpha,\beta,\nu,\pi)$. This covers both parities of $k$ with
+$r+c=\lfloor k/2\rfloor$. We make some blocks scalar and keep different
+blocks spectrally disjoint. In each scalar block we can choose the two
+coordinate vectors and apply page 2.
+
+Use disjointly supported functions $L,D,K$ with $L\in\{0,2\}$ and
+$D,K\in\{0,1,-1\}$, all zero at the origin. Put $F=D+K$ and
+$T=L+|F|$. The two internal connection indicators and the cross indicator are
+\[
+  A_1=(T-F)/2,\qquad A_2=(T+F)/2,\qquad C=(|F|-D+K)/2 .
+\]
+These are binary. Each block has diagonal $\wh A_1,\wh A_2$ and
+off-diagonal $\wh C$. Its eigenvalues satisfy
+\[
+     (2\lambda-\wh T)^2=\Delta=\wh F^{\,2}+(2\wh C)^2 .
+\]
+To separate the blocks, we will recover their frequencies from individual
+eigenvalues. A nonzero $\alpha$ will give an irrational pair of roots.
+At $\alpha=0$ the two roots will be integers, equal whenever $\nu\ne0$.
+
+\heading{Two signed binary numbers}
+For words $v,z$ of any common length $a$, put $B=(-1)^{v\cdot z}$.
+At a nonzero pair let $i$ be the last position with $(v_i,z_i)\ne(0,0)$.
+Put the pair in $U$ if $z_i=1$ and in $V$ if $v_i=1$. Put zero in neither.
+For their frequencies define
+\[
+ s_i=(-1)^{\sum_{j\le i}\alpha_j\beta_j},\quad
+ \chi=(-1)^{\alpha\cdot\beta},\quad
+ P=\sum_{i=1}^a 2^{i-1}\alpha_i s_i,\quad
+ Z=\sum_{i=1}^a 2^{i-1}\beta_i s_i .
+\]
+Summing over the earlier pairs contributes $2^{i-1}s_{i-1}$.
+For $V$ the final pair gives $2(-1)^{\alpha_i}$ when $\beta_i=1$
+and zero otherwise. Swapping the words treats $U$. Therefore
+\[
+   \wh B=2^a\chi,\qquad \wh{B\one_V}=2Z,\qquad
+   \wh{B(1-2\one_U)}=2^a\chi-4P .
+\]
+In $Z$ the highest nonzero digit fixes its sign $\chi$. If $Z=0$,
+then $\beta=0$ and $\chi=1$. Given $P,Z$, parity gives the next
+two bits, and hence their sign, starting at the low end. Subtract and
+divide by two to continue. Given just a prefix of $\alpha$ and $Z$, the
+same rule gives that prefix of $\beta$ and the signed suffix sum.
+
+\newpage
+% page | Question 3 · The connection sets
+% proof A57.Witness.Double.Design.W_common A57.Witness.Double.W_home A57.Witness.Double.Design.W_boost
+% proof A57.Witness.Double.Design.common_support A57.Witness.Double.Design.boost_binary
+% proof A57.Witness.Double.Design.cover_valid
+% proof A57.Witness.Double.Design.magnitudes
+\titleline{Three functions specify all the edges}
+Read $p,t$ as integers with successive bit weights $1,2,4,\ldots$.
+Write $\delta=[\nu=0]$, $q=c+2$ and $M=2^{r+2}$. Outside the sets
+specified below every value is zero. The sign $\epsilon$ is from page 2.
+
+\heading{The trace term $L$}
+At $p=0$ set $L=1-B+2B\one_V(v,z)\,[t=0]$. On the indicated subset
+this changes $1-B$ to $1+B$. For $0\le i<q$, choose
+$(p,t)=(2^i,0)$ if $i<c$, and $(1,2^{i-c})$ otherwise.
+Use all $v$. Start $z$ with $01$ for $p=2$ and $11$ otherwise.
+Leave the last $2m$ bits $w$ free, $m=i+2$, and set the other bits
+to zero. Put $L=1-\epsilon(w)$ there. Writing $\theta_i$ for the
+character on the chosen $(p,t)$ gives
+\[
+ \wh L=4Z-M\chi\delta+M2^r[\alpha=\beta=0]\delta
+        +M[\alpha=0]\sum_{i=0}^{q-1}2^i h_i(\beta)\theta_i .
+\]
+Indeed $h_i$ is the sign of the fixed bits times
+$(2^m[w'=0]-\epsilon(w'))$ at the free frequency $w'$, hence odd.
+
+\heading{The signed terms $D,K$}
+For each $1\le j\le r$ put $a=r-j$, $b=\lceil(a+5)/2\rceil$ and
+write $w,z'$ for the suffixes of $v,z$ of length $a$. Use every $v,t$.
+Include a factor $(-1)^{v_j}$ in each sign below.
+
+\lead{$D$.} Assign $z\ne0$ to its first one $j$, and assign zero to $r$.
+Take $p=2$ when $z_1=1$ and $p=1$ otherwise. For nonzero $z$ the
+remaining sign is $B(w,z')(1-2\one_U(w,z'))\epsilon(t)$.
+Replace this by $1$ if $a>0$ and $w=z'=0$. For $z=0$ use $1$.
+
+\lead{$K$.} At each $j$ use labels $\ast,0,\ldots,q$. The number of free
+final bits of $z$ is $f=2(b-1)-a$ for $\ast$ and $f=2(b+1+i)-a$
+for $i$. Use the corresponding columns of this table.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Label & $\ast$&0&1&2&3&4&5\\
+\midrule
+$p$&3&3&3&3&2&1&7\\
+First bits of $z$&00&10&01&11&00&10&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use label 5 only for $c=3$. Insert the $(r-18)$-bit address of $j-1$
+after the first bits. Fill any gap with zeros. This fits since
+$2^{r-18}\ge r$, $3\le f\le18$ and
+$f\le16$ through label 4. At $p=1,2$ the first bit rules out $D$
+and the second rules out $L$. The table separates all the labels. Multiply by $\epsilon$ on $w$ concatenated with the free bits.
+Except at $\ast$ multiply also by $\epsilon(t)$, translating $t$ by the
+first or second unit at labels 1 and 2 respectively.
+
+\newpage
+% page | Question 3 · Separating the spectra
+% proof A57.Witness.Double.Design.isolated A57.Witness.Double.Design.center_record A57.Witness.Double.Design.track
+% proof A57.Witness.Double.Design.double_roots A57.Witness.Double.Design.twice A57.Witness.Double.label_count
+% proof A57.Witness.Double.Design.connected A57.Witness.Double.Design.projection
+% proof A57.Witness.Double.Design.rank A57.Witness.Double.Design.distinct_sides
+\titleline{Recovering a frequency from one root}
+Let $J=\wh{|F|}$. The supports of $D,K$ use every $v,t$, so $J=0$ unless
+$\alpha=\nu=0$. It is a multiple of $8M$ since each unsigned piece
+has at least three free $z$ bits, grouping $D$ by its first bit.
+We use a simple rule repeatedly. In a sum of terms $\pm2^i h_i$ with
+known odd $h_i$, the residue modulo $2^{l+1}$ gives the first $l$ signs.
+The first differing sign at $i$ changes the sum by $2^{i+1}$ modulo $2^{i+2}$.
+
+\heading{Nonzero $\alpha$ gives an irreducible quadratic}
+Summing over $v_1,\ldots,v_j$ leaves only the first one $j$ of $\alpha$,
+with multiplier $2^j$. Put $A=2^a$. Primes denote suffix data from page 4.
+Factoring the transforms on page 5 gives
+\[
+ \begin{aligned}
+ |\wh D|&=2^{j+1}|X|,&
+ X&=\begin{cases}A\chi'-4P'-1+2\delta & a>0,\\
+                  1+2\delta(-1)^{\beta_r}&a=0,\end{cases}\\
+ |\wh K|&=2^{j+1+b}|Y|,&
+ Y&=\delta\eta_\ast+2\sum_{i=0}^{q}2^i\eta_i\zeta_i .
+ \end{aligned}
+\]
+For $D$ the replacement at zero changes the suffix sum by
+$4\delta-2\epsilon(\nu)$ when $a>0$. For $K$, $\eta_i$ is the sign from
+the fixed $z$ bits times $\epsilon$ on the free frequency and the $v$
+suffix frequency in their original order. After removing the common
+phase of $p=3$ and $\epsilon(\nu)$, $\zeta_0=1$ and the remaining
+$\zeta_i$ are the signs of the two $\nu$ bits followed by the $\pi$ bits.
+
+Now $\Delta=2(\wh D^2+\wh K^2)=2^{2j+3}(X^2+2^{2b}Y^2)$ has odd valuation at two since
+$X$ is odd. Either root gives its irreducible quadratic, hence $j$ and
+$\wh T$. Since $0\le\chi'P'\le A-1$, we have $|X|<4A\le2^{2b-2}$. Thus $X^2\bmod 2^{2b}$ fixes $|X|$
+(one of the sum and difference of two odd numbers is twice an odd number).
+This gives $|Y|$ and its parity $\delta$. From
+$\wh T/4=Z-2^r\chi\delta$ recover $Z$ since $|Z|<2^r$ and, for $\delta=1$, the sign of the left
+side is $-\chi$.
+The known prefix of $\alpha$ now gives the prefix of $\beta$ and $Z'$.
+For $a>0$, $X\equiv A-1+2\delta\pmod4$ fixes its sign. Knowing $\chi'$ now gives $P'$.
+Page 4 recovers the suffixes. Now all $\eta_i$ are known. The sign of
+$Y$ follows from $Y\equiv\eta_\ast+2\bmod4$ if $\delta=1$, or
+$Y/2\equiv\eta_0+2\bmod4$ otherwise.
+The sign rule gives $\nu,\pi$.
+
+\heading{Zero $\alpha$ gives integers}
+Both signed sums vanish. Here $2\lambda=\wh L+J\pm J$ and $16M\mid 2J$. Modulo $16M$ we have
+$2\lambda\equiv4Z+M(-\delta+\sum_i2^ih_i\theta_i)$, with equality
+if $\nu\ne0$. Modulo $M$ read the ordinary binary value $Z$ of $\beta$.
+Subtract $4Z$ and divide by $M$. Parity gives $\delta$. After adding $\delta$, the residue modulo 16
+gives the $c\le3$ signs of $\pi$. If $\delta=0$ the equality gives the remaining
+signs of $\nu$. Thus blocks never share a root.
+
+The $3\cdot2^{r+c}$ blocks with $\alpha=0,\nu\ne0$ are scalar.
+The constant block has equal diagonal entries and positive cross entry
+$J/2$, so the graph is regular with simple top eigenvalue, hence connected.
+Page 2 gives rank two and two states.\done
+
+\newpage
+% page | Question 4 · A shared construction
+% proof A57.Questions.binary A57.power_orders
+% proof A57.Questions.triple A57.three_orders
+% proof A57.powers_of_two A57.TwoLayer.Board.realization A57.TwoLayer.Seed.injective
+% proof A57.three_orders A57.TwoLayer.Board.realization A57.TwoLayer.Seed.injective
+% proof A57.TwoLayer.Board.quadratic A57.TwoLayer.degree_of_block A57.TwoLayer.Board.irrational
+% proof A57.TwoLayer.Seed.injective A57.TwoLayer.decode
+\titleline{A single construction for two families}
+\claim{\lead{Theorem 3.} The powers of two that work are exactly $2^k$
+for $k\ge2$. Every $3\cdot2^k$ with $k\ge6$ also works. At each such
+order we construct a graph with two equal-sized state classes distinguished
+by degree and with every adjacency eigenvalue simple and quadratic.}
+
+On one or two vertices the connected graph has average rank one. For the
+positive cases take two layers. Write $F,C$ for internal adjacency matrices
+and $G$ for a symmetric cross matrix. In a common flat basis with constant
+column, denote their eigenvalues by $a,a+\delta,b$, respectively.
+
+\heading{A test on each column}
+Require $a,b,\delta$ integral, $b,\delta$ odd and the pairs
+\[
+                (2a+\delta,\ \delta^2+4b^2)
+\]
+distinct across columns. These are the trace and discriminant of the block.
+The discriminant is $5\bmod8$, so the quadratic is irreducible. Different
+pairs give disjoint spectra. Both coordinates of every eigenvector are
+nonzero since $b\ne0$. Thus its full rank-one projection never vanishes,
+which implies connectivity. In the constant column $\delta\ne0$ separates
+the degrees. Page 2 proves the rank and state claims.
+
+\lead{Example.} The first row of the table on page 8 gives the path on
+four vertices. Here $F=0$, $G=I$ and $C$ swaps the two labels. The
+constant and alternating columns give $(a,b,\delta)=(0,1,\pm1)$.
+The two quadratics $x^2-x-1$ and $x^2+x-1$ have no common root.
+
+\heading{One induction for both families}
+Begin with symmetric sign matrices $S,T,R$ of even size $m$, each with
+diagonal one and diagonalized by the same flat basis with a constant column. Put $D=(S-R)/2$. Suppose $S,T,D$ have eigenvalues $2A,2B,d$
+with $A,B$ odd, $|A|<m/2$, $d\in\{0,\pm h\}$ and all triples distinct.
+Use $h=4$ for powers of two and $h=6$ for the other family.
+
+Add two bits to each label. At new displacement $(i,j)$ multiply $S,T$ by
+$(-1)^{ij}$. At $10$ reverse the diagonal of that copy of $S$, and at
+$01$ reverse that of $T$. Keep $D$ only at $00$. This gives $S',T',D'$.
+Then $R'=S'-2D'$ is again a sign matrix. At new frequency $(u,v)$ let
+$p=(-1)^u,q=(-1)^v,s=(-1)^{uv}$. The triple becomes
+\[
+             (A',B',d')=(2sA-p,\,2sB-q,\,d).
+\]
+Modulo four the first two entries give $p,q$. Inverting recovers the old
+triple. Also $|A'|\le m-1$ since our starting sizes are even.
+
+After any positive number of steps let $Y$ flip the second of the two
+bits just added (displacement $01$). Use the all-ones matrix $J$ to set
+\[
+              F=(J-S')/2,\qquad G=(J-T')/2,\qquad C=F+D'+Y .
+\]
+On its support $D'$ toggles a bit. On $Y$ the entry of $F$ is zero.
+The supports are disjoint and both internal diagonals are zero.
+
+\newpage
+% page | Question 4 · The starting matrices
+% proof A57.powers_of_two A57.Powers.panels A57.Powers.Ready.achieved
+% proof A57.Powers.initial A57.Powers.start4 A57.Powers.start5
+% proof A57.three_orders A57.Twelve.available A57.Twelve.started A57.Twelve.direct3 A57.Twelve.direct4 A57.Twelve.seed3 A57.Twelve.seed4
+\titleline{Why the induction works}
+Write $H=2m$ at the constant column of the new basis and $H=0$ elsewhere.
+Then $a=H-A'$, $b=H-B'$ and $\delta=d+q$ are odd. The trace gives
+$\delta\bmod4$. Subtract four from the discriminant to get
+$\delta^2\bmod32$. The possible magnitudes $1,3,5,7$ have distinct
+squares modulo 32. The residue modulo four fixes the sign. Within each
+family $\delta$ determines $d,q$ uniquely.
+
+This gives $a$ and $b^2$. Since $b\equiv q-2\bmod4$ we know $b$ as well.
+The bound $|A'|<m$ shows $a>m$ exactly when $H=2m$. We recover the triple
+and thus the whole column. This proves the test on page 7.
+
+\heading{Starting data for $2^k$}
+On $n$-bit words, bit $j$ of a mask, starting at the low bit, gives the
+entry at displacement $j$. The first five rows supply $F,G,C$ directly.
+In the final two rows turn the three masks into $S,T,R$ by replacing
+each bit $x$ by $1-2x$.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Use & $n$ & First & Second & Third\\
+\midrule
+Direct &1&0&1&2\\
+&2&2&4&6\\
+&3&42&88&78\\
+&4&29964&5914&29138\\
+&5&789142978&161742372&727039244\\
+\midrule
+Induction &4&53830&36656&11590\\
+&5&1698375554&1815479788&1698420866\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Starting data for $3\cdot2^k$}
+Adjoin one of twelve labels. Use a Hadamard matrix of order 12 with
+first row and column all ones. Elsewhere entry $ij$ is positive exactly
+when $i-j\bmod11\in\{1,3,4,5,9\}$. Write its columns as $c_0,\ldots,c_{11}$.
+At each binary displacement a letter specifies
+$s c_j c_j^\top-2eI$. Upper and lower case give $s=1,-1$.
+Letters A--L give $j=0,\ldots,11$ with $e=0$, M--X the same with $e=s$.
+Read in increasing displacement order. Convert direct signs to bits by
+$x\mapsto(1-x)/2$.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\quad}lll@{}}
+\toprule
+Use & $n$ & First & Second & Third\\
+\midrule
+Direct &3&\code{DSssLNoW}&\code{trRJOUnx}&\code{rWIMUTnX}\\
+&4&\code{utqXTSFUhpoufItV}&\code{jrUqaomXuuluqWsV}&\code{JuTgUvQxnFmQMpnW}\\
+Induction &3&\code{DnJAQalo}&\code{nNnPRTwj}&\code{HrJGQalq}\\
+&4&\code{pVQBhSrLOCiNtMvS}&\code{HGpIMVVKhnWPOQbK}&\code{rVQBhSrLSCiTtQvS}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each letter acts on $c_l$ by $12s[j=l]-2e$. Walsh sums therefore check
+both tables by integer arithmetic, also verified in Lean. The direct rows
+start at 4 and 192 vertices respectively. Each induction multiplies the
+order by four, and the two starts cover both exponent parities.\done
+
+\newpage
+% page | Question 4 · Any fixed odd part
+% proof A57.Witness.all_orders A57.Witness.scale_exists A57.Witness.general
+% proof A57.Witness.Base.multiplication A57.Witness.Base.unique A57.Witness.Resolution.simple
+% proof A57.Witness.Base.hadamard A57.Witness.Placement.exists_of_card A57.Witness.Encoded.distinct
+% proof A57.Witness.scale_exists A57.Witness.Jordan.construct A57.Witness.Golay.best
+\titleline{Every odd part occurs}
+\claim{\lead{Theorem 4.} Let $d$ be positive and odd, $g=\lceil\log_2d\rceil$.
+Every $d\,2^k$ with $k\ge7g+17$ works, even with four states and every
+eigenvalue simple and quartic.}
+
+We give the construction using two auxiliary results proved in the
+supplement. The idea is to add copies of a four-layer graph and change
+only the scalar $e$ of each block. The changes must distinguish the copies
+without losing the original frequency.
+
+\heading{Two inputs}
+\lead{Base graph (supplement, pp.~18--24, 28).}
+For every $N\ge15$ there is a four-layer graph on $2^N$ labels per layer
+as on page 3. Its centered quartics are determined by $s,t$ there, and
+$(e\bmod256,s,t)$ determines the frequency. If $N=w+u$ with $w\ge16$,
+the internal displacements can all be taken to have zero prefix of length
+$u$. This settles $d=1$ by taking $N=k-2$.
+
+\lead{Hadamard matrix (supplement, pp.~32--34).}
+For $d>1$ there is a sign matrix with orthogonal columns of size
+$h=d\,2^a$ for some $1\le a\le\min(2g-2,g+3)$. Normalize the first
+column $c_0$ to be constant. Set $b=g+a$, $L=\max(1,9-a)$ and
+$w=2(L+b)+1\ge19$. Choose $u=k-a-w-2$. Then $u\ge b$ since
+\[
+     a+w+b+2=\max(3g+4a+5,\,3g+2a+21)\le7g+17 .
+\]
+
+\heading{Adding the edges}
+Take $h$ copies with $N=w+u$. For each column $j>0$ reserve the
+$u$-bit prefix for $j$. In the remaining $w$ bits use disjoint intervals
+$D_0=[0,4^L)$ and $D_i=[4^{L+i},2\cdot4^{L+i})$ for $1\le i\le b$.
+In every layer add the binary matrix $(J+f c_jc_j^\top)/2$ on the copies
+at each such displacement. Here $f$ is $\epsilon$ on the free low bits,
+multiplied on $D_i$, $i>0$, by $2\operatorname{bit}_{i-1}(j-1)-1$.
+
+The prefixes are nonzero and disjoint, so these edges are new and loopless.
+In the column basis only $c_0,c_j$ see this addition. In units of
+$h2^{L-1}$ the shift on $c_0$ is even, by summing the unsigned intervals.
+On $c_j$ it is, up to the prefix sign,
+\[
+       \eta_0+\sum_{i=1}^{b}2^i\eta_i(2\operatorname{bit}_{i-1}(j-1)-1)
+\]
+with common signs $\eta_i$ from the Walsh transform. These are odd and
+agree modulo four before the prefix sign. They cannot be negatives.
+The first differing bit prevents equality by the sign rule on page 6. Since
+$a+L-1\ge8$, all shifts are divisible by 256. Each translated quartic
+therefore identifies its original frequency, then its column.
+Squaring the normalized column entries replaces $\M$ by
+$\M\otimes(J/h)$. Page 3 gives connectivity.
+The order is $h2^{N+2}=d\,2^k$.\done
+
+\newpage
+% page | Question 4 · The remaining exponents
+% proof A57.Questions.orders A57.Questions.eventual A57.Questions.count_test
+% proof A57.which_orders A57.Sizes.positive A57.Sizes.number_eq A57.walk_rank_iff
+% proof A57.order_count A57.Sizes.number_eq A57.continuous_time_limit
+% proof A57.Sizes.physical_gain A57.Sizes.rank_gain A57.Sizes.compress_ker
+% supplement A57.four_state_asymptotic A57.Witness.JointLift.asymptotic
+% supplement A57.odd_constraints A57.odd_states A57.odd_rigid A57.odd_degree A57.odd_spectrum
+% supplement A57.bipartite_odd A57.bipartite_matching
+% supplement A57.repeated_gap A57.repeated_modes
+% supplement A57.prescribed_states A57.Spin.arbitrary
+\titleline{Which orders are left?}
+Write the order uniquely as $n=d\,2^k$ with $d$ positive and odd. Combining
+Theorems 3 and 4 gives the following cutoff. Every exponent at or above it
+works. For $d=1$ it is sharp.
+\[
+   K(d)=
+   \begin{cases}
+     2 & d=1,\\
+     6 & d=3,\\
+     7\lceil\log_2d\rceil+17 & d\ge5 .
+   \end{cases}
+\]
+For instance, $d=3$ leaves $3,6,12,24,48,96$ below the cutoff. The
+earlier census finds examples at 3 and 6. The cutoff by itself says
+nothing about the other four. Even with a finite list for each $d$,
+there are infinitely many odd parts to consider.
+
+\heading{An exact test for the remaining cases}
+Let $U(n,2)$ be the integer of Theorem U in the supplement (pp.~66--71).
+It counts connected labelled graphs of order $n$ and average rank two.
+Thus the exceptional exponents for $d$ are precisely
+\[
+           \{k<K(d)\mid U(d\,2^k,2)=0\}.
+\]
+Here is why ordinary matrix ranks enter this count. On the space of
+matrices let $C(Y)=AY-YA$, and let $D$ put a vector on the diagonal.
+In an eigenbasis, $C$ multiplies coordinate $ij$ by $\lambda_i-\lambda_j$.
+Modulo its image, the columns of $D$ retain just the equal-eigenvalue
+coordinates. These are the rows of the array on page 2. Therefore
+\[
+                  \rk\M=\rk[\,C\ D\,]-\rk C .
+\]
+A third matrix records differences along edges and the value at vertex
+zero. Its kernel consists of vectors constant on each component and zero
+at vertex zero. It has full column rank exactly for a connected graph. The formula uses six determinants
+of size $n^2$ and integer arithmetic to encode the counts by these ranks.
+The digits encode a sum over all binary edge assignments, and the integers
+are enormous. This identity gives no practical search bound.
+
+\heading{Further results in the supplement}
+\lead{Orders.} For every fixed $\varepsilon>0$ and all sufficiently large
+$g=\lceil\log_2d\rceil$, already $k\ge(5/3+\varepsilon)g$ suffices (p.~49).
+At odd order $n\ge11$ one needs at least four states, simple spectrum
+and trivial automorphism group (p.~80). The only odd bipartite example
+is the three-vertex path (p.~102).
+
+\lead{Spectra.} Below 128 vertices $C_4$ is the only repeated case (p.~46).
+The least order of a second example is unknown. For each $r\ge43$ and
+each positive odd $d$, every sufficiently large $d\,2^k$ admits a regular
+graph with $2^r$ states and a root of degree $2^r$ (p.~87).
+
+\newpage
+% page | Scope and verification
+% supplement A57.Hankel.criterion A57.Hankel.total_eq A57.Boundary.criterion
+% supplement A57.Boundary.criterion A57.Boundary.orders A57.Boundary.positive_iff
+% proof A57.Witness.Masks.verify_sound A57.Witness.fft_correct A57.Witness.inspect_correct
+\titleline{Scope and verification}
+\heading{Correction to \href{https://github.com/jpbruneton/open_quantum_problems/issues/161}{submission \#161}}
+I withdraw the claim that the coefficient test alone classifies which
+bases occur. As the \review{} points out, expanding $c(S)$ returns us
+to the original question. Does a given basis $Q$ diagonalize a loopless
+binary adjacency matrix with distinct eigenvalues on overlapping columns?
+The test answers this for one basis at a time. The earlier listing
+bound counts trials and gives no practical speed guarantee.
+
+The constructions here specify the edges and prove the properties of
+the resulting graphs. They use neither the occurrence coefficient nor
+the earlier sign-rigidity and four-block estimates. The supplement
+(pp.~1--14, 42--45) separately proposes a parametrization by two marked
+vertices, integer walk moments and lattice extensions. Its shift is fixed
+before any extension is selected. The constructions in this paper do not require that proposal.
+
+\heading{Proofs and data}
+\lead{Theorem 1.} The five masks are the only external input on page 3.
+The \href{https://github.com/Kuprel/oqm-a57}{source repository} includes
+the masks and a short independent check of all $32\,768$ blocks. The
+supplement (pp.~25--26) explains the finite calculation.
+
+\lead{Theorems 2 and 3.} Pages 4--6 derive the repeated roots symbolically.
+The supplement (pp.~35--41) expands the calculation. The two families
+on pages 7--8 use the same induction. Their starting tables are printed
+in full on page 8. The supplement treats each family separately
+(pp.~111--118).
+
+\lead{Theorem 4 and the order test.} Page 9 uses two auxiliary
+constructions from the supplement. Page 10 uses its exact counting
+formula. These results give bounds and a test for each order. They leave
+the general pattern of exceptions open.
+
+The \href{https://github.com/Kuprel/oqm-a57/blob/main/BOUNDARY.md}{proof guide}
+connects the four questions to the formal statements. Each footer names
+a related theorem. The full Lean proofs, verification commands and logs
+are in the repository. The formal checks do not verify the prose.
+
+\heading{Sources and authorship}
+The problem is \href{https://openquantumproblems.com/p/A57}{A57}, from
+G. Coutinho and K. Guo,
+\href{https://doi.org/10.1515/spma-2024-0025}{\emph{Selected open problems in continuous-time quantum walks}} (2024).
+Earlier families are due to
+\href{https://doi.org/10.5281/zenodo.24995075}{B. Liu} and
+\href{https://github.com/n1stal/conjecture-lab/blob/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/rank-two-average-mixing/PROOF.md}{J. Nistal}.
+The two-layer method and sign recursion build on this work.
+See the supplement, p.~120, for further references.
+
+Brett Kuprel directed the work. OpenAI Codex assisted with the literature
+search, mathematical arguments, Lean formalization, computations and text.
+\end{document}

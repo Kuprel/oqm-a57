@@ -1,0 +1,189 @@
+% page | The degree bound at odd orders
+% proof A57.odd_degree A57.full_degree_even A57.Order.eigenvalue_degree
+% proof A57.full_degree_even A57.strict_degree A57.Peak.even_level A57.Order.RootCode.rows_iff
+% proof A57.strict_degree A57.Order.reducible A57.Order.rational_charpoly_root
+% proof A57.Peak.basis A57.Peak.spans A57.Order.RootCode.span_field
+\pstart{When every class must be even}{A strict degree bound for odd orders}
+\label{peak}
+\tightpage
+
+Write $s$ for the number of distinct rows of $\M$. For a connected
+rank-two graph, each adjacency eigenvalue has degree at most $s$
+over $\Q$. The four-state examples attain equality for every
+eigenvalue. Here is a restriction on equality for even a single one.
+
+\slab{\lead{Theorem E.} Suppose $s\ge3$. If any eigenvalue has degree
+$s$, every state class has even size. In particular, at odd order all
+eigenvalue degrees are at most $s-1$.}
+
+For example, a three-state graph of odd order can have only integer
+or quadratic eigenvalues. At order three the path shows why the
+hypothesis $s\ge3$ matters. Its two state classes have sizes one and
+two, and it has quadratic eigenvalues.
+
+\heading{Signs on each class}
+We recall the facts behind the earlier degree bound. For $s\ge3$
+the spectrum is simple. Take an orthogonal eigenbasis $Q$. In a fixed
+column of $Q$, the squared entries are affine in the common state
+parameter. On a state class $T$ of size $m_T$ they are constant.
+
+Fix an eigenvalue $\theta$ of degree $s$. Scale its eigenvector $v$
+to have one coordinate equal to one. Solving the rational equations
+over $K=\Q(\theta)$ gives $v\in K^n$ by simplicity. The rational span
+of its entries contains $1$ and is closed under multiplication by
+$\theta$, since $Av=\theta v$. Hence this span is $K$.
+
+Choose one representative per class and denote its coordinate by
+$z_T$. On $T$ we have $v_u=\sigma_u z_T$ with
+$\sigma_u\in\{-1,1\}$. The $s$ numbers $z_T$ span $K$ and therefore
+form a basis. In particular none is zero. Every conjugate eigenvector
+obtained by applying an embedding of $K$ has the same within-class
+sign relations. All embeddings are real, since $A$ is real symmetric.
+
+\newpage
+% page | A projection of rank s
+% proof A57.Peak.formula A57.Peak.component A57.Peak.signed_block
+% proof A57.Peak.component A57.Peak.compare A57.Peak.projected A57.Peak.fix_col
+% proof A57.Peak.singleton A57.Peak.norm_rest A57.Peak.even_seen
+% proof A57.Peak.even_seen A57.Peak.balanced A57.Peak.even_signs
+\pstart{Projecting onto the conjugate columns}{Why an odd class must be a singleton}
+\tightpage
+
+The $s$ conjugates span the space of vectors which on each class $T$
+are a scalar times the sign pattern $(\sigma_u)_{u\in T}$. Indeed
+they belong to this space and have distinct eigenvalues. Write $P$
+for the orthogonal projection onto it. Then
+\[
+ P_{uv}=
+ \begin{cases}
+ \sigma_u\sigma_v/m_T & u,v\in T,\\
+ 0 & \text{in different classes}.
+ \end{cases}
+\]
+Equivalently, the projection is rational and fixes $v$. Comparing
+coefficients of the basis elements $z_T$ in $Pv=v$ gives the formula
+using the sign relations on the columns of $P$. This is the argument
+used in the formal proof.
+
+\heading{The remaining columns}
+Let $R$ be the set of remaining columns of $Q$, and $L=|R|=n-s$.
+We have $L>0$, since the earlier reducibility theorem rules out an
+eigenvalue of degree $n$. For $u\in T$ the diagonal of $I-P$ gives
+\[
+  \sum_{j\in R}Q_{uj}^2=1-\frac{1}{m_T}.
+\]
+Each such column is orthogonal to the signed indicator of $T$. Its
+entries on $T$ have equal absolute value. Unless that value is zero,
+the signed sum can vanish only for even $m_T$. Thus an odd class
+has all remaining entries zero, and the display forces $m_T=1$.
+
+\heading{Assume a singleton exists}
+Fix a singleton $T_0$. Every column in $R$ vanishes there. Its profile
+of squares is affine in the same parameter and sums to one over all
+vertices. There is only one such profile with this zero, as it is a
+multiple of the difference from the parameter at $T_0$. Consequently,
+for every $j\in R$,
+\[
+   Q_{uj}^2=\frac{m_T-1}{L m_T}\qquad(u\in T).
+\]
+This profile is nonconstant and affine, hence injective on the classes.
+All sizes are distinct. Only $T_0$ is a singleton, and every other
+class has positive even size.
+
+\newpage
+% page | Divisors and equal masses
+% proof A57.Peak.Hole.divides A57.Peak.Hole.product A57.Peak.Hole.equation A57.Peak.row
+% proof A57.Peak.Hole.inj A57.Peak.Hole.equation A57.Peak.varies
+% proof A57.Peak.Hole.distribution A57.Peak.Hole.convert_mass A57.Peak.Hole.total_weight A57.Peak.Hole.piece
+% proof A57.Peak.Hole.convert_mass A57.Order.RootCode.balance A57.Order.RootCode.power_two
+% proof A57.Peak.Hole.common A57.Peak.Hole.odd_weight A57.Peak.Hole.distribution
+\pstart{Divisors and equal masses}{The constraint from a single remaining column}
+\tightpage
+
+Put $w_T=m_T-1$ for $T\ne T_0$. These are distinct positive odd
+integers. For different $u,v$ in $T$ the off-diagonal entry of $I-P$
+gives
+\[
+   -\frac{\sigma_u\sigma_v}{m_T}
+      = \sum_{j\in R} Q_{uj}Q_{vj}
+      = \frac{w_T}{Lm_T}\sum_{j\in R}\epsilon_j,\qquad
+      \epsilon_j=\pm1.
+\]
+It follows that $w_T\mid L$.
+
+\heading{Grouping by rational ratios}
+Fix $j\in R$. Group the nonzero classes according to whether their
+amplitudes $Q_{uj}$ have rational ratio. In other words we group
+the positive rationals $(m_T-1)/m_T$ by square class. For some fixed
+$g$, a power of two, every group $\mathcal B$ satisfies
+\[
+               g\sum_{T\in\mathcal B} w_T=L .
+\]
+
+Here is the equal-mass argument. Divide this column by a nonzero
+entry and write $r_u$ for the resulting coordinates. Each $r_u^2$
+is rational by the formula on the preceding page. Thus the field
+generated by these coordinates is multiquadratic, of degree $g$.
+It coincides with the eigenvalue field, by the same argument as
+on page \pageref*{peak}.
+
+Each automorphism acts by signs on the nonzero coordinates. Two
+coordinates have the same sign character exactly when their ratio
+is rational. Every nonidentity automorphism gives an orthogonal
+column since it changes the eigenvalue. Hence
+$\sum_u r_u\gamma(r_u)=0$ for every $\gamma\ne1$. Multiply by one
+sign character and sum over the group. Character orthogonality gives
+mass $1/g$ for that character after normalizing the column to unit
+length. Substituting the formula for $Q_{uj}^2$ proves the display.
+
+Since every $w_T$ is odd and divides $L$, it divides the total weight
+of \emph{every} group.
+
+\newpage
+% page | The gap between sizes
+% proof A57.Peak.Hole.spaced A57.Peak.Hole.ratio A57.Peak.spacing
+% proof A57.Peak.spacing A57.Peak.square_integer A57.Peak.apart
+% proof A57.Peak.Hole.one A57.Peak.unique_of_spaced A57.Peak.Hole.common A57.Peak.Hole.spaced
+% proof A57.Peak.unique_of_spaced A57.Peak.small_sum
+% proof A57.Peak.even_level A57.Peak.Hole.few A57.Peak.Hole.same_size A57.Peak.Hole.one
+\pstart{No room for a second size}{A gap between consecutive integer squares}
+\tightpage
+
+Suppose two classes in one group have sizes $2\le x<y$. Their
+squared amplitudes have ratio a rational square. Clearing
+denominators gives
+\[
+        q^2=x(x-1)y(y-1)
+\]
+for a positive rational $q$. It is an integer, since its square is
+an integer. Put $a=2xy-x-y$. The useful cancellation is
+\[
+               a^2-(2q)^2=(y-x)^2.
+\]
+If $y-1\le2(x-1)$ then $0<y-x\le x-1$ and
+$a\ge2(x-1)^2$. In particular $0<(y-x)^2<2a-1$, giving
+\[
+            (a-1)^2<(2q)^2<a^2 .
+\]
+This is impossible. Thus within a group each weight is strictly
+more than twice its predecessor.
+
+\heading{Finishing the proof}
+Let $w$ be the largest weight in one group. The sum of the smaller
+weights is less than $w$ by the geometric series bound. The total
+weight of the group therefore lies in $[w,2w)$ and is divisible by
+$w$. It must equal $w$, so the group is a singleton.
+
+The equal-mass identity now forces every positive weight to be
+$L/g$. The sizes were distinct. Thus there would be at most one
+class besides $T_0$, contrary to $s\ge3$. This proves Theorem E.\done
+
+\heading{What is still possible}
+This rules out odd orders whenever even one eigenvalue reaches the
+degree bound. The argument alone leaves open the possibility of odd
+orders with all degrees smaller. The proof does not require that an
+eigenvalue of maximal degree be the spectral radius.
+
+The theorem for the actual time average is
+\code{A57.full\_degree\_even}. The strict upper bound for odd orders
+is \code{A57.odd\_degree}.

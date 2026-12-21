@@ -1,3 +1,4 @@
+import A57.Walk
 import A57.Construction
 import A57.Distance
 import A57.Consequences
@@ -19,12 +20,6 @@ open SpectralMixing Filter Topology
 open scoped Classical
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
-
-theorem continuous_time_limit (u v : V) :
-    Tendsto (fun T : ℝ => T⁻¹ * ∫ t in 0..T,
-      Complex.normSq (NormedSpace.exp (((t : ℂ) * Complex.I) • G.adjMatrix ℂ) u v))
-      atTop (𝓝 (averageMixing G u v)) :=
-  meanWalk_tendsto G u v
 
 /-- No assumptions on the order, spectrum, degrees or number of vertex classes. -/
 theorem classification :
@@ -112,29 +107,6 @@ theorem exact_outputs (M : Matrix V V ℚ) :
     by_cases h : x.graph.Adj u v <;> simp [Layers.Exact.liftMatrix,SimpleGraph.adjMatrix_apply,h]
   · rintro ⟨H,rfl,hc,hr⟩
     exact (exact_classification H).mpr ⟨hc,hr⟩
-
-/-- Entrywise convergence and the rank can be read without a chosen limit. -/
-theorem walk_rank_iff (r : ℕ) :
-    (timeAverage G).rank = r ↔
-      ∃! M : Matrix V V ℝ, (∀ u v, Tendsto (fun T : ℝ =>
-        (∫ t in 0..T, ‖NormedSpace.exp (((t : ℂ) * Complex.I) • G.adjMatrix ℂ) u v‖ ^ 2) / T)
-        atTop (𝓝 (M u v))) ∧ M.rank = r := by
-  rw [timeAverage_eq]
-  have hl (u v : V) : Tendsto (fun T : ℝ =>
-      (∫ t in 0..T, ‖NormedSpace.exp (((t : ℂ) * Complex.I) • G.adjMatrix ℂ) u v‖ ^ 2) / T)
-      atTop (𝓝 (averageMixing G u v)) := by
-    simpa only [Complex.normSq_eq_norm_sq, div_eq_inv_mul] using continuous_time_limit G u v
-  constructor
-  · intro h
-    refine ⟨averageMixing G, ⟨hl,h⟩, ?_⟩
-    rintro M ⟨hm,_⟩
-    ext u v
-    exact tendsto_nhds_unique (hm u v) (hl u v)
-  · rintro ⟨M,⟨hm,hr⟩,_⟩
-    have he : averageMixing G = M := by
-      ext u v
-      exact tendsto_nhds_unique (hl u v) (hm u v)
-    exact he.symm ▸ hr
 
 /-- Arbitrary rational input. The right side uses only a simple graph,
 connectivity, the usual squared norm, an integral, convergence and rank. -/

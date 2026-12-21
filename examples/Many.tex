@@ -1,0 +1,393 @@
+% page | Many distinct orders
+% proof A57.four_state_count A57.Witness.Many.many A57.Witness.Many.distinct A57.continuous_time_limit
+% proof A57.Witness.Many.distinct A57.Witness.Many.many_factors A57.Witness.Many.accumulate
+\pstart{How many orders work?}{Independent choices of odd factors}
+\label{many}
+Call an order \emph{successful} here if it supports a connected simple graph
+with $\rk\M=2$, four distinct average states and simple spectrum entirely
+of degree four over $\Q$. Let $F(X)$ count successful orders at most $X$.
+
+\slab{\lead{Theorem M.} Given $\varepsilon>0$, for every sufficiently
+large integer $X$,
+\[
+                   F(X)\ \ge\ X^{2/3-\varepsilon}.
+\]
+Several nonisomorphic graphs on the same number of vertices contribute
+just once to $F(X)$.}
+
+This improves the counting consequence of J on page 56. It uses a
+different construction for selected odd parts. The uniform bound in J
+still applies to \emph{every} odd part.
+
+\heading{A finite version}
+Fix integers $r\ge12$ and $u\ge\max\{64r(4r+1),8\cdot2^{256r}+14\}$.
+Write
+\[
+       C=(6r+11)(32r+2),\qquad D=(32r-1)4r .
+\]
+We shall prove $F(2^{Cu+6})\ge 2^{Du}$. The ratio $D/C$ tends to
+$2/3$. The last column below shows this ratio to four decimal places.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$r$ & $C$ & $D$ & $D/C$ \\
+\midrule
+12 & $32\,038$ & $18\,384$ & $0.5738$ \\
+24 & $119\,350$ & $73\,632$ & $0.6169$ \\
+100 & $1\,956\,422$ & $1\,279\,600$ & $0.6541$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The rounding argument on page \pageref*{manyend} covers all large cutoffs.
+
+\heading{Where the exponent comes from}
+Use $4r$ Hadamard factors. The diagonal shift reads $2r$ column
+indices. Each of two signs then reads another $r$, using some indices
+already known from the shift. The supports for a sign depend on at most
+$2r+8$ indices at once. Thus the logarithm of the Walsh dimension costs
+about half as much as the logarithm of the product of the factors.
+Assigning independent prime divisors makes almost all the latter bits
+available for distinguishing the orders.
+
+\newpage
+% page | Sizing the factors
+% proof A57.Witness.Many.many_factors A57.Witness.Many.normalize_length A57.Witness.Many.Sized.order A57.Witness.Many.Sized.top
+% proof A57.Witness.Many.normalize_length A57.Witness.JointLift.multiplier A57.Witness.JointLift.rise
+% proof A57.Witness.Many.Sized.order A57.Witness.Many.Sized.gap A57.Witness.Many.Route.reserve A57.Witness.Many.Route.tickets
+\pstart{Sizing the factors}{From odd integers to a product of Hadamard matrices}
+\tightpage
+Put $g=32ru$, $B=g+2u$ and $m=(2r+11)B$. Give the factors names
+\[
+     E_0,\ldots,E_{2r-1},\quad S_0,\ldots,S_{r-1},\quad T_0,\ldots,T_{r-1}.
+\]
+For each factor $a$ choose any positive odd $d_a\le2^g$. Put $b_j=g+u+5j$ for
+a factor of subscript $j$. By page 56 with $w=256r$ we can
+make a normalized Hadamard matrix of order
+\[
+ h_a=d_a\,2^{b_j-\lceil\log_2 d_a\rceil},\qquad
+ 2^{b_j-1}\le h_a\le2^{b_j},\qquad 256\mid h_a .
+\]
+Indeed $4\lfloor g/(w+2)\rfloor\le u/2$ and $4\cdot2^w+7\le u/2$.
+We may double to the desired size. All $h_a$ lie in $[2^g,2^B]$,
+since $10r\le u$. Within a list, the next size is at least
+$16\cdot2^{b_j}$.
+
+\heading{The three lists of subsets}
+The product has order $h=\prod_a h_a$. Let $R$ consist of the first
+$r+8$ factors of $E$. For each list start with a base $A_{-1}$.
+Let $A_j$ add the first $j+1$ members of the list to that base.
+\begin{center}\small
+\begin{tabular}{llllr}
+\toprule
+List & Base & Newly read & Source & Largest $|A_j|$\\
+\midrule
+$E$ & $\varnothing$ & $2r$ indices & Internal shift & $2r$ \\
+$S$ & $R$ & $r$ indices & First sign & $2r+8$\\
+$T$ & $R$ & $r$ indices & Second sign & $2r+8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $r=12$ gives 48 factors. The first list reads 24, then
+each remaining list uses the same 20 of those to read 12 new ones.
+No subset needs more than 32 factors at once.
+
+Put $p_A=\prod_{a\in A}h_a$, $p_j=p_{A_j}$. Two useful inequalities are
+\[
+ p_R\ge 2^{(r+8)g}\ge2^{\lfloor m/2\rfloor+4},
+ \qquad p_j\le2^{(2r+8)B}.
+\]
+For the first, $2(r+8)g-m=(156r-22)u\ge8$. The second uses
+$|A_j|\le2r+8$. At least two factors are always outside $A_j$, so
+$h/p_j$ is even and exceeds $8\cdot2^B$.
+
+\newpage
+% page | Partial column matrices
+% proof A57.Witness.Many.Grid.ortho A57.Witness.Many.Grid.inner
+% proof A57.Witness.Many.Grid.action A57.Witness.Many.Grid.node_action A57.Witness.Many.Grid.local_action
+% proof A57.Witness.Many.Grid.changed A57.Witness.Many.Grid.coincide A57.Witness.Many.Grid.possibilities
+% proof A57.Witness.Many.Grid.tile_binary A57.Witness.Many.Grid.possibilities
+\pstart{Partial column matrices}{Changing a block while retaining the whole eigenbasis}
+\tightpage
+Index a tensor column by $i=(i_a)_a$, and write $i_A$ for its restriction
+to the coordinates in $A$. Index the all-ones column by $0$ in each
+factor. Write $c_i$ for the full sign column. For a partial index $k$ on
+$A$ define the symmetric matrix
+\[
+ U_A(k)=\bigotimes_{a\in A} c^{(a)}_{k_a}(c^{(a)}_{k_a})^\top
+          \ \otimes\ \bigotimes_{a\notin A} I_{h_a},
+\]
+with the tensor factors kept in their original order. It acts on $c_i$
+by $p_A[i_A=k]$. This follows by multiplying the one-factor inner
+products, with no symmetry assumption on the Hadamard factors.
+
+Write $J_A=U_A(0)$. Its entries are 1 when the two row indices agree
+outside $A$, and 0 otherwise. The entrywise absolute value of $U_A(k)$
+is $J_A$. All its diagonal entries are 1. Two changes will be useful.
+
+\heading{For a cross connection}
+For a full index $d$ put $M_d=2I-c_dc_d^\top$. Both $M_d$ and
+\[
+             M_d-U_A(k)+U_A(d_A)
+\]
+are symmetric sign matrices. Off the support of $J_A$ nothing changes.
+On that support $c_dc_d^\top=U_A(d_A)$ entry by entry, since the
+remaining signs occur twice. The new entries there are those of
+$2I-U_A(k)$.
+
+\heading{For an internal connection}
+For $\sigma=0,1,-1$ use the symmetric binary matrix
+\[
+             \tfrac12\bigl(|\sigma|J_A+\sigma U_A(k)\bigr).
+\]
+It vanishes for $\sigma=0$. In column $i$ its eigenvalue is
+$(p_A/2)(|\sigma|[i_A=0]+\sigma[i_A=k])$.
+
+\newpage
+% page | Reading one index at a time
+% proof A57.Witness.Many.Route.extract A57.Witness.Many.Route.digit A57.Witness.Many.Route.modulus A57.Witness.Many.Route.views
+% proof A57.Witness.Many.Route.Book.readable A57.Witness.Many.odd_reading A57.Witness.JointLift.decode
+% proof A57.Witness.Many.Route.book A57.Witness.Many.wordbook A57.Witness.Many.widen
+\pstart{Reading one index at a time}{A divisibility argument for each of the three lists}
+\tightpage
+Fix a list and a frequency. Suppose its base indices are known. A
+quantity of the following form suffices to read the remaining indices
+of this list, under the conditions below.
+\[
+            W(i)=\sum_j p_j F_j(i_{A_j})+hY(i).                    \tag{M1}
+\]
+All functions are integer valued. Write $k_*$ for the newest coordinate
+of $k$ on $A_j$. Require $F_j(k)$ even for $k_*=0$. For $k_*\ne0$
+require it odd, with magnitude at most $4\cdot2^{b_j}$, and require
+the magnitude to determine $k_*$.
+
+Given two equal totals, suppose all earlier indices agree. Cancel
+the earlier terms and divide by $p_j$. Reduce modulo the size of the
+next factor, or modulo $h/p_j$ at the last step. This removes all later
+terms, including $Y$. The modulus is even and above $8\cdot2^{b_j}$.
+Thus parity detects a zero index. Otherwise the signed value is fixed
+because its interval is shorter than the modulus. This proves by induction
+that both totals use identical indices on the list.
+
+\heading{Realizing the odd values}
+At level $j$ assign different $b_j$-bit words to the possible newest
+indices. Pad with high zeros to $B$ bits. Use the subset on $2(B+2)$
+bits from page 50 and its bent sign restricted to that subset. Call the
+signed function $P_k$. It depends on $k_*$ and the level. Its Walsh
+transform at fixed frequency is
+\[
+          1+\sum_{a=0}^{b_j-1}2^{a+2}\eta_a\,\operatorname{bit}_a(k_*),
+          \qquad \eta_a\in\{1,-1\},
+\]
+where the bits refer to the assigned word. The zero padding adds no
+terms. The value is $1\bmod4$, so its magnitude fixes its sign.
+The first differing bit cannot cancel against higher bits. Its magnitude
+is below $4\cdot 2^{b_j}$.
+
+\newpage
+% page | The two modified signs
+% proof A57.Witness.Many.Route.Book.action A57.Witness.Many.Route.Book.corrected A57.Witness.Many.Grid.mirror_action A57.Witness.Many.Route.four_tax
+% proof A57.Witness.Many.Route.Book.transform A57.Witness.Many.W.sum A57.Witness.Many.W.test
+% proof A57.Witness.Many.Route.Book.recover A57.Witness.Many.Route.adjust_read A57.Witness.Many.Route.Book.matched A57.Witness.Many.Route.extract
+% proof A57.Witness.Many.Route.even_total A57.Witness.Many.Route.even_rest
+\pstart{The two modified signs}{Reading $S$ and $T$ after $E$}
+\tightpage
+Use the signal $S$ of Q on $m$ coordinates. In this section $S,T$
+name both the signs and their corresponding lists. For this list, give every
+pair $(j,k)$, with $k$ a partial index on $A_j$, its own nonzero address
+on the oldest $a=m-2(B+2)$ bits. There is room since
+\[
+           \sum_j p_j\le 2r\cdot 2^{(2r+8)B}<2^a.
+\]
+Use only pairs with $k_*\ne0$. At the specified address select the support
+of $P_k$ on the remaining bits. Write $X_{jk}$ for the transform of $S$
+restricted to those points, zero at unused pairs. At a nonzero address
+the signal on the remaining bits is a fixed sign times the bent sign,
+as on page 50. Thus $|X_{jk}|=|\widehat P_k|$ at the corresponding
+frequency for each used pair.
+
+Choose a column $d$ that differs from 0 on exactly one coordinate in
+$R$. Replace $S(z)$ by $S(z)M_d$, using the changed matrix on page 59
+for $(A_j,k)$ wherever that pair is selected. Put
+\[
+ Z_j(k)=X_{jk}-[k=d_{A_j}]\sum_l X_{jl},\qquad
+ s_i=s-\tfrac14\left(\sum_j p_j Z_j(i_{A_j})+2hs[d=i]\right).
+\]
+Here $2s=\widehat S(q)$. In column $i$, the unchanged matrix
+$M_d$ contributes $(2-h[d=i])\,2s$. Each selected pair contributes
+\[
+        -p_j\big([k=i_{A_j}]-[d_{A_j}=i_{A_j}]\big)X_{jk}.
+\]
+Summing gives $4s_i$. The same construction with $T$ gives $4t_i$.
+
+For a nonzero newest index, $Z_j(k)=X_{jk}$. At a zero newest index,
+$Z_j(k)$ is even. Indeed there are an even number of used pairs at this
+level for each fixed nonzero newest index, since an earlier factor in
+$R$ has even size. Each contributes an odd number. Thus $4(s-s_i)$
+has form (M1), and $s_0=s$ since $d_R\ne0$. Likewise $t_0=t$.
+
+\newpage
+% page | The common internal shift
+% proof A57.Witness.Many.Route.Book.internal A57.Witness.Many.Route.Book.layer A57.Witness.Many.Route.Book.tile_sum A57.Witness.Many.Route.Book.bits
+% proof A57.Witness.Many.Route.Book.readable_shift A57.Witness.Many.Route.Book.reading A57.Witness.Many.Route.Book.unsigned A57.Witness.Many.Route.Book.readable
+% proof A57.Witness.Many.Route.Book.distinguish A57.Witness.Many.Route.Book.readable_shift A57.Witness.Many.Route.extract
+% proof A57.Witness.Many.Paths.layout A57.Witness.Many.Paths.fit A57.Witness.JointLift.prepare A57.Witness.Short.Start.clear
+\pstart{The common internal shift}{Reading the $E$ indices with no previous information}
+\tightpage
+Keep the old internal edges of Q at equal labels. Use the $E$ list
+with empty base. There are $N=m+4$ Walsh bits in total. Reserve
+$w=2(B+2)+2$ of them for a signed function. This leaves $a+2$ bits
+for distinct nonzero addresses of the pairs $(j,k)$, enough by the
+same bound as on page 61.
+
+Use the coordinate permutation of page 28. In these coordinates a
+nonzero address is free of old internal edges, since $w\ge16$. Here the short window of page 28 has $w-12$ inner bits before its
+twelve additional bits. The same permutation applies to all cross
+connections and frequencies.
+Only pairs with $k_*\ne0$ are used. On a used address take
+\[
+              \sigma_{jk}(x,v)=P_k(x)(-1)^{v_1v_2}
+\]
+with the last two bits denoted by $v$. Put this function equal to zero
+elsewhere and use the zero function at unused pairs. Insert the internal
+binary matrices of page 59 for these functions. At most one is nonzero
+at any displacement. The zero displacement is untouched.
+
+\heading{The transformed shift}
+Put $D_{jk}=\widehat\sigma_{jk}/2$ and
+$B_j=\sum_l\widehat{|\sigma_{jl}|}/2$. The two-bit sign has transform
+$\pm2$ and the all-ones function on that pair has transform 0 or 4.
+Thus $B_j$ is even and $|D_{jk}|=|\widehat P_k|$ for used pairs,
+where the address contributes only a sign. The added shift is
+\[
+         \Delta_i=\sum_j p_j\bigl(D_{j,i_{A_j}}+[i_{A_j}=0] B_j\bigr).
+\]
+The parenthesis satisfies the conditions of (M1). Consequently this
+integer alone distinguishes the $E$ indices at fixed frequency. Also
+$256\mid\Delta_i$. In particular the original internal shift can still
+be read modulo 256 before any label is known.
+
+\newpage
+% page | Putting the three lists together
+% proof A57.Witness.Many.Pairing.crossings A57.Witness.Many.Pairing.merge A57.Witness.Many.Stencil.spectrum A57.Witness.Many.Pairing.first A57.Witness.Many.Pairing.second
+% proof A57.Witness.Many.Route.Book.bounded A57.Witness.Many.Route.Book.amount A57.Witness.Many.Route.total_abs A57.Witness.Many.Route.Book.safe_range
+% proof A57.Witness.Many.Paths.read_both A57.Witness.Many.Pairing.read A57.Witness.Many.Route.Book.distinguish A57.Witness.JointLift.twice_key
+% proof A57.Witness.Many.Paths.realize A57.Witness.Many.Paths.read_both A57.Witness.Many.Pairing.crossings A57.Witness.JointLift.Crossings.graph_four
+\pstart{Putting the three lists together}{Distinct quartic blocks and the resulting graph}
+\tightpage
+Apply the four cross formulas on page 51 to the symmetric sign
+matrices on page 61. They give binary connections. Since the matrix
+transforms act by $4s_i,4t_i$, the four entries in each block have the
+same formulas as on page 51. The shift is now $e+\Delta_i$. Put
+$K=p_R/4$ and $L=(h/4)2^N+15$.
+
+\heading{Two bounds}
+We have $s_i\equiv s\bmod K$ and $t_i\equiv t\bmod K$, since $p_R$
+divides every relevant $p_j$ and $h$. Thus the entries are odd. By
+page 58 and the signal bound, $2|s|,2|t|<K$. Also
+\[
+ \sum_{j,k}|X_{jk}|\le 2^a\,4\cdot2^B\le 2^m/8,\qquad
+ 32|s|\le 2^m .
+\]
+From the formula on page 61,
+$4|s_i|\le4|s|+h(2\sum|X_{jk}|+2|s|)$.
+It follows that $18|s_i|<L$, and similarly for $t_i$.
+
+\heading{Recovering the whole block}
+The trivial block still has $s_0=1$, $t_0=3$ at frequency zero.
+The size bound distinguishes this block, and the radicand and
+irreducibility arguments on pages 51--52 apply. Reduction modulo $K$
+recovers the original magnitudes. Together with the shift modulo 256
+they determine the frequency. At that frequency the nonzero original
+entries determine the signs of $s_i,t_i$ from the same congruences.
+
+Subtract the old shift and read $E$ by page 62. This supplies the
+base $R$ for reading $S,T$ by page 61. Thus the block polynomials
+are distinct. The flat basis and the argument on pages 20 and 53 give
+connectedness, rank two and four states. We have a successful order
+\[
+       h\,2^{m+6}\le 2^{4rB+m+6}=2^{Cu+6}
+\]
+with odd part $\prod_a d_a$, for every choice allowed on page 58.
+Here $m+6$ accounts for the $m$ signal bits, four seed bits and the
+choice of one of the four parts.
+
+\newpage
+% page | Independent prime choices
+% proof A57.Witness.Many.plenty A57.Witness.Many.plentiful A57.Witness.Many.central_bound A57.Witness.Many.square_bound
+% proof A57.Witness.Many.accumulate A57.Witness.Many.plenty A57.Witness.Many.pick
+% proof A57.Witness.Many.distinct A57.Witness.Many.accumulate A57.Witness.Many.sparse_size A57.Witness.Many.many_factors
+\pstart{Counting distinct orders}{An elementary supply of independent odd factors}
+
+We need $4r$ disjoint sets of $2^{g-u}$ odd primes each, all primes at
+most $2^g$. An elementary estimate suffices even after excluding 2.
+
+\heading{A prime count}
+Let $\pi(x)$ count the primes at most $x$ and let $N=2^{g-1}$.
+Legendre's formula gives
+\[
+ v_p\binom{2N}{N}
+   =\sum_{j\ge1}
+   \left(\left\lfloor\frac{2N}{p^j}\right\rfloor
+              -2\left\lfloor\frac{N}{p^j}\right\rfloor\right).
+\]
+Each summand is 0 or 1, and vanishes for $p^j>2N$. Hence each
+prime power in the factorization is at most $2N$. For $N\ge4$,
+\[
+       4^N<2N\binom{2N}{N}\le(2N)^{1+\pi(2N)} .
+\]
+The first inequality follows by bounding the $2N-1$ interior terms
+of the binomial sum by the central one and observing that the two
+end terms together are smaller than the central term. Taking logarithms
+gives $2^g<g(1+\pi(2^g))$.
+
+If there were fewer than $4r\cdot2^{g-u}$ odd primes in range then
+$\pi(2^g)\le4r\cdot2^{g-u}$. This contradicts that inequality, since
+$2g(4r+1)\le u^2\le2^u$ by the choice of $u$.
+
+\heading{No overcounting}
+Assign one of the disjoint sets to each factor. Choose a single prime
+from each as its odd part. Unique factorization recovers each choice
+from the resulting order, even when the power of two varies. There are
+$2^{(g-u)4r}=2^{Du}$ choices. This proves the finite bound on page 57.
+
+\newpage
+% page | Every sufficiently large cutoff
+% proof A57.Witness.Many.many A57.Witness.Many.ratio A57.Witness.Many.round_down A57.Witness.Many.compare_order A57.Witness.Many.distinct
+% proof A57.four_state_count A57.Witness.Many.Paths.realize A57.Witness.Many.Sized.order A57.Witness.Many.accumulate
+\pstart{Every sufficiently large cutoff}{Completing the proof of Theorem M}
+\label{manyend}
+Let $\varepsilon>0$. Choose $r\ge12$ so that $\varepsilon r\ge2$ and
+set $\alpha=\max\{2/3-\varepsilon,0\}$. Then
+\[
+                       \alpha(C+1)\le D .
+\]
+Indeed $C=192r^2+364r+22$ and $D=128r^2-4r$. The difference
+$\tfrac23(C+1)-D=(740r+46)/3$ is smaller than $384r$ in this range,
+while $\varepsilon(C+1)\ge384r$.
+
+\heading{One choice of threshold}
+Take
+\[
+ U=\max\{64r(4r+1),\ 8\cdot 2^{256r}+14,\ C+6\},\qquad
+ X_0=2^{CU+6}.
+\]
+For $X\ge X_0$, let $a=\lfloor\log_2 X\rfloor$ and take
+$u=\lfloor(a-6)/C\rfloor$. Thus $u\ge U$, and
+\[
+ Cu+6\le a,\qquad a+1\le C(u+1)+6\le(C+1)u .
+\]
+The construction with parameter $u$ therefore gives
+\[
+ F(X)\ge F(2^{Cu+6})\ge 2^{Du}
+      \ge \left(2^{(C+1)u}\right)^\alpha
+      \ge X^\alpha\ge X^{2/3-\varepsilon}.\tag*{$\square$}
+\]
+
+\heading{Scope}
+The Lean statement \code{A57.four\_state\_count} produces a finite set
+of distinct integers below or equal to the cutoff with the claimed
+cardinality bound. Each member carries the full graph conclusion,
+including the unique continuous-time limit. The construction makes
+no assertion about the density of the set of all successful orders.
+The threshold above is large, and Theorems Q, H and J give simpler
+sufficient conditions for specific orders.

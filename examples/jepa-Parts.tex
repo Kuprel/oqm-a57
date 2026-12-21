@@ -1,0 +1,185 @@
+% page | A spanning permutation
+% proof A57.spanning_permutation A57.Parts.cover A57.Parts.marriage
+% proof A57.neighbor_bound A57.Parts.marriage A57.Parts.reduce A57.Parts.Short.impossible
+% proof A57.odd_cover A57.independent_bound A57.spanning_permutation A57.Parts.disjoint_near
+% proof A57.bipartite_matching A57.Parts.match_of_perm A57.Parts.match_of_involution
+% proof A57.bipartite_odd A57.bipartite_matching A57.Parts.three_path A57.Parts.three_tree A57.rank_two_trees
+% proof A57.odd_simple A57.Parts.odd_simple A57.repeated_gap A57.repeated_order
+\pstart{A spanning permutation}{A necessary condition on the edges}
+\label{parts}
+\tightpage
+
+For a vertex set $S$ let $N(S)$ be the union of the open
+neighbourhoods of its vertices. It may meet $S$.
+
+\slab{\lead{Theorem F.} Suppose a connected graph on $n\ge4$ vertices
+has average rank two. Then $|N(S)|\ge |S|$ for every set $S$.
+Equivalently there is a permutation $\pi$ of the vertices such that
+$u$ is adjacent to $\pi(u)$ for every $u$.}
+
+The equivalence is Hall's marriage theorem on two copies of the
+vertex set. A collection of disjoint edges and odd cycles therefore
+covers the graph. Indeed, decompose the permutation into cycles
+and replace each even cycle by alternate edges. Conversely such
+a cover gives a permutation by swapping the endpoints of the
+edges and orienting the odd cycles.
+
+\heading{Consequences}
+An independent set has size at most $\lfloor n/2\rfloor$ since
+its neighbours lie outside it. At odd order at least one odd
+cycle must occur in the cover. In a bipartite graph the cover
+gives a perfect matching. One can obtain a matching directly
+by using $\pi$ on one side and $\pi^{-1}$ on the other.
+
+Among connected bipartite graphs of odd order the only rank-two
+example is the path on three vertices. At order three any connected
+bipartite graph is a tree and the tree classification in [K] applies.
+The two leaves show why the lower bound in F is necessary.
+
+\heading{Looking for a shortage}
+Suppose $|N(S)|<|S|$. Then $X=S\setminus N(S)$ is independent and
+$N(X)\subseteq N(S)\setminus S$ by symmetry. Subtracting
+$|S\cap N(S)|$ from both counts gives
+\[
+                     |N(X)|<|X|.
+\]
+Write $Y=V\setminus X$. It is nonempty by connectedness. We will
+first show that $N(X)=Y$ and $|X|=|Y|+1$.
+
+\newpage
+% page | The exterior state
+% proof A57.Parts.Short.gap A57.Parts.deficit A57.Parts.supported A57.Parts.extend A57.Parts.select Modes.Split.cover_sides
+% proof A57.Parts.Short.same A57.Parts.outside A57.Parts.coincide
+% proof A57.Parts.Short.visible A57.Parts.Short.identical A57.Parts.Short.across A57.Parts.eigen
+% proof A57.nonintegral_root A57.Parts.nonintegral A57.Signs.two_lists A57.Signs.budget A57.Signs.Sides.colors
+% proof A57.Parts.Short.number A57.Parts.Short.size A57.Parts.Short.all A57.Parts.Short.reached A57.Parts.local_root A57.Parts.Short.common
+\pstart{The exterior state}{Why the two sizes differ by exactly one}
+\tightpage
+
+\heading{A column supported inside $X$}
+The rectangular matrix $A_{N(X),X}$ has more columns than rows.
+Extend a nonzero kernel vector by zero off $X$. The result lies
+in the kernel of $A$. Expand it in a split eigenbasis $Q$ as on
+page 3. Only zero modes occur. Their supports are disjoint, so any
+column used in this expansion vanishes on $Y$. Fix one, called $z$.
+
+In fact $|X|=|N(X)|+1$. Otherwise delete a vertex $x$ from $X$ with
+$z_x\ne0$ and repeat the argument. This gives a second zero mode,
+different since it vanishes at $x$. But two split columns with the
+same eigenvalue have supports covering every vertex [K]. Both
+would miss $Y$.
+
+\heading{Equal magnitudes on $Y$}
+The rows of squared entries of $Q$ lie on a line. The coordinate
+of $z$ varies on this line and is zero on $Y$. Thus all vertices
+in $Y$ have the same profile, in particular the same degree $c$.
+Every column for a nonzero eigenvalue has a common nonzero
+magnitude on $Y$. If it vanished there, the eigenvector equation
+and independence of $X$ would make it vanish everywhere.
+
+\heading{A noninteger root for $n\ge6$}
+If all eigenvalues were integers, the $n-1$ columns other than
+the positive one would satisfy the bounds on page \pageref*{symmetry}.
+For simple spectrum the two lists are given by the signs of
+$2\theta+1$. In the repeated case use the two-state argument there.
+We would have
+\[
+  (n-1)((n-1)^2-1)\le 3\sum_{\text{remaining }\theta}(2\theta+1)^2
+                           \le 3n(n-1),
+\]
+which forces $n\le5$. Now a vertex $y\in Y\setminus N(X)$ would
+have all its neighbours in $Y$. Dividing the eigenvector equation
+at $y$ by its entry there expresses every nonzero eigenvalue as a
+sum of signs, a contradiction.
+
+\newpage
+% page | Degrees on an independent set
+% proof A57.Parts.Short.reached A57.Parts.Short.gap A57.Parts.Short.many A57.Parts.Short.positive
+% proof A57.Parts.Short.perron A57.Parts.constant_perron Modes.connected_column
+% proof A57.Parts.Short.entry A57.Parts.scale A57.Parts.eigen
+% proof A57.Parts.Short.sum_rows A57.Parts.Short.row A57.Parts.degree_total A57.Parts.count_across
+% proof A57.Parts.Short.total_bound A57.Parts.degree_sum A57.Parts.Short.all
+% proof A57.Parts.Short.uniform A57.Parts.Short.impossible_pair A57.Parts.Short.interpolate A57.Parts.two_degrees A57.Parts.secant Modes.degree_line
+\pstart{Degrees on an independent set}{A line meets a parabola}
+\tightpage
+
+For $n=4,5$, a missed vertex $y\in Y$ would imply
+$2\le |X|=|N(X)|+1\le |Y|$. Thus $|X|=2$ and $|Y|\le3$.
+The unique vertex of $N(X)$ is adjacent to both vertices of $X$.
+Its degree is at least two, whereas the degree of $y$ is at most
+two. Equality of the degrees on $Y$ forces the first vertex
+to have no neighbours in $Y$ and the second to be adjacent to
+every other vertex of $Y$. This is impossible.
+
+\heading{Adding the equations}
+We have shown $N(X)=Y$. Put $m=|Y|$, so $|X|=m+1$ and $m\ge2$.
+Write $d_x$ for the degree at $x\in X$, with $1\le d_x\le m$.
+Scale the positive eigenvector $p$ to be one on $Y$, and denote
+its eigenvalue by $\rho$. Then $\rho p_x=d_x$. At $y\in Y$ put
+$B_y=N(\{y\})\cap X$. The equation at $y$, multiplied by $\rho$, is
+\[
+   \rho^2=(c-|B_y|)\rho+\sum_{x\in B_y} d_x .
+\]
+Each $x$ occurs $d_x$ times. Thus with $L=\sum_{x\in X}d_x$
+and $E=mc-L\ge0$ the number of ordered adjacent pairs within $Y$,
+\[
+                       m\rho^2=E\rho+\sum_{x\in X}d_x^2 .
+\]
+
+\heading{Suppose two degrees $a<b$ occur on $X$}
+The points $(d_u,\rho^2p_u^2)$ for \emph{all} vertices are
+collinear. Indeed both coordinates are linear functions of the
+squared row in the split basis. For the first coordinate use
+$d_u=(A^2)_{uu}$. On $X$ these points lie on the parabola
+$(d,d^2)$. The line through $(a,a^2)$ and $(b,b^2)$ meets it
+only there. Evaluating this line on $X$ and then on $Y$ yields
+\[
+       d_x^2=(a+b)d_x-ab,\qquad \rho^2=(a+b)c-ab.
+\]
+
+\newpage
+% page | No shortage is possible
+% proof A57.Parts.Short.impossible_pair A57.Parts.no_excess A57.Parts.Short.sum_rows A57.Parts.Short.upper
+% proof A57.Parts.no_excess A57.Triple.integer_of_rat
+% proof A57.Parts.Short.full A57.Parts.Short.constant A57.Parts.Short.fixed A57.Parts.Short.different A57.Parts.Short.uniform
+% proof A57.Parts.Short.impossible A57.Parts.Short.full A57.Parts.Short.minimum A57.Parts.select A57.Parts.coincide
+\pstart{No shortage is possible}{The two degree cases}
+\tightpage
+
+Substitution into the sum of the eigenvector equations gives
+\[
+  m((a+b)c-ab)=E\rho+(a+b)L-(m+1)ab,
+  \qquad E(\rho-a-b)=ab .
+\]
+Since $ab>0$, we have $E>0$ and $\rho$ is rational. As an
+eigenvalue of an integer matrix it is an integer. Thus
+$\rho\ge a+b+1$ and $E\le ab$. The relation
+$(a+b)c=\rho^2+ab$ gives $c>a+b+1$. On the other hand
+\[
+     mc=L+E\le(m+1)b+ab\le m(a+b+1)
+\]
+because $b\le m$. This rules out two different degrees.
+
+\heading{A single degree $b$ on $X$}
+Here $mc\ge(m+1)b$ gives $c>b$. The equation at $y$ now reads
+\[
+                  \rho^2=c\rho+(b-\rho)|B_y|.
+\]
+If $\rho=b$ this would force $c=b$. Consequently every $B_y$
+has the same size $h$. Counting the edges across the cut gives
+$mh=(m+1)b$. Hence $m\mid b$, so $b=m$ and all vertices in
+$X$ have the same neighbourhood $Y$.
+
+Choose three different vertices $a,b',u$ in $X$, possible since
+$m\ge2$. The difference of the first two coordinate vectors is
+a kernel vector. As before, a split column used in its expansion
+vanishes on $Y$ and also at $u$. All vertices with this vanishing
+coordinate have the same degree. This would give $b=c$, the
+last contradiction.\done
+
+\lead{Checks.} The statements in \code{A57/Parts.lean} include
+the neighbour bound, the spanning permutation, the bipartite
+matching and the odd-order classification in that case.
+The script \code{examples/jepa-parts.py} compares all vertex
+subsets with a separate matching calculation on two copies and
+computes the average rank by exact arithmetic.

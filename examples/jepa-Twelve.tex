@@ -1,0 +1,187 @@
+% page | The odd part three
+% proof A57.three_orders A57.Twelve.available A57.Twelve.Available.works A57.TwoLayer.Board.actual A57.TwoLayer.positive
+% proof A57.TwoLayer.Board.actual A57.TwoLayer.Board.connected A57.TwoLayer.Board.roots A57.TwoLayer.Board.quadratic A57.TwoLayer.Board.state A57.TwoLayer.Board.count A57.TwoLayer.Board.equal_size A57.continuous_time_limit
+% proof A57.TwoLayer.Board.quadratic A57.TwoLayer.degree_of_block A57.TwoLayer.Board.irrational
+% proof A57.TwoLayer.Board.simple A57.TwoLayer.Board.equation A57.TwoLayer.Board.delta A57.TwoLayer.Board.distinct
+% proof A57.TwoLayer.Board.connected A57.TwoLayer.Board.nonzero A57.TwoLayer.Board.projection A57.TwoLayer.Board.full
+% proof A57.TwoLayer.Board.rank A57.TwoLayer.Board.valency A57.TwoLayer.Board.same_side A57.TwoLayer.Board.entry_square
+\pstart{The odd part three}{Starting at 192 vertices}
+\label{twelve}
+\tightpage
+
+\slab{\lead{Theorem V.} Every order $3\cdot 2^k$ with $k\ge6$
+admits a connected graph of average rank two. There are two
+equally large state classes, distinguished by degree. The adjacency
+spectrum is simple and every eigenvalue is quadratic over $\Q$.}
+
+The formula in H gives $k\ge31$ with four states. The present
+result uses two. Its threshold is sufficient. The orders $3$ and $6$ also work.
+The cases $12,24,48,96$ require other arguments.
+
+\heading{Two layers on a more general set}
+Start with a real orthogonal basis $U$ on $m$ labels, all entries
+of equal absolute value, with constant column $*$. Use three
+symmetric binary matrices $F,G,C$ diagonal in this basis.
+The internal adjacencies $F,C$ have zero diagonal. The cross
+adjacency $G$ can have a nonzero diagonal. Write $a,b,a+\delta$
+for their eigenvalues in one column.
+
+Require these values to be integers, $b,\delta$ odd, and the pairs
+$(2a+\delta,\delta^2+4b^2)$ distinct. Then the argument of
+Theorem W applies to the same two by two blocks. The constant
+column gives degrees $a_*+b_*$ and $a_*+b_*+\delta_*$.
+Every projection onto a single eigenline has all entries nonzero. Squaring the
+eigenvectors gives constant values on each layer. This proves
+all the required graph properties.
+
+\heading{Plan}
+We supply matrices directly at orders $192$ and $384$. A separate
+pair of starts with the same layer sizes allows repeated
+multiplication of the order by four. A single changed entry in
+each row of one layer completes each larger graph.
+
+\newpage
+% page | Twelve sign columns
+% proof A57.Twelve.certified A57.Twelve.Code.action_edges A57.Twelve.Code.action_diff A57.Twelve.Code.closed A57.Twelve.Code.edge_sym
+% proof A57.Twelve.Code.action A57.Twelve.Mark.reads A57.TwoLayer.Reads.shifted A57.Powers.fast_eq
+% proof A57.Twelve.Code.sign A57.Twelve.Mark.is_sign A57.Twelve.Mark.diag
+% proof A57.Twelve.available A57.Twelve.direct3 A57.Twelve.direct4 A57.Witness.Twelve.inner
+\pstart{Twelve sign columns}{The two direct graphs}
+\tightpage
+
+Use a $12\times12$ Hadamard matrix $H$ with row and column
+indices $0,\ldots,11$. Row zero and column zero consist of ones.
+Elsewhere $H_{ij}$ is $1$ for
+$i-j\bmod 11\in\{1,3,4,5,9\}$ and $-1$ otherwise. Direct
+multiplication gives $H^\top H=12I$. Write $c_j$ for its columns.
+
+The labels are pairs $(x,i)$ with $x$ an $n$-bit word and $i$
+a row of $H$. The basis consists of the normalized products of
+Walsh characters and columns $c_j$. One letter per displacement
+$z=x+y$ specifies a matrix of signs
+\[
+           S_z = s c_j c_j^\top - 2e I .
+\]
+Use the following convention throughout this section.
+Upper case gives $s=1$, lower case $s=-1$. In the alphabet
+A through L take $j=0,\ldots,11$ in order and $e=0$.
+In M through X take the same indices and $e=s$.
+The entry between labels $(x,i),(y,l)$ is $(S_{x+y})_{il}$.
+
+\heading{Reading off the numbers}
+At frequency $(u,k)$ the eigenvalue of $S$ is $2A$, where
+\[
+ A=\sum_z(-1)^{u\cdot z}(6s_z[j_z=k]-e_z).
+\]
+Indeed $c_jc_j^\top$ acts by $12$ on $c_j$ and by zero on
+the other columns. For the binary matrix $(J-S)/2$, with $J$ all
+ones, the eigenvalue is $6\cdot2^n[(u,k)=(0,0)]-A$.
+
+Read each row below from displacement zero in increasing binary
+order. The three strings give signs for $F,G,C$ respectively,
+using this binary conversion.
+\[
+\begin{array}{c|lll}
+ n& F&G&C\\\hline
+ 3&\code{DSssLNoW}&\code{trRJOUnx}&\code{rWIMUTnX}\\
+ 4&\code{utqXTSFUhpoufItV}&\code{jrUqaomXuuluqWsV}&\code{JuTgUvQxnFmQMpnW}
+\end{array}
+\]
+The tests on page \pageref*{twelve} give $96$ and $192$ distinct
+irreducible blocks. The degrees are $95,92$ and $197,198$.
+
+\newpage
+% page | The starting triples
+% proof A57.Twelve.started A57.Twelve.prepared A57.Twelve.seed3 A57.Twelve.seed4 A57.Twelve.Started.next
+% proof A57.Twelve.prepared A57.Twelve.Code.toggle A57.Twelve.Code.action_diff A57.Twelve.Code.sign
+% proof A57.Twelve.Started.next A57.TwoLayer.rev_ok A57.TwoLayer.Seed.identify A57.TwoLayer.Seed.upper A57.TwoLayer.Reads.raise A57.TwoLayer.Reads.carry
+% proof A57.TwoLayer.Reads.raise A57.TwoLayer.bent A57.TwoLayer.Reads.tip
+% proof A57.TwoLayer.Seed.identify A57.TwoLayer.unpack_pair
+\pstart{The starting triples}{Three matrices on the same labels}
+\tightpage
+
+Start afresh with three sign matrices $S,T,R$ in the preceding
+notation. Set $D=(S-R)/2$. Write $m=12\cdot2^n$ and use
+\[
+\begin{array}{c|lll}
+ n& S&T&R\\\hline
+ 3&\code{DnJAQalo}&\code{nNnPRTwj}&\code{HrJGQalq}\\
+ 4&\code{pVQBhSrLOCiNtMvS}&\code{HGpIMVVKhnWPOQbK}&\code{rVQBhSrLSCiTtQvS}
+\end{array}
+\]
+All three have diagonal one. The entries of $D$ are zero or
+the corresponding entry of $S$, and its diagonal is zero.
+The three matrices $S,T,D$ have eigenvalues $2A,2B,d$.
+The preceding formula verifies that
+\[
+ A,B\text{ are odd},\qquad |A|<m/2,\qquad d\in\{0,6,-6\},
+\]
+and all $m$ triples $(A,B,d)$ are distinct. In particular the
+four changes of letter between $S$ and $R$ in each row above
+involve four disjoint pairs of column indices. Each changed
+column contributes just $6$ or $-6$ to $d$.
+
+\heading{Growing a triple}
+Add two bits to each label and use their normalized Walsh basis.
+For displacement $(i,j)$ of the new bits multiply $S,T$ by
+$(-1)^{ij}$. At displacement $10$ reverse only the diagonal
+of the copy of $S$. At $01$ do the same for $T$. Keep $D$ at
+$00$ and put zero elsewhere. This gives $S',T',D'$.
+Every changed entry was $1$ before reversal, so the sign and
+toggle requirements persist.
+
+For frequency $(u,v)$ put $p=(-1)^u,q=(-1)^v,s=(-1)^{uv}$.
+The new triple is
+\[
+       A'=2sA-p,\qquad B'=2sB-q,\qquad d'=d.
+\]
+As in W the first two entries modulo four give $p,q$, so the
+triple recovers the frequency. Oddness persists. Since $m$ is
+even, $|A'|\le m-1$, a bound we also use in the final step.
+
+\newpage
+% page | Three times every large power of two
+% proof A57.Twelve.available A57.Twelve.Started.close A57.TwoLayer.Seed.injective A57.TwoLayer.Seed.diff_toggle A57.TwoLayer.Seed.diff_loop
+% proof A57.Twelve.Started.close A57.TwoLayer.Reads.indicate A57.TwoLayer.Reads.tip A57.TwoLayer.Seed.odd_final A57.Twelve.step_card
+% proof A57.TwoLayer.Seed.injective A57.TwoLayer.decode A57.TwoLayer.Seed.cross_mod A57.TwoLayer.Seed.detect
+% proof A57.TwoLayer.decode A57.TwoLayer.square_odd A57.TwoLayer.range
+% proof A57.TwoLayer.Seed.cross_mod A57.TwoLayer.next_mod A57.TwoLayer.Seed.mod_four
+\pstart{Finishing the larger graphs}{Recovering signed differences of size up to seven}
+\tightpage
+
+After any positive number of steps use the last triple, on $4m$
+labels, where $m$ denotes the preceding size. Let $Y$ be the
+permutation matrix for flipping the second of the newest two bits.
+Make the edges using
+\[
+         F=(J-S')/2,\quad G=(J-T')/2,\quad C=F+D'+Y.
+\]
+The summand $D'$ toggles entries only at prefix displacement $00$.
+On the support of $Y$ the first sign matrix $S'$ is one.
+Thus $C$ is binary with zero diagonal. This last change is used
+to make a graph and is never fed back into the induction.
+
+\heading{Reading a signed difference}
+With $h=2m$ at the constant column and $h=0$ elsewhere, the
+parameters on page \pageref*{twelve} are
+\[
+             a=h-A',\qquad b=h-B',\qquad \delta=d+q .
+\]
+All three are odd. The trace gives $\delta\bmod4$, since
+$2a\equiv2\bmod4$. Subtracting four from the discriminant
+gives $\delta^2\bmod32$ because $b$ is odd. The possible absolute
+values $1,5,7$ have distinct squares $1,25,17$ modulo $32$.
+The residue modulo four fixes the sign. Now $\delta$ gives both
+$d$ and $q$ uniquely. It also gives $a$ from the trace.
+We know $b^2$ and $b\equiv q-2\bmod4$, which fixes $b$.
+
+Finally $a>m$ holds exactly when $h=2m$ by the bound on $A'$.
+We recover $A',B',d$ and hence the frequency. All tests pass.
+
+The direct graphs cover exponents $6,7$. From the two starting
+triples we obtain exponents $6+2j,7+2j$ for every $j\ge1$.
+This proves Theorem V.\done
+
+The four finite calculations are kernel reductions in
+\code{A57/Twelve/Table03.lean}, \code{Table04.lean},
+\code{Table13.lean} and \code{Table14.lean}.

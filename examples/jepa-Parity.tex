@@ -1,0 +1,203 @@
+% page | Reduction modulo two
+% proof A57.binary_rank A57.Parity.absolute A57.Parity.compare_roots A57.Parity.Model.root_bound
+% proof A57.binary_obstruction A57.Parity.binary_cases A57.Parity.Model.cases
+% proof A57.odd_spectrum A57.binary_obstruction
+\pstart{A restriction modulo two}{An obstruction for graphs of any order}
+\label{parity}
+\tightpage
+
+For a graph on $n>0$ vertices, reduce the adjacency matrix $A$ modulo
+two. Let $f$ be its characteristic polynomial over $\F_2$, and put
+$d=A\one$. Thus $d$ records the parity of each degree. The vector $Ad$
+records, for each vertex, the parity of its number of neighbours of odd
+degree.
+
+\slab{\lead{Theorem P.} For any finite simple graph, $\rk\M$ is at least
+the number of \emph{distinct} roots of $f$ in an algebraic closure of
+$\F_2$. When $\rk\M\le2$ one of the following four rows applies.}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$f(x)$ & Conditions & $Ad$\\
+\midrule
+$x^n$ & any $n$ & $0$\\
+$(x+1)^n$ & $n$ even & $\one$\\
+$x^a(x+1)^{2b}$ & $a,b>0$, $a+2b=n$, $a=1$ or even & $d$\\
+$(x^2+x+1)^{2m}$ & $n=4m$ & $d+\one$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular, at odd order the alternatives are
+\[
+    f=x^n,\quad Ad=0
+    \qquad\text{or}\qquad
+    f=x(x+1)^{n-1},\quad Ad=d .
+\]
+The second possibility has just one zero root, counted with multiplicity.
+In this case the kernel of $A$ over $\F_2$ is spanned by $\one+d$.
+Indeed this is a kernel vector, and at odd order it cannot vanish since
+the number of odd degrees is even.
+
+\heading{Using the test}
+One only needs the characteristic polynomial and two matrix--vector
+products modulo two. The table is a necessary condition. Every row
+occurs even among the nine known classes through order eleven.
+At order three the path has $f=x^3$, and at order four the path has
+$f=(x^2+x+1)^2$. Both have rank two.
+
+The proof uses the full real eigenspaces at the outset. Reducing a
+choice of unscaled orthonormal columns directly would be unjustified.
+In particular, some of their entries need not admit reduction at all.
+
+\newpage
+% page | Reducing the columns
+% proof A57.Parity.model A57.Parity.charts A57.Parity.Chart.value_spec A57.Parity.place
+% proof A57.Parity.charts A57.Parity.normalize
+% proof A57.Parity.Chart.factors A57.Parity.Chart.value_spec
+% proof A57.Parity.Chart.rank_joint A57.Parity.Chart.at_real A57.Parity.Chart.at_two A57.Parity.walk_square A57.Parity.rank_drop A57.Parity.rank_frobenius
+% proof A57.Parity.rank_drop A57.Parity.full_minor A57.Parity.full_rows
+\pstart{Keeping every eigenvector}{A normalization and a rank inequality}
+\tightpage
+
+\heading{One common field}
+Choose a valuation ring $R\subset\R$ which excludes $1/2$. Such a ring
+exists since $1/2$ is not integral over $\Z$. This is the
+\href{https://stacks.math.columbia.edu/tag/090P}{valuation ring separation argument}
+applied to the integral closure of $\Z$ in $\R$. Equivalently one can
+work in a finite splitting field, using unnormalized algebraic
+eigenvectors. The residue field $K$ of $R$ has characteristic two,
+since $2$ is not a unit.
+
+Choose a real orthonormal eigenbasis $Q$. In each column divide by a
+nonzero entry of maximal valuation in the multiplicative convention
+$R=\{x:|x|\le1\}$. Denote the resulting column by $v_i$. Its entries
+are in $R$, with one entry equal to one. Reading $Av_i=\theta_i v_i$ at
+that entry gives $\theta_i\in R$. Bars denote reduction. Over $K$,
+\[
+ A\bar v_i=z_i\bar v_i,\qquad z_i=\bar\theta_i,\qquad
+ \bar v_i\ne0,\qquad \bar v_i^\top\bar v_j=0\quad(i\ne j).
+\]
+The factorization $f(x)=\prod_i(x-z_i)$ follows by reduction of the
+real identity. The vectors may become dependent.
+
+\heading{Adjoining walk vectors}
+Over the reals form a matrix with columns $v_i\circ v_i$ and any finite
+list of vectors $\diag(A^{2k})$, where $\circ$ is entrywise product and
+$\diag$ takes the diagonal as a vector. Every column belongs to the
+span of the squared columns of $Q$ by the spectral theorem. By page 3
+this span has dimension at most $\rk\M$, including at ties.
+
+All entries are in $R$. Reduction cannot increase the rank, by the minor
+test. Symmetry and the characteristic give
+\[
+  (A^{2k})_{uu}=\sum_v (A^k)_{uv}^2
+     =\left(\sum_v(A^k)_{uv}\right)^2 \quad\text{in }K.
+\]
+The reduced matrix is thus the entrywise square of a matrix with columns
+$\bar v_i$ and $A^k\one$. Squaring over $K$ is an injective field
+homomorphism and preserves rank by the same minor test. Consequently
+\[
+   \dim_K\spn\{\bar v_i,\ A^k\one\}\le\rk\M .
+\]
+
+\newpage
+% page | Roots and multiplicities
+% proof A57.Parity.Model.root_bound A57.Parity.Model.direction A57.Parity.Model.dim_le A57.Parity.Model.col_mem
+% proof A57.Parity.Model.plane A57.Parity.Model.direction A57.Parity.Model.dim_le
+% proof A57.Parity.Model.simple_zero A57.Parity.Model.unique A57.Parity.Model.multiplicities
+% proof A57.Parity.Model.one_direction A57.Parity.Model.expression A57.Parity.Model.one_mem
+% proof A57.Parity.Model.degree_two A57.Parity.Model.conjugate A57.Parity.Model.swapped_count
+\pstart{Two directions suffice}{Why odd order forces a simple zero in the mixed case}
+\tightpage
+
+Picking one reduced vector for each distinct root gives linearly
+independent vectors. This proves the general bound. The number of
+distinct roots is unchanged on passing from one splitting field to
+another, or on extending either field.
+
+Suppose now that $\rk\M\le2$. Squaring permutes the roots with their
+multiplicities, since $f$ has coefficients in $\F_2$. With only one
+root, that root is zero or one. If it is one, the trace gives even $n$.
+
+\heading{A pair interchanged by squaring}
+In this case the two roots are the roots of $x^2+x+1$, since they
+satisfy $x^4=x$ and neither lies in $\F_2$. They have the same
+multiplicity $a$. Their sum is one. The trace is zero, so $a$ is even.
+This gives the fourth row on page \pageref*{parity}.
+
+\heading{Two roots fixed by squaring}
+These are zero and one, with the multiplicity of one again even by
+the trace. Only the extra assertion for odd order remains.
+
+Let $u,v$ be reduced eigenvectors for the two distinct roots. By the
+dimension bound on the preceding page every reduced column, and
+$\one$ itself, lies in $\spn\{u,v\}$. At odd order
+$\one^\top\one=1$. Since $u^\top v=0$, at least one of $u^\top u$
+and $v^\top v$ is nonzero, say $u^\top u\ne0$.
+
+If the root of $u$ were repeated, a second reduced column $w$ for it
+would be nonzero and orthogonal to $u$. The vectors $w,v$ would also
+span the plane, as they correspond to distinct roots. Then $u$ would
+be orthogonal to the entire plane, a contradiction. Hence the root
+of $u$ is simple. It must be zero.
+
+\slab{\lead{Consequence.} For an odd-order graph of rank two, either
+the adjacency is nilpotent over $\F_2$ or zero is a simple root and
+every other root is one. At $n\ge11$ Theorem S also requires at
+least three states and simple spectrum over $\R$.}
+
+\newpage
+% page | The two-step walk
+% proof A57.Parity.Model.two_step A57.Parity.Model.expression A57.Parity.Model.from_direction
+% proof A57.Parity.Model.single_step A57.Parity.Model.one_value A57.Parity.Model.only_value
+% proof A57.Parity.Model.one_value A57.Parity.Model.linear
+% proof A57.Parity.binary_cases A57.Parity.cases_back A57.Parity.step_back
+\pstart{The two-step walk}{The last column of the table}
+\tightpage
+
+For two different roots $\lambda,\mu$, the plane spanned by their
+reduced eigenvectors contains $\one$. The operator
+$(A-\lambda I)(A-\mu I)$ vanishes there. Hence
+\[
+           Ad=(\lambda+\mu)d+\lambda\mu\one .
+\]
+This gives the third and fourth rows of the table.
+
+\heading{One root}
+Now suppose the sole root is $\lambda$. Put $B=A-\lambda I$. We show
+that $B^2\one=0$. Choose a reduced eigenvector $v$. If $\one$ is a
+multiple of $v$, we are done. Otherwise the rank bound puts
+$d=a\one+bv$ for some $a,b\in K$. For $w=B\one$ we obtain
+\[
+         Aw=Bd=aB\one+bBv=aw .
+\]
+If $w\ne0$, then $a=\lambda$ by uniqueness of the root, again giving
+$B^2\one=0$. Thus $Ad=\lambda^2\one$, as required. The stated
+identities hold over $\F_2$ since extension of scalars is injective.\done
+
+\heading{Independent checks}
+The script \code{examples/jepa-parity.py} computes $f$ in two ways.
+It reduces the integer characteristic polynomial, and separately
+counts matchings modulo two. The second calculation follows from
+pairing permutations with their inverses in the determinant. The only
+unpaired terms come from fixed points and transpositions. The script
+checks the rank bound using a square-free decomposition and a separate
+rational calculation of the average rank.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Collection & Input & Roots & Polynomial & Also walk\\
+\midrule
+Nonempty atlas through 7 & 1,252 & 892 & 424 & 166\\
+Earlier candidates through 11 & 566 & 445 & 346 & 335\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each column counts those remaining after the indicated test. The second
+collection had already passed the return-profile test in [K]. Its nine
+rank-two classes all pass, with three, one, two and three examples in
+the four rows respectively. The two input collections overlap.

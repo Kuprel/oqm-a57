@@ -1,0 +1,221 @@
+% page | A stronger test at odd orders
+% proof A57.odd_lift A57.odd_simple A57.Parity.place A57.Parity.charts A57.Lift.common A57.Lift.content A57.Lift.four A57.Lift.pull
+% proof A57.Lift.common A57.Lift.cluster A57.Lift.leftover A57.Lift.pick A57.Lift.close
+% proof A57.Lift.four A57.Lift.shifted A57.Lift.root
+\pstart{A stronger test at odd orders}{Eight choices and one power of two}
+\label{lift}
+\tightpage
+
+For $f\in\Z[X]$ and an integer $b$ write
+\[
+       L_{d,b} f(X) = f(X+b\sqrt d) f(X-b\sqrt d).
+\]
+This has integer coefficients, also when $b=0$, in which case we
+get $f^2$. Write $\chi$ for the adjacency characteristic polynomial.
+
+\slab{\lead{Theorem L.} Suppose a connected graph of odd order
+$n\ge5$ has average rank two. For some $a,b,c\in\{0,1\}$, every
+coefficient of
+\[
+            (L_{3,c} L_{2,b}\chi)(2X+a)
+\]
+is divisible by $2^{4(n-1)}$.}
+
+The test involves eight polynomials of degree $4n$. We will see
+why even a graph with simple spectrum that passes both binary
+conditions on page \pageref*{parity} can fail this test.
+
+\heading{More information from the same valuation ring}
+Use a valuation ring $R\subset\R$ with residue field $K$ of
+characteristic two as on page \pageref*{parity}. A bar denotes the
+map $R\to K$. Here we also work modulo $2R$. These two reductions
+are different. For instance $\sqrt2$ reduces to zero in $K$,
+but $\sqrt2\notin 2R$, since that would give $1/2\in R$ by squaring
+$\sqrt2/2$. Square roots of nonnegative elements of $R$ lie in $R$.
+Indeed if the root lies outside, its inverse lies inside, so multiply
+the square by that inverse.
+
+By the repeated-spectrum restrictions in S and G the spectrum is simple. Start
+with an orthonormal eigenbasis. Scale each column separately so
+all entries are in $R$ and one is $1$. Denote the resulting columns
+by $x_i$ and the eigenvalues by $\lambda_i$. The equation at the
+entry $1$ shows that $\lambda_i\in R$. We will prove that for one
+index $e$ and three bits $a,b,c$,
+\[
+  \lambda_e\in2R,\qquad
+  \lambda_i\equiv a+b\sqrt2+c\sqrt3\pmod{2R}\quad(i\ne e).
+\]
+
+\newpage
+% page | Comparing two columns
+% proof A57.Lift.alternatives A57.Lift.affine A57.Lift.both A57.Lift.ContainsOne.symm A57.Lift.Linked.symm
+% proof A57.Lift.both A57.Lift.contrast A57.Lift.approx A57.Lift.scale_identity A57.Lift.top A57.Lift.link
+% proof A57.Lift.approx A57.Lift.root A57.Lift.sqrt_mem
+% proof A57.Lift.top A57.Lift.divides A57.Lift.ratio
+\pstart{Comparing two columns}{A vector that reduces to the all-ones vector}
+\tightpage
+
+Call $x,y$ linked if $x\equiv r y$ entrywise modulo $2R$ for
+a unit $r\in R$. This is an equivalence relation. We show that if
+the columns are not linked, their real span contains an integral
+vector $z\in R^n$ with $\bar z=\one$.
+
+\heading{The line of squares}
+The vectors of squares are affine functions of a common vertex
+parameter, since all the physical states lie on one line. Scaling
+the columns does not change this property. Interchanging $x,y$ if
+necessary we have
+\[
+                     x_u^2=g y_u^2+C\qquad(u\in V)
+\]
+with $g\in R$. If one side is constant take it on the left with
+$g=0$. Otherwise solve using two distinct values, and if the
+ratio lies outside $R$, take the reciprocal and interchange.
+
+Write $g=r^2+4s$ in $R$. For $g\ge0$ use $s=0$. For $g<0$ use
+$s=g$ and $r=\sqrt{-3g}$. If $x-r y$ belongs to $(2R)^n$, then
+$r$ is a unit, by reduction at an entry where $x_u=1$.
+
+\heading{The other possibility}
+Otherwise choose a nonzero coordinate $a$ of $x-r y$ dividing all
+its coordinates in $R$. This is possible by total comparability of
+divisibility. Write $x-r y=a z$ with $z_w=1$ at the chosen coordinate.
+Since $2$ does not divide $a$, we have $2=a t$ for some nonunit $t$.
+Expanding the difference of squares gives
+\[
+ x_u^2-g y_u^2
+       =a^2\big(z_u^2+t r y_u z_u-t^2 s y_u^2\big).
+\]
+The left side is constant. Compare with $w$, cancel $a^2$, then
+reduce in $K$. Since $\bar t=0$ we get $\bar z_u^2=1$, so
+$\bar z_u=1$ for every $u$. This is the required vector.
+
+\newpage
+% page | All but one eigenvalue
+% proof A57.Lift.cluster A57.Lift.alternatives A57.Lift.disjoint A57.Lift.Linked.trans A57.Lift.Linked.refl
+% proof A57.Lift.disjoint A57.Lift.odd_sum A57.Lift.inner
+% proof A57.Lift.close A57.Lift.action
+% proof A57.Lift.leftover A57.Lift.trace_zero
+% proof A57.Lift.Grouped.mass A57.Lift.mass4 A57.Lift.perp
+\pstart{All but one eigenvalue}{Odd order and orthogonality}
+\tightpage
+
+Two disjoint unlinked pairs are impossible. Their real spans are
+orthogonal. A vector reducing to $\one$ in each span would give a
+dot product reducing to $n=1$ in $K$.
+
+If all columns are linked, set any one aside. Otherwise take an
+unlinked pair $i,j$. The remaining columns must all be linked to
+each other. Pick two of them $k,l$. Either $i,k$ are linked or
+$j,l$ are linked, since the two pairs are disjoint. This puts
+at least one of $i,j$ in the same class as the remaining columns.
+Set aside the other index $e$.
+
+\heading{Congruent eigenvalues}
+For $i,j\ne e$ take a unit $r$ with $x_i-r x_j\in(2R)^n$. Then
+\[
+       (A-\lambda_j I)(x_i-r x_j)=(\lambda_i-\lambda_j)x_i.
+\]
+Evaluating at an entry of $x_i$ equal to one gives
+$\lambda_i-\lambda_j\in2R$. There are $n-1$ terms in this class.
+Since this number is even and the total trace is zero,
+$\lambda_e\in2R$.
+
+\heading{The squared norms vanish modulo four}
+For every $i\ne e$ take two more distinct indices $j,k$ in the
+same class, both different from $i$. Choose units $r,s$ linking
+$x_i$ to $x_j,x_k$ respectively. Then
+\[
+ \sum_u x_i(u)^2=(x_i-r x_j)^{\mathsf T}(x_i-s x_k)\in 4R.
+\]
+The equality uses real orthogonality and the divisibility follows
+entry by entry. The next step uses this extra factor of two to
+limit the common eigenvalue class to eight explicit choices.
+
+\newpage
+% page | The eight residues
+% proof A57.Lift.pick A57.Lift.axis A57.Lift.Grouped.mass A57.Lift.product4 A57.Lift.identify A57.Lift.combine A57.Lift.action
+% proof A57.Lift.axis A57.Lift.center A57.Lift.primitive Modes.moment_eq Modes.moment_line
+% proof A57.Lift.identify A57.Lift.odd_at A57.Lift.square4
+% proof A57.Lift.product4 A57.Lift.compare A57.Lift.reduce
+% proof A57.Lift.combine A57.Lift.digit A57.Lift.halve A57.Lift.shorten
+\pstart{The eight residues}{Using a closed walk count as an integer coordinate}
+\tightpage
+
+At simple spectrum the return profiles distinguish the states.
+Thus some integer vector $w=\diag(A^k)$ is nonconstant. This
+coordinate separates points on the line of states. Subtract the
+mean by forming $n w-(\sum_u w_u)\one$ and divide out the largest
+common power of two. The resulting integer vector $d$ has sum zero
+and an odd coordinate.
+
+Take one column $x=x_i$ with $i\ne e$. We have $x_u^2=B+T d_u$
+for real $B,T$ and all $u$. Hence in $R$
+\[
+       n(d_v x_u^2-d_u x_v^2)=(d_v-d_u)\sum_w x_w^2 .
+\]
+The right side belongs to $4R$ and $n$ is a unit. At a coordinate
+$p$ with $x_p=1$ we get $d_v\equiv d_p x_v^2$ modulo $4R$. Since
+some $d_v$ is odd, $d_p$ is odd. Its square is one modulo four, so
+\[
+                       x_v^2\equiv d_p d_v\pmod{4R}.
+\]
+
+\heading{Taking a square root modulo two}
+If $x^2-y^2\in4R$ then $x-y\in2R$. Otherwise $2=(x-y)t$ for a
+nonunit $t$ and $x^2-y^2=4q$ would imply
+$1+t y=t^2 q$ after cancelling $(x-y)^2$. Reduction in $K$
+gives a contradiction.
+
+Reduce $d_p d_v$ modulo four to one of $0,1,2,3$. We get
+$x_v$ congruent modulo $2R$ to one of $0,1,r,s$, where
+$r^2=2$, $s^2=3$. The choice works for either sign of each
+square root. Finally $\lambda_i=\sum_{v\sim p} x_v$. Taking the
+three counts modulo two gives $a+b r+c s$, as claimed.
+The same bits work for all $j\ne e$ by the preceding page.
+
+\newpage
+% page | Back to integer coefficients
+% proof A57.Lift.content A57.Lift.split
+% proof A57.Lift.shifted A57.Lift.paired A57.Lift.expandAt_spec A57.Lift.powers_spec
+% proof A57.Lift.pull A57.Lift.pull_integer A57.Lift.odd_residue A57.Lift.two_zero
+\pstart{Back to integer coefficients}{Four signs and a seven-vertex example}
+\tightpage
+
+For each choice of signs put $z=a\pm b\sqrt2\pm c\sqrt3$. In $R[X]$
+we have
+\[
+              \chi(2X+z)=\prod_i(2X+z-\lambda_i).
+\]
+For each $i\ne e$ both coefficients of the factor are in $2R$.
+Thus all coefficients of the product belong to $2^{n-1}R$.
+Multiplying over the four choices of signs gives precisely the
+polynomial in L, with all coefficients in $2^{4(n-1)}R$.
+An ordinary integer in $2^jR$ is divisible in $\Z$ by $2^j$.
+Indeed for $j>0$ it reduces to zero in $K$, hence is even.
+Cancel two and use induction.\done
+
+\heading{How to compute the shifts}
+For the expansion $(X+b\sqrt d)^j=F_j+\sqrt d\,G_j$, start with
+$(F_0,G_0)=(1,0)$ and iterate
+\[
+    (F_{j+1},G_{j+1})=(X F_j+bdG_j,\ X G_j+bF_j).
+\]
+Sum the pairs with the coefficients of $f$ to obtain $F,G$.
+Then $L_{d,b}f=F^2-dG^2$. All these operations use integers.
+
+\heading{A graph that passes P}
+The graph with graph6 string \code{FXQgg} has edges
+$02,05,12,14,23,25,36,45,56$ on $\{0,\ldots,6\}$. Its polynomial
+\[
+           X^7-9X^5-2X^4+15X^3-7X+2
+\]
+has simple roots. Modulo two it gives $X(X+1)^6$ and the walk
+condition holds. In lexicographic order of $(a,b,c)$ the largest
+exponents of two dividing all coefficients in L are
+\[
+                     4,\ 18,\ 2,\ 14,\ 16,\ 2,\ 18,\ 3.
+\]
+The required exponent is $24$, so this graph fails L. Its exact
+average rank is three. The script \code{jepa-lift.py} checks both
+facts. The general theorem is \code{A57.odd\_lift}.

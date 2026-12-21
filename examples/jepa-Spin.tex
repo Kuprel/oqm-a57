@@ -1,0 +1,656 @@
+% page | Unboundedly many states
+% proof A57.prescribed_states A57.Spin.arbitrary A57.Spin.fixed_part A57.Spin.multiples A57.Spin.ArrayData.grows
+% proof A57.unbounded_states A57.Spin.unlimited
+% proof A57.many_orders A57.Spin.Counting.many A57.Spin.Counting.popular
+\pstart{Unboundedly many states}{A regular family attaining the degree bound}
+\label{spin}
+\tightpage
+
+\slab{\lead{Theorem D.} For each $r\ge43$ and each positive odd $d$,
+every sufficiently large $d\,2^k$ is the order of a connected regular
+simple graph with the following properties. Its average mixing matrix
+has rank two and exactly $s=2^r$ distinct rows, each repeated equally
+often. Its adjacency spectrum is simple, and some eigenvalue has
+degree $s$ over $\Q$.}
+
+\lead{Number of orders.} For every $\varepsilon>0$ and every
+sufficiently large fixed $r$, at least $X^{1-\varepsilon}$ distinct
+orders up to $X$ have all these properties, for all large enough $X$.
+The threshold for $X$ can depend on $r$ and $\varepsilon$.
+
+\heading{The construction in brief}
+The explicit example in Theorem Q meets the degree bound at four. Here the
+number of distinct states and the degree at equality both grow without
+bound. The key is to build a family of real symmetric blocks of size $s$
+with two features.
+\begin{itemize}
+\item Each block has an orthonormal eigenbasis whose squared entries
+depend affinely on a single parameter of the row. All blocks use
+the same list of $s$ different parameters.
+\item The eigenvalues of the different blocks can be kept apart.
+One kind of block has integer eigenvalues. The other uses $r$
+independent square roots.
+\end{itemize}
+The vertices have the form $(x,b,p,z)$, where $(x,b)$ identifies
+one of the $s$ rows and $(p,z)$ selects a copy. A common change
+of basis on the copies gives the blocks. Most of
+the work is in arranging the entries to be binary before the change
+of basis, while enforcing separation afterwards.
+
+The bounds are very large. Even at $r=43$ the marker alone has
+more than $2^{44}$ bits. The lower bound on their number
+does not imply positive density. Theorem M is still useful for the
+stronger requirement of exactly four states with all roots quartic.
+
+\newpage
+% page | Independent radicals
+% proof A57.Spin.high_degree A57.Spin.all_flips A57.Spin.same_expression
+% proof A57.Spin.all_flips A57.Spin.moves A57.Spin.radical_sum A57.Spin.product_not_square
+% proof A57.Spin.same_wave A57.Spin.same_expression
+\pstart{Independent radicals}{Why every signed sum has the full degree}
+\tightpage
+
+Write $\ell=r-1$. Number the directions $0,\ldots,\ell$ and put
+\[
+  T_i=2^{2^{i+1}},\qquad F_i=1+T_i^2,\qquad L_i=\sqrt{F_i}.
+\]
+These $F_i$ are pairwise coprime Fermat numbers. Indeed the product
+of the Fermat numbers before a given one is two less than that number,
+by repeated difference of squares. Each $F_i$ is strictly between
+$T_i^2$ and $(T_i+1)^2$. Hence no nonempty product of the $F_i$ is a
+square in $\Q$.
+
+\heading{All signs occur}
+Let $\Gamma$ be the Galois group over $\Q$ of the splitting field
+of $\prod_i(X^2-F_i)$. For nonempty $I$ the product $w_I=\prod_{i\in I}L_i$
+is irrational. Some automorphism therefore moves it. Since $w_I^2$
+is rational, that automorphism sends it to $-w_I$. Composing with the
+automorphism pairs opposite terms in $\sum_{\gamma\in\Gamma}\gamma w_I$.
+For any chosen signs $\tau_i$ it follows by expansion that
+\[
+  \sum_{\gamma\in\Gamma}
+   \prod_{i=0}^\ell \left(1+\tau_i\,\frac{\gamma L_i}{L_i}\right)
+   =|\Gamma| .
+\]
+Every nonempty subset contributes zero. A nonzero summand on the
+left gives precisely the signs $\tau_i$.
+
+\heading{An eigenvalue determines its coefficients}
+Given $e,a_i\in\Z$, write
+\[
+                E=e+\tfrac12\sum_i a_iL_i .
+\]
+Subtracting the image under a single sign change recovers $a_iL_i$,
+so $E$ determines the entire list and $e$. If every $a_i$ is nonzero
+the $2^r$ choices give distinct conjugates. Conversely, normality gives
+every conjugate by an automorphism, which can only change the signs.
+Thus the degree is exactly $2^r$, and $E$ cannot be an integer.
+
+\newpage
+% page | Distinct state parameters
+% proof A57.Spin.level_injective A57.Spin.sign_level A57.Spin.orbit_injective A57.Spin.read_turn A57.Spin.read_min
+% proof A57.Spin.target_re A57.Spin.orbit_conj
+% proof A57.Spin.read_min A57.Spin.step_gap A57.Spin.coarse
+\pstart{Distinct state parameters}{The real parts of signed products}
+\tightpage
+
+Index the $s$ rows by $(x,b)$ with $x\in\F_2^\ell$ and $b\in\{0,1\}$.
+Write $\mathrm i=\sqrt{-1}$. For a sign $\sigma$ put
+\[
+    u_i(\sigma)=\frac{1+\mathrm i\,\sigma T_i}{L_i}.
+\]
+These are complex units and $u_i(-\sigma)=\overline{u_i(\sigma)}$.
+Associate this real parameter to a row.
+\[
+ \theta(x,b)=(-1)^b\Re\left(u_0(1)
+               \prod_{i=1}^{\ell}u_i((-1)^{x_i})\right).
+\]
+Simultaneously reversing all the signs inside the product, including
+the first one, does not change its real part.
+
+\heading{Recovering the row}
+Consider the unnormalized product
+\[
+           W(\sigma)=\prod_{i=0}^{\ell}(1+\mathrm i\,\sigma_i T_i).
+\]
+Its real part is $1$ modulo $4$ because every $T_i$ is divisible by $4$.
+Given $\theta(x,b)$, multiply by the known product of the $L_i$ and
+reduce modulo $4$ to recover $b$. With the sign restored we have
+$\Re W$. The modulus is fixed, so this determines $W$ up to conjugation.
+
+The full complex number determines all the signs. In any remaining
+product let $i$ be the least index. The later $T_j$ are all divisible
+by $4T_i$, so the imaginary part divided by $T_i$ is an integer
+congruent to $\sigma_i$ modulo $4$. Read that sign, cancel the
+nonzero factor and repeat. Conjugation reverses every sign, hence
+the convention $\sigma_0=1$ resolves the last ambiguity.
+
+Thus $\theta$ takes $s$ different values. This is why one can recover
+the whole row index even though every squared eigenvector entry will
+be affine in just one real coordinate.
+
+\newpage
+% page | A cube with two coordinates
+% proof A57.Spin.action A57.Spin.act_spinor A57.Spin.act_coord
+% proof A57.Spin.profile A57.Spin.squared A57.Spin.target_re
+% proof A57.Spin.squared A57.Spin.local_turn
+% proof A57.Spin.action A57.Spin.transport A57.Spin.transport_all
+\pstart{A cube with two coordinates}{Rotations on the coordinate edges and a reflection on the antipodes}
+\tightpage
+
+Use the displacements $v_0=\one$ and $v_i=e_i$ for $1\le i\le\ell$.
+At each $x$ use two real coordinates, viewed as one complex number.
+Fix a sign $\eta$. A block of the first kind has diagonal $eI$.
+From $x+v_i$ to $x$ it has the matrix $d_i B_i(x)/2$ with
+\[
+ B_0(x)=\begin{pmatrix}1&\eta T_0\\\eta T_0&-1\end{pmatrix},
+ \quad B_i(x)=
+ \begin{pmatrix}1&-\eta(-1)^{x_i}T_i\\
+ \eta(-1)^{x_i}T_i&1\end{pmatrix}\quad (i>0).
+\]
+Each reverse block is the transpose. Assume $e,d_i$ are integers,
+all $d_i\ne0$. Write $u_i=u_i(\eta)$ and choose $w^2=\prod_i u_i$.
+For $a\in\F_2^\ell$ and $c\in\{0,1\}$ define
+\[
+  z(x)=(-1)^{a\cdot x}\,\mathrm i^c w
+        \prod_{i>0:x_i=1}\overline{u_i}.
+\]
+The eigenvector is the list of real and imaginary parts divided by
+$2^{\ell/2}$. It has unit norm since $|z(x)|=1$.
+
+\heading{Checking the matchings}
+For $i>0$, $B_i(x)/L_i$ multiplies by $u_i$ when $x_i=0$, and by
+$\overline{u_i}$ otherwise. Applied to $z(x+e_i)$ this gives
+$(-1)^{a_i}z(x)$. At direction zero the map is $z\mapsto u_0\bar z$.
+Since $w^2\bar w=w$, its value on $z(x+\one)$ is
+$(-1)^{\sum a_i+c}z(x)$. The eigenvalue is therefore
+\[
+   e+\tfrac12\sum_i \tau_i d_i L_i,\qquad
+   \tau_0=(-1)^{\sum a_i+c},\quad \tau_i=(-1)^{a_i}\ (i>0).
+\]
+All sign lists occur exactly once. The previous degree computation
+gives distinct eigenvalues and hence an orthonormal eigenbasis.
+
+\newpage
+% page | Eigenvectors and average states
+% proof A57.Spin.Layout.actual A57.Spin.Layout.rank A57.Spin.Layout.regular A57.Spin.Layout.full A57.Spin.Layout.equal_size
+% proof A57.Spin.Layout.rank A57.Spin.Layout.squares A57.Spin.Layout.features
+% proof A57.Spin.Layout.full A57.Spin.Panel.degree
+% proof A57.Spin.Layout.connected A57.Spin.Layout.nonzero
+\pstart{Eigenvectors and average states}{What a separated family of blocks gives}
+\tightpage
+
+Squaring $z(x)$ gives $(-1)^c$ times
+$u_0(\eta)\prod_{i>0}u_i(\eta(-1)^{x_i})$. For a complex unit $z$,
+$2(\Re z)^2=1+\Re(z^2)$ and $2(\Im z)^2=1-\Re(z^2)$.
+Thus the normalized eigenvector has squared entries
+\[
+                 s^{-1}\big(1+(-1)^c\theta(x,b)\big).
+\]
+
+\heading{A second kind of block}
+Keep the displacements and allow a new $e$ for each block. Replace $d_iB_i(x)/2$ by
+$\left(\begin{smallmatrix} f_{i0}&f_{i1}\\ f_{i1}&f_{i0}\end{smallmatrix}\right)$
+with integer entries independent of $x$. The ordinary Walsh basis on
+$(x,b)$ has squared entries $1/s$ and gives eigenvalues
+\[
+             e+\sum_{i,\beta}(-1)^{a\cdot v_i+c\beta} f_{i\beta}.
+\]
+We will arrange for all eigenvalues of all blocks to be distinct.
+
+\heading{Returning to the graph}
+Suppose the blocks arise by a common orthogonal change of basis on
+$N$ copies of each $(x,b)$. Suppose also that the change has entries
+of modulus $N^{-1/2}$, and its constant column gives a block of the
+second kind. The resulting eigenvector matrix $Q$ has
+\[
+        Q_{vj}^2=(1+\lambda_j\theta(x,b))/(Ns),
+       \qquad \lambda_j\in\{0,1,-1\}.
+\]
+There is at least one block of the first kind, so $\lambda$ is
+nonzero and sums to zero. For simple spectrum $\M$ is the Gram matrix
+of these rows of squares. It has rank two and exactly $s$ distinct
+rows, each occurring $N$ times. The constant column together with
+the constant Walsh vector gives the constant graph eigenvector.
+Thus the graph is regular. If it were disconnected, restriction to
+each component would contradict simplicity of that eigenvalue.
+
+\newpage
+% page | The label requirements
+% proof A57.Spin.Carrier.gives A57.Spin.Layout.actual A57.Spin.Carrier.unit_column
+% proof A57.Spin.Carrier.offset_unique A57.Spin.decode_signs
+% proof A57.Spin.Carrier.small_offset
+\pstart{The label requirements}{Two families of matrices diagonal in the same basis}
+\tightpage
+
+Choose
+\[
+   D=2^\ell+2r+2,\qquad P=2D,\qquad M=2P+1 .
+\]
+Use copies indexed by $(p,z)$ with $p\in\F_2^M$ and $z$ in a label
+set $Z$ of size $2H$, where $H\ge2^{3M+2}$. The index $p$ will
+separate blocks even when their radical coefficients have the same
+magnitudes. The graph has $s\,2^M|Z|$ vertices.
+
+Use the Walsh basis on $p$, and an orthonormal basis on $Z$ with
+a constant column $*$ and all entries of equal modulus. Denote the
+frequencies by $\pi$ and $u$. We need two families of symmetric
+matrices on $Z$, diagonal in this basis.
+\begin{itemize}
+\item For $0\le i\le\ell$, a sign matrix $S_i$ with integer
+eigenvalues $s_i(u)$ that vanish precisely at $*$. The list
+$(|s_i(u)|)_i$ must determine $u$.
+\item For $0\le j<M$, a binary matrix $C_j$ whose integer eigenvalues
+$K_j(u)$ obey $v_2(K_j(u))=j$ and $|K_j(u)|\le2^{2(j+1)}$.
+Here $v_2$ denotes the exact exponent of two.
+\end{itemize}
+
+\heading{Edges within a row}
+At fixed $(x,b)$ join $(p,z)$ to $(p',z')$ with entry $C_j(z,z')$
+when $p+p'=e_j$, and use zero otherwise. This gives no loops. The
+diagonal shift of the block is
+\[
+             e(\pi,u)=\sum_{j=0}^{M-1}(-1)^{\pi_j} K_j(u).
+\]
+At fixed $u$ this determines $\pi$. Indeed, in the difference of two
+such sums the least changed exponent occurs only once after dividing
+by two. Also $|e|\le M2^{2M}\le2^{3M}<H/2$.
+
+\newpage
+% page | Walsh masks for the matchings
+% proof A57.Spin.Paired.ratio A57.Spin.Paired.nonzero A57.Spin.oriented A57.Spin.same_norm
+% proof A57.Spin.Paired.order A57.Spin.tag_lt
+% proof A57.Spin.Carrier.join_binary A57.Spin.Carrier.combine_binary
+\pstart{Walsh masks for the matchings}{Complementary bent masks and a binary reserve}
+\tightpage
+
+Use the unnormalized Walsh transform, denoted by a hat. On $a$
+pairs of bits the sign $E_a=\prod_j(-1)^{y_j z_j}$ has transform
+$2^a E_a$ by the one-pair identity. A mask supported on the first
+$a$ pairs is extended by zero when any remaining bit is nonzero.
+In particular on any space with at least $2(j+1)$ bits, extend
+$(1+E_{j+1})/2$ this way, calling the result $R_j$. Its transform is
+\[
+          2^{2j+1}[\text{first $2(j+1)$ frequency bits zero}]
+                          \ \pm\ 2^j .
+\]
+It has valuation $j$ and magnitude at most $2^{2(j+1)}$.
+
+\heading{Two masks per direction}
+Split the $M$ bits of $p+p'$ into one bit and a word $y$ of $P$ pairs.
+In direction $i$ split the pairs into groups of sizes $D-2^i$ and
+$D+2^i$. For $\beta=0,1$ use the sign $E$ on the corresponding group,
+forcing every bit of the other group to be zero. Call the two masks
+$m_{i0},m_{i1}$. At any frequency $\rho$ on the pairs,
+\[
+ |\widehat m_{i0}|=2^{D-2^i},\qquad
+ \widehat m_{i1}=\eta T_i\widehat m_{i0},\quad
+ \eta=E_P(\rho).
+\]
+Indeed their transforms multiply to $2^P E_P(\rho)$.
+
+\heading{The actual edges}
+From $(x,b)$ to $(x+v_i,b')$ put $\beta=b+b'$ modulo two. Take
+$\sigma$ to be the sign of entry $(b,b')$ of $B_i(x)$ at $\eta=1$.
+With $J$ the all-ones matrix on $Z$, the adjacency matrix between
+the two label sets at displacement $(a,y)$ is
+\[
+ \begin{cases}
+ (|m_{i\beta}(y)|J+\sigma m_{i\beta}(y) S_i)/2,&a=0,\\
+ R_{2i+\beta}(y)J,&a=1 .
+ \end{cases}
+\]
+The entries are binary. Reversing an edge preserves $\sigma$.
+Since $\ell\ge2$, the $v_i$ are distinct and nonzero. This gives
+a simple undirected graph, with no further edges.
+
+\newpage
+% page | Separation of all the blocks
+% proof A57.Spin.Carrier.separate A57.Spin.Carrier.decode_high A57.Spin.Carrier.decode_low A57.Spin.Carrier.high_ne_low
+% proof A57.Spin.Carrier.match_action A57.Spin.Carrier.computed A57.Spin.Carrier.ordinary A57.Spin.Carrier.extraordinary
+% proof A57.Spin.Carrier.decode_high A57.Spin.same_wave
+% proof A57.Spin.Carrier.decode_low A57.Spin.decode_signs
+\pstart{Separation of all the blocks}{The slices at and away from the constant column}
+\tightpage
+
+Write $\pi=(\gamma,\rho)$ for the frequency of the first bit and the
+$P$ pairs. A matrix depending on the displacement $p+p'$ acts on
+frequency $\pi$ by its Walsh transform in that displacement. This
+follows by substituting $p'=p+y$ in the matrix action.
+
+\heading{Nonconstant label columns}
+For $u\ne *$ all terms in $J$ vanish. The previous masks give a
+block of the first kind with
+\[
+          d_i=\widehat m_{i0}(\rho)\,s_i(u),\qquad \eta=E_P(\rho).
+\]
+Each $d_i$ is nonzero. An eigenvalue determines $e$ and $\tau_i d_i$
+by the sign changes of the radicals. Taking magnitudes and dividing
+by the known powers $2^{D-2^i}$ recovers $u$. Then $e$ gives $\pi$,
+and now the list of signs $\tau_i$ gives the eigenvector.
+
+\heading{The constant label column}
+Here $S_i$ vanishes and $J$ acts by $2H$. The block has the second
+form with entries $f_{i\beta}=H w_{i\beta}$, where
+\[
+ w_{i\beta}=
+   \widehat{|m_{i\beta}|}(\rho)
+        +2(-1)^\gamma\widehat R_{2i+\beta}(\rho).
+\]
+The first term is divisible by $2^{2(D-2^i)}$, since it is a Walsh
+sum over a subspace of at least that dimension. As $D-2^i\ge2r+2$,
+the second term fixes the exact exponent at $2i+\beta+1$.
+
+All eigenvalues here are integers, disjoint from the radical case.
+Reduction modulo $H$ gives $e$ uniquely since $|e|<H/2$. Thus $\pi$
+is recovered. After removing $e$ and dividing by $H$, the signed
+sum of the $w_{i\beta}$ determines every sign by the least differing
+exponent argument. The signs with $i>0,\beta=0$ give $a$ and
+switching $\beta$ gives $c$. This proves separation. It remains to
+supply the two matrix families on $Z$.
+
+\newpage
+% page | A supply of disjoint masks
+% proof A57.Spin.fill A57.Spin.Patch.arrange A57.Spin.capacity
+% proof A57.Spin.Patch.arrange A57.Spin.Patch.avoid
+% proof A57.Spin.ArrayData.count
+\pstart{A supply of disjoint masks}{Small supports inside a much larger Walsh space}
+\tightpage
+
+Choose $t\ge1$ with $40+2t\le\ell$, and an integer $g$ with
+\[
+     g\ge100,\qquad g\ge2t,\qquad 40g\ge3M+2 .
+\]
+Use $t$ Hadamard matrices of orders $h_j\le2^g$, each divisible by
+$256$, with $v_2(h_j/2)=b$ independent of $j$. Normalize a column
+of each to be all ones. Put $h=\prod_j h_j$. Our labels are one bit,
+a word of $40g$ bits and a row of the tensor product. Use Walsh
+columns on the bits and normalized tensor columns on the rows.
+The frequencies are $(c,q,\lambda)$, with $\lambda$ a tuple of column
+indices. Write $\lambda^0$ for the constant column. Then
+$*=(0,0,\lambda^0)$ and $H=2^{40g}h$.
+
+\heading{Available masks on the word}
+For $a\le7g$ we can request a ternary mask whose Walsh transform
+has any of the following magnitudes.
+\begin{itemize}
+\item $2^a$ everywhere, using $E_a$.
+\item $2^a$ if a specified group of $g$ frequency bits is zero and
+zero otherwise, for $a\ge g$. Use ones on the free group times
+$E_{a-g}$ on other bits.
+\item $2^a$ when a specified bit is one and zero otherwise, for
+$a\ge1$. Use $(1,-1)$ on that bit times $E_{a-1}$ elsewhere.
+\end{itemize}
+Force unused bits to be zero. A global sign sets the value at the
+zero frequency whenever it is nonzero.
+
+\heading{Making the supports disjoint}
+Each support has size at most $2^{14g}$. Translate up to $2^{4g}$
+such masks one by one to avoid zero and all previous supports. Fewer
+than $2^{40g}$ translations are forbidden, since their number is at
+most $(1+2^{4g}2^{14g})2^{14g}$. Translation affects only transform
+signs and preserves the value at zero frequency.
+
+\newpage
+% page | Walsh frequency recovery
+% proof A57.Spin.Probe.detects A57.Spin.Probe.band A57.Spin.gap_sum
+% proof A57.Spin.Probe.read A57.Spin.pieces_eq A57.Spin.digits
+% proof A57.Spin.Probe.record_dvd A57.Spin.Probe.bit_value
+\pstart{Walsh frequency recovery}{Forty groups of bits and the lower exponents}
+\tightpage
+
+The $r$ directions have enough room for a common choice, called the
+baseline, and $40+2t$ variations. Any additional directions repeat
+the baseline. All directions use the same low terms, and each
+variation adds its own high terms. A term is the transform of a
+single mask multiplied by a scalar response on the tensor column.
+For the word terms on this page the scalar is one.
+
+\heading{Testing for a nonzero frequency}
+Split $q$ into forty groups of $g$ bits. At group $p=0,\ldots,39$
+use $a=g+2p$. Take one mask of constant transform magnitude $2^a$
+and one of magnitude $2^a$ gated on the group being zero. Choose
+opposite signs at zero frequency. Add their two transforms.
+
+If the group is nonzero the result has valuation $a$. Otherwise it
+is zero or has valuation $a+1$. These pairs of exponents are disjoint
+for different groups. Hence the sum $L_W(q)$ over all groups vanishes
+at $q=0$ and for $q\ne0$ satisfies
+\[
+              g\le v_2(L_W(q))<g+80 .
+\]
+In fact the least valuation among the nonzero summands occurs once.
+
+\heading{Reading a group}
+For group $p$, index its bits from zero. In its variation request a mask for each bit $j$ of the
+group, with magnitude $2^{5g+2j}$ gated on the bit being one. Their
+transform sum $C_p(q)$ is divisible by $2^{5g}$ and is zero at the
+origin. The magnitude of this sum recovers the whole group.
+
+Indeed, after dividing by $2^{5g}$ the result has the form
+$\sum_{j=0}^{g-1}\delta_j4^j$ with $\delta_j\in\{0,1,-1\}$.
+Signed expansions of this form are unique. At the least difference
+the digit difference is nonzero modulo four, which is impossible
+for equal sums. Knowing only the absolute value allows a simultaneous
+negation of the digits, preserving exactly the set of occupied positions.
+
+\newpage
+% page | Recovering a Hadamard column
+% proof A57.Spin.ArrayData.resolution A57.Spin.Strip.read A57.Spin.ArrayData.keys
+% proof A57.Spin.Strip.read A57.Spin.Strip.leading A57.Spin.Strip.indicator
+% proof A57.Spin.Strip.background A57.Spin.Strip.high_total
+% proof A57.Spin.Strip.start_sum A57.Spin.Twins.vanish
+\pstart{Recovering a Hadamard column}{Two lists with opposite signs on pairs of columns}
+\tightpage
+
+Number the $2t$ variations on tensor factors by $j=0,\ldots,2t-1$.
+For the moment fix one, on a factor of order $h'$ with constant
+column $k_0$. Identify its columns with triples
+$(i,u,v)\in\{0,\ldots,h'/4-1\}\times\{0,1\}^2$. Use the key $(i,u)$
+for one variation and $(i,v)$ for the other, encoded injectively in
+$g$ bits. In either variation, keep columns whose key differs from
+that of $k_0$. For every requested mask at such a column choose its
+sign at zero according to the omitted bit. Equal keys occur in pairs
+with opposite choices.
+
+\heading{One column list}
+Number the bit positions from $0$ to $g-1$. For each kept column $k$ request a low mask of constant magnitude
+$2^{3g+j-b}$ and a high list of masks of constant magnitudes
+\[
+              2^{5g},\qquad 2^{5g+2(a+1)}
+           \quad\text{for each one bit $a$ of the key}.
+\]
+Write $f_k$ for the low transform or the sum of the high transforms.
+Use zero for discarded columns. The contribution at local frequency
+$z$ in either case will be
+\[
+               \frac{h'}2\left([z=k_0]\sum_k f_k-f_z\right).
+\]
+At $q=0$ the sum over $k$ vanishes by pairing. For the low list
+the contribution there is zero at the constant key and has exact
+valuation $3g+j$ otherwise. At all $q$ it is divisible by $2^{3g+j}$.
+
+\heading{Why the high magnitude determines the key}
+Divide the high contribution by $(h'/2)2^{5g}$. For a kept column
+the result is odd, and its magnitude gives the key by the signed
+base-four argument. A discarded column gives an even result, including
+at $z=k_0$, where the sum has an even number of odd terms. This
+identifies the constant key. The two keys together determine $z$.
+
+\newpage
+% page | Nonzero channel responses
+% proof A57.Spin.ArrayData.nonzero A57.Spin.ArrayData.present A57.Spin.ArrayData.limit
+% proof A57.Spin.ArrayData.identify A57.Spin.ArrayData.correction_read A57.Spin.equal_correction
+% proof A57.Spin.ArrayData.small_sum A57.Spin.Probe.detects A57.Spin.ArrayData.total_ord
+\pstart{Nonzero channel responses}{An extra bit and separation of the two scales}
+\tightpage
+
+Let $L(q,\lambda)$ be $L_W(q)$ plus the $2t$ low contributions on
+the tensor columns. It is divisible by $2^g$ and is zero at $(0,\lambda^0)$.
+For $q\ne0$, the term $L_W(q)$ has valuation below $g+80<3g$.
+For $q=0$ and $\lambda\ne\lambda^0$, some key differs from its
+constant key. The nonzero low contributions have distinct valuations
+$3g+j<4g$. Thus everywhere except $(0,\lambda^0)$,
+\[
+                     v_2(L)<4g .
+\]
+Let $C_i$ be the chosen high contribution and put $C_i=0$ for the
+baseline. They all vanish at $(0,\lambda^0)$, all are divisible by
+$2^{5g}$, and their magnitudes recover $(q,\lambda)$.
+
+\heading{Using the extra bit}
+For a common sign function $V$ on the $40g$ bits we will realize
+\[
+ \begin{aligned}
+      B&=[c=1]\big(2h[\lambda=\lambda^0]\widehat V(q)-4\big)-2L,\\
+      s_i(c,q,\lambda)&=B-2C_i .
+ \end{aligned}
+\]
+At $*$ every response is zero. When $c=1$, $B$ has exact valuation
+two since $256\mid h$. When $c=0$, $8\mid B$, and away from $*$ its
+valuation is below $5g$. These observations distinguish the bit and
+give $2^{5g}\nmid B$ off $*$. In particular no correction can make a
+response zero there.
+
+\heading{Why absolute values suffice}
+The baseline supplies $|B|$. If two nonconstant frequencies give the
+same magnitudes, negate all the responses of one if necessary to
+align the baselines. Equality of $|B-2C_i|$ and $|B-2C'_i|$ then
+gives $C_i=C'_i$ or $B=C_i+C'_i$. Divisibility rules out the latter.
+Thus the original correction magnitudes agree, recovering the word
+and all columns as required.
+
+\newpage
+% page | The binary matrices
+% proof A57.Spin.ArrayData.signs A57.Spin.ArrayData.delta_choice A57.Spin.ArrayData.background_sign
+% proof A57.Spin.ArrayData.action A57.Spin.ArrayData.amplitude_sum A57.Spin.ArrayData.matrix_action
+% proof A57.Spin.ArrayData.read_sum A57.Spin.ArrayData.port_sum A57.Spin.Strip.tap_sum
+% proof A57.Spin.ArrayData.contact A57.Spin.ArrayData.on_cell
+\pstart{The binary matrices}{Turning each tag into a symmetric matrix}
+\tightpage
+
+For the tensor responses attach a symmetric binary matrix to each
+mask. The word masks use $I$. A column $k$ on a factor uses
+$(J-v_kv_k^\top)/2$ there and identity on other factors, with $v_k$
+the unnormalized sign column. On local column $z$ this acts by
+$(h'/2)([z=k_0]-[z=k])$, exactly as required. In direction $i$ set
+the matrices of all unused high masks to zero. Denote the resulting
+matrices by $B_{\alpha i}$ and the disjoint masks by $m_\alpha$.
+
+The number of masks is at most
+\[
+  40(g+2)+2t\,2^g(g+2)\le (40+2t)2^g(g+2)\le2^{4g}.
+\]
+All requested exponents are at most $7g$. In particular $b\le g$,
+$3g+j-b$ is positive and the last high position costs $7g$.
+The simultaneous placement proved earlier applies.
+
+\heading{One formula for the sign matrices}
+Set $V(y)$ equal to the unique nonzero mask value when present
+and to $1$ otherwise. For displacement $(a,y)$ in the bit and word,
+use the following matrix on tensor rows.
+\[
+ \begin{split}
+  S_i(a,y)={}&(-1)^a\big(V(y)J-2[y=0]I\big)\\
+     &-2[a=0]\sum_\alpha m_\alpha(y) B_{\alpha i}.
+ \end{split}
+\]
+At zero word all masks are absent and $V=1$. Elsewhere the sum can
+only flip entries of the common sign matrix when $a=0$. The matrices
+therefore have sign entries and are symmetric.
+
+Transforming the first line in the bit gives zero at $c=0$ and
+twice its value at $a=0$ when $c=1$. Transforming in $y$ and taking
+tensor columns gives the stated term with $\widehat V$ and $-4$.
+The second line gives $-2(L+C_i)$, proving the response formula.
+
+\newpage
+% page | All sufficiently large exponents
+% proof A57.Spin.fixed_part A57.Spin.multiples A57.Spin.scaled_grid
+% proof A57.Spin.ArrayData.grows A57.Spin.ArrayData.supply A57.Spin.Carrier.gives
+% proof A57.Spin.ArrayData.supply A57.Spin.ArrayData.select_action A57.Spin.controls
+% proof A57.Spin.scaled_grid A57.Spin.column_exponent
+\pstart{All sufficiently large exponents}{Assembling the labels and varying the odd part}
+\tightpage
+
+\heading{Completing the graph}
+For $0\le j<M$ use the mask $R_j$ on the $40g+1$ displacement bits
+of the labels, allowing only equal tensor rows. There are enough
+bits since $2M\le40g+1$. The resulting matrix $C_j$ is symmetric
+and binary, with the required valuations and bounds. This completes
+the label construction. Its graph order is
+\[
+                 s\,2^M\,2^{40g+1}h=h\,2^{40g+M+\ell+2}.
+\]
+Both kinds of block occur since there is more than one label.
+Consequently the rank is two and the degree bound is attained.
+
+\heading{Supplying the factors}
+Let $d_1,\ldots,d_t$ be arbitrary positive odd integers at most
+$2^m$. For $w\ge0$ put
+\[
+              b_w(m)=4\lfloor m/(w+2)\rfloor+4\cdot2^w+6 .
+\]
+Theorem J supplies Hadamard matrices of orders $d_j2^{b_w(m)+1}$.
+By doubling, any common choice $b\ge b_w(m)$ gives the required
+orders $h_j=d_j2^{b+1}$. These are divisible by $256$ and fit if
+$m+b+1\le g$. We have therefore obtained every order
+\[
+        \left(\prod_j d_j\right)2^{t(b+1)+40g+M+\ell+2}
+\]
+under the stated conditions on $\ell,t,g,b$.
+
+\heading{No missing exponents above a threshold}
+For fixed odd $d$ take $m=\lceil\log_2 d\rceil$, $t=1$, $d_1=d$,
+$b_*=b_0(m)$ and $g_0=\max(3M+2,100+m+b_*)$. This works whenever
+$\ell\ge42$. For an arbitrary extra exponent $e\ge0$, take
+\[
+       g=g_0+\lfloor e/40\rfloor,\qquad b=b_*+(e\bmod 40).
+\]
+Since the remainder is at most $39$, $m+b+1\le g$ still holds. Thus every exponent from
+$b_*+1+40g_0+M+\ell+2$ onwards works, as claimed.
+
+\newpage
+% page | Counting the orders
+% proof A57.Spin.Counting.many A57.Spin.Counting.down A57.Spin.Counting.ratio A57.Spin.Counting.compare
+% proof A57.Spin.Counting.popular A57.Spin.Counting.sparse A57.Spin.Counting.via_primes A57.Spin.multiples
+% proof A57.many_orders A57.Spin.Counting.many
+\pstart{Counting the orders}{An exponent arbitrarily close to one}
+\tightpage
+
+Fix $\varepsilon>0$ and choose an integer $t\ge1$ with
+$\varepsilon t\ge46$. Fix any $\ell\ge40+2t$. For all sufficiently
+large integers $u$, take
+\[
+      m=(t+2)u,\quad b=b_t(m),\quad g=m+b+1 .
+\]
+Now $b+1=4u+4\cdot2^t+7\le5u$, so $g\le(t+7)u$. The bounds on
+$g$ hold for large $u$ since $\ell$ is fixed. Every constructed order
+is at most
+\[
+           2^{(t+40)g+M+\ell+2}\le2^{Au},\qquad
+           A=(t+40)(t+7)+1 .
+\]
+
+\heading{Varying the odd factors}
+The prime bound in Theorem M gives $t$ disjoint lists of $2^{m-u}$
+odd primes each, all primes at most $2^m$. Here $u\ge4$ and
+$2m(t+1)\le u^2$ for large $u$. Choose one prime from each list as
+$d_j$. The odd part of the result recovers the choices by unique
+factorization. Hence at least $2^{Bu}$ distinct orders work, where
+$B=t(t+1)$.
+
+\heading{An arbitrary cutoff}
+Given $X$ take $u=\lfloor\log_2(X)/A\rfloor$. For large $X$ we have
+$u\ge A$ as well as the preceding requirements, so
+\[
+                  2^{Au}\le X < 2^{A(u+1)}\le 2^{(A+1)u}.
+\]
+Since $A+1-B=46t+282$ and $\varepsilon t\ge46$, we have
+$\varepsilon(A+1)\ge46t+282$. Thus $B\ge(1-\varepsilon)(A+1)$.
+When $0<\varepsilon<1$ the number of orders is at least
+$2^{Bu}\ge X^{1-\varepsilon}$, and for $\varepsilon\ge1$ one
+order suffices. This proves Theorem D.\done
+
+\lead{Lean.} See \code{A57/Spin.lean} and the graph conclusion
+\code{Achieved} in \code{A57/Spin/Actual.lean}.

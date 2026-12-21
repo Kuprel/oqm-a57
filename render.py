@@ -45,7 +45,7 @@ def graph(c, vertices, edges, colors=None):
         c.drawCentredString(x, y - 3.2, chr(ord("A") + i))
 
 
-def marks(page_no, titles, theorem, *, show_bits=False):
+def marks(page_no, titles, theorem, *, show_bits=False, caption=None):
     buf = BytesIO()
     c = Canvas(buf, pagesize=(612, 792))
     c.setFillColor(HexColor(GREEN))
@@ -67,7 +67,7 @@ def marks(page_no, titles, theorem, *, show_bits=False):
         c.drawString(104, 42, theorem)
         c.setFont("Helvetica", 9.2)
     else:
-        c.drawString(72, 42, "Research supplement    /    Outside the formal proof")
+        c.drawString(72, 42, caption or "Research supplement    /    Outside the formal proof")
     c.drawRightString(540, 42, f"{page_no}   /   {len(titles)}")
     if (titles is CONSTRUCTION or show_bits) and page_no == 3:
         bit_examples(c)

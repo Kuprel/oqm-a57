@@ -1,0 +1,138 @@
+% page | A symmetry restriction
+% proof A57.free_symmetry A57.Order.free_action A57.Signs.two A57.Signs.Sides.Action.free
+% proof A57.symmetry_order A57.free_symmetry A57.Order.divides_of_free
+% proof A57.Signs.Sides.same_parity A57.Signs.Sides.quadratic A57.Signs.Sides.supported_parity
+% proof A57.Signs.Sides.many A57.Signs.two_lists A57.Signs.budget A57.Signs.Sides.colors
+\pstart{Free actions on vertices}{Theorem S \quad / \quad A restriction independent of the enumeration}
+\label{symmetry}
+\tightpage
+\slab{\lead{Theorem S.} For $n\ge11$ every connected rank-two graph has an
+elementary abelian $2$-group of automorphisms acting freely on the vertices.
+Each state class has size divisible by the group order. With two states,
+both class sizes are divisible by four. This includes every graph with a
+repeated eigenvalue.}
+
+The case of three or more states was proved in [K]. The spectrum is simple.
+Every automorphism acts by a sign on each eigenline. The diagonal of its
+permutation matrix is affine in the state parameter, yet takes values only
+in $\{0,1\}$. With three distinct parameters it must be constant.
+
+\heading{Two states}
+Use the split basis of page 3. In the two classes $X,Y$ each column has
+the form $(as,bt)$ for sign vectors $s,t$. Read the eigenvector equation
+at one vertex of each class, multiplying by the corresponding sign.
+At energy $\theta$ this gives integers $x,y,B,D$ with
+\[
+        \theta a=xa+Bb,\qquad\theta b=Da+yb,\qquad
+        (\theta-x)(\theta-y)=BD.
+\]
+The coefficients are signed neighbour counts in the two classes. Modulo
+two they are independent of the column. At any double root $m$ there
+is a column supported on each side. Thus $m$ is integral, the two diagonal
+coefficients have parity $m$, and the cross coefficients are even. Substitution
+in the quadratic gives this same parity for every integer eigenvalue.
+
+\heading{At least four noninteger columns}
+Let $\rho$ have a strictly positive eigenvector. Summing ratios of its
+entries in both directions along each edge gives $n\rho\ge 2|E|$. Thus,
+counting multiplicities and removing this one column,
+\[
+ \sum_{\theta\ne\rho}(2\theta+1)^2
+ =8|E|+n-(2\rho+1)^2\le n(n-1).
+\]
+For integer $\theta$, each absolute odd value occurs at most twice, by
+simplicity or the parity rule. The first $k$ odd squares sum to
+$H(k)=k(4k^2-1)/3$. Splitting the integer columns into two lists with
+no repeated absolute value in either, their cost for $\ell$ columns is
+at least $\ell(\ell^2-1)/3$. For $\ell\ge n-4$ this exceeds $n(n-1)$
+when $n\ge11$. Hence at least four columns remain with noninteger energy.
+
+\newpage
+% page | Balanced signs
+% proof A57.Signs.Sides.plane A57.Signs.Sides.independent A57.Signs.rational_root
+% proof A57.Signs.Sides.patterns A57.Signs.Sides.orthogonal A57.Signs.Sides.balanced A57.Signs.Sides.many
+% proof A57.Signs.Sides.Patterns.count A57.Signs.Sides.indicator
+% proof A57.repeated_order A57.Signs.repeated A57.Signs.Sides.Patterns.divisible
+\pstart{Four equal parts in each class}{A pair of sign patterns survives the removal of the positive mode}
+\tightpage
+
+At a noninteger $\theta$ both amplitudes are nonzero. Its monic quadratic
+shows that $\theta$ is irrational. If $a,b$ were rationally dependent then
+$\theta=x+Bb/a$ would be rational. Thus both coefficients on the right of
+each row equation are uniquely determined. Reading any other row of the
+same class gives the same signed counts. For the adjacency blocks we have
+\[
+      A_Xs=xs,\qquad Ct=Bs,\qquad C^\top s=Dt,\qquad A_Yt=yt .
+\]
+Consequently $(s,0),(0,t)$ span an invariant plane. Its only possible
+energies are $\theta$ and its partner $\theta'=x+y-\theta$. Both are
+irrational. The two supported vectors are individually orthogonal to
+every column outside this pair.
+
+\heading{Choosing two planes}
+The positive column is constant on each class. At most one of the four
+or more noninteger columns on page 15 has to be removed as its partner.
+If the positive energy is an integer, there is no such removal. Otherwise
+apply the plane argument to the positive column itself. Every other
+noninteger column is orthogonal to both of its supported parts. In either
+case the remaining signs are balanced separately on each class.
+
+Choose one of the remaining columns and discard it and its possible
+partner. There is at least one further column. Its signs are orthogonal
+to those of the chosen column on each class separately, by the same
+argument and nonvanishing of both amplitudes.
+
+\heading{Counting sign pairs}
+Write $s_1,s_2$ for these two signs on a class $L$. For $a,b\in\{1,-1\}$,
+the size of their joint sign cell is
+\[
+ \frac14\sum_{u\in L}(1+a s_1(u))(1+b s_2(u))=\frac{|L|}4.
+\]
+This proves divisibility by four. It also shows that a permutation
+preserving both signs on this class can move a vertex there only when
+$|L|\ge8$. In particular every rank-two graph of order at least eleven
+with repeated spectrum has order divisible by four.
+
+\newpage
+% page | Eliminating fixed points
+% proof A57.Signs.Sides.Patterns.free A57.Signs.Sides.Action.involution A57.Signs.Sides.Action.commute A57.Signs.Sides.Action.free
+% proof A57.Signs.Sides.Action.lower A57.Signs.Sides.Patterns.moved A57.Signs.Sides.Action.fixes
+% proof A57.Signs.Sides.Action.small A57.Signs.Sides.Action.cubic A57.Signs.Sides.Action.dimension A57.Signs.Sides.Action.local_estimate
+% proof A57.Signs.Sides.Action.local_estimate A57.Signs.Sides.Action.norm A57.Signs.Sides.Action.bound
+\pstart{A bound local to the moved vertices}{A nontrivial stabilizer would move at least eight vertices and at most four}
+\tightpage
+
+An automorphism acts by a sign on each simple eigenline. Any one of the
+noninteger columns distinguishes the two classes by its absolute values,
+since $|a|=|b|$ would contradict rational independence. Hence each class
+is preserved. The two lines at a double root are distinguished by their
+supports, so the automorphism acts by signs on those lines too. All
+automorphisms therefore commute, and their squares are the identity.
+
+If a vertex is fixed then every nonzero column there has sign $+1$ under
+the action. The same columns are nonzero throughout its class. Thus the
+whole class is fixed, since the rows of an orthogonal matrix are distinct.
+In particular both noninteger columns of page 16 are fixed. On the other
+class both sign patterns are preserved. If any vertex moves, the entire
+other class moves and its size $q$ is at least eight.
+
+\heading{The negative columns}
+Let $P$ be the permutation matrix. The projection $L=(I-P)/2$ onto the
+negative columns has trace $q/2=t$. Each negative column vanishes on the
+fixed class. Its energy is integral by the signed row equation. All these
+energies have one parity by reduction of the internal signed count at a
+single vertex of the moved class. They are distinct, since columns at the
+same energy in the split basis have disjoint support. Consequently
+\[
+       H(t)\ \le\ \sum_{\text{negative columns}}(2\theta+1)^2
+           \ =\ \|L(2A+I)\|_F^2 .
+\]
+Only the moved rows and columns of the symmetric product can be
+nonzero. Each entry is half a difference of entries in $\{0,1,2\}$.
+On the diagonal one of those entries is $1$. Thus
+\[
+       \|L(2A+I)\|_F^2\le q(q-1)+q/4=2t(2t-3/4).
+\]
+But $H(t)>2t(2t-3/4)$ for $t\ge3$. At most four vertices could move.
+This contradiction proves freeness. Orbits within each class now have
+size equal to the group order, proving the last assertion about the action.\done

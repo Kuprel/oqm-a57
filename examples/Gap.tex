@@ -1,0 +1,148 @@
+% page | A gap above the cycle
+% proof A57.repeated_gap A57.repeated_modes A57.Signs.Sides.lower A57.Signs.Sides.small_cycle
+% proof A57.Signs.Sides.scale A57.Signs.decompose_cross A57.Signs.Sides.cross A57.Signs.Sides.parities
+% proof A57.Signs.Sides.exact_cost A57.Signs.Sides.all_edges A57.Signs.Sides.pair_cost
+% proof A57.Signs.Sides.saved A57.Signs.odd_squares A57.Signs.Sides.six
+\pstart{A gap above the four-cycle}{Theorem G \quad / \quad A lower bound independent of the census}
+\label{lowerbound}
+\tightpage
+\slab{\lead{Theorem G.} A connected graph of average rank two with a
+repeated adjacency eigenvalue is isomorphic to $C_4$ or has at least
+128 vertices. At order 128 both state classes would have size 64.}
+
+Write $p,q$ for the sizes of the two classes of pages 15--16.
+At a double root each supported line is orthogonal to the positive
+column. Its signs balance, so $p,q$ are even. Put $g=\gcd(p,q)$ and
+$u=pq/g^2$. Equal sizes correspond to $u=1$.
+
+\heading{The cost of a plane}
+For each noninteger energy use the plane on page 16. Its two roots
+are present since the two independent supported signs span the plane.
+They are simple, so distinct planes have distinct quadratics.
+Taking $s^\top Ct$ in two ways gives $pB=qD$. Both coefficients are
+nonzero and even. The coprime integers $p/g,q/g$ give
+$|B|=(q/g)h$, $|D|=(p/g)h$ for some positive even $h$.
+The roots of $(z-x)(z-y)-uh^2$ thus have total cost
+\[
+ (2\theta+1)^2+(2\theta'+1)^2=(2x+1)^2+(2y+1)^2+8uh^2.
+\]
+
+\heading{Removing the positive column}
+For an integer positive mode remove it alone, leaving cost at most
+$n(n-1)$ by page 15. Otherwise remove its plane. The signs on both
+classes are constant. The diagonal and cross coefficients are now the
+ordinary neighbour counts. Substitute $2|E|=p(x+B)+q(y+D)$ in the
+sum of costs on page 15. What remains has cost $n(n-1)-L$, where
+\[
+ L=(2x+1-p)^2+(2y+1-q)^2+2(2B-q)(2D-p).
+\]
+The last term is nonnegative by $pB=qD$. For $p=q$ we have $B=D$
+and $x\ne y$, since otherwise both roots are integers. The two quantities
+in the first squares are distinct odd integers congruent modulo four.
+Hence $L\ge10$. At order six the sizes are $2,4$ up to exchange and
+$B=2D$ in this order. The cross term is $16(D-1)^2\ge16$.
+
+\newpage
+% page | Paying for a plane
+% proof A57.Signs.Sides.grants A57.Signs.Sides.charge A57.Signs.Sides.within_budget A57.Signs.Sides.split_sum
+% proof A57.Signs.Sides.both_sides A57.Signs.Sides.compression A57.Signs.Sides.compressed_row
+% proof A57.Signs.Sides.integer_sum A57.Signs.Sides.single_bill_le A57.Signs.Sides.supported_inside A57.Gap.cover
+% proof A57.Signs.Sides.plane_sum A57.Signs.Sides.correct_tag A57.Signs.Sides.cheap A57.Gap.in_table
+\pstart{Two bounds on the same columns}{The integer and quadratic discounts}
+\tightpage
+
+Let $W$ retain just the two diagonal blocks of $2A+I-J$, where $J$
+has all entries one. Then $\|W\|_F^2=p(p-1)+q(q-1)$. For a unit
+eigenvector $v$ with energy $\theta$ charge
+\[
+ b(2\theta+1)^2+c\|Wv\|^2,\qquad
+ (b,c)=\begin{cases}(5,3)&p=q,\\(1,0)&p\ne q.\end{cases}
+\]
+The sum of the second costs over an orthonormal basis is $c\|W\|_F^2$.
+For an integer energy $z$ put $j=|2z+1|$. It occurs at most twice
+and $j$ identifies $z$ by parity. One column costs at least $bj^2$.
+At a double root each supported sign is balanced, so $W$ acts on it
+by $2z+1$. Both columns together cost $2(b+c)j^2$.
+
+Each retained plane has balanced signs on both classes, by page 16.
+In the normalized supported basis $W$ acts by $2x+1,2y+1$. Its total
+squared norm on the two columns is independent of the basis in the plane.
+Thus the cost of a plane is
+\[
+       C_u(x,y,h)=(b+c)((2x+1)^2+(2y+1)^2)+8buh^2.
+\]
+
+\heading{How much can the charges fall below a fixed rate?}
+Give each retained column a reference cost $P$. With $a_+=\max(0,a)$
+the total saving on integer columns is at most
+\[
+ I(P)=\sum_{j=1,3,5,\ldots}\max(0,P-bj^2,2P-2(b+c)j^2).
+\]
+For planes sum $(2P-C)_+$ over the following list to obtain $D(P)$.
+We may assume $x,y$ even by reflecting both as $z\mapsto-1-z$ if
+their common parity is odd. Reflection preserves costs and distinctness.
+Take $x\le y$ and $h>0$ even.
+\begin{itemize}
+\item For $u=1,2$ use $C=C_u$ and omit square discriminants
+$(x-y)^2+4uh^2$. For $u=1$ keep just the cheapest cost per quadratic.
+\item For $u\ge3$ use $C=C_3$ and keep every triple. Two planes
+cannot use the same triple, since the actual $u$ is fixed.
+\end{itemize}
+
+\newpage
+% page | The discount bounds
+% proof A57.Signs.Sides.equal_gap A57.Gap.equal_margin A57.Gap.equal_table A57.Signs.Sides.ceiling
+% proof A57.Signs.Sides.unequal_gap A57.Gap.unequal_margin A57.Gap.twice_table A57.Gap.other_table
+% proof A57.Signs.Sides.small_cycle A57.Signs.Sides.bipartite_four A57.Signs.Sides.pair_action A57.Signs.Sides.not_full
+% proof A57.repeated_endpoint A57.Signs.Sides.unequal_gap
+\pstart{The finite arithmetic}{Positive margins exclude the indicated intervals}
+\tightpage
+
+Put $R=50$ for equal sizes, $R=16$ at order six, and $R=0$ otherwise.
+For every $P\ge R$ the preceding pages give
+\[
+ (n-2)P+R-I(P)-D(P)\le b n(n-1)+c\{p(p-1)+q(q-1)\}.
+\]
+Indeed if the positive mode is integral there is an extra retained column
+worth $P$. Otherwise $bL\ge R$. The tables give the left side minus the
+right at the two ends of each interval. This difference is concave in $n$
+on each interval since $c=0$ or $p=q=n/2$.
+
+\heading{Equal classes}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Orders & $P$ & $I(P)$ & $D(P)$ & Margins\\
+\midrule
+8--16 & 160 & 515 & 80 & 63,\ 159\\
+16--44 & 400 & 1,995 & 1,904 & 215,\ 719\\
+44--88 & 900 & 6,710 & 18,408 & 500,\ 2,700\\
+88--120 & 1,320 & 11,945 & 51,200 & 793,\ 25\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Unequal classes}
+Use the larger of the two values of $D(P)$ for the margins.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Orders & $P$ & $I(P)$ & $D(P),\ u=2$ & $D(P),\ u\ge3$ & Margins\\
+\midrule
+6 & 25 & 80 & 0 & 0 & 6\\
+8--16 & 25 & 80 & 0 & 0 & 14,\ 30\\
+16--48 & 64 & 344 & 166 & 72 & 146,\ 178\\
+48--128 & 169 & 1,456 & 3,536 & 3,312 & 526,\ 46\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a positive discount the displayed rates force $j\le15$,
+$-8\le x,y\le8$ and $h\le8$. The three sums are checked by kernel
+reduction in \code{A57/Gap/Discounts.lean}. Above 120, equal
+sizes force $8\mid n$ by Theorem S. At 128 only $64+64$ remains.
+
+\lead{Order four.} Both classes have size two. The opposite signs in
+each supported line force identical external neighbours. Connectivity
+forces every cross edge. The common double eigenvalue is $-1$ for
+an internal edge and zero without one. Thus both internal edges agree.
+The complete graph has multiplicity three, leaving just $C_4$.\done

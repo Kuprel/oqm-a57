@@ -1,0 +1,307 @@
+% page | Repeated eigenvalues
+% proof A57.repeated_orders A57.Witness.Double.powers A57.Witness.Double.family
+% proof A57.Witness.Double.family A57.Witness.Double.Design.connected A57.Witness.Double.Design.rank A57.Witness.Double.Design.state_count A57.Witness.Double.Design.regular A57.Witness.Double.Design.double_roots
+\pstart{Repeated eigenvalues beyond the cycle}{A regular family checked in Lean}
+\label{repeated}
+\slab{\lead{Theorem R.} For every integer $d\ge51$ there is a connected
+regular simple graph of order $2^d$ with $\rk\M=2$, exactly two average
+states and at least $3\cdot 2^{\lfloor d/2\rfloor}$ distinct adjacency
+eigenvalues of multiplicity two.}
+
+This answers the question about $C_4$. The least larger example is unknown.
+The proof checks every frequency symbolically. We build on the two-copy
+Walsh decomposition in [N]. The new requirement is to create scalar blocks
+while keeping the spectra of different blocks disjoint.
+
+\heading{The two copies}
+Take $r\ge23$ and $c=2$ or $3$. Each copy consists of binary words
+$(v,z,t,p)$ of lengths $r,r,2,c$. Denote frequencies by
+$(\alpha,\beta,\nu,\pi)$. Then $d=2r+3+c$. This covers every $d\ge51$
+and $r+c=\lfloor d/2\rfloor$.
+
+Construct functions $L,D,K$ on disjoint supports, with $L$ taking
+values zero or two and $D,K$ taking values $0,\pm1$. Set $F=D+K$.
+Use the following connection indicators at the binary sum of the vertex
+labels, with $A_1,A_2$ for edges within each copy and $C$ for cross edges.
+\[
+ T=L+|F|,\quad A_1=(T-F)/2,\quad A_2=(T+F)/2,\quad
+ C=(|F|-D+K)/2 .
+\]
+The entries are binary. All three functions vanish at the origin.
+
+\heading{The blocks}
+Write hats for unnormalized Walsh sums. The two normalized copies of a
+character give a block with diagonal $\widehat A_1,\widehat A_2$ and
+off-diagonal $\widehat C$. Its eigenvalues satisfy
+\[
+ (2\lambda-\widehat T)^2=\Delta,\qquad
+ \Delta=\widehat F^{\,2}+(2\widehat C)^2 .
+\]
+We will recover the frequency from either eigenvalue.
+
+\newpage
+% page | Two signed integers
+% proof A57.Witness.Double.W_mark A57.Witness.Double.W_bits
+% proof A57.Witness.Double.W_crossed A57.Witness.Double.W_modify A57.Witness.Double.W_dot
+% proof A57.Witness.Double.Design.read_back A57.Witness.Double.score_prefix A57.Witness.Double.number_pair A57.Witness.Double.scores
+\pstart{Recording two binary words}{The arithmetic used in both the trace and the discriminant}
+
+For two words $v,z$ of length $a$ put $B(v,z)=(-1)^{v\cdot z}$.
+Write $\chi=(-1)^{\alpha\cdot\beta}$ for the sign on their two frequencies.
+Away from zero let $i$ be the largest index with $(v_i,z_i)\ne(0,0)$.
+Take $U$ where $z_i=1$ and $V$ where $v_i=1$. Exclude zero from both.
+With indexing from one, set
+\[
+  s_i=(-1)^{\sum_{k\le i}\alpha_k\beta_k},\quad
+  P_*=\sum_{i=1}^a 2^{i-1}\alpha_i s_i,\qquad
+  V_*=\sum_{i=1}^a 2^{i-1}\beta_i s_i .
+\]
+Summing each earlier pair gives twice its sign. At position $i$ in $V$
+the sum over $z_i$ vanishes unless $\beta_i=1$, when it gives
+$2(-1)^{\alpha_i}$. Interchanging the words gives the other case. Thus
+\[
+ \widehat B=2^a\chi,\qquad
+ \widehat{B\mathbf1_V}=2V_*,\qquad
+ S=B(1-2\mathbf1_U),\qquad \widehat S=2^a\chi-4P_* .
+\]
+
+\lead{Digit recovery.} Both signed integers have magnitude below $2^a$.
+The highest occupied digit controls the sign, which is $\chi$ for either
+nonzero integer. If $V_*=0$ then $\beta=0$ and $\chi=1$. Thus $V_*$
+determines $\chi$. Removing terms in increasing order, the next residues
+give the two next bits, hence their common sign. It follows that
+$(P_*,V_*)$ recovers both words. A known prefix of $\alpha$ and $V_*$
+alone recover that prefix of $\beta$ and the signed sum for its suffix.
+Indeed subtract the prefix terms and divide by the corresponding power
+of two and the prefix sign.
+
+\heading{Two other sign rules}
+Write $\epsilon(w)=(-1)^{\sum w_{2i-1}w_{2i}}$ on $2m$ bits. The
+transform is $2^m\epsilon$. Translating the argument by $e_i$ multiplies
+the transform by the character at $e_i$.
+
+In a sum of signs with weights $2^i h_i$ for $0\le i<l$ and known odd
+$h_i$, the residue modulo $2^{l+1}$ determines every sign. At the first
+differing position $i$ the difference is twice an odd multiple of
+$2^i$. All later differences are divisible by $2^{i+2}$.
+
+\newpage
+% page | The trace of each block
+% proof A57.Witness.Double.Design.W_common A57.Witness.Double.W_home A57.Witness.Double.Design.W_boost A57.Witness.Double.W_rise
+% proof A57.Witness.Double.Design.common_support A57.Witness.Double.Design.boost_binary A57.Witness.Double.Design.boost_location A57.Witness.Double.Design.point_inj
+% proof A57.Witness.Double.Design.strength_odd A57.Witness.Double.amplitude_odd
+% proof A57.Witness.Double.Design.recorded_rest A57.Witness.Double.series_prefix A57.Witness.Double.signature_inj A57.Witness.Double.Design.strength_odd
+\pstart{The trace of each block}{A shared term and a list of pulses}
+\tightpage
+Write $\delta=\mathbf1_{\nu=0}$, $q=c+2$ and $M=2^{r+2}$. Number the
+bits of $p,t$ by their weights $1,2,4,\ldots$ in order. In particular
+$p=1$ and $p=2$ mean the first two coordinate units. Below we take
+$L=0$ everywhere outside the indicated sets.
+
+\heading{The zero header}
+On $p=0$ use
+\[
+   L=1-B(v,z)+2 B(v,z)\mathbf1_V(v,z)\mathbf1_{t=0}.
+\]
+This is zero or two, and is zero at the origin. The contribution to
+$\widehat L$ is
+\[
+  4V_*-M\chi\delta + M 2^r\mathbf1_{\alpha=\beta=0}\delta .
+  \tag{R1}
+\]
+Indeed the constant and paired sign are summed over all $t$. The last
+term of $L$ uses only $t=0$.
+
+\heading{Unit headers}
+For $0\le i<q$ take $(p,t)=(2^i,0)$ if $i<c$ and $(1,2^{i-c})$
+otherwise. Use all $v$. In $z$ fix the first two bits to $01$ for $p=2$
+and $11$ otherwise. Leave the last $2m$ bits $w$ free, $m=i+2$,
+and set the remaining bits to zero. Here $2m\le12$. Put
+$L=1-\epsilon(w)$. The terms have different pairs $(p,t)$.
+
+Write $\theta_i=(-1)^{\pi\cdot p+\nu\cdot t}$ for the chosen pair.
+Together the pulses contribute
+\[
+    M\mathbf1_{\alpha=0}\sum_{i=0}^{q-1} 2^i h_i(\beta)\theta_i .
+    \tag{R2}
+\]
+The sum over $v$ gives $2^r\mathbf1_{\alpha=0}$. For the frequency
+$w'$ on $w$, divide the remaining transform by $2^m$. The factor
+$h_i$ is $2^m\mathbf1_{w'=0}-\epsilon(w')$ times the sign of the fixed
+$z$ bits. It is always odd.
+
+\newpage
+% page | Placing the active sets
+% proof A57.Witness.Double.Design.binary A57.Witness.Double.Design.split_values A57.Witness.Double.Design.small_layout A57.Witness.Double.Design.common_support
+% proof A57.Witness.Double.Design.main_abs A57.Witness.Double.Design.primary_abs A57.Witness.Double.wrap_abs
+% proof A57.Witness.Double.Design.secondary_ok A57.Witness.Double.Design.unique_term A57.Witness.Double.fits A57.Witness.Double.free_width
+% proof A57.Witness.Double.Design.cover_valid A57.Witness.Double.valid_sheet A57.Witness.Double.three_free A57.Witness.Double.Design.main_sheets
+\pstart{Placing the active sets}{The supports of $D$ and $K$}
+\tightpage
+For each $1\le j\le r$ use
+$a=r-j$, $b=\lceil(a+5)/2\rceil$. Every set below uses all $v,t$.
+The signs on the sets will be specified on the next page.
+
+\heading{The first sign}
+For $D$ take $p=2$ if $z_1=1$ and $p=1$ otherwise. Assign $z\ne0$
+to the first position $j$ where $z_j=1$. Also assign $z=0$ to $j=r$.
+This covers each $z$ once and misses the pulses by the first bit.
+
+\heading{The second sign}
+For $K$ take labels $\ast,0,1,\ldots,q$. Let $f=2(b-1)-a$ for $\ast$
+and $f=2(b+1+i)-a$ for label $i$. Thus $3\le f\le 18$.
+Give each $j$ a distinct binary address of length $r-18$. Indeed
+$2^{r-18}\ge r$ at $r=23$ and then by induction.
+
+\begin{center}
+\begin{tabular}{c@{\qquad}ccccccc}
+\toprule
+label & $\ast$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+$p$ & 3&3&3&3&2&1&7\\
+initial bits of $z$ & 00&10&01&11&00&10& none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Label $5$ is used only for $c=3$. Insert the address just after the
+initial bits. Leave the last $f$ bits free, filling other bits with zeros.
+For labels through $4$ we have $f\le16$, as required. The header and
+initial bits separate the labels. At $p=1,2$ the first bit excludes $D$
+and the second excludes the pulses.
+
+\heading{Unsigned transforms}
+Write $J=\widehat{|F|}$. It vanishes unless $\alpha=\nu=0$.
+For $D$, fixing the first bit leaves $r-1$ free bits of $z$. For $K$
+there are at least three. Each set therefore contributes a multiple of
+$8M$ to $J$.
+
+\newpage
+% page | Computing the two signs
+% proof A57.Witness.Double.Design.W_primary A57.Witness.Double.W_primaryTerm A57.Witness.Double.W_signal A57.Witness.Double.W_terminal
+% proof A57.Witness.Double.Design.W_secondary A57.Witness.Double.W_secondaryMask A57.Witness.Double.partialSum A57.Witness.Double.W_wrap
+% proof A57.Witness.Double.Design.primary_disc A57.Witness.Double.Design.W_primary A57.Witness.Double.Design.W_secondary A57.Witness.Double.Design.measured
+\pstart{Computing the two signs}{One nonzero group of terms at a time}
+\tightpage
+In each set at $j$ put a factor $(-1)^{v_j}$ in the sign. Everything
+else is independent of the first $j$ bits of $v$. Summing them gives
+zero unless the first one in $\alpha$ is at $j$, when it gives $2^j$.
+Assume this case. Write $w,z'$ for the suffixes of $v,z$ of length $a$,
+and $\chi',P_*',V_*'$ for the corresponding frequency data.
+
+\heading{The first magnitude}
+For $D$ at $z\ne0$ use the further factor $S(w,z')\epsilon(t)$.
+If $a>0$ and $w=z'=0$ replace this factor by $1$. At $z=0$ take
+the further factor $1$ without exception. With $A=2^a$,
+\[
+ |\widehat D|=2^{j+1}|X|,\qquad
+ X=\begin{cases}
+ A\chi'-4P_*'-1+2\delta & a>0,\\
+ 1+2\delta(-1)^{\beta_r} & a=0 .
+ \end{cases}
+ \tag{R3}
+\]
+For $a>0$ the correction contributes $4\delta-2\epsilon(\nu)$
+before removing the common factor $2\epsilon(\nu)$. For $a=0$ the
+extra word $z=0$ has relative phase $(-1)^{\beta_r}$.
+
+\heading{The second magnitude}
+On each set for $K$ multiply by $\epsilon$ of the concatenation of $w$
+and the $f$ free bits. For $\ast$ stop here. For other labels also use
+$\epsilon(t)$, replacing $t$ by its translate by the first or second unit
+at labels $1$ and $2$, respectively. Let $\eta_l$ be the transform sign
+of the concatenation times the phase of the fixed $z$ bits. Then
+\[
+ |\widehat K|=2^{j+1+b}|Y|,\qquad
+ Y=\delta\eta_\ast+2\sum_{i=0}^{q}2^i\eta_i\zeta_i .
+ \tag{R4}
+\]
+The concatenation contributes $2^{(a+f)/2}$ in magnitude. Remove
+the common sign $\epsilon(\nu)(-1)^{\pi\cdot 3}$. The $\ast$ term uses
+$4\delta$, and $\zeta_0=1$. The other $\zeta_i$ are precisely the
+successive signs of $\nu$ then $\pi$, by translation and the header table.
+
+\newpage
+% page | Decoding the discriminant
+% proof A57.Witness.Double.Design.nonsquare A57.Witness.Double.odd_exponent A57.Witness.Double.Design.reduced_odd
+% proof A57.Witness.Double.Design.magnitudes A57.Witness.Double.square_lift A57.Witness.Double.number_bound
+% proof A57.Witness.Double.Design.track A57.Witness.Double.Design.read_back A57.Witness.Double.same_score A57.Witness.Double.test_flags A57.Witness.Double.test_delta
+\pstart{Decoding the discriminant}{The blocks with $\alpha\ne0$}
+\tightpage
+Here $J=0$. Thus
+\[
+ \Delta=2(\widehat D^{\,2}+\widehat K^{\,2})
+       =2^{2(j+1)+1}\bigl(X^2+2^{2b}Y^2\bigr).
+\]
+The integer $X$ is odd, so the valuation at two gives $j$ and makes
+$\Delta$ nonsquare. Each eigenvalue determines the whole quadratic
+over $\Q$, in particular its trace and discriminant. An integer root from
+a different block cannot occur here.
+
+\heading{Two magnitudes and one bit}
+Since $0\le\chi' P_*'\le A-1$, (R3) gives $|X|<4A\le 2^{2b-2}$.
+Odd integers whose squares agree modulo $2^{2b}$ agree up to sign
+modulo $2^{2b-1}$. Indeed one of their sum and difference is twice an
+odd integer. This determines $|X|$, hence $|Y|$. In (R4) the parity of
+$|Y|$ gives $\delta$.
+
+\heading{The two long words}
+By (R1)--(R2) we have
+\[
+       \widehat T/4=V_*-2^r\chi\delta .
+\]
+For $\delta=0$ we know $V_*$ directly. For $\delta=1$ the sign of
+this expression is $-\chi$ since $|V_*|<2^r$, so again we know $V_*$.
+The prefix through $j$ of $\alpha$ is known. Using $V_*$ recover that
+prefix of $\beta$ and the signed suffix sum $V_*'$, hence $\chi'$.
+If $a>0$ the residue $A-1+2\delta$ modulo four fixes the sign of $X$.
+Now (R3) gives $P_*'$. The two signed integers recover both suffixes.
+
+\heading{The last bits}
+The signs $\eta_l$ in (R4) are now known. If $\delta=1$, the residue
+of $Y$ modulo four is $\eta_\ast+2$, fixing the sign. If $\delta=0$,
+the residue of $Y/2$ is $\eta_0+2$, again fixing the sign.
+The signed powers now recover $\nu,\pi$.
+
+\newpage
+% page | The scalar blocks
+% proof A57.Witness.Double.Design.isolated A57.Witness.Double.Design.center_record A57.Witness.Double.Design.track A57.Witness.Double.quadratic_unique
+% proof A57.Witness.Double.Design.center_record A57.Witness.Double.Design.center_trace A57.Witness.Double.Design.cover_valid A57.Witness.Double.Design.center_eq
+% proof A57.Witness.Double.Design.connected A57.Witness.Double.Design.projection A57.Witness.Double.Design.nonvanishing A57.Witness.Double.Design.only_first
+% proof A57.Witness.Double.Design.double_roots A57.Witness.Double.Design.twice A57.Witness.Double.label_count A57.Witness.Double.Design.different
+% proof A57.Witness.Double.Design.rank A57.Witness.Double.Design.same_side A57.Witness.Double.Design.distinct_sides
+\pstart{Integer and double eigenvalues}{Completing the proof of Theorem R}
+\tightpage
+
+When $\alpha=0$ both $\widehat D$ and $\widehat K$ vanish by the sum
+over $v_j$. Thus the diagonal entries agree and $2\widehat C=J$.
+The eigenvalues are integers. By (R1)--(R2) either one satisfies
+\[
+ 2\lambda=4V_*+M\left(-\delta+\sum_{i=0}^{q-1}2^i h_i(\beta)\theta_i\right)
+       +16M u,\qquad u\in\Z .
+\]
+Indeed $J\pm J$ is divisible by $16M$, as is the last term of (R1).
+Both vanish if $\nu\ne0$, when $u=0$.
+
+\heading{Recovering the frequency}
+Modulo $M$ recover $V_*$, the ordinary binary value of $\beta$ with
+first bit low. Subtract $4V_*$ and divide by $M$. The parity gives
+$\delta$ since $h_0$ is odd. Adding $\delta$, the residue modulo
+$16$ gives the first $c\le3$ signs, hence $\pi$. If $\delta=1$ then
+$\nu=0$. Otherwise $u=0$ and the full sum gives the two remaining signs,
+hence $\nu$. No two blocks share a root.
+
+When $\nu\ne0$ the block is scalar. The three nonzero choices of $\nu$
+and arbitrary $\beta,\pi$ give $3\cdot2^{r+c}$ distinct double roots.
+
+\heading{Connectivity and the average}
+The trivial block has equal diagonal entries, so the graph is regular.
+The active support is nonempty, and its size is twice the cross degree.
+Thus the constant vector has a simple eigenvalue by separation of the
+blocks. A regular graph with this property is connected.
+
+At each scalar block use the two separate copies of the normalized
+character. They have disjoint supports. In any block each squared column
+is constant on each copy, and the scalar blocks supply independent
+columns on opposite copies. The Gram formula therefore gives rank
+two, and vertices have equal rows exactly when they are in the same
+copy.\done

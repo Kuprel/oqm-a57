@@ -1,0 +1,188 @@
+Reading the graph inputs directly from Lean
+32768 distinct irreducible quartics. Vertex degrees (43733, 43709, 43715, 43727).
+Checking the four-bit permutation in Lean
+'BoundaryChecks.four' depends on axioms: [propext]
+Evaluating the rational count in Lean
+Four-cycle, first nonsingular split is 2+2 passed
+Four-cycle, four vectors in one residue passed
+Four-cycle, one marked class passed
+Altered seventh moment, zero classes passed
+Zero word, no nonsingular split passed
+Triangle, nonsingular split but zero classes passed
+Empty order, zero marked classes passed
+Checking all Walsh blocks at orders 2^17 through 2^23
+131072 vertices. Internal valency 10923. Degrees 43733 43709 43715 43727.
+32768 profile identities and pairwise distinct irreducible quartics verified.
+Separation also holds with the shift reduced modulo 256.
+Every contribution to the closed formula for the average verified exactly.
+Connected, simple spectrum, average mixing rank two, four distinct average states.
+262144 vertices. Internal valency 10923. Degrees 76501 76477 76483 76495.
+65536 profile identities and pairwise distinct irreducible quartics verified.
+Separation also holds with the shift reduced modulo 256.
+Every contribution to the closed formula for the average verified exactly.
+Connected, simple spectrum, average mixing rank two, four distinct average states.
+524288 vertices. Internal valency 10923. Degrees 142037 142013 142019 142031.
+131072 profile identities and pairwise distinct irreducible quartics verified.
+Separation also holds with the shift reduced modulo 256.
+Every contribution to the closed formula for the average verified exactly.
+Connected, simple spectrum, average mixing rank two, four distinct average states.
+1048576 vertices. Internal valency 10923. Degrees 273109 273085 273091 273103.
+262144 profile identities and pairwise distinct irreducible quartics verified.
+Separation also holds with the shift reduced modulo 256.
+Every contribution to the closed formula for the average verified exactly.
+Connected, simple spectrum, average mixing rank two, four distinct average states.
+2097152 vertices. Internal valency 10923. Degrees 535253 535229 535235 535247.
+524288 profile identities and pairwise distinct irreducible quartics verified.
+Separation also holds with the shift reduced modulo 256.
+Every contribution to the closed formula for the average verified exactly.
+Connected, simple spectrum, average mixing rank two, four distinct average states.
+4194304 vertices. Internal valency 10923. Degrees 1059541 1059517 1059523 1059535.
+1048576 profile identities and pairwise distinct irreducible quartics verified.
+Separation also holds with the shift reduced modulo 256.
+Every contribution to the closed formula for the average verified exactly.
+Connected, simple spectrum, average mixing rank two, four distinct average states.
+8388608 vertices. Internal valency 10923. Degrees 2108117 2108093 2108099 2108111.
+2097152 profile identities and pairwise distinct irreducible quartics verified.
+Separation also holds with the shift reduced modulo 256.
+Every contribution to the closed formula for the average verified exactly.
+Connected, simple spectrum, average mixing rank two, four distinct average states.
+Comparing the generated Lean certificate with the checked source
+Reproduced the complete Lean witness from the five connection sets.
+Checking the parity decoder and internal edges
+Internal edges checked at all 32,768 parity and address choices.
+Reversal and exchange checked for all 262,144 outer pair choices.
+Checking the Hadamard order construction
+Hadamard orders 12 and 24. Both edge matrices checked on every column.
+All sign choices for nine sizes. Layout and exponent bounds checked for odd parts 3 to 65535.
+Direct reduced-scale Walsh model verified on 512 frequencies.
+Every cyclic row comparison passed. Hadamard orders [2, 12, 40, 112, 72, 176, 416, 960, 136, 304, 672, 1472, 800, 1728, 3712, 7936, 328, 688, 648, 3872, 5152, 10272]
+h=12: checked all 4096 signal frequencies and all signs of the shift code.
+h=24: checked all 8192 signal frequencies and all signs of the shift code.
+Golay products: all 16638 nonzero positive lags passed through length 8000.
+Sparse expansion: 140 tests. Layout inequalities passed at b=50 through 10000.
+Checking the partial Hadamard matrices and distinct-order estimates
+Tensor basis of order 48, checked all columns of 96 binary matrices.
+Checked 20 addresses, 14 active, all 8192 frequencies of both signals.
+Recovered 2304 sampled strings of up to 12 coordinates, including even corrections.
+Checked the finite and rounded bounds at 15 large parameter choices.
+Checking determinant coefficients, selected digits and counts by rank
+Full formula at order one, counts [0, 1]
+Order two with exact coefficient bounds and one slot, counts [0, 1, 0]
+124 integer evaluations with signed coefficients, including zero polynomials
+1,252 graph atlas entries, rank and connectivity checked
+Six integer determinants on 87 of these inputs
+Order 1, labelled counts by rank from 1 to 1 [1]
+Order 2, labelled counts by rank from 1 to 2 [1, 0]
+Order 3, labelled counts by rank from 1 to 3 [0, 3, 1]
+Order 4, labelled counts by rank from 1 to 4 [0, 21, 12, 5]
+Order 5, labelled counts by rank from 1 to 5 [0, 0, 480, 210, 38]
+Order 6, labelled counts by rank from 1 to 6 [0, 360, 4500, 8100, 11205, 2539]
+Order 7, labelled counts by rank from 1 to 7 [0, 0, 7560, 292110, 434490, 1055187, 76909]
+Checking the binary characteristic polynomial and the walk vectors
+All nonempty atlas entries through order seven {'graphs': 1252, 'root bound': 892, 'polynomial': 424, 'walk': 166, 'rank at most two': 11, 'rank two': 9, 'zero hits': 4, 'both hits': 2, 'one hits': 2, 'quadratic hits': 1}
+Earlier census survivors through order eleven {'graphs': 566, 'root bound': 445, 'polynomial': 346, 'walk': 335, 'rank at most two': 11, 'rank two': 9, 'zero hits': 3, 'quadratic hits': 3, 'both hits': 2, 'one hits': 1}
+All distinct-root, characteristic polynomial and walk checks passed.
+Checking the three-state bounds
+Triangle through level 128. Checked 4225 possible pairs.
+Conjugate charge checked on 248782 real irreducible quadratics.
+Exceptional False. 263149 bounds. Least (gap, N, k, ell) (18, 11, 3, 2)
+Exceptional True. 263148 bounds. Least (gap, N, k, ell) (1, 13, 3, 3)
+All three-state inequalities passed.
+Checking the unbounded family
+3 axes, 8 different coordinates, maximum bits 13
+4 axes, 16 different coordinates, maximum bits 31
+5 axes, 32 different coordinates, maximum bits 61
+6 axes, 64 different coordinates, maximum bits 127
+7 axes, 128 different coordinates, maximum bits 253
+8 axes, 256 different coordinates, maximum bits 511
+9 axes, 512 different coordinates, maximum bits 1021
+10 axes, 1024 different coordinates, maximum bits 2047
+Checked all frequencies of the short Walsh masks through six pairs.
+Checked symmetric sign matrices and every column response on 256 labels.
+Separated all labels in four scaled tests, 16384 frequency tuples in total.
+Checked the order bounds and exponent comparison for seven factor counts.
+Checking spanning permutations and perfect matchings
+Connected atlas through order seven {'connected': 996, 'Hall': 738, 'rank two': 6, 'rank two bipartite': 4, 'rank two with cover': 5}
+Previous census candidates through order eleven {'connected': 566, 'Hall': 505, 'rank two': 9, 'rank two bipartite': 5, 'rank two with cover': 8}
+Spanning permutation, independence, spectrum and matching checks passed.
+Checking integer shifts at odd orders
+All eight synthetic centers and the three-vertex path passed.
+FXQgg has average rank three. Divisibility exponents [4, 18, 2, 14, 16, 2, 18, 3]
+Atlas at orders five and seven {'connected': 874, 'binary': 49, 'lift': 31, 'binary and simple': 3, 'lift and simple': 0}
+Earlier census survivors at odd orders five through eleven {'connected': 235, 'binary': 67, 'lift': 52, 'binary and simple': 0, 'lift and simple': 0}
+Checking all powers of two from four through 2^20
+All seven binary rows match both manuscripts and Lean.
+Order 4. Degrees 1 and 2. Distinct irreducible blocks 2.
+Order 8. Degrees 2 and 3. Distinct irreducible blocks 4.
+Order 16. Degrees 6 and 7. Distinct irreducible blocks 8.
+Order 32. Degrees 14 and 15. Distinct irreducible blocks 16.
+Order 64. Degrees 30 and 31. Distinct irreducible blocks 32.
+Order 128. Degrees 62 and 63. Distinct irreducible blocks 64.
+Order 512. Degrees 254 and 255. Distinct irreducible blocks 256.
+Order 2048. Degrees 1022 and 1023. Distinct irreducible blocks 1024.
+Order 8192. Degrees 4094 and 4095. Distinct irreducible blocks 4096.
+Order 32768. Degrees 16382 and 16383. Distinct irreducible blocks 16384.
+Order 131072. Degrees 65534 and 65535. Distinct irreducible blocks 65536.
+Order 524288. Degrees 262142 and 262143. Distinct irreducible blocks 262144.
+Order 256. Degrees 126 and 127. Distinct irreducible blocks 128.
+Order 1024. Degrees 510 and 511. Distinct irreducible blocks 512.
+Order 4096. Degrees 2046 and 2047. Distinct irreducible blocks 2048.
+Order 16384. Degrees 8190 and 8191. Distinct irreducible blocks 8192.
+Order 65536. Degrees 32766 and 32767. Distinct irreducible blocks 32768.
+Order 262144. Degrees 131070 and 131071. Distinct irreducible blocks 131072.
+Order 1048576. Degrees 524286 and 524287. Distinct irreducible blocks 524288.
+Checking the two starts with odd part three
+Order 192. Degrees 95, 92. Quadratics 96.
+Order 384. Degrees 197, 198. Quadratics 192.
+Order 768. Degrees 386, 393. Quadratics 384.
+Order 3072. Degrees 1542, 1549. Quadratics 1536.
+Order 12288. Degrees 6158, 6165. Quadratics 6144.
+Order 49152. Degrees 24606, 24613. Quadratics 24576.
+Order 196608. Degrees 98366, 98373. Quadratics 98304.
+Order 1536. Degrees 762, 769. Quadratics 768.
+Order 6144. Degrees 3062, 3069. Quadratics 3072.
+Order 24576. Degrees 12270, 12277. Quadratics 12288.
+Order 98304. Degrees 49118, 49125. Quadratics 49152.
+Checking local identities and sampled blocks of the repeated family
+Direct Walsh sums, signed digits, shifted signs, trace pulses and odd square lifts passed.
+Order 2^51, 167 disjoint cylinders. Tested 416 integer blocks (332 scalar), 1616 irreducible quadratics.
+Order 2^52, 191 disjoint cylinders. Tested 832 integer blocks (664 scalar), 2720 irreducible quadratics.
+Order 2^99, 335 disjoint cylinders. Tested 800 integer blocks (616 scalar), 2768 irreducible quadratics.
+Order 2^188, 735 disjoint cylinders. Tested 3008 integer blocks (2288 scalar), 9248 irreducible quadratics.
+All sampled frequencies recovered. Lean proves separation at every frequency.
+Checking the spectral cost tables and margins
+Equal sizes
+  8 to 16, rate 160, integer 515, planes [80], margins (63, 159)
+  16 to 44, rate 400, integer 1995, planes [1904], margins (215, 719)
+  44 to 88, rate 900, integer 6710, planes [18408], margins (500, 2700)
+  88 to 120, rate 1320, integer 11945, planes [51200], margins (793, 25)
+Unequal sizes
+  6 to 6, rate 25, integer 80, planes [0, 0], margins (6, 6)
+  8 to 16, rate 25, integer 80, planes [0, 0], margins (14, 30)
+  16 to 48, rate 64, integer 344, planes [166, 72], margins (146, 178)
+  48 to 128, rate 169, integer 1456, planes [3536, 3312], margins (526, 46)
+Both parities, all three indices and all margins passed.
+Reconstructing from the order, comparing with the census and testing the examples
+Negative fixtures, altered records and field square roots passed.
+Order 4. Trivial discriminant. Polynomial 1 + z^4. One marked cycle.
+Order 7. Trivial discriminant. Polynomial 1 + z^3. No output.
+ n  prefixes   shifts    words profiles   useful  marked  labelled
+ 1        0        0        0        0       0       0       0
+ 2        0        0        0        0       0       0       0
+ 3        2        2        2        1       2       2       3
+ 4       14        4        4        4       7       7      21
+ 5       69       15        2        0       0       0       0
+ 6      511       80       12        6       8       8     360
+ 7     2941      922        7        1       0       0       0
+ 8    16743    29159       53       30      20      20   25200
+All nine census graphs. 37 records, 37 marked classes, 4 nontrivial walk-lattice indices.
+Order 16. Index 12288. Local choices 5 at 2 and 1 at 3.
+Polynomial coefficients in increasing degree [1, 22, 168, 730, 2154, 4706, 7992, 10862, 12011, 10868, 8008, 4732, 2184, 756, 184, 28, 2]
+Five shell sizes [8, 8, 8, 16, 16] and counts of 4-cliques [0, 4]
+24 eligible vectors, 23 residues, two nonisomorphic graphs.
+Generated OQGSQHHdKKAtYAIYQQZAk ordered marks (5, 11)
+Generated OcGI`HDMHcOlEipAWIXSi ordered marks (5, 11)
+All 37 marked classes give nine integer tables with the correct automorphism counts.
+Order 16. Both canonical tables recovered. Automorphism counts [8, 8]
+Boundary checks passed.
+A57 boundary examples passed.

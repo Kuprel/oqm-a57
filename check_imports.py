@@ -1,14 +1,14 @@
-"""Check the standalone A57 project after lake build A57.Structure.
+"""Check the standalone A57 project after lake build Witness.
 
 Run python3 -I check_imports.py. Uses only the Python 3.9+ standard library.
 The separate Lean proof check is ./verify.sh.
 """
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
@@ -36,7 +36,7 @@ def verify():
     check(manifest["packagesDir"] == ".lake/packages", "External package directory")
     revisions = {p["name"]: p for p in manifest["packages"]}
     check(len(revisions) == len(manifest["packages"]) == 9, "Unexpected package set")
-    check(list(p["name"] for p in revisions.values() if not p["inherited"]) == ["mathlib"],
+    check([p["name"] for p in revisions.values() if not p["inherited"]] == ["mathlib"],
           "Unexpected direct dependency")
     for name, package in sorted(revisions.items()):
         check(package["type"] == "git" and re.fullmatch(r"[A-Za-z0-9_-]+", name)
@@ -48,15 +48,18 @@ def verify():
               f"Different revision for {name}")
         print("Pinned", name, package["rev"])
 
-    srcs = [Path("A57.lean"), *sorted(Path("math").rglob("*.lean")), *sorted(Path("A57").rglob("*.lean"))]
+    srcs = [Path("A57.lean"), Path("Witness.lean")]
+    for folder in ("math", "A57", "Witness"):
+        srcs.extend(sorted(Path(folder).rglob("*.lean")))
     modules = {str(p.with_suffix("")).replace(os.sep, "."): p for p in srcs}
-    check(len(modules) == len(srcs) == 116, "Expected 116 project modules")
+    check(len(modules) == len(srcs) == 561, "Expected 561 project modules")
     tools = [Path(p) for p in ("Audit.lean", "DependencyAudit.lean", "Demo.lean",
-                              "research/structure/Demo.lean")]
+                              "research/structure/Demo.lean", "examples/Checks.lean",
+                              "examples/Calc.lean")]
     for path in srcs + tools:
         check(local(path) == path and path.is_file(), f"Missing or external {path}")
 
-    lean = Path(run("lean", "--print-prefix")).resolve()
+    lean = (Path(run("lean", "--print-prefix")) / "lib/lean").resolve().parent.parent
     built = ROOT / ".lake/build/lib/lean"
     pkg_dirs = {ROOT / ".lake/packages" / p for p in revisions}
     expected = {lean / "lib/lean", built} | {p / ".lake/build/lib/lean" for p in pkg_dirs}
@@ -72,7 +75,7 @@ def verify():
     edges = 0
     for path in srcs + tools:
         name = str(path.with_suffix("")).replace(os.sep, ".")
-        imports = re.findall(r"^import\s+([\w.]+)\s*$", path.read_text(), re.M)
+        imports = re.findall(r"^import\s+([\w.]+)\s*$", path.read_text(), re.MULTILINE)
         check(imports, f"No imports in {path}")
         graph[name] = set(imports).intersection(modules)
         # Ask the compiler to resolve the imports. Some versions report Init twice.
@@ -81,6 +84,9 @@ def verify():
         entries.discard(init)
         needed = set()
         for target in imports:
+            if target == "Init":
+                check(init.is_file(), "Missing prelude")
+                continue
             if target in modules:
                 src = modules[target]
                 parent = built
@@ -96,14 +102,14 @@ def verify():
         check(entries == needed and all(q.is_file() for q in needed),
               f"Unexpected import resolution at {path} {entries ^ needed}")
         edges += len(graph[name])
-    todo, seen = ["A57.Structure"], set()
+    todo, seen = ["Witness"], set()
     while todo:
         top = todo.pop()
         if top not in seen:
             seen.add(top)
             todo.extend(graph[top])
     check(seen == set(modules), f"Unreachable project files {set(modules) - seen}")
-    print(f"All {len(seen)} proof modules reachable from A57.Structure and present as local source.")
+    print(f"All {len(seen)} proof modules reachable from Witness and present as local source.")
     print(f"Checked compiler import resolution for {len(graph)} files, including {edges} local imports.")
     print("Standalone A57 import check passed.")
 

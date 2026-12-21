@@ -1,0 +1,331 @@
+% page | Odd orders need four states
+% proof A57.odd_constraints A57.odd_states A57.odd_rigid A57.odd_degree A57.odd_spectrum
+% proof A57.odd_states A57.Signs.two A57.Triple.frame A57.Triple.Frame.impossible
+% proof A57.Triple.Frame.short A57.Triple.Frame.root_of_mem A57.Triple.Frame.bound
+% proof A57.Triple.Frame.other A57.Triple.Frame.rational_sum A57.Triple.integer_of_rat
+% proof A57.Triple.Frame.pair A57.Triple.Frame.short A57.Triple.Frame.mate_ne
+\pstart{Odd orders need four states}{A second obstruction independent of the census}
+\label{triple}
+\tightpage
+
+\slab{\lead{Theorem T.} Suppose $n\ge11$ is odd and a connected
+graph of order $n$ has average rank two. It has at least four states,
+simple spectrum and trivial automorphism group. Every eigenvalue has
+degree strictly below the number of states.}
+
+By Theorem S two states would imply $4\mid n$. The same theorem gives
+a free action by a group of order a power of two, so at odd order the
+group is trivial. Simplicity follows from having more than two states.
+The degree assertion is Theorem E. It remains to exclude exactly three
+states. The argument includes order eleven.
+
+\heading{Assume there are three}
+Write $Q$ for an orthonormal matrix of real eigenvectors. Each column
+has squared entries affine in the same three distinct parameters, one
+per state class. By E the characteristic polynomial factors over $\Q$
+into linear and quadratic factors. Rational eigenvalues are integers.
+Each irreducible quadratic gives a pair of columns with eigenvalues
+$\alpha>\beta$, both irrational.
+
+In one pair the signs within each class can be chosen the same for
+both columns. Indeed, after scaling one column to have a coordinate
+equal to one, the other is proportional to its algebraic conjugate.
+Zero coordinates also agree. For a class $T$ write $b_T,b'_T$ for the
+two entries at its representative and $s_u$ for the common sign at
+$u\in T$ relative to this representative. Thus the two entries at
+$u$ are $s_u b_T$ and $s_u b'_T$.
+
+\heading{Removing the positive column}
+Set $C(z)=(2z+1)^2$. Remove the positive column and its conjugate
+if present. By page \pageref*{symmetry} the sum of $C$ over the
+remaining eigenvalues is at most $n(n-1)$. We will get a larger lower
+bound. A key step is to show that the remaining quadratic pairs,
+apart from at most one exception, have the same squared entries.
+
+\newpage
+% page | A cut of the three classes
+% proof A57.Triple.Frame.shape A57.Triple.Frame.ratio_one A57.Triple.Frame.not_multiple
+% proof A57.Triple.Frame.ratio_one A57.Triple.Frame.slopes
+% proof A57.Triple.Frame.half A57.Triple.Frame.shape_col A57.Triple.Frame.perp
+% proof A57.Triple.Frame.common A57.Triple.Frame.profile_at A57.Triple.Frame.half
+% proof A57.Triple.Frame.turn A57.Triple.Frame.proportional A57.Triple.Frame.not_multiple
+\pstart{How a pair can split}{A level with half of each column's mass}
+\tightpage
+
+Call a class $J$ a \emph{cut} for a pair if the two columns are
+proportional off $J$. Thus for some $c$, $b'_T=c b_T$ for $T\ne J$.
+At the two different parameters off $J$ the squares are proportional
+with ratio $c^2$. Affinity gives proportionality everywhere. Both
+columns have norm one, so $c^2=1$. They are orthogonal, so the factor
+must be $-c$ on $J$, and
+\[
+                2\,|J|\,b_J^2=1 .
+\]
+In particular the pair is nonzero there. Reversing one column if
+necessary, the two columns agree on $J$ and are opposite elsewhere.
+
+\heading{A profile fixed by the cut}
+For two pairs with the same cut $J$, the profiles of squares agree
+on $J$ and sum to one over all vertices. Both are affine in the
+class parameter. The value $1/(2|J|)$ differs from $1/n$ since $n$
+is odd. Thus the parameter at $J$ differs from the weighted mean of
+the parameters, where the weights are the class sizes. At the mean
+each profile takes the value $1/n$. Agreement at two different
+parameters proves equality of the profiles.
+
+\heading{Which classes can be cuts?}
+Say a pair \emph{sees} a class if its entries there are nonzero.
+For the pair $B$ and two classes $U,V$ put
+\[
+           D_B(U,V)=b_U b'_V-b'_U b_V .
+\]
+If the pair sees $U$, at least one $V$ has $D_B(U,V)\ne0$, since
+otherwise the two columns would be proportional. If $J$ is a cut
+different from $U$, this nonzero determinant must occur at $V=J$.
+
+If the pair vanishes on $U$, either of the other two classes can
+serve as a cut. Indeed away from the proposed cut the two columns
+are proportional on the one remaining class, and vanish together
+on $U$.
+
+\newpage
+% page | Aligning two quadratic pairs
+% proof A57.Triple.Frame.vanish A57.Triple.Frame.partial_overlap A57.Triple.Frame.overlap_ne
+% proof A57.Triple.Frame.partial_overlap A57.Triple.Frame.orthogonal A57.Triple.Frame.factor
+% proof A57.Triple.Frame.align A57.Triple.Frame.vanish A57.Triple.Frame.proportional
+% proof A57.Triple.Frame.both A57.Triple.Frame.extends_cut A57.Triple.Frame.locate A57.Triple.Frame.turn
+% proof A57.Triple.Frame.exceptional A57.Triple.Frame.both A57.Triple.Frame.positive_seen A57.Triple.Frame.hidden
+\pstart{The role of an odd class}{Aligning all but one conjugate pair}
+\tightpage
+
+Choose a class $U$ of odd size. Denote the other two classes by
+$V,W$. Take distinct quadratic pairs $B,C$ with representative
+amplitudes $b_T,b'_T$ and $c_T,c'_T$. In each class let $h_T$ be
+the sum of products of the two sign patterns. In particular $h_U$
+is an odd integer.
+
+Column orthogonality gives $\sum_T h_T b_T c_T=0$ and the three
+other equations obtained by using either primed column. Multiply
+the first equation by $c'_W$ and subtract $c_W$ times the equation
+with $c'_T$ in place of $c_T$. This eliminates $W$, leaving
+\[
+       h_U b_U D_C(U,W)+h_V b_V D_C(V,W)=0 .
+\]
+Repeat with $b'_T$. Eliminating the second term now gives
+\[
+                 h_U D_B(U,V)D_C(U,W)=0 .
+\]
+Suppose $C$ sees $U$. Choose $W$ with $D_C(U,W)\ne0$. If $B$ sees
+$U$, the identity forces $D_B(U,V)=0$, so $W$ is a cut for $B$.
+If $B$ vanishes on $U$, the same conclusion holds by the preceding
+page. Thus this one choice of $W$ works for \emph{every} other pair.
+
+\heading{The alternatives}
+If the positive column belongs to a pair, use that pair as $C$.
+It sees $U$, so all remaining pairs have a common cut.
+
+Otherwise the positive eigenvalue is an integer. If two remaining
+pairs see $U$, apply the argument with each in turn. The two cuts
+agree by the nonzero determinant test on the preceding page, and
+all pairs have this cut. If none sees $U$, use either other class.
+
+In the only case left, remove the unique pair seeing $U$ as an
+exception. Every retained pair then vanishes on $U$ and has both
+$V$ and $W$ as cuts. We have removed three columns in this last
+case, and at most two in all other cases.
+
+\newpage
+% page | Centers and radii
+% proof A57.Triple.Frame.counted A57.Triple.Frame.split_col A57.Signs.eigen
+% proof A57.Triple.Frame.center_value A57.Triple.Frame.counted
+% proof A57.Triple.Frame.radius_value A57.Triple.Frame.counted
+% proof A57.Triple.Frame.product A57.Triple.Frame.outside_sq A57.Triple.Frame.signed_count
+% proof A57.Triple.Frame.min_radius A57.Triple.square_lower A57.Triple.Frame.radius_irr
+\pstart{Centers and radii}{Reading the two supported vectors at one vertex}
+\tightpage
+
+For the retained pairs choose a common cut $J$. Write
+$x_i=(\alpha_i+\beta_i)/2$ and $r_i=(\alpha_i-\beta_i)/2>0$.
+Use the orientations of the second page of this proof. Rescaling
+the columns by the same factor gives
+\[
+      s_i+w_i,\qquad s_i-w_i,
+\]
+where $s_i$ consists of signs on $J$, zero elsewhere, and $w_i$
+is supported on its complement. At the fixed representative
+$p\in J$ take $s_i(p)=1$. The numbers $|w_i(u)|$ are independent of
+$i$ by the common profile of squares. The eigenvector equations give
+\[
+       A s_i=x_i s_i+r_i w_i,\qquad
+       A w_i=r_i s_i+x_i w_i .
+\]
+In particular
+\[
+ x_i=(A s_i)_p,\qquad r_i=\sum_{u\notin J} A_{pu} w_i(u),\qquad
+ r_i w_i(u)=(A s_i)_u\quad (u\notin J).
+\]
+The entries of $A s_i$ are integers, and their parities do not
+depend on $i$. Thus the centers are integers of one parity. The
+positive odd number $|2x_i+1|$ determines $x_i$, since $x$ and
+$-1-x$ have opposite parities.
+
+\heading{Products of the radii}
+For any $i,j$, multiply the formula for $r_j$ by $r_i$. Each
+$r_i w_j(u)$ is $\pm r_i w_i(u)$ and is an integer. Hence all
+products $r_i r_j$ are integral. In particular $r_i^2$ is a
+positive integer. It cannot be one, since $x_i+r_i$ is irrational.
+Consequently $r_i\ge\sqrt2$.
+
+\heading{The cost of a pair}
+The two eigenvalues together contribute
+\[
+                C(\alpha_i)+C(\beta_i)=2(2x_i+1)^2+8r_i^2 .
+\]
+Distinct pairs need different $(x_i,r_i)$ by simplicity.
+
+\newpage
+% page | A packing bound for pairs
+% proof A57.Triple.Frame.gap A57.Triple.Frame.half_diff A57.Triple.Frame.product
+% proof A57.Triple.Frame.half_diff A57.Triple.Frame.half_term A57.Triple.Frame.half_sum
+% proof A57.Triple.Frame.band_unique A57.Triple.band_close A57.Triple.Frame.same_parity
+% proof A57.Triple.Frame.lower A57.Triple.Frame.price_le A57.Triple.Frame.band_unique A57.Triple.packed
+% proof A57.Triple.packed A57.Triple.packing A57.Triple.cheap A57.Triple.tile_inj
+\pstart{How many pairs can fit?}{A second gap and a count of lattice points}
+\tightpage
+
+For different radii put $d=(r_i-r_j)/2$. Then
+\[
+  d^2=\sum_{u\notin J}A_{pu}\,d\,(w_i(u)-w_j(u))/2 .
+\]
+If the two entries of $w$ agree the term vanishes. Otherwise they
+are opposite and the factor after $A_{pu}$ is
+$((A s_i)_u+(A s_j)_u)/2$, an integer by parity. Also $d$ cannot
+be rational, since $2d r_i$ is an integer and $r_i$ is irrational.
+Thus $d^2\ge2$, and different radii are at least $2\sqrt2$ apart.
+
+\heading{Counting possible centers and radii}
+Give each pair the nonnegative integer indices
+\[
+ a=(|2x+1|-1)/2,\qquad b=\left\lfloor(r/\sqrt2-1)/2\right\rfloor .
+\]
+These indices distinguish the pairs. Each costs at least
+$P(a,b)=2(2a+1)^2+16(2b+1)^2$. There are at most $(t+2)^2/4$
+indices with $a+2b\le t$. Indeed summing
+$t-2b+1$ for $0\le b\le\lfloor t/2\rfloor$ gives
+$(\lfloor t/2\rfloor+1)(\lceil t/2\rceil+1)$.
+
+Sort by $t=a+2b$. At position $j$, starting with one, $4j\le(t+2)^2$.
+For $t\ge3$ we have
+\[
+   3P(a,b)\ge(4t+6)^2\ge 3\big(4(t+2)^2+2\big),
+\]
+by Cauchy--Schwarz and $4t^2\ge18$. Thus $P\ge16j+2$. For $t=0,1,2$
+the minima are $18,34,66$, with at most $1,2,4$ indices respectively
+up to those values of $t$. The same bound holds, and at position
+three we can use $66$ in place of $50$.
+
+It follows that $k$ retained pairs together cost at least
+\[
+                  B(k)=8k^2+10k+16\,\one_{\{k\ge3\}} .
+\]
+
+\newpage
+% page | The exceptional pair
+% proof A57.Triple.Frame.charge A57.Triple.Frame.pair_gap A57.Triple.square_lower
+% proof A57.Triple.Frame.thirteen A57.Triple.Frame.multiples A57.Triple.Frame.unequal
+% proof A57.Triple.Frame.multiples A57.Triple.Frame.separate_sum A57.Triple.Frame.four
+% proof A57.Triple.Frame.unequal A57.Triple.Frame.half A57.Triple.integral_adj A57.Signs.eigen
+% proof A57.Triple.Frame.single_bill A57.Triple.unique_cost A57.Signs.one_list
+% proof A57.Triple.parity A57.Triple.residues A57.Parity.Chart.value_spec
+\pstart{Accounting for the exception}{Why order eleven needs no enumeration}
+\tightpage
+
+Recall that an exceptional pair can occur only when the positive
+column has integer eigenvalue. Let $\alpha,\beta$ denote the two
+exceptional eigenvalues. The square $(\alpha-\beta)^2$ is a
+rational algebraic integer, hence an integer. The difference is
+irrational since the sum is rational. Its square is therefore
+at least two. This pair costs at least four, since
+\[
+ C(\alpha)+C(\beta)=2(\alpha+\beta+1)^2+2(\alpha-\beta)^2.
+\]
+
+\heading{Two retained pairs in the exceptional case}
+Suppose $k\ge2$. All retained pairs vanish on $U$ and can be cut
+at $V$ and at $W$. Thus each pair spans one sign vector supported
+on each of $V,W$. These two classes have different sizes. Otherwise
+the entries on both classes would have the same magnitude, by the
+half-mass property. Scaling one eigenvector would then give only
+$0,\pm1$ entries, forcing its eigenvalue to be an integer.
+
+On each class the two chosen sign vectors are orthogonal, and each
+is orthogonal to the positive column. That column is constant there.
+For the two signs $s,t$ the sum of $1+s+t+st$ over the class is
+therefore its size and is divisible by four. Consequently
+\[
+                    n\ge 1+4+8=13 .
+\]
+
+\heading{The remaining integers}
+Among all integer eigenvalues at most one need be discarded to get
+a common parity. In the reduction on pages 73--74, the reductions
+of these eigenvalues are exactly their residues modulo two. When
+two different residues occur, at least one has a unique column by
+odd order and orthogonality. Otherwise all already agree.
+
+Let $\ell$ be the number of integer columns outside the positive
+block retained after this possible discard. Their $|2z+1|$ values
+are distinct positive odd integers, so they cost at least
+\[
+          H(\ell)=\ell(4\ell^2-1)/3 .
+\]
+
+\newpage
+% page | The final inequality
+% proof A57.Triple.Frame.impossible A57.Triple.Frame.balance A57.Triple.Frame.lower A57.Triple.Frame.exceptional A57.Triple.Frame.thirteen
+% proof A57.Triple.Frame.balance A57.Triple.Frame.single_bill A57.Triple.Frame.total_budget A57.Triple.Frame.size_eq
+% proof A57.Triple.Frame.total_budget A57.Triple.Frame.decomposition A57.Signs.budget
+% proof A57.Triple.Frame.impossible A57.Triple.margin A57.Triple.exceptional_margin
+\pstart{The contradiction}{Comparing the two lower bounds with the trace bound}
+\tightpage
+
+There are $k$ retained pairs and $\ell$ retained integer columns.
+The possibilities and the cost $F$ off the positive column satisfy
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Case & Upper bound $N$ on $n$ & Lower bound on $F$\\
+\midrule
+Common cut & $2k+\ell+3$ & $B(k)+H(\ell)$\\
+Exception & $2k+\ell+4$ & $B(k)+H(\ell)+4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row allows the positive column, its possible conjugate and
+one integer of the other parity. The second allows the positive
+column, one such integer and the exceptional pair.
+
+We have $F\le n(n-1)\le N(N-1)$. Subtract $3N(N-1)$ from three
+times the lower bound in each row. With $e=48\,\one_{\{k\ge3\}}$
+the two differences are respectively
+\[
+ \begin{aligned}
+  3(2k-\ell)^2   &+4\ell^3-6\ell^2-16\ell-18+e,\\
+  3(2k-\ell-1)^2 &+4\ell^3-6\ell^2-28\ell-27+e .
+ \end{aligned}
+\]
+Both are positive for $\ell\ge4$, as seen by expanding the cubics
+in $\ell-4$.
+
+For $\ell\le3$, the first row requires $k\ge3$ by $n\ge11$.
+With $e=48$ its cubic plus $e$ is positive for all four choices of
+$\ell$. In the second row $k\ge2$, forcing $n\ge13$ by the preceding
+page. For $\ell=0,1,2,3$ respectively this gives $k\ge5,4,4,3$.
+Substitution of these lower bounds gives positive differences,
+and the square terms only increase with $k$.
+
+Every case contradicts the upper bound, proving Theorem T.\done
+
+\slab{\lead{Scope.} At odd orders from eleven on, the first case
+still to investigate has four states and degrees at most three.
+The existence of any such graph does not follow from these tests.}

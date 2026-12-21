@@ -1,6 +1,6 @@
 name = "A57"
-version = "3.0.0"
-defaultTargets = ["A57"]
+version = "4.0.0"
+defaultTargets = ["A57", "Witness"]
 
 [[require]]
 name = "mathlib"
@@ -13,4 +13,8 @@ globs = ["math.+"]
 
 [[lean_lib]]
 name = "A57"
-roots = ["A57", "A57.Distance", "A57.Construction", "A57.Consequences", "A57.Statement", "A57.Structure"]
+roots = ["A57", "A57.Distance", "A57.Construction", "A57.Consequences", "A57.Statement", "A57.Structure", "A57.Boundary", "A57.Hankel", "A57.Signs", "A57.Gap", "A57.Sizes", "A57.Parity", "A57.Peak", "A57.Triple", "A57.Spin", "A57.Parts", "A57.Lift", "A57.Powers", "A57.Twelve", "A57.Questions"]
+
+[[lean_lib]]
+name = "Witness"
+roots = ["Witness"]

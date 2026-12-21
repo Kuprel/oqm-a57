@@ -1,0 +1,322 @@
+% page | Four distinct rows
+% proof A57.four_state_powers A57.Witness.all_powers A57.quartic_valencies A57.continuous_time_limit
+% proof A57.quartic_valencies A57.Order.regular_root A57.degree_formula
+% proof A57.Witness.all_powers A57.Witness.Short.Start.powers A57.Witness.Base.four
+% proof A57.Witness.Short.Start.powers A57.Witness.Short.Start.distinct A57.Witness.Seed.equation
+\pstart{Four rows and quartic eigenvalues}{Every power of two from the first example onwards}
+\label{quartic}
+\slab{\lead{Theorem Q.} For every $k\ge17$ there is a connected simple graph on
+$2^k$ vertices with four degrees, four distinct rows of $\M$, and $\rk\M=2$.
+Every adjacency eigenvalue is simple and has degree four over $\Q$.}
+
+This makes the degree bound by the number of distinct rows sharp at four.
+The first order here is $131\,072$. The two ingredients are a common direction for
+the squared eigenvectors and a way of making all the block polynomials distinct.
+
+\heading{Four copies of a binary vector space}
+For a function on a binary vector space write
+$\widehat f(u)=\sum_x(-1)^{u\cdot x}f(x)$. Binary sums use addition modulo two.
+Write $k=2r+6+j$ with $j=1$ or $2$, so $r\ge5$. Take
+\[
+ H=P\times W,\qquad P=\F_2^4,\qquad W=\F_2^j\times(\F_2^2)^r,\qquad
+ Q=|W|,\quad M=16Q.
+\]
+Use four copies of $H$ numbered $1,2,3,4$. Inside each copy join two vertices when
+their sum is in the same set $E\subset H\setminus\{0\}$. Between copies $13,14,23,24$
+use binary functions $a,b,c,d$, respectively, evaluated at the sum. Omit $12,34$.
+
+At frequency $(p,q)$ write $a',b',c',d'$ for the transforms and
+$e=\widehat{\mathbf1_E}(p,q)$. Normalized characters give an orthogonal sum of blocks
+\[
+ B=eI+K,\qquad K=\begin{pmatrix}0&R\\R^\top&0\end{pmatrix},\qquad
+ R=\begin{pmatrix}a'&b'\\c'&d'\end{pmatrix}.
+\]
+We will ensure $X=a'^2-d'^2\ne0$ and $b'^2-c'^2=3X$. Put
+\[
+ A=\frac{(a'+d')^2+(b'-c')^2}4,\qquad
+ C=\frac{(a'-d')^2+(b'+c')^2}4,\qquad h=(2,-2,-1,1)^\top .
+\]
+Then $\det R=A-C$, $\tr(RR^\top)=2(A+C)$ and $\diag K^2=(A+C)\one+Xh$.
+The polynomial of $B$ is $((z-e)^2-A-C)^2-4AC$.
+Its roots are $e\pm\sqrt A\pm\sqrt C$ with independent signs.
+
+\newpage
+% page | The cross connections
+% proof A57.Witness.Signals.reverse_sum A57.Witness.Signals.tensor_sum
+% proof A57.Witness.Seed.equation A57.Witness.Seed.eval1 A57.Witness.Seed.eval2 A57.Witness.Seed.table
+\pstart{The four connection functions}{Two starting lengths cover both parities}
+\tightpage
+
+For $j=1$ start with $S_0=(1,1)$ and $T_0=(1,-1)$. For $j=2$ use
+$S_0(z,w)=(-1)^{zw}$ and $T_0(z,w)=(-1)^z$. At step $i$ tensor both signs
+with $(-1)^{xy}$ on the new pair. With all old coordinates zero reverse one
+value, at $(1,0)$ for $S$ and at $(1,1)$ for $T$ if $i=1,r$, otherwise $(0,1)$
+for $T$. Write $S=S_r$, $T=T_r$.
+
+Let $s_i,t_i$ be half the transforms on the prefix. Call the initial
+frequency $\xi$ or $(\zeta,\xi)$ and the pair frequencies $(u_i,v_i)$.
+The starting pairs are
+\[
+ (s_0,t_0)=
+ \begin{cases}
+ (1-\xi,\xi)&j=1,\\
+ ((-1)^{\zeta\xi},2[\zeta=1,\xi=0])&j=2 .
+ \end{cases}
+\]
+Set $\sigma_i=(-1)^{u_iv_i}$, $\alpha_i=(-1)^{u_i}$ and $\beta_i=(-1)^{v_i}$
+at ordinary steps, $\beta_i=-(-1)^{u_i+v_i}$ at $i=1,r$. The two-bit sign
+transforms to twice itself. Both signs at zero stay one, so
+\[
+ s_i=2\sigma_i s_{i-1}-\alpha_i,\qquad
+ t_i=2\sigma_i t_{i-1}-\beta_i.
+\]
+Both entries are odd from step one. Write $s=s_r$, $t=t_r$. At zero
+frequency $s=1$, $t=3$. The tensor and correction build on [N].
+
+\heading{A seed on four bits}
+On $P$ let $\ell=1-2[\,p=0\,]$ and $\epsilon(p)=(-1)^{p_0p_1+p_2p_3}$.
+Set $x=(1+\ell)/2$, $u=(1-\ell)/2$, $y=(\ell-\epsilon)/2$, $v=(\ell+\epsilon)/2$.
+Exactly one of $x,u$ and one of $y,v$ is a sign at each point, with the other zero.
+Use the upper signs for $a,b$ in
+\[
+ a,d=\tfrac12(1+x\otimes S\ \pm u\otimes T),\qquad
+ b,c=\tfrac12(1+y\otimes T\ \pm v\otimes S).
+\]
+Since $\widehat\epsilon=4\epsilon$, the following table gives all four small transforms.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+frequency & $\widehat x$ & $\widehat u$ & $\widehat y$ & $\widehat v$\\
+\midrule
+$p=0$ &15&1&5&9\\
+$p\ne0,\ \epsilon(p)=1$ & $-1$&1&$-3$&1\\
+$\epsilon(p)=-1$ & $-1$&1&1&$-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Away from the trivial frequency,
+$a',d'=\widehat x s\pm\widehat u t$ and $b',c'=\widehat y t\pm\widehat v s$.
+The table gives $\widehat y\widehat v=3\widehat x\widehat u\ne0$, as required.
+
+\newpage
+% page | Computing the average
+% proof A57.Witness.Seed.Normalized.agreement A57.Witness.Seed.compatible_small A57.Witness.Seed.compatible_big
+% proof A57.Witness.Base.four A57.Witness.FourTypes.connected A57.Witness.Block.profile A57.continuous_time_limit
+\pstart{The spectrum and the average}{Why distinct polynomials will suffice}
+
+At the trivial frequency add $M/2$ to all four transforms. Thus $a',d'=L\pm3$
+and $b',c'=L\pm9$ for $L=M/2+15$, again giving $b'^2-c'^2=3X\ne0$.
+The four degrees are $|E|+2L$ plus $12,-12,-6,6$, respectively.
+Direct substitution gives
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+frequency & $A$ & $C$\\ \midrule
+$(0,0)$ & $L^2+81$ & $L^2+9$\\
+$p=0,\ q\ne0$ & $306s^2$ & $26t^2$\\
+$p\ne0,\ \epsilon(p)=1$ & $2s^2$ & $10t^2$\\
+$\epsilon(p)=-1$ & $10s^2$ & $2t^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row each number is strictly between $L^2$ and $(L+1)^2$.
+The product is $(L^2+45)^2-1296$, again strictly between consecutive squares.
+Elsewhere the square-free parts are $34,26$ or $2,10$. Thus $A,C,AC$ are
+positive nonsquares in every case. Each sum of the two square roots has four
+distinct conjugates by the independent sign changes. All blocks are irreducible.
+
+\heading{The projection calculation}
+The two spectral projections for $K^2$ are
+$\tfrac12 I\pm(K^2-(A+C)I)/(4\sqrt{AC})$.
+Conjugating $K$ by $\diag(1,1,-1,-1)$ negates it, so the two projectors of $K$
+inside each such space have equal diagonals. Hence the squared eigenvector
+columns in the block are $\one/4\pm Xh/(8\sqrt{AC})$, each twice.
+
+Once the polynomials are distinct, irreducibility ensures global simplicity.
+Each squared character entry is $1/M$. Summing the outer products of the squared
+columns now gives, for vertices in parts $i,j$,
+\[
+ \M_{(i,u),(j,v)}=\frac1{4M}+\kappa h_i h_j,\qquad
+ \kappa=\frac1{M^2}\sum_{p,q}\frac{X^2}{16AC}>0 .
+\]
+The two directions are perpendicular, and all four entries of $h$ differ.
+The trivial block has positive cross entries and a strictly positive Perron vector.
+It gives a positive eigenvector on the full graph. A disconnected graph would
+give independent eigenvectors by restriction to components, contradicting simplicity.
+
+\newpage
+% page | Information in the roots
+% proof A57.Witness.Seed.Normalized.recover A57.Witness.Seed.recover_small A57.Witness.Seed.Normalized.dominates
+% proof A57.Witness.Short.Window.separate A57.Witness.Signals.last_exact A57.Witness.Signals.last_back
+% proof A57.Witness.Short.Start.distinct A57.Witness.Signals.exact_back A57.Witness.Signals.back
+\pstart{Decoding the frequency}{The first pair and the last four pairs suffice for the internal edges}
+
+The cubic coefficient determines $e$. Centering gives the sum and squared
+difference of $A,C$, hence their unordered pair. The trivial block is
+recognizable by size, since $|s|,|t|<3\cdot 2^r$ by the recurrence and
+$306\cdot9\cdot 2^{2r}<L^2$. Otherwise the square-free parts give the
+unordered magnitudes $\{|s|,|t|\}$ and tell whether $p=0$. If $p$ is known
+they give the magnitudes in order.
+
+Use the address $a_*=(v_r,\xi,u_r)$. In the decoding argument $k$ now
+denotes a four-bit word, as do $x$ and $y$. Start at bit zero and put
+\[
+ k_0=v_1,\qquad y_0=
+ \begin{cases}u_1+\xi&j=1,\\u_1+\zeta&j=2.\end{cases}
+\]
+For $i=r-3,r-2,r-1$ set $l=i-r+4$ and take $k_l=u_i+v_i$, $y_l=u_i$.
+Put $x=k+(0,0,0,v_r)$. Retain unused pairs and, if present, $\zeta$
+as extra coordinates. This is an invertible binary linear change.
+
+\lead{First observation.} The unordered magnitudes and $v_r$ determine $x$.
+At each step $i\ge2$, $s_i\equiv2-\alpha_i$ and $t_i\equiv2-\beta_i\bmod4$.
+The residue fixes the sign given the odd magnitude. Changing $u_r$ with
+$v_r$ fixed negates both corrections. Exchanging the magnitudes exchanges
+the signed pair, possibly with common negation. Undoing the step leaves the
+preceding pair fixed up to exchange and common negation. At ordinary steps
+these operations act the same way on the corrections, preserving
+$\alpha_i\beta_i=(-1)^{u_i+v_i}$. Undo all ordinary steps, including the
+unused ones. At step one the two starting parities are opposite. Switching
+those parities negates both recovered corrections, still preserving their
+product $-(-1)^{v_1}$.
+
+\lead{Second observation.} The whole address and ordered magnitudes recover
+$q$. Undo the last step. Every ordinary step gives both bits from the residues.
+At the first step $\xi$ fixes the initial parities, so the corrections again
+give both bits. When $j=2$ the recovered initial pair and $\xi$ determine
+$\zeta$.
+
+\newpage
+% page | The exchange of two magnitudes
+% proof A57.Witness.Short.Window.separate A57.Witness.Short.enter A57.Witness.Short.invariant A57.Witness.Short.corrected
+% proof A57.Witness.Short.invariant A57.Witness.Short.test A57.Witness.Short.comparison
+% proof A57.Witness.Short.Start.distinct A57.Witness.Short.pass
+\pstart{An invariant sign}{A permutation of sixteen words handles every exponent}
+
+Suppose the addresses agree and the magnitudes are exchanged. At the input
+to the last step the signed pair is exchanged with factor
+$(-1)^{1+v_r}=\alpha_r\beta_r$. This follows by matching the residues
+and undoing the step. Set $d_3=1+v_r$. For $l=3,2,1$ use
+\[
+             \Delta_l=k_l+d_l,\qquad d_{l-1}=d_l k_l .
+\]
+Indeed, at the corresponding ordinary step with comparison factor
+$(-1)^{d_l}$, the new bits are $(v_i+d_l,u_i+d_l)$.
+The ratio of the two $\sigma_i$ signs is $(-1)^{d_l(1+k_l)}$.
+Thus $\Delta_l$ is the change of $y_l$ and the factor carried back
+is $(-1)^{d_l k_l}$.
+
+\heading{Across the skipped pairs}
+If $d_0=0$ the exchange stays positive through all intervening steps.
+At step one its effect is
+\[
+             \Delta_0=k_0,\qquad k_0=0\ \Longrightarrow\ y_0=y'_0=0 .
+\]
+To check this, for each fixed $\xi$ and $v_1$ list the pairs
+$(2\sigma_1s_0-\alpha_1,2\sigma_1t_0+\alpha_1(-1)^{v_1})$ using both
+values of $u_1$ and, if present, both values of $\zeta$. Match each pair
+to its reverse in the same list. At $v_1=0$ the matches are $(1,1)$
+and, for $j=2$, also $(3,3)$ if $\xi=0$ or $(-1,-1)$ if $\xi=1$.
+All have $y_0=0$. At $v_1=1$ only $(1,-1)$ and $(-1,1)$ match, with
+opposite $y_0$. This proves both assertions. If $d_0=1$ we allow
+either value of $\Delta_0$.
+
+\heading{One table}
+Read the bits with index zero least significant. For $x=0,\ldots,15$ take
+\[
+     \pi(x)=(4,2,15,3,12,5,13,9,8,10,0,11,1,7,14,6)_x .
+\]
+For every $k$ and both $v_r$ this gives $\pi(x)\cdot\Delta=0$.
+There are only 32 cases in the recursion above. When $d_0=1$ one has
+$x=14$ or $15$ and both entries are even. Thus $(-1)^{\pi(x)\cdot y}$
+is unchanged by exchange. Also $x=0$ forces $d_0=k_0=0$, so both
+low bits of $y,y'$ vanish in that case.
+
+\newpage
+% page | The internal connection set
+% proof A57.Witness.Short.inner_binary A57.Witness.Short.initial_binary A57.Witness.Short.higher_binary A57.Witness.Short.address_binary
+% proof A57.Witness.Short.phase_sum A57.Witness.Short.weave_sum A57.Witness.Short.sum_join
+% proof A57.Witness.Short.Window.value A57.Witness.Slice.transform
+\pstart{Specifying the internal edges}{The same binary set is used in all four parts}
+
+Use spatial coordinates $(P',a',x',y',z')$ dual to $(p,a_*,x,y,z)$,
+where $z$ collects the extra coordinates. Thus the character exponent is the sum
+of the five corresponding dot products. In original coordinates a spatial word
+is obtained by the transpose of the frequency change. Coordinates left unspecified
+below are zero. For any even length let
+$\epsilon(w)=(-1)^{w_0w_1+w_2w_3+\cdots}$. Insert the following points into $E$.
+
+\heading{At $P'=0$}
+\begin{itemize}
+\item Use $a'=(1,0,0)$ by itself.
+\item Use $a'=(0,1,0)$ and the first four bits $w$ of $x'$ with $\epsilon(w)=-1$.
+\item Take $a'_2=1$. Use the first four bits of $x'$ and the first two of $a'$
+as a six-bit word $w$, in that order, with $\epsilon(w)=-1$.
+\end{itemize}
+
+\heading{At $P'\ne0$}
+For $l=0,1,2,3$ use $P'$ with highest nonzero index $l$.
+Allow all lower bits $P'_{<l}$, all $x',y'$ and the first $l$ bits of $a'$.
+Include the point if
+\[
+          \pi^{-1}(y')\cdot x' + P'_{<l}\cdot a'_{<l}=1\pmod 2 .
+\]
+Add the slice $P'=(1,0,0,0)$, $a'=(1,0,0)$,
+with all $x',y'$ satisfying $y'_0=0$.
+These sets are disjoint and avoid the origin.
+
+\heading{The two transforms used to read the set}
+The transform of $\epsilon$ on $2j$ bits is $2^j\epsilon$, by tensoring the
+two-bit identity. Summing first over $x'$ gives
+\[
+ \sum_{x',y'}(-1)^{\pi^{-1}(y')\cdot x'+x\cdot x'+y\cdot y'}
+          =16(-1)^{\pi(x)\cdot y}.
+\]
+Indeed the inner sum survives only at $y'=\pi(x)$. These two formulas suffice
+to compute $e$ and read the bits in succession.
+
+\newpage
+% page | Distinct quartic blocks
+% proof A57.Witness.Short.Start.distinct A57.Witness.Seed.Normalized.read A57.Witness.Short.Window.separate
+% proof A57.Witness.Short.Window.separate A57.Witness.Short.low_bit A57.Witness.Short.next_bits A57.Witness.Short.recover_seed
+% proof A57.Witness.Short.formula A57.Witness.Short.initial_sum A57.Witness.Short.higher_sum A57.Witness.Short.address_sum
+% proof A57.Witness.Short.recover_seed A57.Witness.Short.digit_inj A57.Witness.Short.formula
+\pstart{Why the blocks are distinct}{Completing the proof of Theorem Q}
+
+For a sign $f$ on $2j$ free bits the transform of the indicator $(1-f)/2$
+is $2^{2j-1}[0]-\widehat f/2$. Here $[0]$ refers to the frequency on those bits.
+A fixed shift supplies its character sign.
+
+\lead{Read the address.} The three slices at $P'=0$ contribute a sign,
+twice an odd integer and four times an odd integer. Each includes the sign
+of its corresponding address bit. The four groups with $P'\ne0$ contribute
+odd multiples of $2^{3+l}$, and the extra slice contributes a multiple of 128.
+Thus $e$ modulo four gives $v_r$ since the second contribution is two modulo
+four. Now $x$ is known. The second contribution is determined up to the sign
+of $\xi$, and the third up to the sign of $u_r$ once $\xi$ is known.
+Read these two signs successively modulo eight and sixteen. At each step
+the next power has fixed residue regardless of its odd multiplier.
+
+\lead{Read the seed.} Subtract the three address contributions. For each $l$
+the main term of the corresponding group is
+\[
+ -2^{3+l}(-1)^{p_l+\pi(x)\cdot y+p_{<l}\cdot(a_*)_{<l}}.
+\]
+Its remaining term is a multiple of $2^{7+2l}$. Work modulo $256$.
+Only $l=0$ can matter.
+Together with the extra slice it contributes, modulo $256$,
+\[
+ 128\big([x=y=0]+[x=0,\ y_1=y_2=y_3=0]\big).
+\]
+This is zero in any exchange by the low-bit observation on page 22. If the magnitudes
+are in the same order it agrees for both frequencies, since then $q$ agrees.
+
+The invariant sign is the same in either comparison. Were the first different
+seed bit $l$, the change in its term would have exact valuation $4+l$,
+strictly below that of all later differences. Hence $p$ is determined.
+Now the radicands give the ordered magnitudes and then $q$. All polynomials
+are distinct. This proves Theorem Q.\done
+
+\lead{Check.} \code{examples/quartic.cpp} constructs the binary sets for each
+exponent from 17 through 23. It checks all identities and nonsquares with
+integers and sorts the polynomial keys independently of the decoding proof.

@@ -1,0 +1,800 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.02in,bottom=1.04in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{E1F1EF}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdfauthor={Brett Kuprel},pdftitle={Rank-two average mixing from two marks}}
+\pagestyle{empty}
+\linespread{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}}
+\newcommand{\heading}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\M}{\widehat M}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\slab}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\tightpage}{\linespread{1.10}\selectfont\setlength{\parskip}{5pt plus 1pt minus 1pt}}
+\newcommand{\pstart}[2]{\titleline{#1}{\sffamily\color{accent}#2\par}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+% page | Main results
+% proof A57.Boundary.criterion A57.Boundary.orders A57.Boundary.positive_iff
+% proof A57.Boundary.labelled_count A57.Boundary.Data.labelled
+\pstart{Rank-two average mixing from two marks}{Brett Kuprel \quad / \quad A57 technical supplement \quad / \quad December 2026}
+
+For a finite connected simple undirected graph with adjacency matrix $A$, let
+$\M$ be the time average of the transition probabilities of $\exp(itA)$.
+We study the graphs with $\rk\M=2$. Two vertices have the same \emph{state}
+here if their rows of $\M$ agree. At rank two the rows lie on a segment.
+Mark one vertex at each end, in order.
+
+\slab{\lead{Theorem A.} Marked isomorphism classes correspond bijectively to
+pairs consisting of a bounded word of $2n$ symmetric integer matrices of size
+three and a stable isotropic subgroup of a finite abelian group attached to
+the word, subject to the tests on page \pageref*{recipe}. Each accepted pair
+gives a single marked graph. Its adjacency matrix is forced.}
+
+The word records walks between the two marks and the sum of all vertices.
+It fixes a rational inner product space, a self-adjoint shift and a lattice.
+The remaining freedom is to enlarge this lattice. Counting certain unit
+vectors by residue gives the selection rule. A weighted independence polynomial
+counts the marked classes before any adjacency entry is computed.
+
+\heading{The questions from issue 161}
+\lead{States and degrees.} A graph on $131\,072$ vertices has four states
+and simple spectrum with every root quartic over $\Q$ (Q$_5$, page
+\pageref*{witness}). This works at every $2^k$ with $k\ge17$ (Q, page
+\pageref*{quartic}). Both the state count and the degree of a root can
+equal $2^r$ for each $r\ge43$. For every $\varepsilon>0$ and every sufficiently
+large fixed $r$, at least $X^{1-\varepsilon}$ orders up to $X$ admit such
+examples for all large enough $X$ (D, page \pageref*{spin}).
+
+\lead{Repeated roots.} Below order 128 only $C_4$ occurs.
+Regular examples exist at every $2^k$ with $k\ge51$ (G and R,
+pages \pageref*{lowerbound} and \pageref*{repeated}).
+
+\lead{Orders.} For positive odd $d$ put $g=\lceil\log_2d\rceil$.
+Every $d\,2^k$ with $k\ge7g+17$ works. For fixed $\varepsilon>0$
+and large $g$, $k\ge(5/3+\varepsilon)g$ suffices (H and J, pages
+\pageref*{hadamard} and \pageref*{joint}). For $d=1$ the exact range is $k\ge2$.
+For $d=3$, $k\ge6$ suffices, and orders 3 and 6 also work
+(W and V, pages \pageref*{powers} and \pageref*{twelve}).
+
+\lead{Odd orders.} At odd $n\ge11$ at least four states are necessary (T, page
+\pageref*{triple}). The only odd bipartite example is $P_3$ (F, page \pageref*{parts}).
+
+\lead{Scope.} C computes the marked count (page \pageref*{executable}).
+U gives an exact test for every order (page \pageref*{sizes}). Its integers
+encode a sum over binary inputs. A simple description of all orders remains
+open. See page 120 for the correction to the earlier occurrence test.
+
+\newpage
+% page | Parameters and output
+% proof A57.Boundary.matrices A57.Boundary.bases A57.Boundary.Extension.connected A57.Boundary.Extension.rank
+% proof A57.Boundary.Data.marked_classes A57.Boundary.Extension.marked_iso
+\pstart{The parameters of Theorem A}{A construction at any prescribed order $n\ge2$}
+\label{recipe}
+Take a word $(H_0,\ldots,H_{2n-1})$ of symmetric $3\times3$ matrices.
+Entries of $H_k$ are integers between zero and $n^{k+2}$. The starting matrix is
+\[
+ H_0=\begin{pmatrix}1&0&1\\0&1&1\\1&1&n\end{pmatrix}.
+\]
+\lead{Space.} Form the two block Hankel matrices $(H_{i+j})$ and $(H_{i+j+1})$
+for $0\le i,j<n$. The first must be positive semidefinite of rank $n$ and
+the second must kill its kernel. On the quotient by the kernel the first
+gives the inner product and the second the form $\pair{x}{Ty}$. Call the
+three initial vectors $a,b,j$. Require
+$\tr T=0$ and $\tr T^2=\pair j{Tj}$.
+
+\lead{Spectral conditions.} At a simple root at least one of $a,b$ has
+nonzero projection. At a double root their projections are nonzero and
+orthogonal. No other multiplicities are allowed. Use orthonormal spectral
+coordinates, taking the two projected lines at every double root.
+Require $(a_i^2)\ne(b_i^2)$ and some $a_i b_i\ne0$.
+
+\lead{Lattice.} Let $W$ be the integer span of $T^k a,T^k b,T^k j$ for
+$0\le k<n$. Require $TW\subseteq W$. With $W^\#$ the dual let
+$\D=W^\#/W$. List the $T$-stable subgroups $H\le\D$ on which the inner
+product is zero modulo one. These choices depend only on the word.
+
+\lead{Weights.} Count in each residue $g$ the vectors $x\in W^\#$ with
+$\pair jx=1$ and
+\[
+ x_i^2=(1-t)a_i^2+tb_i^2\quad\text{for all }i,\qquad 0\le t\le1.
+\]
+If there is any double root, allow only $t=0,1$. Write $w(g)$ for the count.
+
+\slab{\lead{Rule.} Keep $H$ exactly when $\sum_{g\in H}w(g)=n$.
+Use the counted vectors in these residues as vertices, with marks $a,b$.
+The adjacency entry at $x,y$ is $\pair{x}{Ty}$. No further test is needed.}
+
+\newpage
+% page | Why there are two marks
+% proof A57.continuous_time_limit Modes.mean_probability
+% proof A57.Boundary.endpoints_iff A57.Boundary.feature_line
+% proof A57.Boundary.Recovery.recover_at A57.Boundary.Recovery.recover_profiles
+\pstart{Why two vertices suffice}{Rank two forces joint cyclicity, including at repeated roots}
+
+Let $E_\theta$ be the distinct orthogonal spectral projectors. Integrating
+the cross terms $e^{it(\theta-\phi)}$ gives
+\[
+ \M_{uv}=\lim_{T\to\infty}\frac1T\int_0^T|(\exp(itA))_{uv}|^2\,dt
+        =\sum_\theta(E_\theta)_{uv}^2.
+\]
+This is the Gram matrix of
+$F_u=((E_\theta e_u)(E_\theta e_u)^\top)_\theta$ with Frobenius products.
+Each tuple has total trace one. The Gram map preserves linear relations
+among these tuples because a vector in their span perpendicular to every
+tuple is zero. Thus rank two is equivalent to a nonconstant affine line of
+tuples. Marks at its two ends are exactly the marks defined using $\M$.
+
+\heading{Splitting a multiple eigenvalue}
+Project each tuple to one eigenspace. The two endpoint vectors there span
+the whole space, since every outer product is a convex combination of
+the two outer products and the projected vertices span. The dimension is
+at most two. In dimension two an interior combination has rank two,
+impossible for an outer product. Thus every vertex is at an endpoint.
+
+In this case the sum of the projected outer products is the identity.
+It is a sum of positive multiples of the two independent endpoint products,
+so the two projected lines are orthogonal. Choose them as coordinate lines.
+All columns with the same eigenvalue then have disjoint supports.
+We call such a basis \emph{split}. Its squared rows are precisely the
+nonzero-coordinate part of the tuples in these coordinates.
+
+\heading{What the marks see}
+Now $a,b$ represent the two vertex vectors in spectral coordinates.
+Their projections span every eigenspace. Interpolating the spectral projectors
+as polynomials in $A$ of degree below $n$ proves that their first $n$ powers
+span the full space over $\R$. Connectivity supplies a strictly positive
+Perron column, seen by both. These facts prove the spectral conditions
+and explain why marking two vertices works even when a single vertex
+cannot be cyclic.
+
+\newpage
+% page | The moment space
+% proof A57.Boundary.Data.determination A57.Boundary.Data.matching
+% proof A57.Boundary.Data.bounded_finite A57.Boundary.Data.fiber_finite
+% proof A57.Boundary.Extension.records A57.Boundary.Extension.walks
+\pstart{Building the space from integer data}{The full operator is determined before the other vertices are chosen}
+
+Call the two Hankel matrices $B,C$, and write $u_{i,l}$ for the class of
+standard coordinate $(i,l)$ in the quotient. Since $C$ is symmetric and
+kills $\ker B$, it defines a symmetric form there. The positive definite
+quotient metric provides its unique self-adjoint operator $T$. For $i<n-1$
+and every $k,m$,
+\[
+ \pair{u_{k,m}}{T u_{i,l}}=(H_{i+k+1})_{ml}
+                         =\pair{u_{k,m}}{u_{i+1,l}}.
+\]
+Thus $u_{i,l}=T^i u_{0,l}$. The first form gives every moment through $2n-2$,
+and the last corner of $C$ gives $2n-1$. This proves existence for the
+realization step. The Gram construction also gives uniqueness up to an
+isometry intertwining $T$ and respecting all three initial vectors.
+Rational row reduction realizes the quotient and both forms over $\Q$.
+
+\heading{Why the bounds suffice}
+In a graph let $U=(e_a,e_b,\one)$ be the three columns in vertex coordinates.
+Then $H_k=U^\top A^k U$ counts length-$k$ walks between the indicated sets.
+Each term is nonnegative and the displayed bound follows by counting all
+walks. Joint cyclicity gives rank $n$. Trace zero follows from no loops,
+and $\tr A^2=\one^\top A\one$ counts ordered edges on both sides.
+The lattice is integral and stable under $A$ by Cayley--Hamilton.
+
+\heading{Equivalent spectral formulation}
+For two spectral realizations take the union of their distinct roots.
+There are at most $2n$. Interpolation from the word recovers the $3\times3$
+Gram matrix of the projected initial vectors at every root by summing
+the moments with the coefficients of the corresponding interpolation
+polynomial. No root can be invisible to both marks. At a simple root the
+Gram matrix fixes the three coordinates up to a simultaneous sign.
+At a double root do this separately along the two marked lines.
+Thus the word fixes the spectral data up to signed permutation. This is
+the route used by the Lean proof. The rational quotient gives the
+algorithm without guessing any real numbers.
+
+\newpage
+% page | Integral extensions
+% proof A57.Boundary.Data.group_finite A57.Boundary.Data.representative
+% proof A57.Boundary.Data.finite_candidates A57.Boundary.Data.finite_box
+% proof A57.Boundary.Extension.inverse A57.Boundary.Extension.lift_code
+\pstart{The finite group of choices}{An integral extension is specified by a subgroup}
+
+Since $B$ is integral, so is the inner product on $W$. Joint cyclicity
+gives full rank. Powers beyond $n-1$ add nothing by the stability test.
+Write
+\[
+ W^\#=\{x:\pair xw\in\Z\text{ for all }w\in W\},\qquad \D=W^\#/W .
+\]
+In a basis of $W$ with Gram matrix $G$, the dual is $G^{-1}\Z^n$ and
+$|\D|=\det G$. Pairing two representatives modulo one gives a well-defined
+nondegenerate pairing on $\D$, since $(W^\#)^\#=W$. The shift preserves
+the dual by self-adjointness. It induces a self-adjoint endomorphism of $\D$.
+
+\heading{The correspondence}
+If $L$ is an integral, $T$-invariant lattice containing $W$, its vectors pair
+integrally with $W$, so $W\subseteq L\subseteq W^\#$. Its image $H=L/W$
+is stable and totally isotropic, meaning every pairing in $H\times H$ is zero
+modulo one. Conversely the inverse image $L_H$ of any such subgroup has
+all these properties. The two operations are inverse. In particular there
+are only finitely many choices.
+
+\heading{One table for all subgroups}
+Let $\mathcal X$ be the set of vectors counted by the rule on
+page \pageref*{recipe}. Each is a unit vector since the squared profile is
+a convex combination of two unit profiles. Hence $\mathcal X$ is finite by
+discreteness of the dual. More explicitly, for any basis $w_i$ of $W$ it suffices
+to try integers $\pair{w_i}x$ between $-\norm{w_i}$ and $\norm{w_i}$. Each list
+determines at most one vector. A faster option using number fields follows below.
+
+Both marks are in $\mathcal X\cap W$. A single table of weights
+$w(g)=|\{x\in\mathcal X:x+W=g\}|$ counts the shell
+$\mathcal X\cap L_H$ of every extension, including those which will be too
+small. The subgroup choices themselves do not use this table.
+
+\newpage
+% page | Why the output is a graph
+% proof A57.Boundary.Extension.binary A57.Boundary.force_binary
+% proof A57.Boundary.Extension.connected Layers.local_iff
+% proof A57.Boundary.Extension.rank A57.Boundary.Extension.split
+\pstart{Saturation forces adjacency}{The two scalar tests on the word now take effect}
+
+Two different shell vectors have integral inner product in $[-1,1]$.
+Equality in absolute value would make them equal or opposite, and both
+pair to one with $j$. Thus they are perpendicular. It follows that
+\[
+ \sum_{g\in H}w(g)\le n .
+\]
+At equality they are an orthonormal basis. Every element of $L_H$ has
+integral coefficients in this basis, so they generate $L_H$ over $\Z$.
+Also $j$ is their sum. In particular $L_H$ is unimodular.
+
+\heading{Two scalar identities}
+In this basis the matrix $A_{xy}=\pair x{Ty}$ is integral by stability and
+symmetric by self-adjointness. The second identity on the word gives
+\[
+     \sum_{x,y} A_{xy}^2=\tr T^2=\pair j{Tj}=\sum_{x,y}A_{xy}.
+\]
+For integers $c$ the quantity $c^2-c$ is nonnegative, vanishing just at
+zero and one. Hence every entry is binary. Trace zero removes the diagonal.
+This argument is closely related to the integral-matrix observation of
+Wang, Wang and Yu [W]. Here the two scalar identities precede the choice of
+a lattice and do not require a reference graph.
+
+\heading{Connectivity and the rank}
+A coordinate seen by both marks belongs to a simple root, since the marked
+lines at a double root are separate. Its square is positive at every vertex
+by interpolation between the two endpoints. In a disconnected graph a simple
+eigenvector vanishes off one component. Hence the graph is connected.
+
+Writing the shell vectors as rows gives an orthogonal eigenbasis matrix.
+At a double root the restriction to $t=0,1$ makes the two columns disjoint.
+Thus the basis is split and the Gram argument applies. The squared rows lie
+on a segment and include its two distinct ends. The average has rank two,
+and the selected marks really are endpoints.
+
+Conversely for a marked graph take the image of its integer vertex lattice
+in split coordinates. It contains $W$, is integral and stable, and supplies
+all $n$ vertex vectors. The bound above gives equality, completing existence
+in both directions.
+
+\newpage
+% page | Marked and unmarked counts
+% proof A57.Boundary.unmarked_count A57.Boundary.unmarked_bijection A57.Boundary.Views.recover A57.Boundary.Extension.controls
+% proof A57.Boundary.Data.bijection A57.Boundary.Data.everything A57.Boundary.Data.unique_output
+% proof A57.Boundary.Data.labelled A57.Boundary.Motion.matrix A57.Boundary.Extension.rigid
+% proof A57.Boundary.Data.invariant A57.Boundary.Data.labelled
+% proof A57.Boundary.automorphism_count A57.Boundary.Views.same_table A57.Boundary.Views.determined
+% proof A57.Boundary.labelled_graphs A57.Boundary.Extension.markings A57.Boundary.Endpoints.cardinal
+\pstart{Removing the marks}{One integer table per isomorphism class}
+\tightpage
+
+\lead{Marked uniqueness.} For each shell vector $x$ record the $2n$ integers
+\[
+       \big(\pair{T^i a}x,\ \pair{T^i b}x\big)_{0\le i<n}.
+\]
+These walks from the marks determine $x$ by joint cyclicity. A marked
+isomorphism preserves the word. Identify the two moment spaces by their
+unique marked isometry. Corresponding vertices have the same coordinates.
+Thus the lattices generated by the two shells agree, and so do their
+subgroups. Equal subgroups give identical shells and entries. This proves
+Theorem A, including independence of spectral coordinates.\done
+
+\heading{One more step replaces the word}
+For \emph{any} ordered pair of shell vectors in place of $a,b$, make the
+same table through time $n$ inclusive. Denote by $P$ its columns at times
+$0,\ldots,n-1$ and by $Q$ the corresponding successors. Keep tables with
+$\rk P=n$. The original marks qualify. Sort each table by rows and choose
+the least table in a fixed order, for instance lexicographic.
+
+An isomorphism preserves the set of tables. Conversely the rows of any
+kept table are distinct. Matching them gives the vertex bijection. In
+that row order the adjacency matrix satisfies
+\[
+                           A P = Q .
+\]
+Since $P$ has full row rank, this determines $A$. In fact the number of
+pairs giving the chosen table equals the order of the automorphism group.
+Each matching gives an automorphism, the two vertices are identified at
+time zero, and fixing them fixes every row.
+
+\heading{Counting labelled graphs}
+Each marked class gives $n!$ labelled objects. Let $m_0,m_1$ count the
+vertices at the two ends in its shell. A fixed labelled graph admits exactly
+$2m_0m_1$ ordered markings, since the endpoints are intrinsic. Thus the
+number of distinct labelled adjacency matrices is
+\[
+             n!\sum_{(\text{word},\,H)}\frac1{2m_0m_1},
+\]
+over the accepted pairs of Theorem A with one realization per word.
+The formula allows automorphisms exchanging the ends.
+
+\newpage
+% page | A counting polynomial
+% proof A57.Boundary.Data.count A57.Boundary.Data.realize_term A57.Boundary.Data.support_injective
+% proof A57.Boundary.Data.degree_bound A57.Boundary.Data.term_bound
+% proof A57.Boundary.Data.selfdual A57.Boundary.Data.annihilator
+\pstart{An exact count from weighted residues}{Theorem B and the order criterion}
+
+Let $\mathcal R$ consist of the residues with positive weight. Say $g,h$
+are compatible if the subgroups generated by their respective $T$-orbits
+are perpendicular modulo one. Include the test for $g=h$. Since the induced
+operator is self-adjoint, the test is
+\[
+ \pair{g}{T^i h}=0\pmod1\qquad(0\le i<n).
+\]
+Indeed $T$ has integral matrix on $W$, so Cayley--Hamilton gives all later
+powers, and powers can be moved between the arguments. For a word $u$
+that passed the preliminary tests define
+\[
+ P_u(z)=\sum_{\substack{S\subseteq\mathcal R\\
+                       g,h\text{ compatible for every }g,h\in S}}
+                   z^{\,\sum_{g\in S} w(g)} .
+\]
+Give rejected words the zero polynomial.
+
+\slab{\lead{Theorem B.} The degree is at most $n$. The coefficient $[z^n]P_u$
+counts the marked classes of this word. Thus order $n$ occurs if and only if
+$\sum_u[z^n]P_u>0$ over the bounded words of page \pageref*{recipe}.}
+
+Indeed each term generates a stable isotropic subgroup $H$, so its weight
+is at most the shell size, at most $n$. At weight $n$ every occupied residue
+of $H$ is present, since any omission would increase the weight on passing
+to the full support. Conversely every full subgroup contributes its occupied
+residues, which generate it since the shell generates $L_H$. This is a
+bijection. In fact $H=H^\perp$, since the dual lattice is $L_H$ itself.\done
+
+\heading{Evaluation}
+After discarding self-incompatible residues, branch on any remaining $g$.
+The terms omitting $g$ give the polynomial with $g$ deleted. The other terms
+give $z^{w(g)}$ times the polynomial with $g$ and all its conflicts deleted.
+The empty alphabet gives one. The top coefficient counts actual objects.
+No signed cancellation or subsequent separation condition occurs.
+% end formal core
+
+\newpage
+% page | Exact computation
+\pstart{Computing the weights over $\Q$}{A smaller search than listing the integer box}
+
+One may take a principal nonsingular submatrix of the Hankel metric to get
+coordinates, then use Hermite normal form to find a basis of $W$. All matrices
+in the rest of the calculation are rational. Factor the characteristic
+polynomial of $T$ over $\Q$. Since $T$ is self-adjoint, its minimal polynomial
+is the square-free part. The Chinese remainder idempotents split the space
+orthogonally into the summands for its distinct irreducible factors $f$.
+
+\heading{A grid for the parameter}
+In the simple case put
+\[
+       d=\gcd_{0\le k<n}|(H_k)_{aa}-(H_k)_{bb}|.
+\]
+This is positive by interpolation and the distinct squared rows. A vector
+in a stable integral extension has integral $\pair x{T^k x}$. This is the
+linear interpolation with parameter $t$ between the two marked returns,
+so $dt\in\Z$. It suffices to try $0,1/d,\ldots,1$. Omitted vectors cannot even
+be in a self-compatible residue, since such a residue generates an admissible
+subgroup with its orbit. Thus the pruning preserves the whole polynomial.
+With a double root only $0,1$ are needed from the start.
+
+\heading{One sign per irreducible factor}
+In a simple summand a nonzero projected mark, say $a_f$, generates it over
+$K=\Q[X]/(f)$ with $X$ acting by $T$. Write $b_f=\beta a_f$.
+A rational solution on this summand has the form $x_f=r a_f$ with
+\[
+                       r^2=1-t+t\beta^2\qquad(r\in K).
+\]
+Indeed the equations in real eigenlines are exactly the images of this
+equation under all embeddings. Interchange the marks and replace $t$ by
+$1-t$ if necessary. Factor the quadratic in $K$ to get zero, one or two
+choices. At a doubled factor the two orthogonal cyclic subspaces generated
+by the marks exhaust the summand. The prescribed endpoint forces the other
+part to vanish, and on the selected part $r^2=1$. So this also gives one sign.
+
+Add the pieces, keeping just the sums with $\pair jx=1$ and integral
+pairings with a basis of $W$. Reduce coordinates modulo one for the weights.
+In particular there is no need to compare approximate eigenvalues.
+
+\newpage
+% page | Local choices
+\pstart{Generating the lattices prime by prime}{A second route that uses only the metric and the shift}
+
+For a full subgroup $H=H^\perp$ we have $|H|^2=|\D|$. This also follows
+from the change of determinant by the square of the index. Thus a nonsquare
+determinant rules out all outputs. In a cyclic discriminant group there
+is at most one subgroup of this size. Such a word can give at most one
+marked class, regardless of the size of the weight table.
+
+The primary parts of $\D$ are preserved by $T$ and pair trivially with
+one another, since the order of a pairing divides both orders. Every
+subgroup is the direct sum of its primary parts. We may therefore choose
+stable self-perpendicular subgroups independently at each prime. For
+$p^{2e}\parallel\det G$ the required index at $p$ is $p^e$.
+
+\heading{One step of the local recursion}
+Start from $W$ and use a basis of the current integral lattice, with Gram
+matrix $G'$ and integral shift $T'$. In a larger stable integral lattice of
+$p$-power index, the quotient contains a minimal nonzero stable subgroup
+killed by $p$. This is a simple $\F_p[X]$-module. For an irreducible factor
+$f$ of the characteristic polynomial modulo $p$, of degree $d$, try nonzero
+generators represented by $v/p$ with
+\[
+        v\bmod p\in\ker(G'\bmod p)\cap\ker f(T'\bmod p).
+\]
+The first kernel gives integral pairings with the current lattice. The
+second gives an orbit of dimension $d$. To adjoin it test
+\[
+              v^\top G' (T')^i v=0\pmod {p^2}
+                       \qquad (0\le i<d).
+\]
+These tests are sufficient. Higher powers are combinations of the first
+$d$ modulo $p$, and the first kernel supplies the extra factor of $p$ in
+the pairing. Self-adjointness moves powers between arguments.
+
+Adjoin the $d$ orbit vectors divided by $p$, reducing the remaining
+index exponent by $d$. Discard overshoots and merge equal lattices by
+Hermite normal form. The minimal-subgroup argument proves completeness by
+induction. Once the exponent is zero, combine the local choices and sum the
+weights of residues in each product. No vertex vectors are needed to build
+the local lists.
+
+
+\newpage
+% page | Two small words
+\pstart{When a unique lattice is enough}{Two examples where the discriminant group is trivial}
+
+\lead{Order four.} Use $H_0$ from page \pageref*{recipe}. For $1\le k<8$
+put $(H_k)_{aj}=(H_k)_{bj}=2^k$ and $(H_k)_{jj}=4\cdot 2^k$.
+For even $k$ the leading two by two block is $2^{k-1}I$. For odd $k$ exchange
+its columns. In the moment space put $c=Ta-b$ and $d=Tb-a$.
+Directly from the moments,
+\[
+ \{a,b,c,d\}\text{ is orthonormal},\qquad j=a+b+c+d,\qquad
+ Ta=Td=b+c,\quad Tb=Tc=a+d .
+\]
+These identities also give a realization of the whole word in dimension four.
+The spectrum is $2,-2,0,0$. The zero lines are $a-d$ and $b-c$.
+The lattice already contains the four unit vectors, two at each endpoint.
+Thus $P_u=1+z^4$. The single marked class gives the cycle, accounting for
+$4!/(2\cdot2\cdot2)=3$ labelled graphs.
+
+\heading{An obstruction at order seven}
+The file \code{examples/word7.json} gives the upper triangular entries in order
+$aa,ab,aj,bb,bj,jj$. Its first four rows are
+\[
+ \begin{pmatrix}
+ 1&0&1&1&1&7\\0&0&1&0&4&16\\1&1&3&4&10&46\\0&1&8&4&30&128
+ \end{pmatrix}.
+\]
+The full word passes the preliminary tests with $\det G=1$ and characteristic
+polynomial $z(z-1)(z+1)(z+2)(z^3-2z^2-3z+2)$. The return differences at
+steps two and three are $-3,-4$. Hence only the endpoints are needed.
+
+For $a$ all five factors are visible. In the order of the displayed factors
+the pairings of its pieces with $j$ are $(1/2,0,0,0,1/2)$. For $b$ only the
+last two factors are visible, with pairings $(0,1)$. Of the resulting eight
+and two sign choices, integral pairing with $W$ leaves respectively
+\[
+                  a,\ j-a-b-Tb\qquad\text{and}\qquad b .
+\]
+Thus $P_u=1+z^3$. The underlying lattice is unique but the shell is too small.
+The degree bound in [K] gives a separate check here, since two states cannot
+account for the cubic factor.
+
+
+\newpage
+% page | One word, two graphs
+\pstart{Two different outputs at order sixteen}{The extension parameter carries real information}
+
+Use the full 32 rows in \code{examples/word16.json}, beginning with
+\[
+ \begin{array}{rrrrrr}
+ \toprule
+ aa&ab&aj&bb&bj&jj\\ \midrule
+ 1&0&1&1&1&16\\0&1&5&0&6&88\\5&2&28&6&33&488\\6&16&155&6&183&2704\\
+ 74&52&859&101&1014&14984\\ \bottomrule
+ \end{array}
+\]
+Here $\sqrt{\det G}=12\,288=2^{12}\cdot3$. The local recursion gives five
+choices at two and one at three. The grid and field calculation gives 24
+vectors in 23 residues. Independently the polynomial calculation gives
+the following coefficients.
+\[
+ \begin{array}{c|rrrrrr}
+ \toprule
+ k&0&1&2&3&4&5\\[1pt]
+ [z^k]P_u&1&22&168&730&2154&4706\\
+ \midrule
+ k&6&7&8&9&10&11\\[1pt]
+ [z^k]P_u&7992&10862&12011&10868&8008&4732\\
+ \midrule
+ k&12&13&14&15&16\\[1pt]
+ [z^k]P_u&2184&756&184&28&2\\
+ \bottomrule
+ \end{array}
+\]
+The five shell sizes are $8,8,8,16,16$. Both routes give the same two full supports. Here are their
+outputs in graph6 format, with the ordered marks at vertices $(5,11)$
+numbering from zero.
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Graph & Cliques of size four\\ \midrule
+\verb|OQGSQHHdKKAtYAIYQQZAk| & 0\\
+\verb|OcGI`HDMHcOlEipAWIXSi| & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the outputs remain nonisomorphic on forgetting the marks, although
+they agree on every moment of the three initial vectors, even after the
+recorded range. These checks are reproduced in \code{boundary\_checks.py}.
+The input word was taken from a known example at this order. No output
+matrix is used during its reconstruction.
+
+\newpage
+% page | Starting with the order
+\pstart{Enumerating without an input graph}{Pruning the words by the two trace identities}
+
+Trying every word proves finiteness but wastes nearly all the work.
+Here is the order-only implementation in \code{boundary\_orders.py}.
+For $n\ge3$ orient the marks by increasing degree. Their degrees $d,f$
+are the extremes since $(A^2)_{vv}$ is affine in the state.
+Take a degree multiset with even sum $D\ge2n-2$, entries from $1$ to $n-1$,
+and let $e$ be zero or one. Then
+\[
+ H_1=\begin{pmatrix}0&e&d\\e&0&f\\d&f&D\end{pmatrix},\qquad
+ H_2=\begin{pmatrix}d&c&u\\c&f&v\\u&v&\sum_i d_i^2\end{pmatrix}.
+\]
+Among the other $n-2$ vertices the two neighbour counts are $d-e,f-e$.
+Bound $c$ by possible intersections. Bound $u-ef$ by the least and greatest
+sums of $d-e$ remaining degrees, and similarly for $v-ed$.
+
+\heading{Extending an orthogonal basis}
+Start the list of integral vectors $B_i$ with $a,b,j$. In order process
+$TB_i$, appending it if independent. Call the unnormalized Gram--Schmidt
+vectors $P_i$, their squared norms $g_i$, and set $C_{ki}=\pair{P_k}{TP_i}$.
+At step $i$ earlier columns are known. In increasing order of $k\ge i$ in
+the current list try the integer $\pair{B_k}{TB_i}$. It is nonnegative since
+both are walk vectors. It is even for $k=i$ by symmetry and absence of loops.
+For $i<3$ these inner products already follow from $H_1,H_2$.
+
+Since the triangular change of basis is unitriangular, subtracting known
+terms gives $C_{ki}$. Charge against $\tr T^2=D$ the quantity
+$(2-[k=i])C_{ki}^2/(g_i g_k)$, a finite interval test. Also try the integer
+$\norm{TB_i}^2$. Subtract the squared projection on the current list to get
+the residual $g\ge0$. If positive, append the vector and charge $2g/g_i$.
+Indeed all earlier shifted vectors lie in the old span. At all times
+the unfilled trace squared is at most the number of remaining diagonal
+entries times the energy left, by Cauchy--Schwarz.
+
+
+\newpage
+% page | Enumeration through order eight
+\pstart{What the order calculation returns}{The data below start from $n$ alone}
+
+Stop at a closed list. If the dimension is below $n$, no completion
+is possible by joint cyclicity. In dimension $n$ require the exact trace
+and energy. The completed shift determines the entire word. Retain the
+moment bounds and integrality, using $(n-1)^k$ for counts from a single
+vertex and $n(n-1)^k$ for the total. Closed walks of odd length pair
+with their reverses. At length three the trace is a multiple of six.
+
+As a further check, for $3\le k\le n$ write $a_k,b_k$ for the two marked
+returns. For $d\ne f$ affine interpolation and summation give
+\[
+ (f-d)(\tr T^k-na_k)=(D-nd)(b_k-a_k).
+\]
+For $d=f$ use that the mean lies between the two returns. All these
+restrictions are necessary. Apply Theorem B to distinct surviving words,
+then include both orientations of every productive word, without duplication.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Prefixes & Shifts & Words & Marked classes & Labelled graphs\\
+\midrule
+3 & 2 & 2 & 2 & 2 & 3\\
+4 & 14 & 4 & 4 & 7 & 21\\
+5 & 69 & 15 & 2 & 0 & 0\\
+6 & 511 & 80 & 12 & 8 & 360\\
+7 & 2\,941 & 922 & 7 & 0 & 0\\
+8 & 16\,743 & 29\,159 & 53 & 20 & 25\,200\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Prefixes are distinct choices of $H_1,H_2$. Shifts are counted before the
+return checks. Words are counted after those checks and before orientation
+is restored. Orders one and two give no examples, by direct calculation.
+
+The independent connected graph census through order eleven in [K] has
+nine classes. All occur through eight. The calculation agrees on every
+marked class, including its word, and on the labelled totals. In particular
+the seven marked classes at order four do not stand for seven distinct
+unmarked graphs. No estimate of efficiency at large orders is intended.
+
+\newpage
+\input{examples/Symmetry.tex}
+\newpage
+\input{examples/Quartic.tex}
+\newpage
+\input{examples/Witness.tex}
+\newpage
+\input{examples/Hadamard.tex}
+\newpage
+\input{examples/Repeated.tex}
+\newpage
+\input{examples/Hankel.tex}
+\newpage
+\input{examples/Gap.tex}
+\newpage
+\input{examples/Joint.tex}
+\newpage
+\input{examples/Many.tex}
+\newpage
+\input{examples/Sizes.tex}
+\newpage
+\input{examples/jepa-Parity.tex}
+\newpage
+\input{examples/jepa-Peak.tex}
+\newpage
+\input{examples/jepa-Triple.tex}
+\newpage
+\input{examples/jepa-Spin.tex}
+\newpage
+\input{examples/jepa-Parts.tex}
+\newpage
+\input{examples/jepa-Lift.tex}
+\newpage
+\input{examples/jepa-Powers.tex}
+\newpage
+\input{examples/jepa-Twelve.tex}
+
+\newpage
+% page | Scope of verification
+\pstart{What has been checked}{Statements, computations and remaining questions}
+\label{verification}
+\tightpage
+
+\lead{Lean.} The entry point \code{A57/Boundary.lean} proves the order
+criterion for the actual walk and the count at one word. The supporting
+modules prove finiteness, invariance, both directions, marked isomorphism,
+the polynomial degree bound and top coefficient, the unmarked bijection,
+automorphism count and labelled total. This proof uses spectral coordinates
+and a noncomputable choice. The lattice uses all nonnegative powers,
+equal to the finite span over $\Z$ under the stability test.
+
+\code{A57/Hankel.lean} gives a separate executable count and proves
+agreement at every word. The audit checks that the program uses no real
+numbers, graph, spectral data or earlier search. The faster methods on
+pages 9--10 and the cost discussion on page 71 are written arguments.
+
+\code{Witness/Conclusion.lean} proves Theorem Q$_5$ for the explicit
+graph, including the limit, the rank, the four states, connectivity, simple
+spectrum and quartic degrees. In \code{Witness.lean},
+\code{four\_state\_powers} proves that four vertex degrees occur throughout Q.
+The proofs of H, J and M include the auxiliary matrices, exponent bounds
+and counts of distinct orders.
+\code{Witness.lean} also proves R for every $d\ge51$, including regularity, connectedness,
+the double-root count, two states and the time-average rank.
+
+\code{A57/Signs.lean} proves S. \code{A57/Gap.lean} proves G, including
+the order-four case and the arithmetic bounds. \code{A57/Sizes.lean}
+proves U. \code{A57/Parity.lean}, \code{A57/Peak.lean} and \code{A57/Triple.lean} prove P, E and T. \code{A57/Spin.lean}, \code{A57/Parts.lean},
+\code{A57/Lift.lean}, \code{A57/Powers.lean} and \code{A57/Twelve.lean} prove D, F, L, W and V. Run \code{./verify.sh}.
+The audit checks proof links on pages 1--8 and 15--118. These are checks
+of theorem dependencies. Mathematical interpretation still requires a reader.
+
+\lead{Examples.} Run \code{./verify-boundary.sh} for the arithmetic checks,
+including direct execution of C and regeneration of the Q$_5$ certificate.
+The worked examples on pages 11--14 include a comparison with the census.
+
+In the \code{examples} directory, \code{Checks.lean} verifies the
+permutation in Q independently and \code{quartic.cpp} checks all blocks
+at orders $2^{17}$ through $2^{23}$ among powers of two. For R, \code{repeated.py} tests the
+local identities, regions and sampled frequencies. The proof for $2^{51}$ uses
+symbolic transforms throughout. For J and M, \code{joint.py} and
+\code{many.py} check small matrices, transforms, decoding and bounds.
+For D, F, L, W and V see \code{jepa-spin.py}, \code{jepa-parts.py},
+\code{jepa-lift.py}, \code{jepa-powers.py} and \code{jepa-twelve.py}.
+
+\slab{\lead{Open scope.} U gives an exact arithmetic test without
+enumerating words. A simple pattern for the orders and a practical
+test at large orders remain open. Independent assessment of the
+proofs and of the proposed classification is pending.}
+
+\newpage
+% page | Context and sources
+\pstart{Context and sources}{Open Quantum Problems A57}
+\tightpage
+
+\lead{Revision.} The \href{https://github.com/jpbruneton/open_quantum_problems/issues/161\#issuecomment-7897698777}{review of issue 161}
+points out that expanding $c(S)$ in [K] returns the original existence
+question for a given basis $Q$. Does $Q$ diagonalize a loopless binary
+adjacency with distinct eigenvalues on overlapping columns? I withdraw the
+claim that this test alone describes the occurring bases. The earlier bound
+counts trials and gives no practical speed claim. The constructions here
+do not use its sign-rigidity or four-block estimates.
+
+A--C start with integer moments. They fix the shift before any lattice
+choice. Selection counts unit vectors by residue. Binary entries,
+connectivity and rank then follow. The examples and order results
+stand independently of how this parametrization is assessed.
+
+\heading{References and related work}
+G. Coutinho and K. Guo,
+\href{https://doi.org/10.1515/spma-2024-0025}{Selected open problems in continuous-time quantum walks},
+\emph{Special Matrices} 12 (2024), 20240025. See also
+\href{https://openquantumproblems.com/p/A57}{the A57 problem page}.
+
+C. Godsil and J. Smith,
+\href{https://arxiv.org/abs/1709.07975}{Strongly cospectral vertices}.
+For the meaning of equal states in the two-class case, see also [K].
+
+[W] W. Wang, W. Wang and T. Yu,
+\href{https://arxiv.org/abs/2108.01888}{Graphs with at most one generalized cospectral mate}.
+See the argument forcing binary entries from integrality.
+
+B. Liu, \href{https://doi.org/10.5281/zenodo.24995075}{infinite family of connected rank-two graphs},
+Zenodo, December 2026.
+
+[N] J. Nistal,
+\href{https://github.com/n1stal/conjecture-lab/blob/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/rank-two-average-mixing/PROOF.md}{rank-two construction},
+December 2026. The constructions build on these earlier sign recursions.
+
+[G] M. Golay, \href{https://doi.org/10.1109/TIT.1961.1057620}{Complementary series},
+\emph{IRE Transactions on Information Theory} 7 (1961), 82--87.
+
+[C] R. Craigen,
+\href{https://doi.org/10.1016/0097-3165(95)90002-0}{Signed groups, sequences, and the asymptotic existence of Hadamard matrices},
+\emph{Journal of Combinatorial Theory, Series A} 71 (1995), 241--254.
+
+[K] B. Kuprel,
+\href{https://github.com/Kuprel/oqm-a57/tree/a454dc713acff1335bc88544d433d9e8a62aa459}{earlier manuscripts, formal proofs and census},
+December 2026. Includes the split-basis and distance-regular results.
+
+\heading{Provenance}
+Brett Kuprel selected the problem and directed the work. OpenAI Codex
+assisted with the literature search, mathematical arguments, Lean proofs,
+programs, checks and manuscript. This is an AI-assisted research draft
+awaiting independent review.
+\end{document}

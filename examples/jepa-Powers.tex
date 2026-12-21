@@ -1,0 +1,183 @@
+% page | All powers of two
+% proof A57.powers_of_two A57.Powers.panels A57.Powers.Ready.achieved A57.TwoLayer.Board.quadratic A57.TwoLayer.Board.equal_size A57.Powers.degree A57.continuous_time_limit
+% proof A57.power_orders A57.TwoLayer.positive A57.TwoLayer.small A57.TwoLayer.relabel A57.Powers.panels
+% proof A57.Powers.Ready.achieved A57.TwoLayer.Board.connected A57.TwoLayer.Board.roots A57.TwoLayer.Board.rank A57.TwoLayer.Board.count A57.TwoLayer.Board.state
+\pstart{All powers of two}{Two equally large classes distinguished by degree}
+\label{powers}
+\tightpage
+
+\slab{\lead{Theorem W.} A connected graph of average rank two on
+$N=2^k$ vertices exists exactly when $k\ge2$. We can arrange that
+every eigenvalue is simple and quadratic over $\Q$. The two states
+are precisely the degree classes. Both have size $N/2$. The degrees
+are $1,2$ at $N=4$ and $N/2-2,N/2-1$ thereafter.}
+
+At orders one and two the only connected graphs have rank one.
+For the construction, put $m=2^n$ with $n=k-1$. Take two copies
+of $\F_2^n$. In the first copy, join $x$ to $y$ if $f(x+y)=1$.
+Use $c$ in the second copy and $g$ across copies. These are binary
+functions with $f(0)=c(0)=0$. Addition is bitwise exclusive or.
+
+\heading{What the three tables must do}
+Use the unnormalized transform
+$\widehat f(u)=\sum_x(-1)^{u\cdot x}f(x)$, and write
+$a=\widehat f(u)$, $b=\widehat g(u)$, $\delta=\widehat{c-f}(u)$.
+At $u=0$ require $a+b$ to be the smaller degree and $\delta=1$.
+At every frequency require $b,\delta$ odd. Finally the $m$ pairs
+\[
+             (2a+\delta,\ \delta^2+4b^2)
+\]
+must all be different. The next page shows why these checks suffice.
+
+The construction adapts the sign recursion of Nistal [N]. See also
+the family of Liu cited at the end. We give both parities of $k$
+with the same degree formula, down to eight vertices, and separate
+the small cases. Theorem Q gives a different conclusion at the larger
+powers, with four states and all eigenvalues quartic.
+
+\heading{From the graph to the order count}
+Relabelling permutes the spectral projections in both coordinates,
+so it preserves the average rank. Thus the statement also gives
+$U(2^k,2)>0$ exactly for $k\ge2$ in Theorem U.
+
+\newpage
+% page | Checking the two layers
+% proof A57.TwoLayer.Board.connected A57.TwoLayer.Board.projection A57.TwoLayer.Board.nonzero A57.TwoLayer.Board.simple A57.TwoLayer.Board.full
+% proof A57.TwoLayer.Board.quadratic A57.TwoLayer.degree_of_block A57.TwoLayer.Board.irrational A57.TwoLayer.Board.delta A57.TwoLayer.nonsquare
+% proof A57.TwoLayer.Board.rank A57.TwoLayer.Board.same_side A57.TwoLayer.Board.different A57.TwoLayer.Board.valency
+% proof A57.Powers.panels A57.Powers.fast_eq A57.Powers.base1 A57.Powers.base2 A57.Powers.base3 A57.Powers.base4 A57.Powers.base5
+\pstart{Checking the two layers}{Odd entries and a distinct quadratic at every frequency}
+\tightpage
+
+The normalized characters give one block per $u$,
+\[
+            \begin{pmatrix} a&b\\ b&a+\delta\end{pmatrix}.
+\]
+The pair on the preceding page is the trace and discriminant.
+The discriminant is $5\bmod 8$ since both $b$ and $\delta$ are odd.
+It cannot be a square. Thus two blocks sharing an eigenvalue would
+have the same irreducible monic quadratic and the same pair. This
+proves simplicity and the assertion on algebraic degrees.
+
+Since $b\ne0$ both components of each block eigenvector are nonzero.
+The corresponding full eigenvector is nonzero everywhere. Its
+rank-one projection has no zero entry, whereas projections of
+a disconnected graph vanish between components. This proves
+connectivity.
+
+For an orthonormal eigenbasis $Q$, put $B_{vi}=Q_{vi}^2$.
+Simplicity gives $\M=BB^\top$. Each character has constant
+absolute value on a layer. Hence $B$ has at most two rows.
+The degrees $\sum_i B_{vi}\lambda_i^2$ distinguish the two layers.
+The rows sum to one, so the two different rows are linearly independent.
+Taking the Gram matrix preserves rank and row equality.
+
+\heading{Small layers}
+Number words by the binary integers $0,\ldots,m-1$, first bit most
+significant. A mask uses bit $j$ for word $j$, starting at bit zero.
+Here are the masks for the three functions.
+\[
+\begin{array}{r|rrr}
+ n& f&g&c\\ \hline
+ 1&0&1&2\\
+ 2&2&4&6\\
+ 3&42&88&78\\
+ 4&29964&5914&29138\\
+ 5&789142978&161742372&727039244
+\end{array}
+\]
+All checks on page \pageref*{powers} reduce to integer arithmetic.
+For each leading bit, add or subtract the two half-table transforms
+according to that frequency bit. Lean checks the five tables by
+kernel reduction.
+
+\newpage
+% page | Two starting sign tables
+% proof A57.Powers.initial A57.Powers.start4 A57.Powers.start5 A57.TwoLayer.unpack_pair A57.TwoLayer.Reads.carry A57.TwoLayer.Seed.upper
+% proof A57.TwoLayer.unpack_pair A57.TwoLayer.recover_bit A57.TwoLayer.sign_odd
+% proof A57.Powers.initial A57.Powers.signMask_abs A57.Powers.fast_eq
+\pstart{Two starting sign tables}{Induction in steps of two bits}
+\tightpage
+
+Maintain two signs $S,T$ taking value $1$ at zero, and a function
+$D$ with $D(x)\in\{0,S(x)\}$, $D(0)=0$. Set
+\[
+    A=\widehat S/2,\qquad B=\widehat T/2,\qquad E=\widehat D.
+\]
+Require $A,B$ to be odd integers with absolute values $<m/2$,
+$E\in\{0,4,-4\}$, and the triples $(A,B,E)$ to be distinct. At zero
+the triple must be $(1,1,0)$. For the two starts read the masks
+as $f,g,c$ as before, but use them to initialize
+$S=1-2f,\ T=1-2g,\ D=c-f$.
+\[
+\begin{array}{r|rrr}
+ n& f&g&c\\ \hline
+ 4&53830&36656&11590\\
+ 5&1698375554&1815479788&1698420866
+\end{array}
+\]
+Here $D$ is supported on words $8$ through $15$. The same integer
+transform as on the preceding page verifies these requirements.
+
+\heading{Adding two bits}
+At $(i,j,x)$ take the new signs $(-1)^{ij}S(x)$ and
+$(-1)^{ij}T(x)$. Reverse the first at $(1,0,0)$ and the second at
+$(0,1,0)$. Embed $D$ under prefix $00$, using zero elsewhere,
+to get $D'$. The toggle condition still holds. For a frequency
+$(u,v,w)$ put $s=(-1)^{uv}$, $p=(-1)^u$, $q=(-1)^v$. Since the
+two-bit sign has transform $2s$,
+\[
+        (A',B',E')=(2sA(w)-p,\ 2sB(w)-q,\ E(w)).
+\]
+This preserves the origin, integrality and oddness. Both new
+absolute values are at most $m-1$, strictly below half of $4m$.
+The first two entries reduce to $2-p,2-q$ modulo four, so they
+give $u,v$. Undoing the two operations recovers the preceding triple,
+hence $w$. The induction can continue indefinitely.
+
+\newpage
+% page | Recovering a frequency
+% proof A57.Powers.panels A57.Powers.Initial.close A57.TwoLayer.Seed.injective A57.TwoLayer.Seed.diff_toggle A57.TwoLayer.Seed.diff_loop A57.TwoLayer.binary
+% proof A57.TwoLayer.Seed.injective A57.TwoLayer.decode A57.TwoLayer.Seed.cross_mod A57.TwoLayer.Seed.detect
+% proof A57.Powers.Initial.close A57.TwoLayer.Reads.indicate A57.TwoLayer.Reads.tip A57.TwoLayer.Seed.odd_final
+% proof A57.TwoLayer.Seed.detect A57.TwoLayer.Seed.upper
+% proof A57.TwoLayer.decode A57.TwoLayer.square_odd
+\pstart{Recovering a frequency}{One final change in the second layer}
+\tightpage
+
+For each target dimension at least six, use the sign tables two
+dimensions smaller and make the step on the preceding page.
+Write $S',T',D'$ for the results. With $z=(0,1,0)$, set
+\[
+    f=(1-S')/2,\qquad g=(1-T')/2,\qquad c=f+D'+\one_{\{z\}}.
+\]
+Where $D'$ is nonzero this changes a bit to its opposite.
+At $z$ the first sign is $1$ and $D'=0$, so the extra bit also fits.
+Both internal functions vanish at zero.
+
+\heading{Degrees and congruences}
+Let $h$ equal $2m$ at the zero frequency and zero elsewhere,
+where the new layer size is $4m$. We have
+\[
+        a=h-A',\qquad b=h-B',\qquad \delta=E'+q.
+\]
+Thus the two degrees are $4m-2,4m-1$. All three integers are
+odd, $|\delta|\le5$, and $b\equiv\delta+2\pmod4$.
+
+\heading{Why the trace and discriminant suffice}
+Since $4b^2\equiv4\pmod{32}$, the discriminant determines
+$\delta^2$ modulo $32$, hence exactly. The trace $2a+\delta$
+gives $\delta$ modulo four because $a$ is odd. This fixes its sign
+and then $a$. The discriminant now gives $b^2$ and the congruence
+for $b$ gives its sign.
+
+It remains to recover $h$ and $E'$. The sharper bound
+$|A'|<m$ on the preceding page implies $a>m$ exactly when
+$h=2m$. Now $A',B'$ are known. Also $\delta\bmod4$ gives
+$q$, so $E'=\delta-q$. The triple recovers the entire frequency.
+This proves the distinctness required on page \pageref*{powers},
+and completes Theorem W.\done
+
+The checks in \code{examples/jepa-powers.py} build the connection
+sets directly and compare the integer transforms with the recursion
+at every power of two from $4$ through $2^{20}$.
