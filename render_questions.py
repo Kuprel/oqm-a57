@@ -40,6 +40,8 @@ SECTIONS = {
     "One more bit": "Theorem X    /    The odd part five",
     "Equal state classes": "Theorem Y    /    Equal state classes",
     "Two states without integer roots": "Theorem Z    /    Two states",
+    "Two states at four times a prime": "Theorem N    /    Two states",
+    "Two states up to order 128": "Theorem K    /    Equal classes",
     "Scope of verification": "Verification and references",
 }
 
@@ -55,7 +57,7 @@ def paper_pages():
         (ROOT / "Boundary.tex").read_text(),
     )
     start, end = overview.split(r"\newpage"), proofs.split(r"\newpage")
-    if (len(start), len(end)) != (11, 125):
+    if (len(start), len(end)) != (11, 127):
         raise ValueError("Check the overview and detailed page counts")
     pages = start + end
     titles, targets = [], []
@@ -63,7 +65,7 @@ def paper_pages():
         (title,) = re.findall(r"^% page \| (.*)$", page, re.MULTILINE)
         titles.append(title)
         proof = re.search(r"^% proof (\S+)", page, re.MULTILINE)
-        if bool(proof) != (i <= 19 or 26 <= i <= 134):
+        if bool(proof) != (i <= 19 or 26 <= i <= 136):
             raise ValueError(f"Unexpected proof map on page {i}")
         targets.append(proof[1] if proof else None)
     if [title for title in titles if title in SECTIONS] != list(SECTIONS):

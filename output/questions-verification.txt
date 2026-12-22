@@ -1,6 +1,8 @@
 32768 distinct irreducible quartics. Vertex degrees (43733, 43709, 43715, 43727).
+Order 640. Degrees 309, 324. Quadratics 320.
+Connected direct graph. The sorted list of 320 keys verified.
 Order 1280. Degrees 636, 647. Quadratics 640.
-Connected direct graph. Both sorted lists of 640 keys verified.
+Connected direct graph. The sorted list of 640 keys verified.
 Order 2560. Degrees 1250, 1261. Quadratics 1280.
 Order 5120. Degrees 2554, 2565. Quadratics 2560.
 Order 10240. Degrees 5062, 5073. Quadratics 5120.
@@ -8,7 +10,7 @@ Order 20480. Degrees 10230, 10241. Quadratics 10240.
 Order 40960. Degrees 20366, 20377. Quadratics 20480.
 Order 81920. Degrees 40942, 40953. Quadratics 40960.
 Odd part five checks passed.
-Build completed successfully (3113 jobs).
+Build completed successfully (3114 jobs).
 Lean 4.33.0
 Init declaration matches propext
 Init declaration matches Classical.choice
@@ -31,13 +33,13 @@ Checking A57.four_state_witness
 Identical generated proof in A57.Walk: SpectralMixing.averageMixing.eq_1
 Identical generated proof in A57.Spin.Translate: A57.Witness.Flat.walsh.eq_1
 Identical generated proof in A57.Sizes.Differences: SpectralMixing.timeAverage.congr_simp
-Imported 161 project modules for the four questions.
-Questions.tex: checked 48 theorem references and 89 proof links on 11 pages.
+Imported 162 project modules for the four questions.
+Questions.tex: checked 49 theorem references and 92 proof links on 11 pages.
 The focused build omits the old occurrence test and the marked-vertex criteria.
-Used 3070 project declarations in 150 project modules.
-Four questions, including dependencies: 51421 reachable constants, 38443 theorems, 10633 definitions
+Used 3078 project declarations in 151 project modules.
+Four questions, including dependencies: 51429 reachable constants, 38447 theorems, 10637 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 Replaying in an empty kernel, trust level 0
 All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
-Replay verified every one of 51421 declarations.
+Replay verified every one of 51429 declarations.
 A57 short proof replay passed.

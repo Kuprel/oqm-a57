@@ -54,12 +54,12 @@ theorem binary (k : ℕ) : Occurs (2^k) ↔ 2 ≤ k :=
 theorem triple (k : ℕ) (hk : 6 ≤ k) : Occurs (3*2^k) :=
   (count_test _).mpr (three_orders k hk).2
 
-theorem quintuple (k : ℕ) (hk : 8 ≤ k) : Occurs (5 * 2^k) :=
+theorem quintuple (k : ℕ) (hk : 7 ≤ k) : Occurs (5 * 2^k) :=
   (count_test _).mpr (five_orders k hk).2
 
 /-- A sufficient exponent, without a claim of minimality. -/
 def cutoff (d : ℕ) : ℕ :=
-  if d = 1 then 2 else if d = 3 then 6 else if d = 5 then 8 else 7 * Nat.clog 2 d + 17
+  if d = 1 then 2 else if d = 3 then 6 else if d = 5 then 7 else 7 * Nat.clog 2 d + 17
 
 theorem eventual (d k : ℕ) (hd : Odd d) (hk : cutoff d ≤ k) : Occurs (d*2^k) := by
   by_cases one : d = 1

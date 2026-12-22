@@ -11,15 +11,17 @@ The four questions come from the [review](https://github.com/jpbruneton/open_qua
 | [1–2](output/pdf/Questions.pdf#page=1) | The time average equals the sum of the squared projector entries. Ties retain all cross terms. | [`meanWalk_tendsto`](math/MixingAverage.lean) and [`walk_property`](A57/Walk.lean) identify the unique limit. [`Modes.gram`](math/SpectralMixing.lean) gives the rank test. |
 | [3](output/pdf/Questions.pdf#page=3) | The same explicit graph answers the first two questions. It has four states of size 32,768, four specified degrees, rank two and simple quartic spectrum. | [`four_and_four`](A57/Questions.lean) uses the [five masks](Witness/Example.lean), [certificate](Witness/Certificate.lean) and [`Example.solution`](Witness/Conclusion.lean). [`four_state_witness`](Witness/Conclusion.lean) includes the time integral. |
 | [4–6](output/pdf/Questions.pdf#page=4) | Regular examples with repeated eigenvalues exist at every binary exponent from 51. | [`beyond_cycle`](A57/Questions.lean) uses [`Double.powers`](Witness/Regular.lean). The definition `Regular` specifies two states and a set of distinct double roots of the stated size. |
-| [7–8](output/pdf/Questions.pdf#page=7) | Every power of two from four works, as does every $3\cdot 2^k$ from 192 and every $5\cdot 2^k$ from 1,280. | [`binary`, `triple` and `quintuple`](A57/Questions.lean) give the orders. [`powers_of_two`](A57/Powers.lean), [`three_orders`](A57/Twelve.lean) and [`five_orders`](A57/Twenty.lean) give the spectra and states. [`from_table`](A57/Growth.lean) gives all exponents from a single seed. |
+| [7–8](output/pdf/Questions.pdf#page=7) | Every power of two from four works, as does every $3\cdot 2^k$ from 192 and every $5\cdot 2^k$ from 640. | [`binary`, `triple` and `quintuple`](A57/Questions.lean) give the orders. [`powers_of_two`](A57/Powers.lean), [`three_orders`](A57/Twelve.lean) and [`five_orders`](A57/Twenty.lean) give the spectra and states. [`from_table`](A57/Growth.lean) gives all exponents from a single seed. |
 | [9](output/pdf/Questions.pdf#page=9) | For each odd part $d$, four states and simple quartic spectrum occur for $k\ge7\lceil\log_2d\rceil+17$. | [`Witness.all_orders`](Witness/Infinite.lean) proves the stronger conclusion. [`eventual`](A57/Questions.lean) combines the sufficient order bounds, including the smaller thresholds for $d=1,3,5$. |
 | [10](output/pdf/Questions.pdf#page=10) | Below each cutoff, an exact integer test determines the finite set of exceptions. | [`count_test`](A57/Growth.lean) and [`orders`](A57/Questions.lean) use [`Sizes.positive`](A57/Sizes/Orders.lean). [`order_count` and `which_orders`](A57/Sizes.lean) include the actual walk. Computing the count is impractical at large orders. |
 | [10](output/pdf/Questions.pdf#page=10) | The restrictions at two and four states each assume a specific spectrum. | [`full_degree_order` and `quartic_order`](A57/Sixteen/Degree.lean), [`quadratic_classes` and `quadratic_order`](A57/Sixteen.lean) are checked by the full build. |
+| [10](output/pdf/Questions.pdf#page=10) | Two states are impossible at four times a prime from 20 onward, with no condition on the eigenvalues. | [`two_state_sizes` and `prime_order`](A57/PrimeOrders.lean) are checked by the full build. |
+| [10](output/pdf/Questions.pdf#page=10) | From order 11 through 128 two states have equal classes, so the order is divisible by eight. | [`two_state_equal` and `eight_or_three`](A57/Equal.lean) are checked by the full build. |
 | [10–11](output/pdf/Questions.pdf#page=10) | The guide links to additional bounds and a separate proposal using two marks. The earlier claim about the coefficient test is withdrawn. | [`Witness`](Witness.lean), [`Triple`](A57/Triple.lean), [`Parts`](A57/Parts.lean), [`Gap`](A57/Gap.lean), [`Spin`](A57/Spin.lean), [`Hankel`](A57/Hankel.lean) and [`Boundary`](A57/Boundary.lean) are checked by the full build. |
 
-Run [`./verify-questions.sh`](verify-questions.sh) for the main results. The [focused audit](output/questions-verification.txt) checks 48 theorem references and 89 supporting links in the overview. It imports 161 project modules. The [full audit](output/boundary-verification.txt) covers 577 proof modules, checks eleven additional references on pages 10 and 11, and brings the overview totals to 59 references and 107 supporting links. It also checks the proof references on pages 12–19 and 26–134. In total the audit checks 494 theorem references and 1,170 supporting links across 22 TeX files. The log gives page counts by source file.
+Run [`./verify-questions.sh`](verify-questions.sh) for the main results. The [focused audit](output/questions-verification.txt) checks 49 theorem references and 92 supporting links in the overview. It imports 162 project modules. The [full audit](output/boundary-verification.txt) covers 582 proof modules, checks thirteen additional references on pages 10 and 11, and brings the overview totals to 62 references and 113 supporting links. It also checks the proof references on pages 12–19 and 26–136. In total the audit checks 519 theorem references and 1,247 supporting links across 22 TeX files. The log gives page counts by source file.
 
-[`examples/Paper.lean`](examples/Paper.lean) states the main claims using the time integral on page 1. It checks the four results, the cutoffs and the conclusions of Theorems D, G, T, X, Y and Z against Lean. The [dependency audit](DependencyAudit.lean) separately checks that each cited supporting theorem occurs in the proof of its target. The prose and the interpretation of the results still need human review.
+[`examples/Paper.lean`](examples/Paper.lean) states the main claims using the time integral on page 1. It checks the four results, the cutoffs and the conclusions of Theorems D, G, K, N, T, X, Y and Z against Lean. The [dependency audit](DependencyAudit.lean) separately checks that each cited supporting theorem occurs in the proof of its target. The prose and the interpretation of the results still need human review.
 
 ## Detailed proofs
 
@@ -250,15 +252,15 @@ The [independent script](examples/jepa-twelve.py) compares the strings on pages 
 
 ### One starting table and the odd part five
 
-[Theorem X](output/pdf/Questions.pdf#page=130) gives examples at $m2^j$ for every $j\ge2$ from one starting table on $m$ labels. The one-bit step supplies the first order $4m$ and the two-bit step supplies $8m$. Growing the table multiplies $m$ by four, so the same induction covers both parities. For $m=640$ this starts at 2,560. Changing one mask bit gives the direct graph on 1,280 vertices. These graphs have two equally large state classes of distinct degrees and simple quadratic eigenvalues.
+[Theorem X](output/pdf/Questions.pdf#page=130) gives examples at $m2^j$ for every $j\ge2$ from one starting table on $m$ labels. The one-bit step supplies the first order $4m$ and the two-bit step supplies $8m$. Growing the table multiplies $m$ by four, so the same induction covers both parities. For $m=640$ this starts at 2,560. Changing one mask bit gives the direct graph on 1,280 vertices. Separate tables on 320 labels give the direct graph on 640 vertices. These graphs have two equally large state classes of distinct degrees and simple quadratic eigenvalues.
 
 | Page | Step | Lean sources |
 | --- | --- | --- |
 | [130](output/pdf/Questions.pdf#page=130) | Recover the signed difference from the trace and discriminant, then distinguish all columns in the one-bit step | [Recover](A57/TwoLayer/Recover.lean), [Fold](A57/TwoLayer/Fold.lean), [Bits](A57/TwoLayer/Bits.lean), [Edges](A57/TwoLayer/Edges.lean) |
 | [130](output/pdf/Questions.pdf#page=130) | The induction and its statement for graph orders | [Orders](A57/TwoLayer/Orders.lean), [Growth](A57/Growth.lean) |
-| [131](output/pdf/Questions.pdf#page=131) | Paley matrix of order 20, two sorted lists of 640 keys, the direct graph and all subsequent doublings | [Twenty matrix](Witness/Twenty.lean), [Path](A57/Twelve/Path.lean), [Table05](A57/Twenty/Table05.lean), [Twenty](A57/Twenty.lean) |
+| [131](output/pdf/Questions.pdf#page=131) | Paley matrix of order 20, the sorted keys, both direct graphs and all subsequent doublings | [Twenty matrix](Witness/Twenty.lean), [Path](A57/Twelve/Path.lean), [Table04](A57/Twenty/Table04.lean), [Table05](A57/Twenty/Table05.lean), [Twenty](A57/Twenty.lean) |
 
-The [independent script](examples/jepa-twenty.py) reads the Lean data, compares the four rows on pages 8 and 131, checks the two orderings, traverses the direct graph and checks the stated degrees. It checks all quadratic factors at the first seven orders, from 1,280 to 81,920. The Lean proof covers every exponent.
+The [independent script](examples/jepa-twenty.py) reads the Lean data, compares the seven rows on pages 8 and 131, checks the three orderings, traverses both direct graphs and checks the stated degrees. It checks all quadratic factors at the first eight orders, from 640 to 81,920. The Lean proof covers every exponent.
 
 ### Restrictions on the order from the spectrum
 
@@ -269,6 +271,26 @@ The [independent script](examples/jepa-twenty.py) reads the Lean data, compares 
 | [132](output/pdf/Questions.pdf#page=132) | Count conjugate families, resolve the identity and compare three orthogonal sign rows | [Classes](A57/Sixteen/Classes.lean), [Rows](A57/Sixteen/Rows.lean), [Degree](A57/Sixteen/Degree.lean) |
 | [133](output/pdf/Questions.pdf#page=133) | Split the conjugate pairs, prove equal class sizes and recover each internal matrix | [Frame](A57/Sixteen/Frame.lean), [Halves](A57/Sixteen/Halves.lean), [Blocks](A57/Sixteen/Blocks.lean) |
 | [134](output/pdf/Questions.pdf#page=134) | Use the parity of triples and count the remaining quadratic factors | [Triple](A57/Sixteen/Triple.lean), [Count](A57/Sixteen/Count.lean), [Sixteen](A57/Sixteen.lean) |
+
+### Two states at four times a prime
+
+[Theorem N](output/pdf/Questions.pdf#page=135) assumes two states and $n\ge11$, with no condition on the eigenvalues. The class sizes $p,q$ are multiples of four. For $g=\gcd(p,q)$ there are at most $2+2\lfloor g^2/4\rfloor$ irrational eigenvalues, and the number $\ell$ of the others satisfies $\ell(\ell^2-1)\le3n(n-1)$. At $n=4r$ with $r$ prime this forces $g=4$, which rules out every $r\ge7$. At order 20 both bounds are tight. Equality in Bessel's inequality then removes the cross coefficients of the integer columns, and at least seven integer energies of one parity exceed the energy bound.
+
+| Page | Step | Lean sources |
+| --- | --- | --- |
+| [135](output/pdf/Questions.pdf#page=135) | Bessel's inequality for one row of cross edges, the count of irrational columns and the energy bound for the rest. At order 20, the equality case and the count of orthogonal sign vectors on each class | [PrimeOrders](A57/PrimeOrders.lean), [Flow](A57/Gap/Flow.lean), [Rows](A57/Signs/Rows.lean), [Parity](A57/Signs/Parity.lean) |
+
+[`twenty_order`](A57/PrimeOrders.lean) proves the case of order 20, and [`prime_order`](A57/PrimeOrders.lean) combines it with every prime from seven.
+
+### Two states up to order 128
+
+[Theorem K](output/pdf/Questions.pdf#page=136) assumes two states and $11\le n\le128$, with no condition on the eigenvalues. The two classes then have the same size $n/2$, a multiple of four. Suppose instead the sizes are $p<q$. With a repeated eigenvalue Theorem G already excludes this. With simple spectrum write $u=pq/\gcd(p,q)^2$. Apart from the positive column and its partner there are $r\le p-1$ irrational planes and at least $n-2-2r$ integer eigenvalues. A plane costs $(2x+1)^2+(2y+1)^2+8uh^2$ with $h\ge1$, and distinct planes have distinct irreducible quadratics. The integer eigenvalues cost at least $\ell(\ell^2-1)/3$, or $\ell(4\ell^2-1)/3$ when $x\equiv y\pmod 2$. In every one of the 5,440 cases the total exceeds $n(n-1)$. The least possible cost of a plane settles all but 60 cases. For the others, on 17 pairs of class sizes, a table lists every irreducible quadratic below a threshold. The least margin is six.
+
+| Page | Step | Lean sources |
+| --- | --- | --- |
+| [136](output/pdf/Questions.pdf#page=136) | Count the planes and the integer eigenvalues, bound the planes by the discounts below a threshold and compare with the energy bound in every case | [Equal](A57/Equal.lean), [Planes](A57/Equal/Planes.lean), [Table](A57/Equal/Table.lean), [Coverage](A57/Gap/Coverage.lean), [Split](A57/Gap/Split.lean) |
+
+[`exact_rows` and `margins`](A57/Equal/Table.lean) are the two kernel computations. [`two_state_equal`](A57/Equal.lean) gives the class sizes and [`eight_or_three`](A57/Equal.lean) the consequence for the number of states.
 
 ### The order criterion and marked count
 

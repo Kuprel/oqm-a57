@@ -57,7 +57,7 @@ def release(refresh):
         for path in (ROOT / folder).rglob("*.lean")
     } | {"A57.lean", "Witness.lean"}
     check(
-        len(proof_files) == 577 and proof_files <= files.keys(),
+        len(proof_files) == 582 and proof_files <= files.keys(),
         "Incomplete proof source",
     )
     check(
@@ -72,6 +72,11 @@ def release(refresh):
             "A57/TwoLayer/Orders.lean",
             "A57/Twenty.lean",
             "A57/Sixteen.lean",
+            "A57/PrimeOrders.lean",
+            "A57/Equal.lean",
+            "A57/Equal/Table.lean",
+            "A57/Equal/Planes.lean",
+            "A57/Twenty/Table04.lean",
             "A57/Growth.lean",
             "examples/jepa-Twenty.tex",
             "examples/jepa-Sixteen.tex",
@@ -240,7 +245,7 @@ def questions(files):
                 re.MULTILINE,
             )
         )
-    check(len(seen) == 161, "Unexpected number of short-proof modules")
+    check(len(seen) == 162, "Unexpected number of short-proof modules")
     config = files["lakefile.toml"].split(b"[[lean_lib]]", 1)[0]
     config = config.replace(b'["A57", "Witness"]', b'["A57"]')
     short["lakefile.toml"] = (
@@ -271,7 +276,7 @@ lake exe cache get
 ./verify-questions.sh
 ```
 
-The script checks the five masks and the order-20 tables with Python, builds the 161
+The script checks the five masks and the order-20 tables with Python, builds the 162
 local modules needed for A57.Questions, checks the main theorem references
 in the 11-page overview and replays their proofs in an empty Lean kernel. See the
 [verification record](output/questions-verification.txt).
@@ -279,11 +284,11 @@ in the 11-page overview and replays their proofs in an empty Lean kernel. See th
 This archive includes the complete paper and its TeX sources. With Tectonic
 installed, run `uv run render_questions.py` to rebuild it.
 The [full repository](https://github.com/Kuprel/oqm-a57) also includes
-the Lean proofs of the spectral restrictions on pages 132-134, the other
+the Lean proofs of the spectral restrictions on pages 132-136, the other
 proof modules, the explicit statement checks in examples/Paper.lean and
-the full audit. Only that audit checks the eleven additional theorem
+the full audit. Only that audit checks the thirteen additional theorem
 references on pages 10 and 11 and the proof references on pages 12-19
-and 26-134.
+and 26-136.
 """
     return short
 
@@ -291,7 +296,7 @@ and 26-134.
 def write_zip(dest, prefix, files):
     with ZipFile(dest, "w") as archive:
         for name, data in sorted(files.items()):
-            entry = ZipInfo(prefix + name, date_time=(2026, 12, 21, 0, 0, 0))
+            entry = ZipInfo(prefix + name, date_time=(2026, 12, 22, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = (0o100755 if name.endswith(".sh") else 0o100644) << 16
             archive.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=9)

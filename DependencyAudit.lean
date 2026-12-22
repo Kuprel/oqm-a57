@@ -129,7 +129,7 @@ def verifyManuscripts (k : Kernel.Environment) (project : Array Name)
                          ("examples/jepa-Powers.tex",4),
                          ("examples/jepa-Twelve.tex",4),
                          ("examples/jepa-Twenty.tex",2),
-                         ("examples/jepa-Sixteen.tex",3)] do
+                         ("examples/jepa-Sixteen.tex",5)] do
     if focused && file != "Questions.tex" then continue
     let source ← IO.FS.readFile file
     let paper ← if file == "Boundary.tex" then do
@@ -232,7 +232,7 @@ def questions : IO Unit := do
       `A57.Witness.Masks.Valid.states, `A57.layer_size, `A57.walk_property, `A57.continuous_time_limit,
       `A57.Witness.Double.Design.double_roots, `A57.TwoLayer.Board.realization,
       `A57.TwoLayer.Seed.injective, `A57.TwoLayer.degree_of_block,
-      `A57.Twenty.direct5, `A57.Twenty.seed5, `A57.Twelve.rising_inj,
+      `A57.Twenty.direct4, `A57.Twenty.direct5, `A57.Twenty.seed5, `A57.Twelve.rising_inj,
       `A57.TwoLayer.Seed.fold_injective, `A57.TwoLayer.Seed.series] do
     unless ds.contains n do fail s!"Missing dependency at {n}"
   for n in previous ++ #[`A57.Boundary.criterion, `A57.Hankel.criterion] do
@@ -282,7 +282,7 @@ def audit : IO Unit := do
   IO.println s!"Project: {modules} modules, {roots.size} declarations, {theorems} theorems"
   if roots.isEmpty || thmRoots.isEmpty then fail "Missing project declarations"
   unless roots.toList.eraseDups.length == roots.size do fail "Duplicate declaration names"
-  unless modules == 577 do fail "Unexpected project module count"
+  unless modules == 582 do fail "Unexpected project module count"
   let _ ← verifyManuscripts k roots
   (← IO.getStdout).flush
   let endpoints := #[`A57.classification, `A57.pencil_classification, `A57.unlabelled_classification, `A57.primitive_time_rank,
@@ -433,7 +433,9 @@ def audit : IO Unit := do
       `A57.repeated_orders, `A57.repeated_gap, `A57.unbounded_states,
       `A57.prescribed_states, `A57.many_orders, `A57.power_orders, `A57.powers_of_two,
       `A57.three_orders, `A57.five_orders, `A57.order_count, `A57.which_orders,
-      `A57.quadratic_order, `A57.quadratic_classes, `A57.full_degree_order, `A57.quartic_order]
+      `A57.quadratic_order, `A57.quadratic_classes, `A57.full_degree_order, `A57.quartic_order,
+      `A57.prime_order, `A57.Signs.two_state_sizes, `A57.Signs.twenty_order,
+      `A57.eight_or_three, `A57.Signs.two_state_equal]
   let families ← scan k results
   for n in previous do
     if families.contains n then fail s!"Unexpected previous search in the graph results at {n}"
@@ -494,8 +496,8 @@ def audit : IO Unit := do
       `A57.Questions.triple, `A57.Questions.count_test, `A57.Witness.all_orders,
       `A57.Questions.quintuple, `A57.five_orders,
       `A57.power_orders, `A57.three_orders, `A57.TwoLayer.degree_of_block]),
-    (`A57.five_orders, #[`A57.five_direct, `A57.Witness.Twenty.inner,
-      `A57.Twenty.direct5, `A57.Twenty.seed5, `A57.Twelve.pathCertified,
+    (`A57.five_orders, #[`A57.five_first, `A57.five_direct, `A57.Witness.Twenty.inner,
+      `A57.Twenty.direct4, `A57.Twenty.direct5, `A57.Twenty.seed5, `A57.Twelve.pathCertified,
       `A57.Twelve.pathPrepared, `A57.Twelve.rising_inj, `A57.Twelve.preparedAt,
       `A57.TwoLayer.Seed.series, `A57.TwoLayer.Seed.fold_injective,
       `A57.TwoLayer.Seed.fold_core, `A57.TwoLayer.Seed.injective, `A57.TwoLayer.Seed.identify,
@@ -508,6 +510,23 @@ def audit : IO Unit := do
     (`A57.quadratic_order, #[`A57.quadratic_sides, `A57.Signs.Sides.orders,
       `A57.Signs.Sides.halves, `A57.Signs.Sides.triple_parity, `A57.Signs.Sides.few,
       `A57.Signs.Sides.at_most_ten, `A57.four_dvd_of_sign_rows]),
+    (`A57.prime_order, #[`A57.Signs.two_state_sizes, `A57.Signs.Sides.irrational_few,
+      `A57.Signs.Sides.Family.few, `A57.Signs.Sides.Family.bessel, `A57.Signs.Sides.cross,
+      `A57.Signs.Sides.cross_ne, `A57.Signs.Sides.same_half, `A57.Signs.Sides.rest_zero,
+      `A57.Signs.Sides.integer_bound, `A57.Signs.Sides.Patterns.divisible,
+      `A57.Signs.two_lists, `A57.Signs.budget, `A57.Signs.twenty_order, `A57.Signs.Sides.twenty,
+      `A57.Signs.Sides.Family.exact, `A57.Signs.Sides.card_orthogonal, `A57.Signs.Sides.lone_dot,
+      `A57.Signs.Sides.block_bound, `A57.Signs.one_list, `A57.Signs.same_value]),
+    (`A57.eight_or_three, #[`A57.Signs.two_state_equal, `A57.Signs.Sides.equal_sizes,
+      `A57.Signs.Sides.unequal_simple, `A57.Signs.Sides.unequal_gap, `A57.Equal.settle,
+      `A57.Equal.margins, `A57.Equal.row_loss, `A57.Equal.exact_rows,
+      `A57.Signs.Sides.plane_loss, `A57.Signs.Sides.plane_entry, `A57.Equal.in_table,
+      `A57.Signs.Sides.plane_floor, `A57.Signs.Sides.index_cross, `A57.Signs.Sides.planes_few,
+      `A57.Signs.Sides.singles_many, `A57.Signs.Sides.kept_budget, `A57.Signs.Sides.singles_two,
+      `A57.Signs.Sides.singles_one, `A57.Signs.Sides.single_parity, `A57.Signs.Sides.pair_cost,
+      `A57.Signs.Sides.split_sum, `A57.Gap.cover, `A57.Signs.Sides.card_orthogonal,
+      `A57.Signs.Sides.Patterns.divisible, `A57.Signs.one_list, `A57.Signs.two_lists,
+      `A57.Signs.budget]),
     (`A57.four_state_powers, #[`A57.quartic_valencies, `A57.Witness.all_powers,
       `A57.Order.regular_root, `A57.degree_formula, `A57.continuous_time_limit]),
     (`A57.three_orders, #[`A57.Twelve.available,

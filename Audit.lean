@@ -15,9 +15,11 @@ import Witness
 
 #print axioms A57.Questions.from_table
 #print axioms A57.Questions.quintuple
+#print axioms A57.five_first
 #print axioms A57.five_direct
 #print axioms A57.five_orders
 #print axioms A57.Twenty.seed5
+#print axioms A57.Twenty.direct4
 #print axioms A57.Twenty.direct5
 #print axioms A57.Twelve.pathPrepared
 #print axioms A57.Twelve.pathCertified
@@ -51,6 +53,51 @@ import Witness
 #print axioms A57.quadratic_order
 #print axioms A57.quadratic_sides
 #print axioms A57.quartic_order
+#print axioms A57.Signs.Sides.Family.bessel
+#print axioms A57.Signs.Sides.Family.few
+#print axioms A57.Signs.Sides.fixed_partner
+#print axioms A57.Signs.Sides.rest_odd
+#print axioms A57.Signs.Sides.rest_zero
+#print axioms A57.Signs.Sides.same_half
+#print axioms A57.Signs.Sides.irrational_few
+#print axioms A57.Signs.Sides.integer_bound
+#print axioms A57.Signs.Sides.block_bound
+#print axioms A57.Signs.Sides.swap_sign
+#print axioms A57.Signs.Sides.swap_part
+#print axioms A57.Signs.Sides.swap_block
+#print axioms A57.Signs.Sides.swap_size
+#print axioms A57.Signs.Sides.other_amp
+#print axioms A57.Signs.Sides.lone_dot
+#print axioms A57.Signs.Sides.card_orthogonal
+#print axioms A57.Signs.Sides.Family.exact
+#print axioms A57.Signs.Sides.twenty
+#print axioms A57.Signs.two_state_sizes
+#print axioms A57.Signs.twenty_order
+#print axioms A57.prime_order
+#print axioms A57.Equal.exact_rows
+#print axioms A57.Equal.row_loss
+#print axioms A57.Equal.margins
+#print axioms A57.Equal.settle
+#print axioms A57.Equal.cube_le
+#print axioms A57.Equal.height_spec
+#print axioms A57.Equal.price_eq
+#print axioms A57.Equal.in_table
+#print axioms A57.Signs.Sides.index_cross
+#print axioms A57.Signs.Sides.block_parity
+#print axioms A57.Signs.Sides.one_le_cost
+#print axioms A57.Signs.Sides.plane_floor
+#print axioms A57.Signs.Sides.plane_entry
+#print axioms A57.Signs.Sides.plane_loss
+#print axioms A57.Signs.Sides.singles_many
+#print axioms A57.Signs.Sides.planes_few
+#print axioms A57.Signs.Sides.kept_budget
+#print axioms A57.Signs.Sides.singles_two
+#print axioms A57.Signs.Sides.single_parity
+#print axioms A57.Signs.Sides.singles_one
+#print axioms A57.Signs.Sides.unequal_simple
+#print axioms A57.Signs.Sides.equal_sizes
+#print axioms A57.Signs.two_state_equal
+#print axioms A57.eight_or_three
 
 #print SpectralMixing.modes
 #print SpectralMixing.Modes.proj
@@ -3381,5 +3428,5 @@ run_cmd do
       for a in ← collectAxioms n do
         unless #[``propext, ``Classical.choice, ``Quot.sound].contains a do
           throwError "{n} depends on {a}"
-  if nMods != 577 || nDecls == 0 then throwError "Wrong project module count or empty audit"
+  if nMods != 582 || nDecls == 0 then throwError "Wrong project module count or empty audit"
   IO.println s!"Checked {nDecls} declarations in {nMods} modules."

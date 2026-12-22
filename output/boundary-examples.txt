@@ -144,8 +144,10 @@ Order 6144. Degrees 3062, 3069. Quadratics 3072.
 Order 24576. Degrees 12270, 12277. Quadratics 12288.
 Order 98304. Degrees 49118, 49125. Quadratics 49152.
 Checking the odd part five and both final steps
+Order 640. Degrees 309, 324. Quadratics 320.
+Connected direct graph. The sorted list of 320 keys verified.
 Order 1280. Degrees 636, 647. Quadratics 640.
-Connected direct graph. Both sorted lists of 640 keys verified.
+Connected direct graph. The sorted list of 640 keys verified.
 Order 2560. Degrees 1250, 1261. Quadratics 1280.
 Order 5120. Degrees 2554, 2565. Quadratics 2560.
 Order 10240. Degrees 5062, 5073. Quadratics 5120.

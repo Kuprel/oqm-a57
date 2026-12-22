@@ -68,7 +68,7 @@ example (k : ℕ) (hk : 51 ≤ k) :
 
 -- Theorem 3. Every order in one of the three families has an example with these extra properties.
 example (n : ℕ) (h : (∃ k : ℕ, 2 ≤ k ∧ n = 2^k) ∨ (∃ k : ℕ, 6 ≤ k ∧ n = 3*2^k) ∨
-    (∃ k : ℕ, 8 ≤ k ∧ n = 5*2^k)) :
+    (∃ k : ℕ, 7 ≤ k ∧ n = 5*2^k)) :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V), Fintype.card V = n ∧
       ∃ G : SimpleGraph V, G.Connected ∧
         (G.adjMatrix ℝ).charpoly.roots.Nodup ∧
@@ -95,12 +95,13 @@ example (k : ℕ) : Works (2^k) ↔ 2 ≤ k :=
   (toWalk _).trans (Questions.binary k)
 example : Works 4 := (toWalk _).mpr ((Questions.binary 2).mpr (by decide))
 example : Works 192 := (toWalk _).mpr (Questions.triple 6 (by decide))
+example : Works 640 := (toWalk _).mpr (Questions.quintuple 7 (by decide))
 example : Works 1280 := (toWalk _).mpr (Questions.quintuple 8 (by decide))
 example : Witness.Double.Regular (2^51) 100663296 := Questions.beyond_cycle 51 (by decide)
 
 example (d k : ℕ) (hd : Odd d) :
     Works (d*2^k) ↔ k ∉ (range (if d = 1 then 2 else if d = 3 then 6
-      else if d = 5 then 8 else 7 * Nat.clog 2 d + 17)).filter fun j => ¬ 0 < Sizes.number (d*2^j) 2 :=
+      else if d = 5 then 7 else 7 * Nat.clog 2 d + 17)).filter fun j => ¬ 0 < Sizes.number (d*2^j) 2 :=
   (toWalk _).trans (Questions.orders d k hd)
 
 -- Theorem X. A single starting table covers both parities from exponent two.
@@ -162,6 +163,37 @@ example (hc : G.Connected) (hl : Limit G M) (hr : M.rank = 2)
   rw [average_eq hl] at hr hs ⊢
   simp only [Matrix.mem_spectrum_iff_isRoot_charpoly] at hz
   exact ⟨quadratic_order hc hr hs.le hz, quadratic_classes hc hr hs.le hz⟩
+
+-- Theorem N. No assumption on the eigenvalues.
+example (hc : G.Connected) (hl : Limit G M) (hr : M.rank = 2)
+    (hn : 11 ≤ Fintype.card V) (hs : (univ.image M.row).card = 2) :
+    ∃ p q s : ℕ, 0 < p ∧ 0 < q ∧ 4 ∣ p ∧ 4 ∣ q ∧ p+q = Fintype.card V ∧
+      Fintype.card V ≤ s + 2 + 2 * ((Nat.gcd p q)^2 / 4) ∧
+      s * (s^2-1) ≤ 3 * (Fintype.card V * (Fintype.card V - 1)) := by
+  rw [average_eq hl] at hr hs
+  exact Signs.two_state_sizes hc hr hn hs.le
+
+example (r : ℕ) (hp : r.Prime) (h5 : 5 ≤ r) (hn : Fintype.card V = 4*r)
+    (hc : G.Connected) (hl : Limit G M) (hr : M.rank = 2) :
+    3 ≤ (univ.image M.row).card := by
+  rw [average_eq hl] at hr ⊢
+  exact prime_order hp h5 hn hc hr
+
+-- Theorem K. Equal classes from order 11 through 128, for every spectrum.
+example (hc : G.Connected) (hl : Limit G M) (hr : M.rank = 2)
+    (hn : 11 ≤ Fintype.card V) (hN : Fintype.card V ≤ 128)
+    (hs : (univ.image M.row).card = 2) :
+    ∃ m : ℕ, 4 ∣ m ∧ Fintype.card V = 2*m ∧
+      ∀ v, (univ.filter fun u => M.row u = M.row v).card = m := by
+  rw [average_eq hl] at hr hs ⊢
+  exact Signs.two_state_equal hc hr hn hN hs.le
+
+example (hn : 11 ≤ Fintype.card V) (hN : Fintype.card V ≤ 128)
+    (h8 : ¬ 8 ∣ Fintype.card V)
+    (hc : G.Connected) (hl : Limit G M) (hr : M.rank = 2) :
+    3 ≤ (univ.image M.row).card := by
+  rw [average_eq hl] at hr ⊢
+  exact eight_or_three hn hN h8 hc hr
 
 end Restrictions
 end PaperChecks

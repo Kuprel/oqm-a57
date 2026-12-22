@@ -11,6 +11,8 @@ import A57.Lift
 import A57.Powers
 import A57.Questions
 import A57.Sixteen
+import A57.PrimeOrders
+import A57.Equal
 import Witness.Exponents
 import Witness.Regular
 

@@ -52,7 +52,7 @@
 A graph can have a rank-two average mixing matrix and four different rows.
 In one example every adjacency eigenvalue has degree four over $\Q$.
 We also construct regular graphs with repeated eigenvalues at infinitely
-many orders. A separate construction gives graphs on $1280,2560,5120,\ldots$
+many orders. A separate construction gives graphs on $640,1280,2560,\ldots$
 vertices. We prove restrictions on the orders for two and four states.
 
 \heading{The problem}
@@ -82,7 +82,7 @@ Is $C_4$ the only graph with a repeated eigenvalue? &
 $k\ge51$ (pp.~\pageref{two-layers}--\pageref{separation}).\\[3pt]
 Which orders work? &
 \textbf{Partial answer.} Every power of two from four, every
-$3\cdot2^k$ from 192 and every $5\cdot2^k$ from 1280.
+$3\cdot2^k$ from 192 and every $5\cdot2^k$ from 640.
 Each odd part works for all sufficiently large exponents (pp.~\pageref{families}--\pageref{remaining}).\\
 \bottomrule
 \end{tabular}
@@ -406,7 +406,7 @@ Page~\pageref{walk} gives rank two and two states.\done
 \paperlabel{families}
 \titleline{Three families from two layers}
 \claim{\lead{Theorem 3.} The powers of two that work are exactly $2^k$ for
-$k\ge2$. Every $3\cdot2^k$ for $k\ge6$ and every $5\cdot2^k$ for $k\ge8$
+$k\ge2$. Every $3\cdot2^k$ for $k\ge6$ and every $5\cdot2^k$ for $k\ge7$
 also work. Our examples have two equally large state classes distinguished
 by degree. All eigenvalues are simple and quadratic over $\Q$.}
 
@@ -463,6 +463,7 @@ $m2^{2+2r}$ or $m2^{3+2r}$, covering every exponent from two.
 % page | Question 4 · The starting matrices
 % proof A57.five_orders A57.five_direct A57.Twenty.seed5 A57.TwoLayer.Seed.series
 % proof A57.five_direct A57.Twenty.direct5 A57.Twelve.pathCertified A57.Witness.Twenty.inner
+% proof A57.five_first A57.Twenty.direct4 A57.Twelve.pathCertified A57.Witness.Twenty.inner
 % proof A57.Twelve.pathPrepared A57.Twelve.rising_inj A57.Twelve.preparedAt
 % proof A57.powers_of_two A57.Powers.panels A57.Powers.Ready.achieved
 % proof A57.Powers.initial A57.Powers.start4 A57.Powers.start5
@@ -518,9 +519,11 @@ Seed &3&\code{DnJAQalo}&\code{nNnPRTwj}&\code{HrJGQalq}\\
 \end{tabular}
 \end{center}
 
-\lead{Twenty columns.} Use $n=5$. Letters A--T give $j=0,\ldots,19$.
-Set $e=\sigma$ where the corresponding bit of the hexadecimal mask is
-one, and zero elsewhere. Use $S,T,R_0$ directly and $S,T,R$ as a seed.
+\lead{Twenty columns.} Letters A--T give $j=0,\ldots,19$. Set $e=\sigma$
+where the corresponding bit of the hexadecimal mask is one, and zero
+elsewhere. For $n=4$ the direct row is \code{fGQETDBSbmkpHnAH C7AD},
+\code{olJhebGIDiFbmSPq 13A9}, \code{nLJeaIGnDEfcgsTq 97C9}.
+For $n=5$, $S,T,R_0$ is a direct row and $S,T,R$ a seed.
 \begin{center}
 \small
 \begin{tabular}{@{}lll@{}}
@@ -535,7 +538,7 @@ $R_0$ & \code{KEHACfBnCtHpkEHsjdKOJLtjtlrqaDKr} & \code{B8D38066}\\
 \end{tabular}
 \end{center}
 Each letter acts on $c_l$ by $r\sigma[j=l]-2e$. Integer Walsh sums
-verify the tests on page~\pageref{families}. The direct rows start at $4,192,1280$.
+verify the tests on page~\pageref{families}. The direct rows start at $4,192,640$.
 The last seed has $640$ labels, giving every $640\cdot2^j$ for $j\ge2$.
 Pages~\pageref{powers}--\pageref{twenty} give the checks.\done
 
@@ -611,6 +614,8 @@ The order is $h2^{N+2}=d\,2^k$.\done
 % supplement A57.quartic_order A57.full_degree_order
 % supplement A57.quadratic_order A57.Signs.Sides.orders A57.Signs.Sides.at_most_ten
 % supplement A57.quadratic_classes A57.Signs.Sides.halves
+% supplement A57.prime_order A57.Signs.two_state_sizes A57.Signs.twenty_order
+% supplement A57.eight_or_three A57.Signs.two_state_equal
 \paperlabel{remaining}
 \titleline{Which orders are left?}
 Write $n=d\,2^k$ with $d$ positive and odd. Theorems 3 and 4 give
@@ -622,7 +627,7 @@ Odd part $d$ & $K(d)$ & Orders still undecided below this bound\\
 \midrule
 1 & 2 & None\\
 3 & 6 & $24,48,96$\\
-5 & 8 & $20,40,80,160,320,640$\\
+5 & 7 & $20,40,80,160,320$\\
 $d\ge7$ & $7\lceil\log_2d\rceil+17$ & No general pattern known\\
 \bottomrule
 \end{tabular}
@@ -630,8 +635,8 @@ $d\ge7$ & $7\lceil\log_2d\rceil+17$ & No general pattern known\\
 The table uses the \href{https://github.com/Kuprel/oqm-a57/blob/c4f661fad5fdca4356e8cf65d1c267349a81d8a9/output/census.txt}{census through 11} and a
 \href{https://github.com/Kuprel/oqm-a57/blob/c4f661fad5fdca4356e8cf65d1c267349a81d8a9/examples/jepa-orders.md}{separate search at 12}, both outside Lean.
 Orders 3 and 6 work. The searches found no example at 5, 10 or 12.
-For $d=5$, the new two-state examples cover 30 additional exponents,
-$8\le k\le37$. Theorem 4 still guarantees four states from $k=38$.
+For $d=5$, the new two-state examples cover 31 additional exponents,
+$7\le k\le37$. Theorem 4 still guarantees four states from $k=38$.
 
 \heading{What the spectrum rules out}
 Suppose there are $s$ states and every eigenvalue has degree $s$ over
@@ -652,6 +657,14 @@ With two states and no integer root, if $m\equiv4\bmod8$ then within
 each class all triples span the same number of edges modulo two. This
 leaves too few quadratic factors unless $m=4$ (pp.~\pageref{sixteen}--\pageref{planes-count}).
 These tests leave order 24 open for other spectra.
+
+With no condition on the eigenvalues, two states are impossible at $n=4r$
+for every prime $r\ge5$. The class sizes are $4a,4b$ with $a,b$ coprime.
+This allows at most ten irrational eigenvalues, and the integer ones
+exceed a bound on $\sum(2\theta+1)^2$. At $n=20$ a finer count of sign
+vectors is needed (p.~\pageref{fourprime}). For $11\le n\le128$ the same
+bound and the cheapest distinct quadratics force two equal classes, so
+$8\mid n$ (p.~\pageref{equalsizes}).
 
 \heading{An exact test}
 The exceptional exponents for $d$ are precisely the $k<K(d)$ with
@@ -691,7 +704,7 @@ checks. The letters identify the theorems used in those proofs.
 \hyperref[lowerbound]{The gap above the four-cycle} & G & \pageref{lowerbound}--\pageref{discounts}\\
 \midrule
 \hyperref[powers]{Powers of two and odd parts three and five} & W, V, X & \pageref{powers}--\pageref{twenty}\\
-\hyperref[equalclasses]{Order restrictions from the spectrum} & Y, Z & \pageref{equalclasses}--\pageref{planes-count}\\
+\hyperref[equalclasses]{Order restrictions from states and spectra} & Y, Z, N, K & \pageref{equalclasses}--\pageref{equalsizes}\\
 \hyperref[hadamard]{A construction for every odd part} & H & \pageref{hadamard}--\pageref{hadamard-signs}\\
 \hyperref[joint]{Smaller exponents and counting orders} & J, M & \pageref{joint}--\pageref{manyend}\\
 \hyperref[sizes]{An exact integer test for each order} & U & \pageref{sizes}--\pageref{sizecost}\\
@@ -709,8 +722,8 @@ checks. The letters identify the theorems used in those proofs.
 The \href{https://github.com/Kuprel/oqm-a57}{source repository} contains the
 five masks from page~\pageref{four} and an independent check of all
 $32\,768$ blocks. The script \code{examples/jepa-twenty.py} checks the
-last table on page~\pageref{tables}, the graph on 1280 vertices and six
-doublings through $81\,920$. The infinite families are proved in Lean.
+twenty-column tables on page~\pageref{tables}, the graphs on 640 and 1280
+vertices and six doublings through $81\,920$. The infinite families are proved in Lean.
 
 The \href{https://github.com/Kuprel/oqm-a57/blob/main/BOUNDARY.md}{proof guide}
 connects the results to the formal statements. The file

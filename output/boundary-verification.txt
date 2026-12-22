@@ -1,6 +1,6 @@
 Lean toolchain  leanprover/lean4:v4.33.0
 lake build Witness
-Build completed successfully (3979 jobs).
+Build completed successfully (3984 jobs).
 Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
 Mathlib commit  db584cd6d46c92f209a44c0f1c829460d327499d
 lake env lean A57/Walk.lean
@@ -41,6 +41,10 @@ lake env lean A57/Growth.lean
 A57/Growth.lean passed.
 lake env lean A57/Sixteen.lean
 A57/Sixteen.lean passed.
+lake env lean A57/PrimeOrders.lean
+A57/PrimeOrders.lean passed.
+lake env lean A57/Equal.lean
+A57/Equal.lean passed.
 lake env lean A57/Questions.lean
 A57/Questions.lean passed.
 lake env lean Witness.lean
@@ -62,9 +66,11 @@ lake env lean Audit.lean
 'A57.Questions.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Questions.from_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Questions.quintuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.five_first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.five_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.five_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Twenty.seed5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Twenty.direct4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Twenty.direct5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Twelve.pathPrepared' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Twelve.pathCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -98,6 +104,51 @@ lake env lean Audit.lean
 'A57.quadratic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.quadratic_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.quartic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.Family.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.Family.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.fixed_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.rest_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.rest_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.same_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.irrational_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.integer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.swap_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.swap_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.swap_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.swap_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.other_amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.lone_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.card_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.Family.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.two_state_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.twenty_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.prime_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Equal.exact_rows' depends on axioms: [propext]
+'A57.Equal.row_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Equal.margins' depends on axioms: [propext]
+'A57.Equal.settle' depends on axioms: [propext, Quot.sound]
+'A57.Equal.cube_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Equal.height_spec' depends on axioms: [propext, Quot.sound]
+'A57.Equal.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Equal.in_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.index_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.block_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.one_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.plane_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.plane_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.plane_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.singles_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.planes_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.kept_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.singles_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.single_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.singles_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.unequal_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.equal_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.two_state_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.eight_or_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 def SpectralMixing.modes.{u_1} : {V : Type u_1} →
   [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → A.IsHermitian → SpectralMixing.Modes A :=
 fun {V} [Fintype V] [DecidableEq V] {A} hA =>
@@ -7457,6 +7508,7 @@ auditing A57.Twelve.Initial
 auditing A57.Twelve
 auditing A57.Twelve.Path
 auditing Witness.Twenty
+auditing A57.Twenty.Table04
 auditing A57.Twenty.Table05
 auditing A57.TwoLayer.Fold
 auditing A57.TwoLayer.Orders
@@ -7472,6 +7524,10 @@ auditing A57.Sixteen.Count
 auditing A57.Sixteen.Classes
 auditing A57.Sixteen.Degree
 auditing A57.Sixteen
+auditing A57.PrimeOrders
+auditing A57.Equal.Table
+auditing A57.Equal.Planes
+auditing A57.Equal
 auditing Witness.Axis
 auditing Witness.Mirrors
 auditing Witness.Routes
@@ -7505,8 +7561,8 @@ auditing Witness.OddFactors
 auditing Witness.Distinct
 auditing Witness.Exponents
 auditing Witness
-Checked 11766 declarations in 577 modules.
-All 1636 named axiom checks and all 577 module scans passed.
+Checked 11931 declarations in 582 modules.
+All 1683 named axiom checks and all 582 module scans passed.
 lake env lean --run DependencyAudit.lean
 Lean 4.33.0
 Init declaration matches propext
@@ -7517,8 +7573,8 @@ Identical generated proof in A57.Distance: SpectralMixing.averageMixing.congr_si
 Identical generated proof in A57.Sizes.Differences: SpectralMixing.timeAverage.congr_simp
 Identical generated proof in Witness.FourTypes: SpectralMixing.timeAverage.congr_simp
 Identical generated proof in A57.Spin.Translate: A57.Witness.Flat.walsh.eq_1
-Project: 577 modules, 11761 declarations, 8258 theorems
-Questions.tex: checked 59 theorem references and 107 proof links on 11 pages.
+Project: 582 modules, 11926 declarations, 8382 theorems
+Questions.tex: checked 62 theorem references and 113 proof links on 11 pages.
 Structure.tex: checked 156 theorem references and 293 proof links on 32 pages.
 Construction.tex: checked 44 theorem references and 81 proof links on 12 pages.
 A57.tex: checked 15 theorem references and 34 proof links on 6 pages.
@@ -7541,8 +7597,8 @@ examples/jepa-Parts.tex: checked 21 theorem references and 65 proof links on 4 p
 examples/jepa-Lift.tex: checked 20 theorem references and 60 proof links on 5 pages.
 examples/jepa-Powers.tex: checked 15 theorem references and 54 proof links on 4 pages.
 examples/jepa-Twelve.tex: checked 20 theorem references and 64 proof links on 4 pages.
-examples/jepa-Twenty.tex: checked 10 theorem references and 28 proof links on 2 pages.
-examples/jepa-Sixteen.tex: checked 15 theorem references and 35 proof links on 3 pages.
+examples/jepa-Twenty.tex: checked 11 theorem references and 32 proof links on 2 pages.
+examples/jepa-Sixteen.tex: checked 36 theorem references and 102 proof links on 5 pages.
 A57.classification: 47136 reachable constants, 35270 theorems, 9608 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 A57.pencil_classification: 47166 reachable constants, 35296 theorems, 9612 definitions
@@ -7574,15 +7630,19 @@ A57.Questions.four_and_four: 47680 reachable constants, 35580 theorems, 9826 def
   Axioms: #[propext, Classical.choice, Quot.sound]
 A57.Questions.beyond_cycle: 47057 reachable constants, 35165 theorems, 9654 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Questions.orders: 50363 reachable constants, 37698 theorems, 10338 definitions
+A57.Questions.orders: 50371 reachable constants, 37702 theorems, 10342 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-A57.five_orders: 48262 reachable constants, 36069 theorems, 9927 definitions
+A57.five_orders: 48270 reachable constants, 36073 theorems, 9931 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 A57.quartic_order: 48451 reachable constants, 36295 theorems, 9879 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 A57.quadratic_classes: 46613 reachable constants, 34843 theorems, 9528 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 A57.quadratic_order: 46785 reachable constants, 35002 theorems, 9541 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.prime_order: 46760 reachable constants, 34955 theorems, 9557 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.eight_or_three: 47054 reachable constants, 35157 theorems, 9645 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 A57.four_state_powers: 48122 reachable constants, 35965 theorems, 9869 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
@@ -7708,595 +7768,600 @@ A57.Order.RootCode.balance: 51227 reachable constants, 38533 theorems, 10366 def
   Axioms: #[propext, Classical.choice, Quot.sound]
 A57.Order.RootCode.class_levels: 51203 reachable constants, 38513 theorems, 10362 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-All project declarations, including generated code: 73350 reachable constants, 55453 theorems, 15074 definitions
+All project declarations, including generated code: 73534 reachable constants, 55593 theorems, 15112 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-All project theorem roots: 72800 reachable constants, 55452 theorems, 14558 definitions
+All project theorem roots: 72977 reachable constants, 55592 theorems, 14590 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 No project theorem depends on partial or unsafe code.
-11708 safe project roots: 73297 reachable constants, 55453 theorems, 15021 definitions
+11873 safe project roots: 73481 reachable constants, 55593 theorems, 15059 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 Replaying in an empty kernel, trust level 0
 All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
-Replay verified every one of 73297 declarations.
+Replay verified every one of 73481 declarations.
 lake env leanchecker -v math A57 Witness
-replaying Witness.Addressing
-replaying Witness.Words
-replaying Witness.Links
-replaying Witness.MarkedPairs
-replaying Witness.Sublinear
-replaying Witness.DoubleGraph
-replaying Witness.Books
-replaying Witness.Slices
-replaying Witness.Corners
-replaying Witness.Unused
-replaying Witness.Assembly
-replaying Witness.Golay
-replaying Witness.Resolution
-replaying Witness.Reading
-replaying Witness.Stencils
-replaying Witness.Paths
-replaying Witness.Bands
-replaying Witness.Higher
-replaying Witness.Profiles
-replaying Witness.Primary
-replaying Witness.ShortCode
-replaying Witness.Infinite
-replaying Witness.LinearWalsh
-replaying Witness.Combinations
-replaying Witness.ParityRows
-replaying Witness.PairCross
-replaying Witness.Panels
-replaying Witness.Shorter
-replaying Witness.Products
-replaying Witness.Adjusted
-replaying Witness.Seed
-replaying Witness.Exponents
-replaying Witness.Selectors
-replaying Witness.Radicands
-replaying Witness.Regions
-replaying Witness.Room
-replaying Witness.BinaryTiles
-replaying Witness.Independent
-replaying Witness.Valuations
-replaying Witness.Grouping
-replaying Witness.Coordinates
-replaying Witness.Distinct
-replaying Witness.Parities
-replaying Witness.SizedOrder
-replaying Witness.AllLabels
-replaying Witness.Pivots
-replaying Witness.OddFactors
-replaying Witness.Quarters
-replaying Witness.Secondary
-replaying Witness.InternalBand
-replaying Witness.Leading
-replaying Witness.ReadBack
-replaying Witness.Header
-replaying Witness.Spacing
-replaying Witness.Cylinders
-replaying Witness.Lags
-replaying Witness.Windows
-replaying Witness.Certificate
-replaying Witness.Reversal
-replaying Witness.PathLayout
-replaying Witness.Twist
-replaying Witness.Axis
-replaying Witness.Pulses
-replaying Witness.Regular
-replaying Witness.Joint
-replaying Witness.Block
-replaying Witness.Multiplication
-replaying Witness.Displacements
-replaying Witness.Presence
-replaying Witness.Allocation
-replaying Witness.Channels
-replaying Witness.Graph
-replaying Witness.Beginnings
-replaying Witness.Margins
-replaying Witness.Correction
-replaying Witness.Grids
-replaying Witness.Packed
-replaying Witness.Exchange
-replaying Witness.TensorAction
 replaying Witness.Fast
-replaying Witness.Locations
-replaying Witness.Doubling
-replaying Witness.Conclusion
-replaying Witness.PairModes
-replaying Witness.Bent
-replaying Witness.DigitPairs
-replaying Witness.Rotation
-replaying Witness.FourTypes
-replaying Witness.Example
-replaying Witness.Ten
-replaying Witness.Powers
-replaying Witness.Mirrors
-replaying Witness.Long
-replaying Witness.Connection
-replaying Witness.Change
-replaying Witness.Routes
-replaying Witness.Sparse
-replaying Witness.Doubles
-replaying Witness.DoubleStates
-replaying Witness.Capacity
-replaying Witness.Quadratics
+replaying Witness.Words
 replaying Witness.Jordan
-replaying Witness.Isolation
-replaying Witness.TenMix
-replaying Witness.Combined
-replaying Witness.Transform
-replaying Witness.Decoded
-replaying Witness.Corrections
-replaying Witness.InternalShift
-replaying Witness.FivePowers
-replaying Witness.Chains
-replaying Witness.Partition
-replaying Witness.Tiles
-replaying Witness.Residues
-replaying Witness.DenseOrders
-replaying Witness.Orders
-replaying Witness.DoubleCross
-replaying Witness.Routing
-replaying Witness.Compact
-replaying Witness.Inside
-replaying Witness.Normalized
-replaying Witness.TraceDigits
 replaying Witness.Degree
-replaying Witness.Returns
+replaying Witness.Tiles
+replaying Witness.Transform
+replaying Witness.ParityRows
+replaying Witness.Golay
+replaying Witness.Residues
+replaying Witness.Pivots
 replaying Witness.Signals
-replaying Witness.Fibers
-replaying Witness.PairRoots
-replaying Witness.ShortBase
-replaying Witness.Cyclic
-replaying Witness.Placement
-replaying Witness.Cuts
-replaying Witness.SignedSums
-replaying Witness.Inner
-replaying Witness.Hadamard
-replaying Witness.Cube
-replaying Witness.Slots
-replaying Witness.Traces
-replaying Witness.Twenty
-replaying Witness.Chunks
-replaying Witness.Totals
-replaying Witness.Crossings
+replaying Witness.Presence
+replaying Witness.Twist
 replaying Witness.Complementary
-replaying Witness.Layouts
+replaying Witness.Block
+replaying Witness.Cyclic
+replaying Witness.Ten
+replaying Witness.DoubleCross
+replaying Witness.Grouping
+replaying Witness.TenMix
+replaying Witness.Profiles
+replaying Witness.Compact
+replaying Witness.Lags
+replaying Witness.Products
+replaying Witness.Packed
+replaying Witness.Certificate
+replaying Witness.FivePowers
+replaying Witness.Chunks
+replaying Witness.Graph
+replaying Witness.Sparse
+replaying Witness.Leading
+replaying Witness.Reversal
+replaying Witness.FourTypes
+replaying Witness.Resolution
+replaying Witness.Hadamard
+replaying Witness.Displacements
+replaying Witness.Doubling
+replaying Witness.Change
+replaying Witness.Assembly
+replaying Witness.Twenty
+replaying Witness.Bands
+replaying Witness.Multiplication
+replaying Witness.Inside
+replaying Witness.Placement
+replaying Witness.Slices
+replaying Witness.Fibers
+replaying Witness.Orders
+replaying Witness.Cube
+replaying Witness.Allocation
+replaying Witness.Parities
+replaying Witness.SignedSums
+replaying Witness.DigitPairs
+replaying Witness.Capacity
+replaying Witness.Valuations
+replaying Witness.Seed
+replaying Witness.MarkedPairs
+replaying Witness.Cuts
+replaying Witness.Bent
+replaying Witness.Radicands
+replaying Witness.Returns
+replaying Witness.Regions
+replaying Witness.Example
+replaying Witness.Beginnings
+replaying Witness.Normalized
+replaying Witness.Header
+replaying Witness.Windows
+replaying Witness.Channels
+replaying Witness.Decoded
+replaying Witness.Joint
+replaying Witness.Primary
+replaying Witness.Exchange
 replaying Witness.Packets
+replaying Witness.Adjusted
+replaying Witness.Long
+replaying Witness.Slots
 replaying Witness.WalshPairs
-replaying Witness.StencilAction
+replaying Witness.Coordinates
 replaying Witness.Registers
+replaying Witness.Selectors
+replaying Witness.Rotation
+replaying Witness.Secondary
+replaying Witness.Crossings
+replaying Witness.Powers
+replaying Witness.ReadBack
+replaying Witness.Addressing
+replaying Witness.Pulses
+replaying Witness.Panels
+replaying Witness.Higher
+replaying Witness.Correction
+replaying Witness.TraceDigits
+replaying Witness.Combined
+replaying Witness.Inner
+replaying Witness.Partition
+replaying Witness.ShortCode
+replaying Witness.Cylinders
+replaying Witness.ShortBase
+replaying Witness.Quadratics
+replaying Witness.Unused
+replaying Witness.Isolation
+replaying Witness.Chains
+replaying Witness.Infinite
+replaying Witness.PairModes
+replaying Witness.Layouts
+replaying Witness.DoubleGraph
+replaying Witness.DenseOrders
+replaying Witness.DoubleStates
+replaying Witness.Shorter
+replaying Witness.Doubles
+replaying Witness.Sublinear
+replaying Witness.Regular
+replaying Witness.Conclusion
 replaying Witness.PrimeSets
+replaying Witness.Grids
+replaying Witness.Independent
+replaying Witness.Axis
+replaying Witness.Corners
+replaying Witness.TensorAction
+replaying Witness.Routes
+replaying Witness.Mirrors
+replaying Witness.BinaryTiles
+replaying Witness.Routing
+replaying Witness.Books
+replaying Witness.Corrections
+replaying Witness.Locations
+replaying Witness.Stencils
+replaying Witness.Combinations
+replaying Witness.LinearWalsh
+replaying Witness.Quarters
+replaying Witness.Traces
+replaying Witness.StencilAction
+replaying Witness.InternalShift
+replaying Witness.Reading
+replaying Witness.InternalBand
+replaying Witness.Totals
+replaying Witness.Margins
+replaying Witness.Links
+replaying Witness.PairRoots
+replaying Witness.Connection
+replaying Witness.PairCross
+replaying Witness.Paths
+replaying Witness.AllLabels
+replaying Witness.PathLayout
+replaying Witness.Room
+replaying Witness.Spacing
+replaying Witness.SizedOrder
+replaying Witness.OddFactors
+replaying Witness.Distinct
+replaying Witness.Exponents
 replaying Witness
-replaying A57.Search.Scales
-replaying A57.Search.Mesh
-replaying A57.Search.Count
-replaying A57.Search.Residual
-replaying A57.Search.Bands
-replaying A57.Search.Forks
-replaying A57.Search.Prefix
-replaying A57.Search.Approximation
-replaying A57.Search.Pivots
-replaying A57.Search.Differences
-replaying A57.Search.Branch
-replaying A57.Search.Separator
-replaying A57.Search.Rounding
-replaying A57.Search.Width
-replaying A57.Search.Ordering
-replaying A57.Search.Selection
-replaying A57.Search.Blocks
-replaying A57.Search.Keys
-replaying A57.Signs.Characters
-replaying A57.Signs.Parity
-replaying A57.Signs.Supply
-replaying A57.Signs.Rows
-replaying A57.Signs.Sides
-replaying A57.Signs.Movement
-replaying A57.Signs.LocalBound
-replaying A57.Signs.Costs
-replaying A57.Signs.Energy
-replaying A57.Signs.Selection
-replaying A57.Signs.Partners
-replaying A57.Signs.Action
-replaying A57.Signs.Conclusions
-replaying A57.Signs.Negative
-replaying A57.Signs.Planes
-replaying A57.Signs.Patterns
-replaying A57.Signs.Projection
-replaying A57.LatticeList
-replaying A57.Balance
-replaying A57.Descent
-replaying A57.Identification
-replaying A57.Structural
-replaying A57.Gap.Supports
-replaying A57.Gap.Integers
 replaying A57.Gap.Discounts
-replaying A57.Gap.Kept
-replaying A57.Gap.Reserve
-replaying A57.Gap.Complete
-replaying A57.Gap.Within
-replaying A57.Gap.Ranges
-replaying A57.Gap.Lower
-replaying A57.Gap.Cycle
-replaying A57.Gap.Split
-replaying A57.Gap.Compression
-replaying A57.Gap.Coverage
-replaying A57.Gap.Margins
-replaying A57.Gap.Codes
-replaying A57.Gap.IntegerSum
-replaying A57.Gap.Ratio
 replaying A57.Gap.Mates
+replaying A57.Gap.Supports
 replaying A57.Gap.Flow
+replaying A57.Gap.Ratio
+replaying A57.Gap.Reserve
+replaying A57.Gap.Kept
+replaying A57.Gap.Within
+replaying A57.Gap.Compression
+replaying A57.Gap.Split
+replaying A57.Gap.Coverage
+replaying A57.Gap.Ranges
+replaying A57.Gap.Codes
+replaying A57.Gap.Integers
+replaying A57.Gap.IntegerSum
 replaying A57.Gap.PlaneSum
+replaying A57.Gap.Margins
+replaying A57.Gap.Lower
+replaying A57.Gap.Complete
 replaying A57.Gap.Twins
-replaying A57.Rational.Atoms
-replaying A57.Rational.Grid
-replaying A57.Rational.Span
-replaying A57.Rational.Coordinates
-replaying A57.Rational.Profile
-replaying A57.Rational.Work
-replaying A57.Rational.Growth
-replaying A57.Rational.Lift
-replaying A57.Rational.Powers
-replaying A57.Rational.Attempts
-replaying A57.Rational.Comparison
-replaying A57.Rational.Saving
-replaying A57.Rational.List
-replaying A57.Rational.Extract
-replaying A57.Rational.Ball
-replaying A57.Rational.Stream
-replaying A57.Rational.Sums
-replaying A57.Parts
-replaying A57.Structure
-replaying A57.FourTest
-replaying A57.Parity
-replaying A57.Generators
-replaying A57.Powers.Tables
-replaying A57.Powers.Seeds
-replaying A57.Powers.Conclusion
-replaying A57.Classes
-replaying A57.Supply
-replaying A57.Saturation
-replaying A57.Spin.Family
-replaying A57.Spin.Labels
-replaying A57.Spin.Scales
-replaying A57.Spin.Translate
-replaying A57.Spin.Radicals
-replaying A57.Spin.Book
-replaying A57.Spin.Digits
-replaying A57.Spin.Angles
-replaying A57.Spin.Panels
-replaying A57.Spin.Readout
-replaying A57.Spin.Inputs
-replaying A57.Spin.Rows
-replaying A57.Spin.Contacts
-replaying A57.Spin.Selectors
-replaying A57.Spin.ReadColumn
-replaying A57.Spin.Layout
-replaying A57.Spin.PrimeLists
-replaying A57.Spin.Carrier
-replaying A57.Spin.Offsets
-replaying A57.Spin.Paired
-replaying A57.Spin.Actions
-replaying A57.Spin.Wiring
-replaying A57.Spin.Seeds
-replaying A57.Spin.Growth
-replaying A57.Spin.Matches
-replaying A57.Spin.Packing
-replaying A57.Spin.Counting
-replaying A57.Spin.Flips
-replaying A57.Spin.Gauge
-replaying A57.Spin.Lenses
-replaying A57.Spin.Lift
-replaying A57.Spin.Energies
-replaying A57.Spin.Sources
-replaying A57.Spin.Circle
-replaying A57.Spin.Patches
-replaying A57.Spin.Input
-replaying A57.Spin.Plane
-replaying A57.Spin.Properties
-replaying A57.Spin.Strip
-replaying A57.Spin.ReadBits
-replaying A57.Spin.Signals
-replaying A57.Spin.Caps
-replaying A57.Spin.Actual
-replaying A57.Spin.OrderTwo
-replaying A57.Spin.Directions
-replaying A57.Spin.Switch
-replaying A57.Spin.Round
-replaying A57.Spin.Slots
-replaying A57.Spin.Probes
-replaying A57.Spin.Keys
-replaying A57.Spin.Twins
-replaying A57.FourFrame
-replaying A57.Twelve
-replaying A57.SeedInverse
-replaying A57.Parity.Chart
-replaying A57.Parity.Orbit
-replaying A57.Parity.Walks
-replaying A57.Parity.Odd
+replaying A57.Gap.Cycle
+replaying A57.Sizes.Gram
+replaying A57.Sizes.Coefficients
+replaying A57.Sizes.Bounds
+replaying A57.Sizes.Height
+replaying A57.Sizes.Radix
+replaying A57.Sizes.Filter
+replaying A57.Sizes.Window
+replaying A57.Sizes.Gain
+replaying A57.Sizes.Directions
+replaying A57.Sizes.Selection
+replaying A57.Sizes.Anchored
+replaying A57.Sizes.MixingRank
+replaying A57.Sizes.Rounding
+replaying A57.Sizes.Zeros
+replaying A57.Sizes.Entries
+replaying A57.Sizes.Counters
+replaying A57.Sizes.Ties
+replaying A57.Sizes.Pointwise
+replaying A57.Sizes.Differences
+replaying A57.Sizes.Orders
+replaying A57.Sizes.Simple
 replaying A57.Parity.Minors
-replaying A57.Parity.Recurrence
-replaying A57.Parity.Cases
-replaying A57.Parity.Factors
-replaying A57.Parity.Return
-replaying A57.Parity.Plane
 replaying A57.Parity.Place
+replaying A57.Parity.Chart
+replaying A57.Parity.Walks
+replaying A57.Parity.Factors
+replaying A57.Parity.Model
+replaying A57.Parity.Plane
 replaying A57.Parity.RootCount
 replaying A57.Parity.Multiplicity
-replaying A57.Parity.Model
+replaying A57.Parity.Recurrence
+replaying A57.Parity.Odd
+replaying A57.Parity.Return
+replaying A57.Parity.Orbit
+replaying A57.Parity.Cases
 replaying A57.Parity.Base
 replaying A57.Geometry
-replaying A57.Signs
-replaying A57.Peak
-replaying A57.CoefficientExample
-replaying A57.Reducible
-replaying A57.Spin
-replaying A57.Pieces
-replaying A57.FourPieces
-replaying A57.Gap
-replaying A57.Questions
+replaying A57.Walk
 replaying A57.Distance
-replaying A57.Actions
-replaying A57.Arithmetic
-replaying A57.Symmetry
-replaying A57.Trace
-replaying A57.Seeds
-replaying A57.Sizes
-replaying A57.Sixteen.Count
-replaying A57.Sixteen.Classes
+replaying A57.Hankel.Congruence
+replaying A57.Hankel.Projection
+replaying A57.Hankel.Commutators
+replaying A57.Hankel.Positive
+replaying A57.Hankel.Segment
+replaying A57.Hankel.Fractions
+replaying A57.Hankel.Profiles
+replaying A57.Hankel.Pivots
+replaying A57.Hankel.Elimination
+replaying A57.Hankel.Prefixes
+replaying A57.Hankel.Rules
+replaying A57.Hankel.Weight
+replaying A57.Hankel.Model
+replaying A57.Hankel.Walks
+replaying A57.Hankel.Connectivity
+replaying A57.Hankel.Moments
+replaying A57.Hankel.States
+replaying A57.Hankel.Realization
+replaying A57.Hankel.Labelling
+replaying A57.Hankel.Validation
+replaying A57.Hankel.Uniqueness
+replaying A57.Hankel.Spanning
+replaying A57.Hankel.Candidates
+replaying A57.Hankel.Recovery
+replaying A57.Hankel.Counting
+replaying A57.Hankel.Evaluation
+replaying A57.Hankel.Layouts
+replaying A57.Hankel.Search
 replaying A57.Sixteen.Rows
-replaying A57.Sixteen.Frame
+replaying A57.Sixteen.Classes
 replaying A57.Sixteen.Degree
+replaying A57.Sixteen.Frame
 replaying A57.Sixteen.Halves
 replaying A57.Sixteen.Blocks
 replaying A57.Sixteen.Triple
-replaying A57.Discriminant
-replaying A57.Parts.Account
-replaying A57.Parts.Color
-replaying A57.Parts.Scatter
-replaying A57.Parts.Complete
-replaying A57.Parts.Support
-replaying A57.Parts.Parabola
-replaying A57.Parts.Rectangular
-replaying A57.Parts.Filled
-replaying A57.Parts.Excess
-replaying A57.Parts.Uniform
-replaying A57.Parts.Impossible
-replaying A57.Parts.Marriage
-replaying A57.Parts.Arcs
-replaying A57.Parts.Matching
-replaying A57.Parts.Short
-replaying A57.Parts.Mass
-replaying A57.Parts.Nonintegral
-replaying A57.Parts.Three
-replaying A57.Families
-replaying A57.Obstruction
-replaying A57.Growth
-replaying A57.Twenty.Table05
-replaying A57.RationalAlgebra
-replaying A57.Diagram
-replaying A57.Lift
-replaying A57.Boundary.Unmarked
-replaying A57.Boundary.Transfer
-replaying A57.Boundary.Views
-replaying A57.Boundary.Compatibility
-replaying A57.Boundary.ShellTables
-replaying A57.Boundary.Marked
-replaying A57.Boundary.Shell
-replaying A57.Boundary.Recovery
-replaying A57.Boundary.TableCopies
-replaying A57.Boundary.Fill
-replaying A57.Boundary.Counting
-replaying A57.Boundary.Factors
-replaying A57.Boundary.Records
-replaying A57.Boundary.Endpoint
-replaying A57.Boundary.Forgetting
-replaying A57.Boundary.Realization
-replaying A57.Boundary.Classification
-replaying A57.Boundary.Gluing
-replaying A57.Boundary.Residues
-replaying A57.Boundary.Reconstruction
-replaying A57.Boundary.Rigidity
-replaying A57.Boundary.Moments
-replaying A57.Boundary.Markings
-replaying A57.Boundary.Probes
-replaying A57.Boundary
-replaying A57.SeedCatalogue
-replaying A57.StateTheorems
-replaying A57.Powers
-replaying A57.Statement
-replaying A57.Perp
-replaying A57.TwoLayer.Roots
-replaying A57.TwoLayer.Fold
-replaying A57.TwoLayer.Recover
-replaying A57.TwoLayer.Spectrum
+replaying A57.Sixteen.Count
+replaying A57.UnitLattice
+replaying A57.Sizes
 replaying A57.TwoLayer.Relabel
-replaying A57.TwoLayer.Data
-replaying A57.TwoLayer.Grow
 replaying A57.TwoLayer.Block
-replaying A57.TwoLayer.Graph
-replaying A57.TwoLayer.Edges
-replaying A57.TwoLayer.States
-replaying A57.TwoLayer.Orders
-replaying A57.TwoLayer.Finish
+replaying A57.TwoLayer.Data
 replaying A57.TwoLayer.Read
-replaying A57.TwoLayer.Actual
+replaying A57.TwoLayer.Graph
 replaying A57.TwoLayer.Bits
-replaying A57.TwoLayer.Connected
 replaying A57.TwoLayer.Modes
+replaying A57.TwoLayer.Grow
+replaying A57.TwoLayer.Spectrum
+replaying A57.TwoLayer.Connected
+replaying A57.TwoLayer.States
+replaying A57.TwoLayer.Recover
+replaying A57.TwoLayer.Roots
+replaying A57.TwoLayer.Actual
+replaying A57.TwoLayer.Edges
+replaying A57.TwoLayer.Fold
+replaying A57.TwoLayer.Finish
+replaying A57.TwoLayer.Orders
+replaying A57.Construction
+replaying A57.Spin.Translate
+replaying A57.Spin.Radicals
+replaying A57.Spin.Flips
+replaying A57.Spin.Energies
+replaying A57.Spin.Angles
+replaying A57.Spin.Directions
+replaying A57.Spin.Circle
+replaying A57.Spin.OrderTwo
+replaying A57.Spin.Gauge
+replaying A57.Spin.Digits
+replaying A57.Spin.Seeds
+replaying A57.Spin.Plane
+replaying A57.Spin.Caps
+replaying A57.Spin.Lenses
+replaying A57.Spin.Actions
+replaying A57.Spin.Paired
+replaying A57.Spin.Patches
+replaying A57.Spin.Panels
+replaying A57.Spin.Packing
+replaying A57.Spin.Layout
+replaying A57.Spin.Book
+replaying A57.Spin.Lift
+replaying A57.Spin.Probes
+replaying A57.Spin.ReadBits
+replaying A57.Spin.Rows
+replaying A57.Spin.Twins
+replaying A57.Spin.Properties
+replaying A57.Spin.Strip
+replaying A57.Spin.Actual
+replaying A57.Spin.Sources
+replaying A57.Spin.Carrier
+replaying A57.Spin.PrimeLists
+replaying A57.Spin.ReadColumn
+replaying A57.Spin.Keys
+replaying A57.Spin.Wiring
+replaying A57.Spin.Scales
+replaying A57.Spin.Inputs
+replaying A57.Spin.Matches
+replaying A57.Spin.Slots
+replaying A57.Spin.Labels
+replaying A57.Spin.Offsets
+replaying A57.Spin.Readout
+replaying A57.Spin.Contacts
+replaying A57.Spin.Switch
+replaying A57.Spin.Input
+replaying A57.Spin.Signals
+replaying A57.Spin.Selectors
+replaying A57.Spin.Family
+replaying A57.Spin.Growth
+replaying A57.Spin.Counting
+replaying A57.Spin.Round
+replaying A57.Consequences
+replaying A57.Statement
+replaying A57.Search.Forks
+replaying A57.Search.Differences
+replaying A57.Search.Blocks
+replaying A57.Search.Residual
+replaying A57.Search.Selection
+replaying A57.Search.Pivots
+replaying A57.Search.Branch
+replaying A57.Search.Prefix
+replaying A57.Search.Width
+replaying A57.Search.Mesh
+replaying A57.Search.Scales
+replaying A57.Search.Bands
+replaying A57.Search.Ordering
+replaying A57.Search.Approximation
+replaying A57.Search.Rounding
+replaying A57.Search.Separator
+replaying A57.Search.Keys
+replaying A57.Search.Count
+replaying A57.Structural
+replaying A57.LatticeList
+replaying A57.UnitCodes
+replaying A57.Actions
+replaying A57.RootInverse
+replaying A57.Boundary.Shell
+replaying A57.Boundary.Realization
+replaying A57.Boundary.Moments
+replaying A57.Boundary.Probes
+replaying A57.Boundary.Residues
+replaying A57.Boundary.Gluing
+replaying A57.Boundary.Rigidity
+replaying A57.Boundary.Endpoint
+replaying A57.Boundary.Records
+replaying A57.Boundary.Recovery
+replaying A57.Boundary.Transfer
+replaying A57.Boundary.Fill
+replaying A57.Boundary.Classification
+replaying A57.Boundary.Compatibility
+replaying A57.Boundary.Counting
+replaying A57.Boundary.Marked
+replaying A57.Boundary.Views
+replaying A57.Boundary.Reconstruction
+replaying A57.Boundary.ShellTables
+replaying A57.Boundary.Unmarked
+replaying A57.Boundary.TableCopies
+replaying A57.Boundary.Markings
+replaying A57.Boundary.Factors
+replaying A57.Boundary.Forgetting
+replaying A57.Obstruction
+replaying A57.Transport
+replaying A57.Symmetry
+replaying A57.Descent
+replaying A57.Arithmetic
+replaying A57.Catalogue
+replaying A57.Discriminant
+replaying A57.Perp
+replaying A57.Saturation
+replaying A57.Diagram
+replaying A57.Supply
+replaying A57.Short
+replaying A57.Packets
+replaying A57.RationalAlgebra
+replaying A57.Fields
+replaying A57.Trace
+replaying A57.Powers.Tables
+replaying A57.Powers.Seeds
+replaying A57.Powers.Conclusion
+replaying A57.Factorization
+replaying A57.Twelve.Mark
+replaying A57.Twelve.Code
+replaying A57.Twelve.Lists
+replaying A57.Twelve.Series
+replaying A57.Twelve.Path
+replaying A57.Twelve.Table03
+replaying A57.Twelve.Table13
+replaying A57.Twelve.Table04
+replaying A57.Twelve.Table14
+replaying A57.Twelve.Initial
+replaying A57.Generators
+replaying A57.Seeds
+replaying A57.States
+replaying A57.SeedPlaces
+replaying A57.SeedInverse
+replaying A57.Identification
+replaying A57.Rational.Grid
+replaying A57.Rational.Lift
+replaying A57.Rational.Powers
+replaying A57.Rational.Coordinates
+replaying A57.Rational.Ball
+replaying A57.Rational.Atoms
+replaying A57.Rational.Sums
+replaying A57.Rational.Profile
+replaying A57.Rational.Span
+replaying A57.Rational.Extract
+replaying A57.Rational.Stream
+replaying A57.Rational.List
+replaying A57.Rational.Attempts
+replaying A57.Rational.Work
+replaying A57.Rational.Growth
+replaying A57.Rational.Saving
+replaying A57.Rational.Comparison
 replaying A57.Capacity
-replaying A57.Peak.Exclude
-replaying A57.Peak.Orthogonal
-replaying A57.Peak.Profiles
+replaying A57.SeedCatalogue
+replaying A57.Families
+replaying A57.ScalarList
+replaying A57.StateTheorems
+replaying A57.Reducible
+replaying A57.Peak.Spacing
+replaying A57.Peak.Growth
 replaying A57.Peak.Levels
 replaying A57.Peak.Basis
-replaying A57.Peak.Ground
-replaying A57.Peak.Spacing
 replaying A57.Peak.Block
-replaying A57.Peak.Growth
-replaying A57.Peak.Cluster
+replaying A57.Peak.Projection
+replaying A57.Peak.Orthogonal
+replaying A57.Peak.Complement
+replaying A57.Peak.Profiles
 replaying A57.Peak.Hole
 replaying A57.Peak.Divides
-replaying A57.Peak.Complement
+replaying A57.Peak.Ground
 replaying A57.Peak.Quotient
-replaying A57.Peak.Projection
-replaying A57.States
-replaying A57.Fields
+replaying A57.Peak.Cluster
+replaying A57.Peak.Exclude
 replaying A57.Quadratic
-replaying A57.Transport
+replaying A57.Classes
+replaying A57.Balance
+replaying A57.Growth
+replaying A57.Twenty.Table05
+replaying A57.Twenty.Table04
+replaying A57.Pieces
+replaying A57.Powers
+replaying A57.FourFrame
+replaying A57.FourPieces
+replaying A57.Twelve
+replaying A57.FourTest
+replaying A57.Peak
+replaying A57.FourKey
 replaying A57.AllBases
-replaying A57.Catalogue
-replaying A57.UnitCodes
-replaying A57.Construction
-replaying A57.Walk
-replaying A57.Consequences
-replaying A57.ScalarList
-replaying A57.Hankel.Positive
-replaying A57.Hankel.Uniqueness
-replaying A57.Hankel.Profiles
-replaying A57.Hankel.Evaluation
-replaying A57.Hankel.Labelling
-replaying A57.Hankel.Walks
-replaying A57.Hankel.Congruence
-replaying A57.Hankel.Rules
-replaying A57.Hankel.Pivots
-replaying A57.Hankel.Fractions
-replaying A57.Hankel.Candidates
-replaying A57.Hankel.Recovery
-replaying A57.Hankel.Elimination
-replaying A57.Hankel.Segment
-replaying A57.Hankel.Counting
-replaying A57.Hankel.Validation
-replaying A57.Hankel.Search
-replaying A57.Hankel.States
-replaying A57.Hankel.Realization
-replaying A57.Hankel.Connectivity
-replaying A57.Hankel.Spanning
-replaying A57.Hankel.Moments
-replaying A57.Hankel.Model
-replaying A57.Hankel.Commutators
-replaying A57.Hankel.Prefixes
-replaying A57.Hankel.Weight
-replaying A57.Hankel.Layouts
-replaying A57.Hankel.Projection
-replaying A57.UnitLattice
-replaying A57.Lift.Four
-replaying A57.Lift.Digits
-replaying A57.Lift.Cross
-replaying A57.Lift.Residue
-replaying A57.Lift.Contrast
-replaying A57.Lift.Product
-replaying A57.Lift.Axis
-replaying A57.Lift.Norm
-replaying A57.Lift.Approx
-replaying A57.Lift.Line
-replaying A57.Lift.Energy
-replaying A57.Lift.Content
-replaying A57.Lift.Center
-replaying A57.Lift.Cluster
-replaying A57.Lift.Relation
-replaying A57.Lift.Pull
-replaying A57.Lift.Shift
-replaying A57.Lift.Corner
-replaying A57.Lift.Disjoint
-replaying A57.Lift.Normalize
-replaying A57.Twelve.Path
-replaying A57.Twelve.Mark
-replaying A57.Twelve.Initial
-replaying A57.Twelve.Lists
-replaying A57.Twelve.Code
-replaying A57.Twelve.Table13
-replaying A57.Twelve.Series
-replaying A57.Twelve.Table14
-replaying A57.Twelve.Table03
-replaying A57.Twelve.Table04
-replaying A57.Hankel
-replaying A57.Factorization
-replaying A57.Sizes.Filter
-replaying A57.Sizes.Simple
-replaying A57.Sizes.Height
-replaying A57.Sizes.Gain
-replaying A57.Sizes.Coefficients
-replaying A57.Sizes.Differences
-replaying A57.Sizes.Zeros
-replaying A57.Sizes.Rounding
-replaying A57.Sizes.Gram
-replaying A57.Sizes.Counters
-replaying A57.Sizes.Bounds
-replaying A57.Sizes.Radix
-replaying A57.Sizes.Ties
-replaying A57.Sizes.Window
-replaying A57.Sizes.Anchored
-replaying A57.Sizes.Orders
-replaying A57.Sizes.Selection
-replaying A57.Sizes.MixingRank
-replaying A57.Sizes.Directions
-replaying A57.Sizes.Entries
-replaying A57.Sizes.Pointwise
-replaying A57.Triple
-replaying A57.Short
-replaying A57.Triple.Budget
-replaying A57.Triple.Proportional
-replaying A57.Triple.Overlap
-replaying A57.Triple.Count
-replaying A57.Triple.Grid
+replaying A57.CoefficientExample
+replaying A57.Structure
+replaying A57.Boundary
+replaying A57.Signs.Costs
+replaying A57.Signs.Energy
+replaying A57.Signs.Sides
+replaying A57.Signs.Rows
+replaying A57.Signs.Parity
+replaying A57.Signs.Supply
+replaying A57.Signs.Planes
+replaying A57.Signs.Partners
+replaying A57.Signs.Selection
+replaying A57.Signs.Patterns
+replaying A57.Signs.Characters
+replaying A57.Signs.Action
+replaying A57.Signs.Movement
+replaying A57.Signs.Negative
+replaying A57.Signs.Projection
+replaying A57.Signs.LocalBound
+replaying A57.Signs.Conclusions
 replaying A57.Triple.Bands
-replaying A57.Triple.Pairs
-replaying A57.Triple.Signed
-replaying A57.Triple.Mate
-replaying A57.Triple.Levels
-replaying A57.Triple.Hidden
-replaying A57.Triple.Cover
+replaying A57.Triple.Grid
+replaying A57.Triple.Margins
+replaying A57.Triple.Single
 replaying A57.Triple.Data
+replaying A57.Triple.Factors
+replaying A57.Triple.Mate
+replaying A57.Triple.Distance
+replaying A57.Triple.Levels
+replaying A57.Triple.Proportional
+replaying A57.Triple.Wedge
+replaying A57.Triple.Cut
+replaying A57.Triple.Overlap
+replaying A57.Triple.Signed
+replaying A57.Triple.Pairs
+replaying A57.Triple.Count
+replaying A57.Triple.Cover
 replaying A57.Triple.Product
 replaying A57.Triple.Gap
-replaying A57.Triple.Distance
-replaying A57.Triple.Margins
-replaying A57.Triple.Cut
-replaying A57.Triple.Factors
-replaying A57.Triple.Bill
-replaying A57.Triple.Single
-replaying A57.Triple.Wedge
-replaying A57.Triple.Impossible
 replaying A57.Triple.Patterns
-replaying A57.Twenty
-replaying A57.Packets
-replaying A57.FourKey
-replaying A57.RootInverse
-replaying A57.SeedPlaces
+replaying A57.Triple.Bill
+replaying A57.Triple.Hidden
+replaying A57.Triple.Budget
+replaying A57.Triple.Impossible
+replaying A57.Spin
+replaying A57.Parity
+replaying A57.Lift.Center
+replaying A57.Lift.Shift
+replaying A57.Lift.Approx
+replaying A57.Lift.Relation
+replaying A57.Lift.Axis
+replaying A57.Lift.Cross
+replaying A57.Lift.Product
+replaying A57.Lift.Normalize
+replaying A57.Lift.Residue
+replaying A57.Lift.Contrast
+replaying A57.Lift.Pull
+replaying A57.Lift.Digits
+replaying A57.Lift.Line
+replaying A57.Lift.Disjoint
+replaying A57.Lift.Four
+replaying A57.Lift.Cluster
+replaying A57.Lift.Energy
+replaying A57.Lift.Norm
+replaying A57.Lift.Corner
+replaying A57.Lift.Content
+replaying A57.Signs
+replaying A57.Hankel
+replaying A57.Parts.Excess
+replaying A57.Parts.Impossible
+replaying A57.Parts.Color
+replaying A57.Parts.Mass
+replaying A57.Parts.Scatter
+replaying A57.Parts.Three
+replaying A57.Parts.Support
+replaying A57.Parts.Parabola
+replaying A57.Parts.Nonintegral
+replaying A57.Parts.Rectangular
+replaying A57.Parts.Short
+replaying A57.Parts.Filled
+replaying A57.Parts.Arcs
+replaying A57.Parts.Account
+replaying A57.Parts.Uniform
+replaying A57.Parts.Complete
+replaying A57.Parts.Marriage
+replaying A57.Parts.Matching
 replaying A57.Sixteen
+replaying A57.Triple
+replaying A57.Gap
+replaying A57.Parts
+replaying A57.Lift
+replaying A57.Twenty
+replaying A57.Questions
+replaying A57.PrimeOrders
+replaying A57.Equal.Table
+replaying A57.Equal.Planes
+replaying A57.Equal
 replaying A57
-replaying math.MixingPatterns
-replaying math.MixingExecute
-replaying math.MixingDegrees
-replaying math.MixingPencil
-replaying math.MixingCoordinates
-replaying math.DistanceRegularGraphs
-replaying math.MixingSeeds
 replaying math.SpectralMixing
-replaying math.MixingAlphabet
-replaying math.MixingInputs
-replaying math.MixingRecovery
 replaying math.MixingBasis
-replaying math.MixingTables
-replaying math.MixingCodes
-replaying math.MixingRational
-replaying math.MixingTrees
-replaying math.MixingIntegers
-replaying math.MixingClasses
-replaying math.MixingFour
-replaying math.MixingLocal
-replaying math.MixingLinear
-replaying math.MixingRecipe
-replaying math.MixingPartition
-replaying math.MixingLeaves
-replaying math.MixingGram
-replaying math.MixingFamilies
 replaying math.MixingAverage
+replaying math.DistanceRegularGraphs
+replaying math.MixingAlphabet
+replaying math.MixingPatterns
+replaying math.MixingSeeds
+replaying math.MixingFamilies
 replaying math.MixingLayers
+replaying math.MixingLocal
+replaying math.MixingIntegers
+replaying math.MixingTables
+replaying math.MixingPartition
+replaying math.MixingRecovery
+replaying math.MixingLinear
+replaying math.MixingCodes
+replaying math.MixingClasses
+replaying math.MixingDegrees
 replaying math.MixingMultiplicity
-All 577 module replays passed.
+replaying math.MixingPencil
+replaying math.MixingRational
+replaying math.MixingLeaves
+replaying math.MixingFour
+replaying math.MixingCoordinates
+replaying math.MixingGram
+replaying math.MixingTrees
+replaying math.MixingRecipe
+replaying math.MixingInputs
+replaying math.MixingExecute
+All 582 module replays passed.
 lake env lean --run Demo.lean
 The entire enumerations at orders 0 and 1 are empty.
 Rejected all seven altered inputs.

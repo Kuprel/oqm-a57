@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Check the order-20 data, both sorted certificates and seven graph orders.
+"""Check the order-20 data, all three sorted certificates and eight graph orders.
 
 Only the standard library is needed. All comparisons use integers. The
 infinite induction and the time average are proved separately in Lean.
@@ -12,10 +12,10 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = (ROOT / "A57/Twenty/Table05.lean").read_text()
+SOURCE = "".join(
+    (ROOT / f"A57/Twenty/Table0{bits}.lean").read_text() for bits in (4, 5)
+)
 P = 20
-WORDS = 32
-SIZE = P * WORDS
 
 
 def check(ok, message):
@@ -23,23 +23,33 @@ def check(ok, message):
         raise ValueError(message)
 
 
-def read_table(name):
+def read_table(name, words):
     data = SOURCE.split(f"def {name} :", 1)[1].split("t.getD", 1)[0]
     marks = [tuple(map(int, t)) for t in re.findall(r"⟨(-?\d+),(-?1),(\d+)⟩", data)]
-    check(len(marks) == WORDS, name)
+    check(len(marks) == words, name)
     check(all(e in (0, s) and k in range(P) for e, s, k in marks), name)
     check(marks[0][1] - 2 * marks[0][0] == 1, f"diagonal of {name}")
     return marks
 
 
-def check_printed(tables):
-    for name in ("Questions.tex", "examples/jepa-Twenty.tex"):
-        text = (ROOT / name).read_text()
-        for label, table in zip(("S", "T", "R", "R_0"), tables, strict=True):
-            letters = "".join(chr((65 if s == 1 else 97) + j) for _, s, j in table)
-            mask = sum((e != 0) << z for z, (e, _, _) in enumerate(table))
-            row = rf"${label}$ & \code{{{letters}}} & \code{{{mask:08X}}}"
-            check(row in text, f"Row {label} differs in {name}")
+def printed(table):
+    letters = "".join(chr((65 if s == 1 else 97) + j) for _, s, j in table)
+    mask = sum((e != 0) << z for z, (e, _, _) in enumerate(table))
+    return letters, f"{mask:0{len(table) // 4}X}"
+
+
+def check_printed(small, tables):
+    overview = (ROOT / "Questions.tex").read_text()
+    details = (ROOT / "examples/jepa-Twenty.tex").read_text()
+    for label, table in zip(("S", "T", "R_0"), small, strict=True):
+        letters, mask = printed(table)
+        check(rf"\code{{{letters} {mask}}}" in overview, f"Small {label} in overview")
+        row = rf"${label}$ & \code{{{letters}}} & \code{{{mask}}}"
+        check(row in details, f"Small {label} in details")
+    for label, table in zip(("S", "T", "R", "R_0"), tables, strict=True):
+        letters, mask = printed(table)
+        row = rf"${label}$ & \code{{{letters}}} & \code{{{mask}}}"
+        check(row in overview and row in details, f"Printed row {label}")
 
 
 def spectrum(table):
@@ -49,7 +59,7 @@ def spectrum(table):
             (-1) ** (z & u).bit_count() * (10 * s * (j == k) - e)
             for z, (e, s, j) in enumerate(table)
         )
-        for u in range(WORDS)
+        for u in range(len(table))
         for k in range(P)
     ]
 
@@ -57,12 +67,14 @@ def spectrum(table):
 def check_path(name, keys):
     data = SOURCE.split(f"def {name} :", 1)[1].split("]", 1)[0]
     path = [tuple(map(int, t)) for t in re.findall(r"\((\d+),(\d+)\)", data)]
-    expected = [divmod(i, P) for i in sorted(range(SIZE), key=keys.__getitem__)]
-    check(path == expected and len(set(keys)) == SIZE, f"Invalid ordering in {name}")
+    expected = [divmod(i, P) for i in sorted(range(len(keys)), key=keys.__getitem__)]
+    check(path == expected and len(set(keys)) == len(keys), f"Invalid ordering in {name}")
 
 
 def check_graph(tables, expected):
     """Build adjacency lists from the signs and traverse the direct graph."""
+    words = len(tables[0])
+    size = P * words
     squares = {a * a % 19 for a in range(1, 19)}
     source = (ROOT / "Witness/Twenty.lean").read_text()
     residues = source.split("% 19 ∈ [", 1)[1].split("]", 1)[0]
@@ -74,7 +86,7 @@ def check_graph(tables, expected):
     for i in range(P):
         for j in range(P):
             check(sum(row[i] * row[j] for row in h) == P * (i == j), "Paley matrix")
-    adj = [[] for _ in range(2 * SIZE)]
+    adj = [[] for _ in range(2 * size)]
     for layer in range(2):
         for other in range(2):
             for z, (e, s, col) in enumerate(tables[layer + other]):
@@ -83,15 +95,15 @@ def check_graph(tables, expected):
                         bit = (1 - s * h[i][col] * h[j][col]) // 2 + e * (i == j)
                         check(bit in (0, 1), "nonbinary edge")
                         if bit:
-                            for x in range(WORDS):
-                                u = layer * SIZE + P * x + i
-                                v = other * SIZE + P * (x ^ z) + j
+                            for x in range(words):
+                                u = layer * size + P * x + i
+                                v = other * size + P * (x ^ z) + j
                                 check(u != v, "loop")
                                 adj[u].append(v)
     seen, stack = {0}, [0]
     while stack:
         u = stack.pop()
-        check(len(adj[u]) == expected[u // SIZE], "degree")
+        check(len(adj[u]) == expected[u // size], "degree")
         for v in adj[u]:
             if v not in seen:
                 seen.add(v)
@@ -126,28 +138,35 @@ def check_seed(seed):
     )
 
 
+def check_direct(tables, path):
+    """Compare the ordered keys, then build the graph from the same tables."""
+    first, cross, second = map(spectrum, tables)
+    triples = [(x, y, x - z) for x, y, z in zip(first, cross, second, strict=True)]
+    keys, degrees = graph_keys(triples)
+    check_path(path, keys)
+    check_graph(tables, degrees)
+    text = " ".join((ROOT / "examples/jepa-Twenty.tex").read_text().split())
+    statement = f"are ${degrees[0]}$ and ${degrees[1]}$ at order ${2 * len(keys)}$."
+    check(statement in text, "printed degrees")
+    print(f"Connected direct graph. The sorted list of {len(keys)} keys verified.")
+
+
 def main():
-    left, cross, right, direct = map(
-        read_table, ("seed5L", "seed5M", "seed5R", "direct5R")
+    small = [read_table(name, 16) for name in ("base4L", "base4M", "base4R")]
+    left, cross, right, direct = (
+        read_table(name, 32) for name in ("seed5L", "seed5M", "seed5R", "direct5R")
     )
-    check_printed((left, cross, right, direct))
+    check_printed(small, (left, cross, right, direct))
+    check_direct(small, "base4Path")
     check(
         direct == [(e + (z == 6), s, j) for z, (e, s, j) in enumerate(right)],
         "direct matching",
     )
-    a, b, c, r = map(spectrum, (left, cross, right, direct))
+    a, b, c = map(spectrum, (left, cross, right))
     seed = [(x, y, x - z) for x, y, z in zip(a, b, c, strict=True)]
     check_seed(seed)
     check_path("seed5Path", seed)
-    keys, degrees = graph_keys([(x, y, x - z) for x, y, z in zip(a, b, r, strict=True)])
-    check_path("direct5Path", keys)
-    check_graph((left, cross, direct), degrees)
-    statement = (
-        f"The degrees are ${degrees[0]}$ and ${degrees[1]}$. "
-        f"This gives order ${2 * SIZE}$."
-    )
-    check(statement in (ROOT / "examples/jepa-Twenty.tex").read_text(), "printed degrees")
-    print("Connected direct graph. Both sorted lists of 640 keys verified.")
+    check_direct((left, cross, direct), "direct5Path")
     for _ in range(3):
         graph_keys(
             [

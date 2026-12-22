@@ -51,10 +51,12 @@ pages \pageref{lowerbound} and \pageref{repeated}).
 Every $d\,2^k$ with $k\ge7g+17$ works. For fixed $\varepsilon>0$
 and large $g$, $k\ge(5/3+\varepsilon)g$ suffices (H and J, pages
 \pageref{hadamard} and \pageref{joint}). For $d=1$ the exact range is $k\ge2$.
-For $d=3$ we give $k\ge6$ and for $d=5$ we give $k\ge8$ (W, V and X,
+For $d=3$ we give $k\ge6$ and for $d=5$ we give $k\ge7$ (W, V and X,
 pages \pageref{powers}, \pageref{twelve} and \pageref{fold}).
 When every eigenvalue has degree equal to the state count, all classes
 have the same size (Y and Z, pages \pageref{equalclasses}--\pageref{planes-count}).
+Two states are impossible at $4r$ for prime $r\ge5$ (N, page \pageref{fourprime}).
+Up to order 128 two states have equal classes (K, page \pageref{equalsizes}).
 
 \lead{Odd orders.} At odd $n\ge11$ at least four states are necessary (T, page
 \pageref{triple}). The only odd bipartite example is $P_3$ (F, page \pageref{parts}).
@@ -711,8 +713,9 @@ the order-four case and the arithmetic bounds. \code{A57/Sizes.lean}
 proves U. \code{A57/Parity.lean}, \code{A57/Peak.lean} and \code{A57/Triple.lean} prove P, E and T. \code{A57/Spin.lean}, \code{A57/Parts.lean},
 \code{A57/Lift.lean}, \code{A57/Powers.lean} and \code{A57/Twelve.lean} prove D, F, L, W and V.
 \code{A57/TwoLayer/Orders.lean} and \code{A57/Twenty.lean} prove X.
-\code{A57/Sixteen.lean} imports Y and proves Z.
-\code{./verify.sh} checks theorem dependencies on pages~\pageref{questions}--\pageref{basis-count} and \pageref{symmetry}--\pageref{planes-count}.
+\code{A57/Sixteen.lean} imports Y and proves Z. Theorems N and K are in
+\code{A57/PrimeOrders.lean} and \code{A57/Equal.lean}.
+\code{./verify.sh} checks theorem dependencies on pages~\pageref{questions}--\pageref{basis-count} and \pageref{symmetry}--\pageref{equalsizes}.
 The prose still requires human review.
 
 \lead{Examples.} Run \code{./verify-boundary.sh} for the arithmetic checks,
@@ -788,4 +791,4 @@ December 2026. Includes the split-basis and distance-regular results.
 Brett Kuprel selected the problem and directed the work. OpenAI Codex
 assisted with the literature search, proofs, software, checks and writing.
 Anthropic Claude developed the one-bit construction, the family with odd
-part five and the divisibility arguments, including Lean proofs.
+part five, Theorems N and K and the divisibility arguments, including Lean proofs.

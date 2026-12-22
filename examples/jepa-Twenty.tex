@@ -10,7 +10,7 @@
 
 \slab{\lead{Theorem X.} A starting table on $m$ labels as below gives
 a connected graph of average rank two at every $m2^j$ for $j\ge2$.
-In particular every $5\cdot2^k$ with $k\ge8$ works. The two classes
+In particular every $5\cdot2^k$ with $k\ge7$ works. The two classes
 have equal size and distinct degrees. Every root is simple and quadratic.}
 
 Use the sign matrices of V with $D=(S-R)/2$, $m$ even and distinct
@@ -51,15 +51,16 @@ steps gives exponents $2+2r$ and $3+2r$.
 \newpage
 % page | The odd part five
 % proof A57.five_orders A57.five_direct A57.Twenty.seed5 A57.Twelve.pathPrepared A57.TwoLayer.Seed.series A57.TwoLayer.Board.realization
+% proof A57.five_first A57.Twenty.direct4 A57.Twelve.pathCertified A57.Witness.Twenty.inner A57.TwoLayer.Board.actual
 % proof A57.five_direct A57.Twenty.direct5 A57.Twelve.pathCertified A57.Witness.Twenty.inner A57.TwoLayer.Board.actual
 % proof A57.Twelve.pathPrepared A57.Twelve.preparedAt A57.Twelve.rising_inj
 % proof A57.Twelve.pathCertified A57.Twelve.certified A57.Twelve.rising_inj
 % proof A57.Twelve.rising_inj A57.Twelve.rising_pairwise A57.Twelve.before_ne
 \paperlabel{twenty}
-\pstart{The odd part five}{A direct graph and a starting table on the same labels}
+\pstart{The odd part five}{Two direct graphs and a starting table}
 \tightpage
 
-Use five binary bits and one of twenty labels, giving $m=640$.
+Use $r=4$ or $5$ binary bits and one of twenty labels, so $m=20\cdot2^r$.
 Take the sign matrix of order 20 with first row and column all ones.
 For $i,j=1,\ldots,19$ its entry is positive exactly when
 \[
@@ -69,21 +70,25 @@ The columns $c_0,\ldots,c_{19}$ have Gram matrix $20I$ by direct
 multiplication. As on page~\pageref{columns} we use these columns and Walsh signs.
 
 \heading{Specifying the edges}
-Read from left to right at displacements $z=0,\ldots,31$. A through T
+Read from left to right at displacements $z=0,\ldots,2^r-1$. A through T
 denote the column index $j=0,\ldots,19$. Case gives $\sigma=1$ for
 upper and $-1$ for lower. If bit $z$ of the hexadecimal mask is set,
 put $e=\sigma$, otherwise $e=0$. The block at $z$ is
 $\sigma c_jc_j^\top-2eI$.
 \begin{center}
 \small
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}llll@{}}
 \toprule
-Table & Columns in displacement order & Mask\\
+$r$ & Table & Columns in displacement order & Mask\\
 \midrule
-$S$ & \code{KEOACqBnCtHpkCHsjdKOJDtbtlrqiDKr} & \code{B8D38026}\\
-$T$ & \code{qMamRqraaFSsfApPiIPPiissfrQrgfgq} & \code{FADEF5F7}\\
-$R$ & \code{KEHACfBnCtHpkEHsjdKOJLtjtlrqaDKr} & \code{B8D38026}\\
-$R_0$ & \code{KEHACfBnCtHpkEHsjdKOJLtjtlrqaDKr} & \code{B8D38066}\\
+4 & $S$ & \code{fGQETDBSbmkpHnAH} & \code{C7AD}\\
+& $T$ & \code{olJhebGIDiFbmSPq} & \code{13A9}\\
+& $R_0$ & \code{nLJeaIGnDEfcgsTq} & \code{97C9}\\
+\midrule
+5 & $S$ & \code{KEOACqBnCtHpkCHsjdKOJDtbtlrqiDKr} & \code{B8D38026}\\
+& $T$ & \code{qMamRqraaFSsfApPiIPPiissfrQrgfgq} & \code{FADEF5F7}\\
+& $R$ & \code{KEHACfBnCtHpkEHsjdKOJLtjtlrqaDKr} & \code{B8D38026}\\
+& $R_0$ & \code{KEHACfBnCtHpkEHsjdKOJLtjtlrqaDKr} & \code{B8D38066}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -91,18 +96,18 @@ For each table $U$, compute its half-eigenvalues
 \[
    W_U(u,l)=\sum_z(-1)^{u\cdot z}\big(10\sigma_z[j_z=l]-e_z\big).
 \]
-Set $A=W_S$, $B=W_T$. The $640$ triples $(A,B,A-W_R)$ are
+Set $A=W_S$, $B=W_T$. For $r=5$ the $640$ triples $(A,B,A-W_R)$ are
 distinct. Both $A,B$ are odd, $2|A|<640$ and $A-W_R$ is $0$ or
 $\pm10$. Page~\pageref{fold} gives all $640\cdot2^j$ for $j\ge2$.
 
-\heading{The missing first exponent}
-For $k=8$, take $F,G,C$ to be $(J-U)/2$ for $U=S,T,R_0$ respectively.
-Only bit 6 of the third mask changes. With $L=320$ at $(0,0)$ and
-zero elsewhere, put $a=L-A$, $b=L-B$, $\delta=A-W_{R_0}$.
-Both $b,\delta$ are odd. The $640$ pairs $(2a+\delta,\delta^2+4b^2)$
-are distinct. The degrees are $636$ and $647$. This gives order $1280$.\done
+\heading{The first two exponents}
+For $k=7,8$ use $r=4,5$ and take $F,G,C$ to be $(J-U)/2$ for $U=S,T,R_0$
+respectively. With $L=m/2$ at $(0,0)$ and zero elsewhere, put $a=L-A$,
+$b=L-B$, $\delta=A-W_{R_0}$. Both $b,\delta$ are odd. The $m$ pairs
+$(2a+\delta,\delta^2+4b^2)$ are distinct. The degrees are $309$ and $324$
+at order $640$. They are $636$ and $647$ at order $1280$.\done
 
-The Lean certificate lists the columns in increasing order separately
-for the triples and pairs. Strict increase proves distinctness. Length
-$640$ then proves coverage. The script \code{examples/jepa-twenty.py}
-checks both lists and traverses the direct graph.
+The Lean certificates list the columns in increasing order for the triples
+and for each set of pairs. Strict increase proves distinctness. The lengths
+prove coverage. The script \code{examples/jepa-twenty.py} checks all three
+lists and traverses both direct graphs.
