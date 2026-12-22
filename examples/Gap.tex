@@ -3,20 +3,20 @@
 % proof A57.Signs.Sides.scale A57.Signs.decompose_cross A57.Signs.Sides.cross A57.Signs.Sides.parities
 % proof A57.Signs.Sides.exact_cost A57.Signs.Sides.all_edges A57.Signs.Sides.pair_cost
 % proof A57.Signs.Sides.saved A57.Signs.odd_squares A57.Signs.Sides.six
+\paperlabel{lowerbound}
 \pstart{A gap above the four-cycle}{Theorem G \quad / \quad A lower bound independent of the census}
-\label{lowerbound}
 \tightpage
 \slab{\lead{Theorem G.} A connected graph of average rank two with a
 repeated adjacency eigenvalue is isomorphic to $C_4$ or has at least
 128 vertices. At order 128 both state classes would have size 64.}
 
-Write $p,q$ for the sizes of the two classes of pages 15--16.
+Write $p,q$ for the sizes of the two classes of pages~\pageref{symmetry}--\pageref{balanced}.
 At a double root each supported line is orthogonal to the positive
 column. Its signs balance, so $p,q$ are even. Put $g=\gcd(p,q)$ and
 $u=pq/g^2$. Equal sizes correspond to $u=1$.
 
 \heading{The cost of a plane}
-For each noninteger energy use the plane on page 16. Its two roots
+For each noninteger energy use the plane on page~\pageref{balanced}. Its two roots
 are present since the two independent supported signs span the plane.
 They are simple, so distinct planes have distinct quadratics.
 Taking $s^\top Ct$ in two ways gives $pB=qD$. Both coefficients are
@@ -29,10 +29,10 @@ The roots of $(z-x)(z-y)-uh^2$ thus have total cost
 
 \heading{Removing the positive column}
 For an integer positive mode remove it alone, leaving cost at most
-$n(n-1)$ by page 15. Otherwise remove its plane. The signs on both
+$n(n-1)$ by page~\pageref{symmetry}. Otherwise remove its plane. The signs on both
 classes are constant. The diagonal and cross coefficients are now the
 ordinary neighbour counts. Substitute $2|E|=p(x+B)+q(y+D)$ in the
-sum of costs on page 15. What remains has cost $n(n-1)-L$, where
+sum of costs on page~\pageref{symmetry}. What remains has cost $n(n-1)-L$, where
 \[
  L=(2x+1-p)^2+(2y+1-q)^2+2(2B-q)(2D-p).
 \]
@@ -64,7 +64,7 @@ and $j$ identifies $z$ by parity. One column costs at least $bj^2$.
 At a double root each supported sign is balanced, so $W$ acts on it
 by $2z+1$. Both columns together cost $2(b+c)j^2$.
 
-Each retained plane has balanced signs on both classes, by page 16.
+Each retained plane has balanced signs on both classes, by page~\pageref{balanced}.
 In the normalized supported basis $W$ acts by $2x+1,2y+1$. Its total
 squared norm on the two columns is independent of the basis in the plane.
 Thus the cost of a plane is
@@ -95,6 +95,7 @@ cannot use the same triple, since the actual $u$ is fixed.
 % proof A57.Signs.Sides.unequal_gap A57.Gap.unequal_margin A57.Gap.twice_table A57.Gap.other_table
 % proof A57.Signs.Sides.small_cycle A57.Signs.Sides.bipartite_four A57.Signs.Sides.pair_action A57.Signs.Sides.not_full
 % proof A57.repeated_endpoint A57.Signs.Sides.unequal_gap
+\paperlabel{discounts}
 \pstart{The finite arithmetic}{Positive margins exclude the indicated intervals}
 \tightpage
 

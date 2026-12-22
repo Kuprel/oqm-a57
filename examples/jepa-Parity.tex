@@ -2,8 +2,8 @@
 % proof A57.binary_rank A57.Parity.absolute A57.Parity.compare_roots A57.Parity.Model.root_bound
 % proof A57.binary_obstruction A57.Parity.binary_cases A57.Parity.Model.cases
 % proof A57.odd_spectrum A57.binary_obstruction
+\paperlabel{parity}
 \pstart{A restriction modulo two}{An obstruction for graphs of any order}
-\label{parity}
 \tightpage
 
 For a graph on $n>0$ vertices, reduce the adjacency matrix $A$ modulo
@@ -58,6 +58,7 @@ In particular, some of their entries need not admit reduction at all.
 % proof A57.Parity.Chart.factors A57.Parity.Chart.value_spec
 % proof A57.Parity.Chart.rank_joint A57.Parity.Chart.at_real A57.Parity.Chart.at_two A57.Parity.walk_square A57.Parity.rank_drop A57.Parity.rank_frobenius
 % proof A57.Parity.rank_drop A57.Parity.full_minor A57.Parity.full_rows
+\paperlabel{reduction}
 \pstart{Keeping every eigenvector}{A normalization and a rank inequality}
 \tightpage
 
@@ -86,7 +87,7 @@ real identity. The vectors may become dependent.
 Over the reals form a matrix with columns $v_i\circ v_i$ and any finite
 list of vectors $\diag(A^{2k})$, where $\circ$ is entrywise product and
 $\diag$ takes the diagonal as a vector. Every column belongs to the
-span of the squared columns of $Q$ by the spectral theorem. By page 3
+span of the squared columns of $Q$ by the spectral theorem. By page~\pageref{two-marks}
 this span has dimension at most $\rk\M$, including at ties.
 
 All entries are in $R$. Reduction cannot increase the rank, by the minor
@@ -109,6 +110,7 @@ homomorphism and preserves rank by the same minor test. Consequently
 % proof A57.Parity.Model.simple_zero A57.Parity.Model.unique A57.Parity.Model.multiplicities
 % proof A57.Parity.Model.one_direction A57.Parity.Model.expression A57.Parity.Model.one_mem
 % proof A57.Parity.Model.degree_two A57.Parity.Model.conjugate A57.Parity.Model.swapped_count
+\paperlabel{polynomial}
 \pstart{Two directions suffice}{Why odd order forces a simple zero in the mixed case}
 \tightpage
 
@@ -125,7 +127,7 @@ root, that root is zero or one. If it is one, the trace gives even $n$.
 In this case the two roots are the roots of $x^2+x+1$, since they
 satisfy $x^4=x$ and neither lies in $\F_2$. They have the same
 multiplicity $a$. Their sum is one. The trace is zero, so $a$ is even.
-This gives the fourth row on page \pageref*{parity}.
+This gives the fourth row on page \pageref{parity}.
 
 \heading{Two roots fixed by squaring}
 These are zero and one, with the multiplicity of one again even by

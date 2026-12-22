@@ -5,8 +5,8 @@
 % proof A57.Peak.sign_rows A57.Peak.formula A57.Peak.resolution
 % proof A57.Peak.four_dvd A57.four_dvd_of_sign_rows
 % proof A57.quartic_order A57.full_degree_order
+\paperlabel{equalclasses}
 \pstart{Equal state classes}{When every eigenvalue attains the degree bound}
-\label{equalclasses}
 \tightpage
 
 \slab{\lead{Theorem Y.} Let a connected graph have average rank two
@@ -26,7 +26,7 @@ That contradicts degree two. Thus the spectrum is simple in either case.
 \heading{Counting conjugate families}
 Group the eigenvalues by minimal polynomial. For each family $b$, let
 $P_b$ project onto its $s$ columns. On a class $T$ of size $m_T$, the
-calculation on pages 76--77 gives signs $\sigma_b(u)$ such that
+calculation on pages~\pageref{peak}--\pageref{projection} gives signs $\sigma_b(u)$ such that
 \[
    (P_b)_{uv}=\frac{\sigma_b(u)\sigma_b(v)}{m_T}
       \quad(u,v\in T).
@@ -63,8 +63,8 @@ $4\mid m$. Taking $s=4$ gives the asserted alternatives for $n$.\done
 % proof A57.Signs.Sides.spectral_int A57.Signs.Sides.spectral_real A57.Signs.Sides.family_complete
 % proof A57.Signs.Sides.four_dvd A57.four_dvd_of_sign_rows A57.Signs.Sides.rows_int
 % proof A57.Signs.Sides.not_single A57.Signs.Sides.equal_cross
+\paperlabel{sixteen}
 \pstart{Two states without integer roots}{A stronger restriction on the common size}
-\label{sixteen}
 \tightpage
 
 \slab{\lead{Theorem Z.} Suppose a connected graph of average rank two
@@ -81,7 +81,7 @@ They are simple. Theorem Y gives equal sizes $m$, with $m=2$ or
 $4\mid m$. We will rule out $m\equiv4\bmod8$ above four.
 
 \heading{One plane per pair of roots}
-As on pages 15--16 each eigenvector is $(a s,b t)$ for signs $s,t$
+As on pages~\pageref{symmetry}--\pageref{balanced} each eigenvector is $(a s,b t)$ for signs $s,t$
 on the two classes. Both amplitudes are nonzero, since a sign vector
 supported on one class gives an integer eigenvalue. The ratio $b/a$
 is irrational, since a rational eigenvector up to scaling would give a
@@ -116,12 +116,13 @@ so $n\le2\min(|X|,|Y|)$.
 % proof A57.Signs.Sides.triple_parity A57.Signs.Sides.spectral_int A57.Signs.Sides.rows_int A57.four_dvd_agreement
 % proof A57.Signs.Sides.few A57.Signs.Sides.triple_parity A57.Signs.Sides.opposite
 % proof A57.Signs.Sides.at_most_ten A57.Signs.Sides.few A57.Signs.Sides.same_plane A57.Signs.Sides.coeff_abs
+\paperlabel{planes-count}
 \pstart{Counting the quadratic planes}{Why a class of size four modulo eight has size four}
 \tightpage
 
 Assume $m\equiv4\bmod8$. For distinct $u,v,w$ in $X$, let $J$ consist
 of the columns in which all three signs agree. The three-row identity
-on page 121 gives $|J|=m/4$, an odd number. Weight that identity by
+on page~\pageref{equalclasses} gives $|J|=m/4$, an odd number. Weight that identity by
 $x_j$. Since $\sum_j x_j=\tr F=0$, the expression for $mF$ gives
 \[
      \frac m4\,(F_{uv}+F_{uw}+F_{vw})=\sum_{j\in J}x_j .

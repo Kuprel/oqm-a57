@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pypdf==7.4.1", "reportlab==5.1.3"]
 # ///
-"""Build the two papers and, if included, the local research supplement. Run uv run render.py with Tectonic on PATH."""
+"""Shared page decorations. Run directly to reproduce historical papers in tmp/pdfs/historical."""
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -45,7 +45,7 @@ def graph(c, vertices, edges, colors=None):
         c.drawCentredString(x, y - 3.2, chr(ord("A") + i))
 
 
-def marks(page_no, titles, theorem, *, show_bits=False, caption=None):
+def marks(page_no, titles, theorem, *, show_bits=False, caption=None, guide=False):
     buf = BytesIO()
     c = Canvas(buf, pagesize=(612, 792))
     c.setFillColor(HexColor(GREEN))
@@ -69,6 +69,10 @@ def marks(page_no, titles, theorem, *, show_bits=False, caption=None):
     else:
         c.drawString(72, 42, caption or "Research supplement    /    Outside the formal proof")
     c.drawRightString(540, 42, f"{page_no}   /   {len(titles)}")
+    if guide:
+        c.setFillColor(HexColor(GREEN))
+        c.setFont("Helvetica-Bold", 9.0)
+        c.drawCentredString(448, 42, "Proof guide")
     if (titles is CONSTRUCTION or show_bits) and page_no == 3:
         bit_examples(c)
     if titles is ORIGINAL and page_no == 1:
@@ -172,7 +176,7 @@ def render(stem, titles, title, subject, *, show_bits=False):
         writer.add_outline_item(title=titles[i-1], page_number=i-1)
     writer.add_metadata({"/Author": "Brett Kuprel", "/Title": title,
                          "/Subject": "Open Quantum Problems A57, " + subject})
-    output = ROOT / "output/pdf" / (stem + ".pdf")
+    output = folder / "historical" / (stem + ".pdf")
     output.parent.mkdir(parents=True, exist_ok=True)
     writer.write(output)
 

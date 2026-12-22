@@ -3,8 +3,8 @@
 % proof A57.quartic_valencies A57.Order.regular_root A57.degree_formula
 % proof A57.Witness.all_powers A57.Witness.Short.Start.powers A57.Witness.Base.four
 % proof A57.Witness.Short.Start.powers A57.Witness.Short.Start.distinct A57.Witness.Seed.equation
+\paperlabel{quartic}
 \pstart{Four rows and quartic eigenvalues}{Every power of two from the first example onwards}
-\label{quartic}
 \slab{\lead{Theorem Q.} For every $k\ge17$ there is a connected simple graph on
 $2^k$ vertices with four degrees, four distinct rows of $\M$, and $\rk\M=2$.
 Every adjacency eigenvalue is simple and has degree four over $\Q$.}
@@ -44,6 +44,7 @@ Its roots are $e\pm\sqrt A\pm\sqrt C$ with independent signs.
 % page | The cross connections
 % proof A57.Witness.Signals.reverse_sum A57.Witness.Signals.tensor_sum
 % proof A57.Witness.Seed.equation A57.Witness.Seed.eval1 A57.Witness.Seed.eval2 A57.Witness.Seed.table
+\paperlabel{cross-edges}
 \pstart{The four connection functions}{Two starting lengths cover both parities}
 \tightpage
 
@@ -102,6 +103,7 @@ The table gives $\widehat y\widehat v=3\widehat x\widehat u\ne0$, as required.
 % page | Computing the average
 % proof A57.Witness.Seed.Normalized.agreement A57.Witness.Seed.compatible_small A57.Witness.Seed.compatible_big
 % proof A57.Witness.Base.four A57.Witness.FourTypes.connected A57.Witness.Block.profile A57.continuous_time_limit
+\paperlabel{profiles}
 \pstart{The spectrum and the average}{Why distinct polynomials will suffice}
 
 At the trivial frequency add $M/2$ to all four transforms. Thus $a',d'=L\pm3$
@@ -149,6 +151,7 @@ give independent eigenvectors by restriction to components, contradicting simpli
 % proof A57.Witness.Seed.Normalized.recover A57.Witness.Seed.recover_small A57.Witness.Seed.Normalized.dominates
 % proof A57.Witness.Short.Window.separate A57.Witness.Signals.last_exact A57.Witness.Signals.last_back
 % proof A57.Witness.Short.Start.distinct A57.Witness.Signals.exact_back A57.Witness.Signals.back
+\paperlabel{quartic-data}
 \pstart{Decoding the frequency}{The first pair and the last four pairs suffice for the internal edges}
 
 The cubic coefficient determines $e$. Centering gives the sum and squared
@@ -191,6 +194,7 @@ $\zeta$.
 % proof A57.Witness.Short.Window.separate A57.Witness.Short.enter A57.Witness.Short.invariant A57.Witness.Short.corrected
 % proof A57.Witness.Short.invariant A57.Witness.Short.test A57.Witness.Short.comparison
 % proof A57.Witness.Short.Start.distinct A57.Witness.Short.pass
+\paperlabel{exchange}
 \pstart{An invariant sign}{A permutation of sixteen words handles every exponent}
 
 Suppose the addresses agree and the magnitudes are exchanged. At the input
@@ -281,6 +285,7 @@ to compute $e$ and read the bits in succession.
 % proof A57.Witness.Short.Window.separate A57.Witness.Short.low_bit A57.Witness.Short.next_bits A57.Witness.Short.recover_seed
 % proof A57.Witness.Short.formula A57.Witness.Short.initial_sum A57.Witness.Short.higher_sum A57.Witness.Short.address_sum
 % proof A57.Witness.Short.recover_seed A57.Witness.Short.digit_inj A57.Witness.Short.formula
+\paperlabel{quartic-end}
 \pstart{Why the blocks are distinct}{Completing the proof of Theorem Q}
 
 For a sign $f$ on $2j$ free bits the transform of the indicator $(1-f)/2$
@@ -308,7 +313,7 @@ Together with the extra slice it contributes, modulo $256$,
 \[
  128\big([x=y=0]+[x=0,\ y_1=y_2=y_3=0]\big).
 \]
-This is zero in any exchange by the low-bit observation on page 22. If the magnitudes
+This is zero in any exchange by the low-bit observation on page~\pageref{exchange}. If the magnitudes
 are in the same order it agrees for both frequencies, since then $q$ agrees.
 
 The invariant sign is the same in either comparison. Were the first different

@@ -1,8 +1,8 @@
 % page | Shorter column codes
 % proof A57.four_state_bound A57.Witness.JointLift.improved A57.Witness.JointLift.formula A57.Witness.all_orders
 % proof A57.four_state_asymptotic A57.Witness.JointLift.asymptotic A57.Witness.JointLift.multiplier
+\paperlabel{joint}
 \pstart{A smaller power of two}{Recovering the Hadamard column in three steps}
-\label{joint}
 \slab{\lead{Theorem J.} Let $d$ be positive and odd and $g=\lceil\log_2 d\rceil$.
 There exists a connected simple graph of order $d\,2^k$ with $\rk\M=2$,
 four distinct average states and simple quartic spectrum whenever
@@ -41,6 +41,7 @@ uses no assumption about the Hadamard conjecture.
 % proof A57.Witness.JointLift.packet A57.Witness.JointLift.Chain.fibers A57.Witness.JointLift.Allocation.absolute A57.Witness.JointLift.decode
 % proof A57.Witness.JointLift.presence A57.Witness.JointLift.put_code A57.Witness.Tiles.bent_sum
 % proof A57.Witness.JointLift.Allocation.capacity A57.Witness.JointLift.total A57.Witness.JointLift.reserve
+\paperlabel{points}
 \pstart{Selecting the points for a column}{How to read a short word from a restricted sign}
 \tightpage
 Take a normalized Hadamard matrix with $h$ columns, $256\mid h$.
@@ -83,9 +84,10 @@ Thus the magnitude identifies $a_i$. The same argument reads $b_i$.
 % proof A57.Witness.JointLift.Channels.crossings A57.Witness.JointLift.Channels.first A57.Witness.JointLift.Channels.second A57.Witness.Seed.table
 % proof A57.Witness.JointLift.materialize A57.Witness.JointLift.weighted A57.Witness.JointLift.restrict_mix A57.Witness.JointLift.bits A57.Witness.JointLift.response
 % proof A57.Witness.JointLift.Channels.agreement A57.Witness.Seed.compatible_big A57.Witness.Seed.compatible_small
+\paperlabel{new-cross}
 \pstart{Changing the cross connections}{All entries stay binary}
 \tightpage
-Use $h$ labels per vertex of Q. In the four cross formulas on page 19,
+Use $h$ labels per vertex of Q. In the four cross formulas on page~\pageref{cross-edges},
 replace the constant 1 by the all-ones matrix $J$ on the labels.
 At displacement $z$ in the signal coordinates replace the two signs by
 \[
@@ -113,7 +115,7 @@ out, $s_i,t_i$ are odd since $K$ is even. At the trivial frequency
 they are $1,3$.
 
 \heading{Irreducibility and the common profile}
-Apply the table on page 20 with $s_i,t_i$ and $L=K2^N+15$.
+Apply the table on page~\pageref{profiles} with $s_i,t_i$ and $L=K2^N+15$.
 Use its first row only at $(p,q,i)=(0,0,0)$ and its second row at all
 other $p=0$. The radicands for the \emph{actual} block are four times
 the tabulated entries. Scaling preserves the three nonsquares, the
@@ -126,6 +128,7 @@ the same direction for the squared eigenvectors as in Q.
 % proof A57.Witness.JointLift.read_both A57.Witness.JointLift.Channels.read A57.Witness.JointLift.twice_key A57.Witness.Seed.Compatible.read
 % proof A57.Witness.JointLift.Channels.read A57.Witness.JointLift.Channels.large A57.Witness.JointLift.reduced A57.Witness.Seed.recover_small
 % proof A57.Witness.JointLift.registered A57.Witness.Tiles.encode A57.Witness.Placement.constant_sum
+\paperlabel{word-data}
 \pstart{Reading the frequency and column}{Separation even at the two exceptional columns}
 \tightpage
 The signal recurrence gives $|s|,|t|<2^{\lfloor m/2\rfloor+1}$. This holds
@@ -146,7 +149,7 @@ unordered magnitudes of $s_i,t_i$, and their order once $p$ is known.
 For any original entries $x,y$ a congruence $x\equiv\pm y\bmod K$
 implies $x=\pm y$, since $|x|+|y|<K$. Thus the modified magnitudes
 give the original ones. The shift modulo 256 together with these data
-recovers $(p,q)$ by pages 21--24. At this fixed frequency the signed
+recovers $(p,q)$ by pages~\pageref{quartic-data}--\pageref{quartic-end}. At this fixed frequency the signed
 original entries are nonzero. Two equal modified magnitudes of the same
 type must have the same sign, as a reversal would force $2x\equiv0\bmod K$.
 Consequently the corresponding $X_i$ or $Y_i$ agree.
@@ -158,7 +161,7 @@ beginning with zero, and columns $i\ge2$ the words $1d_i$.
 The addresses are distinct even when the words coincide.
 The shift added to $e$ is divisible by $h$, hence by 256 as required.
 In units of $h$ its parity identifies column 0. Otherwise the argument
-of page 30 identifies the word, so it distinguishes column 1 as well.
+of page~\pageref{address} identifies the word, so it distinguishes column 1 as well.
 For ordinary columns all three words are now known.
 
 \newpage
@@ -166,10 +169,11 @@ For ordinary columns all three words are now known.
 % proof A57.Witness.JointLift.layout A57.Witness.JointLift.prepare A57.Witness.JointLift.fit A57.Witness.JointLift.place A57.Witness.JointLift.realize
 % proof A57.Witness.JointLift.realize A57.Witness.JointLift.twice_valid A57.Witness.JointLift.Crossings.graph_four A57.Witness.JointLift.inside
 % proof A57.Witness.JointLift.interval A57.Witness.JointLift.fixed A57.Witness.JointLift.rise
+\paperlabel{coordinates}
 \pstart{Counting the coordinates}{A uniform transition between Hadamard orders}
 
 The width of the signed sets used in (H2) here is $w=2\ell+5$.
-This leaves $N-w=b+j+3$ bits for the addresses. As $w\ge16$, page 28
+This leaves $N-w=b+j+3$ bits for the addresses. As $w\ge16$, page~\pageref{parities}
 supplies these bits with no conflict with the internal edges.
 The permutation to put them first acts on the entire construction,
 including all four cross connections and the frequency coordinates.
@@ -178,7 +182,7 @@ with the coordinate split for the new internal edges.
 
 The block polynomials are distinct by the preceding recovery. The flat
 basis on the labels and characters therefore gives simple quartic spectrum,
-rank two and four distinct rows as on page 20, with $M$ there replaced by
+rank two and four distinct rows as on page~\pageref{profiles}, with $M$ there replaced by
 $h\,2^N$. The trivial block has a positive eigenvector and no other block
 shares its top eigenvalue. This again gives connectedness.
 
@@ -218,7 +222,7 @@ are padded by zeros in $\Z/d\Z$, and the final length must fit in $d$.
 Write $U,V$ for the circulants of two sign sequences $u,v$ supported on
 the first $n$ positions. Assume $UU^\top+VV^\top=2nI$.
 
-Write $x,y$ for the length ten pair on page 32. Put
+Write $x,y$ for the length ten pair on page~\pageref{golay}. Put
 $\alpha=(x+y)/2$ and $\beta=(x-y)/2$. At every position one entry is
 zero and the other $\pm1$. Form two sequences of length $10n$.
 For $0\le i<10$ their $i$th blocks of length $n$ are
@@ -241,7 +245,7 @@ the two mixed terms cancel and their sum is
 \]
 The first factor equals $10I$, since its coefficient at lag $i-j$ sums
 $(x_i x_j+y_i y_j)/2$ over that lag. The nineteen coefficients already
-checked on page 32 suffice even if some translates agree. This proves
+checked on page~\pageref{golay} suffice even if some translates agree. This proves
 the required identity at length $10n$.
 
 By iteration and doubling we have pairs of length $10^i2^j$.
@@ -275,7 +279,7 @@ modulo $2^{w+3}$. This proves the claim inductively.
 
 \heading{The expansion}
 First fill the bottom $t+1$ bits of $m$ at cost at most $t+4$ by
-the four-bit grouping on page 32. The remaining length is $2^k M$
+the four-bit grouping on page~\pageref{golay}. The remaining length is $2^k M$
 with $k=t+1$ initially. While $M\ge2^{3t}$, halve an even $M$ and
 increase $k$ by one. For odd $M$ choose $e=0$ or 2 so $M-e\equiv1\bmod4$.
 By the residue calculation
@@ -295,10 +299,11 @@ Adding the three contributions gives (J2).
 % page | The asymptotic exponent
 % proof A57.Witness.JointLift.multiplier A57.Witness.Golay.thin A57.Witness.Jordan.Operators.ortho_matrix
 % proof A57.Witness.JointLift.asymptotic A57.Witness.JointLift.sparse_orders A57.Witness.JointLift.tradeoff A57.Witness.JointLift.cost
+\paperlabel{asymptotic}
 \pstart{The asymptotic exponent}{Uniformity in the odd part}
 
 Take $g\ge50$. Use (J2) to fill the interval of length $(d-1)/2$
-in (H3). The construction on pages 33--34 uses at most one more bit
+in (H3). The construction on pages~\pageref{anticommuting}--\pageref{hadamard-signs} uses at most one more bit
 than the number of sequences, and we may always double. Hence we can
 take the auxiliary exponent to be
 \[
@@ -321,7 +326,7 @@ $\varepsilon>0$ small enough that $1/(8/3+\varepsilon)>3/8-\delta$.
 Take the largest $g$ with $(8/3+\varepsilon)g+1\le\log_2 X$.
 Each of the $2^{g-2}$ odd integers in $(2^{g-1},2^g]$ works with the
 same exponent $\lceil(5/3+\varepsilon)g\rceil$. This counting observation
-also follows from the stronger Theorem M on page 57.
+also follows from the stronger Theorem M on page~\pageref{many}.
 
 \heading{Related work on the auxiliary matrices}
 J. Mark's \href{https://aixiv.online/pdf/2611.00465}{November 2026 preprint}

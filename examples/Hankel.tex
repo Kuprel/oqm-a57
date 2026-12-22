@@ -3,8 +3,8 @@
 % proof A57.Hankel.labelled_count A57.Hankel.evaluate_eq A57.Boundary.labelled_count
 % proof A57.Hankel.short_pivot A57.Hankel.short_basis A57.Hankel.Prefix.pair
 % proof A57.Hankel.recover A57.Hankel.gram A57.Hankel.next_gram A57.Hankel.port_gram
+\paperlabel{executable}
 \pstart{Counting at a word without eigenvalues}{Theorem C \quad / \quad A rational algorithm formalized in Lean}
-\label{executable}
 \tightpage
 
 \slab{\lead{Theorem C.} For every bounded word $w$, the rational calculation
@@ -30,7 +30,7 @@ Use the first split with $\det B\ne0$, trying the most balanced lengths
 first. If none succeeds return zero.
 
 To see sufficiency, suppose a marked graph exists. Its two walk sequences
-jointly span by page 3. Take the first $r$ walks from $a$ up to the first
+jointly span by page~\pageref{two-marks}. Take the first $r$ walks from $a$ up to the first
 dependence. Their span is invariant, since applying the adjacency takes
 each column to the next and the last to a linear combination. Modulo this
 span the walks from $b$ generate the quotient. By the same argument their
@@ -76,7 +76,7 @@ matrices zero wherever $\theta_i=\theta_l$. Thus for $Xx=e_v$ the class
 of $xx^\top$ modulo this image records precisely the outer products of
 the projections of $e_v$ inside each eigenspace.
 
-These products are the features on page 3. Their Gram matrix is $\M$.
+These products are the features on page~\pageref{two-marks}. Their Gram matrix is $\M$.
 Any linear relation on the features holds on the rows of $\M$ and
 conversely, since a combination orthogonal to every feature is orthogonal
 to itself. Hence $p(x)$ preserves and reflects the affine relations of the
@@ -114,7 +114,7 @@ $Cx$ is integral, $B(x,x)=B(j,x)=1$ and $p(x)$ lies on the marked segment.
 Use the fractional parts of the coordinates of $x$ as its residue $[x]$.
 The weight of each residue is its number of distinct retained vectors.
 These are coordinates in the chosen walk basis. The lattice of all walks
-used on page 5 can be larger, so these weights can differ from those in B.
+used on page~\pageref{extensions} can be larger, so these weights can differ from those in B.
 
 \heading{Compatibility}
 For residues $g,h$ require both $B(g,h)$ and $C(g,h)$ to be integral.
@@ -137,6 +137,7 @@ whose lifts include $a,b$ and whose total weight is $n$.}
 % proof A57.Hankel.Choices.injective A57.Hankel.Model.fixed A57.Hankel.Space.support_eq
 % proof A57.Hankel.everything A57.Hankel.Model.exhausted A57.Hankel.Model.belongs A57.Hankel.recover
 % proof A57.Hankel.evaluate_eq A57.Hankel.short_pivot A57.Hankel.count_eq A57.Hankel.labelled
+\paperlabel{agreement}
 \pstart{Exactly one count per marked class}{Realization, recovery and a direct execution}
 \tightpage
 
@@ -148,7 +149,7 @@ makes $A$ integral. The two trace identities give
 \[
        \tr A=0,\qquad \sum_{i,l}A_{il}^2=\tr A^2=\one^\top A\one .
 \]
-Thus $A$ is binary and loopless by page 6. The word is reproduced. Each
+Thus $A$ is binary and loopless by page~\pageref{saturation}. The word is reproduced. Each
 column $Xe_i=XT^{k_i}u_i$ is the prescribed walk column. Every vertex
 reaches a mark because $X$ has no zero row, and the nonzero cross moment
 joins the marks. The segment test gives two distinct endpoints and average
@@ -165,11 +166,11 @@ the marks.
 
 \lead{Uniqueness.} The labelled graph and marks fix $X$, hence $F$, the
 selected residues and their labelling. Each success therefore contributes
-$n!$ distinct labelled marked objects. By page 7 each marked class has
+$n!$ distinct labelled marked objects. By page~\pageref{marked-count} each marked class has
 this same size. Cancelling gives Theorem C, including empty fibres.\done
 
 \heading{Running the program}
 Run \code{lake env lean --run examples/Calc.lean}. For the four-cycle on
-page 11 the first split is $2+2$. Four vectors occupy one residue and the
+page~\pageref{small-words} the first split is $2+2$. Four vectors occupy one residue and the
 answer is one. Increasing $H_7(j,j)$ by one gives zero. The program is a
 reference calculation. The full sum over words is finite and grows rapidly.

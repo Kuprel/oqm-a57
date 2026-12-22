@@ -2,8 +2,8 @@
 % proof A57.powers_of_two A57.Powers.panels A57.Powers.Ready.achieved A57.TwoLayer.Board.quadratic A57.TwoLayer.Board.equal_size A57.Powers.degree A57.continuous_time_limit
 % proof A57.power_orders A57.TwoLayer.positive A57.TwoLayer.small A57.TwoLayer.relabel A57.Powers.panels
 % proof A57.Powers.Ready.achieved A57.TwoLayer.Board.connected A57.TwoLayer.Board.roots A57.TwoLayer.Board.rank A57.TwoLayer.Board.count A57.TwoLayer.Board.state
+\paperlabel{powers}
 \pstart{All powers of two}{Two equally large classes distinguished by degree}
-\label{powers}
 \tightpage
 
 \slab{\lead{Theorem W.} A connected graph of average rank two on
@@ -86,7 +86,7 @@ Here are the masks for the three functions.
  5&789142978&161742372&727039244
 \end{array}
 \]
-All checks on page \pageref*{powers} reduce to integer arithmetic.
+All checks on page \pageref{powers} reduce to integer arithmetic.
 For each leading bit, add or subtract the two half-table transforms
 according to that frequency bit. Lean checks the five tables by
 kernel reduction.
@@ -175,7 +175,7 @@ It remains to recover $h$ and $E'$. The sharper bound
 $|A'|<m$ on the preceding page implies $a>m$ exactly when
 $h=2m$. Now $A',B'$ are known. Also $\delta\bmod4$ gives
 $q$, so $E'=\delta-q$. The triple recovers the entire frequency.
-This proves the distinctness required on page \pageref*{powers},
+This proves the distinctness required on page \pageref{powers},
 and completes Theorem W.\done
 
 The checks in \code{examples/jepa-powers.py} build the connection

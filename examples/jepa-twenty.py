@@ -142,6 +142,11 @@ def main():
     keys, degrees = graph_keys([(x, y, x - z) for x, y, z in zip(a, b, r, strict=True)])
     check_path("direct5Path", keys)
     check_graph((left, cross, direct), degrees)
+    statement = (
+        f"The degrees are ${degrees[0]}$ and ${degrees[1]}$. "
+        f"This gives order ${2 * SIZE}$."
+    )
+    check(statement in (ROOT / "examples/jepa-Twenty.tex").read_text(), "printed degrees")
     print("Connected direct graph. Both sorted lists of 640 keys verified.")
     for _ in range(3):
         graph_keys(

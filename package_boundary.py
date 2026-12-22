@@ -159,13 +159,20 @@ def release(refresh):
             "verify-boundary.sh",
             "README.md",
             "BOUNDARY.md",
-            "output/pdf/Boundary.pdf",
+            "Boundary.tex",
+            "examples/Paper.lean",
+            "render.py",
             "output/remaining.md",
             "output/boundary-updates.txt",
             "package_boundary.py",
         }
         <= files.keys(),
         "Missing release component",
+    )
+    check(
+        [name for name in files if name.lower().endswith(".pdf")]
+        == ["output/pdf/Questions.pdf"],
+        "The release must contain exactly one paper PDF",
     )
     for name, final in [
         ("output/jepa-orders.txt", "Order 12 and 13 survivor checks passed."),
@@ -208,11 +215,15 @@ def questions(files):
             "verify-questions.sh",
             "DependencyAudit.lean",
             "examples/jepa-witness.py",
-            "examples/jepa-Twenty.tex",
+            "Boundary.tex",
             "examples/jepa-twenty.py",
             "output/questions-verification.txt",
         )
     }
+    for name in re.findall(
+        r"\\input\{(examples/[^}]+\.tex)\}", files["Boundary.tex"].decode()
+    ):
+        short[name] = files[name]
     todo = ["A57.Questions"]
     seen = set()
     while todo:
@@ -260,15 +271,19 @@ lake exe cache get
 ./verify-questions.sh
 ```
 
-The script checks the five masks and the order-20 tables with Python, builds the local
-dependencies of A57.Questions, checks the main theorem references on all
-eleven pages and replays the Lean proofs in an empty kernel. See the
+The script checks the five masks and the order-20 tables with Python, builds the 161
+local modules needed for A57.Questions, checks the main theorem references
+in the 11-page overview and replays their proofs in an empty Lean kernel. See the
 [verification record](output/questions-verification.txt).
 
-The [full repository](https://github.com/Kuprel/oqm-a57) includes the
-technical supplement, the order restrictions cited on page 10,
-the earlier papers and the full audit. Only the full audit checks the
-references tagged as supplementary in Questions.tex.
+This archive includes the complete paper and its TeX sources. With Tectonic
+installed, run `uv run render_questions.py` to rebuild it.
+The [full repository](https://github.com/Kuprel/oqm-a57) also includes
+the Lean proofs of the spectral restrictions on pages 132-134, the other
+proof modules, the explicit statement checks in examples/Paper.lean and
+the full audit. Only that audit checks the eleven additional theorem
+references on pages 10 and 11 and the proof references on pages 12-19
+and 26-134.
 """
     return short
 

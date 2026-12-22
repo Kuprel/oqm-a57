@@ -45,6 +45,8 @@ lake env lean A57/Questions.lean
 A57/Questions.lean passed.
 lake env lean Witness.lean
 Witness.lean passed.
+lake env lean examples/Paper.lean
+examples/Paper.lean passed.
 Proof-source scan passed.
 lake env lean Audit.lean
 'A57.timeAverage_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -73,18 +75,29 @@ lake env lean Audit.lean
 'A57.TwoLayer.Seed.fold_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.TwoLayer.Seed.series' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Peak.states_lt_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A57.full_degree_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A57.quartic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A57.quadratic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A57.quadratic_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Peak.equal_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Peak.four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Peak.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Peak.sign_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A57.Peak.equal_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A57.Signs.Sides.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A57.Signs.Sides.triple_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Peak.size_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Signs.Sides.at_most_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.equal_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.family_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.family_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.not_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Signs.Sides.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.spectral_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.triple_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.four_dvd_of_sign_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.full_degree_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.quadratic_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.quadratic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.quadratic_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.quartic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 def SpectralMixing.modes.{u_1} : {V : Type u_1} →
   [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → A.IsHermitian → SpectralMixing.Modes A :=
 fun {V} [Fintype V] [DecidableEq V] {A} hA =>
@@ -7493,7 +7506,7 @@ auditing Witness.Distinct
 auditing Witness.Exponents
 auditing Witness
 Checked 11766 declarations in 577 modules.
-All 1625 named axiom checks and all 577 module scans passed.
+All 1636 named axiom checks and all 577 module scans passed.
 lake env lean --run DependencyAudit.lean
 Lean 4.33.0
 Init declaration matches propext

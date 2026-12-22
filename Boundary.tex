@@ -1,46 +1,20 @@
-\documentclass[12pt,letterpaper]{article}
-\usepackage[letterpaper,top=1.02in,bottom=1.04in,left=1in,right=1in]{geometry}
-\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,hyperref}
-\definecolor{ink}{HTML}{152938}
-\definecolor{accent}{HTML}{006A68}
-\definecolor{shade}{HTML}{E1F1EF}
-\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
-  pdfauthor={Brett Kuprel},pdftitle={Rank-two average mixing from two marks}}
-\pagestyle{empty}
-\linespread{1.12}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{1em}
-\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}}
-\newcommand{\heading}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
-\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
-\newcommand{\M}{\widehat M}
-\newcommand{\R}{\mathbb R}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\F}{\mathbb F}
+% Detailed proofs. Included after the overview in Questions.tex.
+\renewcommand{\heading}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
 \newcommand{\D}{\mathcal D}
-\newcommand{\one}{\mathbf{1}}
 \newcommand{\spn}{\operatorname{span}}
-\newcommand{\diag}{\operatorname{diag}}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\rk}{\operatorname{rank}}
 \newcommand{\Aut}{\operatorname{Aut}}
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\pair}[2]{\langle #1,#2\rangle}
-\newcommand{\code}[1]{{\small\texttt{#1}}}
 \newcommand{\slab}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par}
-\newcommand{\done}{\hfill$\square$}
 \newcommand{\tightpage}{\linespread{1.10}\selectfont\setlength{\parskip}{5pt plus 1pt minus 1pt}}
 \newcommand{\pstart}[2]{\titleline{#1}{\sffamily\color{accent}#2\par}}
-\begin{document}
-\color{ink}
 \setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
-% page | Main results
+% page | Two marked vertices
 % proof A57.Boundary.criterion A57.Boundary.orders A57.Boundary.positive_iff
 % proof A57.Boundary.labelled_count A57.Boundary.Data.labelled
-\pstart{Rank-two average mixing from two marks}{Brett Kuprel \quad / \quad A57 technical supplement \quad / \quad December 2026}
+\paperlabel{marks}
+\pstart{Two marked vertices}{Detailed proofs \quad / \quad The parametrization and its scope}
 
 For a finite connected simple undirected graph with adjacency matrix $A$, let
 $\M$ be the time average of the transition probabilities of $\exp(itA)$.
@@ -51,7 +25,7 @@ Mark one vertex at each end, in order.
 \slab{\lead{Theorem A.} Marked isomorphism classes correspond bijectively to
 pairs consisting of a bounded word of $2n$ symmetric integer matrices of size
 three and a stable isotropic subgroup of a finite abelian group attached to
-the word, subject to the tests on page \pageref*{recipe}. Each accepted pair
+the word, subject to the tests on page \pageref{recipe}. Each accepted pair
 gives a single marked graph. Its adjacency matrix is forced.}
 
 The word records walks between the two marks and the sum of all vertices.
@@ -60,42 +34,42 @@ The remaining freedom is to enlarge this lattice. Counting certain unit
 vectors by residue gives the selection rule. A weighted independence polynomial
 counts the marked classes before any adjacency entry is computed.
 
-\heading{The questions from issue 161}
+\heading{How the constructions fit together}
 \lead{States and degrees.} A graph on $131\,072$ vertices has four states
 and simple spectrum with every root quartic over $\Q$ (Q$_5$, page
-\pageref*{witness}). This works at every $2^k$ with $k\ge17$ (Q, page
-\pageref*{quartic}). Both the state count and the degree of a root can
+\pageref{witness}). This works at every $2^k$ with $k\ge17$ (Q, page
+\pageref{quartic}). Both the state count and the degree of a root can
 equal $2^r$ for each $r\ge43$. For every $\varepsilon>0$ and every sufficiently
 large fixed $r$, at least $X^{1-\varepsilon}$ orders up to $X$ admit such
-examples for all large enough $X$ (D, page \pageref*{spin}).
+examples for all large enough $X$ (D, page \pageref{spin}).
 
 \lead{Repeated roots.} Below order 128 only $C_4$ occurs.
 Regular examples exist at every $2^k$ with $k\ge51$ (G and R,
-pages \pageref*{lowerbound} and \pageref*{repeated}).
+pages \pageref{lowerbound} and \pageref{repeated}).
 
 \lead{Orders.} For positive odd $d$ put $g=\lceil\log_2d\rceil$.
 Every $d\,2^k$ with $k\ge7g+17$ works. For fixed $\varepsilon>0$
 and large $g$, $k\ge(5/3+\varepsilon)g$ suffices (H and J, pages
-\pageref*{hadamard} and \pageref*{joint}). For $d=1$ the exact range is $k\ge2$.
+\pageref{hadamard} and \pageref{joint}). For $d=1$ the exact range is $k\ge2$.
 For $d=3$ we give $k\ge6$ and for $d=5$ we give $k\ge8$ (W, V and X,
-pages \pageref*{powers}, \pageref*{twelve} and \pageref*{fold}).
+pages \pageref{powers}, \pageref{twelve} and \pageref{fold}).
 When every eigenvalue has degree equal to the state count, all classes
-have the same size (Y and Z, pages \pageref*{equalclasses}--123).
+have the same size (Y and Z, pages \pageref{equalclasses}--\pageref{planes-count}).
 
 \lead{Odd orders.} At odd $n\ge11$ at least four states are necessary (T, page
-\pageref*{triple}). The only odd bipartite example is $P_3$ (F, page \pageref*{parts}).
+\pageref{triple}). The only odd bipartite example is $P_3$ (F, page \pageref{parts}).
 
-\lead{Scope.} C computes the marked count (page \pageref*{executable}).
-U gives an exact test for every order (page \pageref*{sizes}). Its integers
+\lead{Scope.} C computes the marked count (page \pageref{executable}).
+U gives an exact test for every order (page \pageref{sizes}). Its integers
 encode a sum over binary inputs. A simple description of all orders remains
-open. See page \pageref*{revision} for the correction to the earlier occurrence test.
+open. See page \pageref{revision} for the correction to the earlier occurrence test.
 
 \newpage
 % page | Parameters and output
 % proof A57.Boundary.matrices A57.Boundary.bases A57.Boundary.Extension.connected A57.Boundary.Extension.rank
 % proof A57.Boundary.Data.marked_classes A57.Boundary.Extension.marked_iso
+\paperlabel{recipe}
 \pstart{The parameters of Theorem A}{A construction at any prescribed order $n\ge2$}
-\label{recipe}
 Take a word $(H_0,\ldots,H_{2n-1})$ of symmetric $3\times3$ matrices.
 Entries of $H_k$ are integers between zero and $n^{k+2}$. The starting matrix is
 \[
@@ -135,6 +109,7 @@ The adjacency entry at $x,y$ is $\pair{x}{Ty}$. No further test is needed.}
 % proof A57.continuous_time_limit Modes.mean_probability
 % proof A57.Boundary.endpoints_iff A57.Boundary.feature_line
 % proof A57.Boundary.Recovery.recover_at A57.Boundary.Recovery.recover_profiles
+\paperlabel{two-marks}
 \pstart{Why two vertices suffice}{Rank two forces joint cyclicity, including at repeated roots}
 
 Let $E_\theta$ be the distinct orthogonal spectral projectors. Integrating
@@ -220,6 +195,7 @@ algorithm without guessing any real numbers.
 % proof A57.Boundary.Data.group_finite A57.Boundary.Data.representative
 % proof A57.Boundary.Data.finite_candidates A57.Boundary.Data.finite_box
 % proof A57.Boundary.Extension.inverse A57.Boundary.Extension.lift_code
+\paperlabel{extensions}
 \pstart{The finite group of choices}{An integral extension is specified by a subgroup}
 
 Since $B$ is integral, so is the inner product on $W$. Joint cyclicity
@@ -243,7 +219,7 @@ are only finitely many choices.
 
 \heading{One table for all subgroups}
 Let $\mathcal X$ be the set of vectors counted by the rule on
-page \pageref*{recipe}. Each is a unit vector since the squared profile is
+page \pageref{recipe}. Each is a unit vector since the squared profile is
 a convex combination of two unit profiles. Hence $\mathcal X$ is finite by
 discreteness of the dual. More explicitly, for any basis $w_i$ of $W$ it suffices
 to try integers $\pair{w_i}x$ between $-\norm{w_i}$ and $\norm{w_i}$. Each list
@@ -259,6 +235,7 @@ small. The subgroup choices themselves do not use this table.
 % proof A57.Boundary.Extension.binary A57.Boundary.force_binary
 % proof A57.Boundary.Extension.connected Layers.local_iff
 % proof A57.Boundary.Extension.rank A57.Boundary.Extension.split
+\paperlabel{saturation}
 \pstart{Saturation forces adjacency}{The two scalar tests on the word now take effect}
 
 Two different shell vectors have integral inner product in $[-1,1]$.
@@ -308,6 +285,7 @@ in both directions.
 % proof A57.Boundary.Data.invariant A57.Boundary.Data.labelled
 % proof A57.Boundary.automorphism_count A57.Boundary.Views.same_table A57.Boundary.Views.determined
 % proof A57.Boundary.labelled_graphs A57.Boundary.Extension.markings A57.Boundary.Endpoints.cardinal
+\paperlabel{marked-count}
 \pstart{Removing the marks}{One integer table per isomorphism class}
 \tightpage
 
@@ -356,6 +334,7 @@ The formula allows automorphisms exchanging the ends.
 % proof A57.Boundary.Data.count A57.Boundary.Data.realize_term A57.Boundary.Data.support_injective
 % proof A57.Boundary.Data.degree_bound A57.Boundary.Data.term_bound
 % proof A57.Boundary.Data.selfdual A57.Boundary.Data.annihilator
+\paperlabel{basis-count}
 \pstart{An exact count from weighted residues}{Theorem B and the order criterion}
 
 Let $\mathcal R$ consist of the residues with positive weight. Say $g,h$
@@ -377,7 +356,7 @@ Give rejected words the zero polynomial.
 
 \slab{\lead{Theorem B.} The degree is at most $n$. The coefficient $[z^n]P_u$
 counts the marked classes of this word. Thus order $n$ occurs if and only if
-$\sum_u[z^n]P_u>0$ over the bounded words of page \pageref*{recipe}.}
+$\sum_u[z^n]P_u>0$ over the bounded words of page \pageref{recipe}.}
 
 Indeed each term generates a stable isotropic subgroup $H$, so its weight
 is at most the shell size, at most $n$. At weight $n$ every occupied residue
@@ -396,6 +375,7 @@ No signed cancellation or subsequent separation condition occurs.
 
 \newpage
 % page | Exact computation
+\paperlabel{weights}
 \pstart{Computing the weights over $\Q$}{A smaller search than listing the integer box}
 
 One may take a principal nonsingular submatrix of the Hankel metric to get
@@ -438,6 +418,7 @@ In particular there is no need to compare approximate eigenvalues.
 
 \newpage
 % page | Local choices
+\paperlabel{local-choices}
 \pstart{Generating the lattices prime by prime}{A second route that uses only the metric and the shift}
 
 For a full subgroup $H=H^\perp$ we have $|H|^2=|\D|$. This also follows
@@ -482,9 +463,10 @@ the local lists.
 
 \newpage
 % page | Two small words
+\paperlabel{small-words}
 \pstart{When a unique lattice is enough}{Two examples where the discriminant group is trivial}
 
-\lead{Order four.} Use $H_0$ from page \pageref*{recipe}. For $1\le k<8$
+\lead{Order four.} Use $H_0$ from page \pageref{recipe}. For $1\le k<8$
 put $(H_k)_{aj}=(H_k)_{bj}=2^k$ and $(H_k)_{jj}=4\cdot 2^k$.
 For even $k$ the leading two by two block is $2^{k-1}I$. For odd $k$ exchange
 its columns. In the moment space put $c=Ta-b$ and $d=Tb-a$.
@@ -611,6 +593,7 @@ entries times the energy left, by Cauchy--Schwarz.
 
 \newpage
 % page | Enumeration through order eight
+\paperlabel{enumeration}
 \pstart{What the order calculation returns}{The data below start from $n$ alone}
 
 Stop at a closed list. If the dimension is below $n$, no completion
@@ -697,8 +680,8 @@ unmarked graphs. No estimate of efficiency at large orders is intended.
 
 \newpage
 % page | Scope of verification
+\paperlabel{verification}
 \pstart{What has been checked}{Statements, computations and remaining questions}
-\label{verification}
 \tightpage
 
 \lead{Lean.} The entry point \code{A57/Boundary.lean} proves the order
@@ -712,7 +695,7 @@ equal to the finite span over $\Z$ under the stability test.
 \code{A57/Hankel.lean} gives a separate executable count and proves
 agreement at every word. The audit checks that the program uses no real
 numbers, graph, spectral data or earlier search. The faster methods on
-pages 9--10 and the cost discussion on page 71 are written arguments.
+pages~\pageref{weights}--\pageref{local-choices} and the cost discussion on page~\pageref{sizecost} are written arguments.
 
 \code{Witness/Conclusion.lean} proves Theorem Q$_5$ for the explicit
 graph, including the limit, the rank, the four states, connectivity, simple
@@ -727,13 +710,14 @@ the double-root count, two states and the time-average rank.
 the order-four case and the arithmetic bounds. \code{A57/Sizes.lean}
 proves U. \code{A57/Parity.lean}, \code{A57/Peak.lean} and \code{A57/Triple.lean} prove P, E and T. \code{A57/Spin.lean}, \code{A57/Parts.lean},
 \code{A57/Lift.lean}, \code{A57/Powers.lean} and \code{A57/Twelve.lean} prove D, F, L, W and V.
-\code{A57/Twenty.lean} proves X and \code{A57/Sixteen.lean} imports Y and proves Z.
-Run \code{./verify.sh} to check the theorem dependencies on pages 1--8 and 15--123.
+\code{A57/TwoLayer/Orders.lean} and \code{A57/Twenty.lean} prove X.
+\code{A57/Sixteen.lean} imports Y and proves Z.
+\code{./verify.sh} checks theorem dependencies on pages~\pageref{questions}--\pageref{basis-count} and \pageref{symmetry}--\pageref{planes-count}.
 The prose still requires human review.
 
 \lead{Examples.} Run \code{./verify-boundary.sh} for the arithmetic checks,
 including direct execution of C and regeneration of the Q$_5$ certificate.
-The worked examples on pages 11--14 include a comparison with the census.
+The worked examples on pages~\pageref{small-words}--\pageref{enumeration} include a comparison with the census.
 
 In the \code{examples} directory, \code{Checks.lean} verifies the
 permutation in Q independently and \code{quartic.cpp} checks all blocks
@@ -751,8 +735,8 @@ proofs and of the proposed classification is pending.}
 
 \newpage
 % page | Context and sources
+\paperlabel{revision}
 \pstart{Context and sources}{Open Quantum Problems A57}
-\label{revision}
 \tightpage
 
 \lead{Revision.} The \href{https://github.com/jpbruneton/open_quantum_problems/issues/161\#issuecomment-7897698777}{review of issue 161}
@@ -805,4 +789,3 @@ Brett Kuprel selected the problem and directed the work. OpenAI Codex
 assisted with the literature search, proofs, software, checks and writing.
 Anthropic Claude developed the one-bit construction, the family with odd
 part five and the divisibility arguments, including Lean proofs.
-\end{document}

@@ -2,7 +2,7 @@
 
 > This is the proof guide for [submission #161](https://github.com/jpbruneton/open_quantum_problems/issues/161). The coefficient gives a finite test for one basis. The claim that it alone determines which bases occur has been withdrawn. See the [current results](README.md) and [proof guide](BOUNDARY.md).
 
-**[Manuscript](output/pdf/Structure.pdf) · [Main statements](A57/Structure.lean) · [Verification transcript](output/structure-verification.txt) · [Earlier papers](PAPER.md)**
+**[Manuscript](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf) · [Main statements](A57/Structure.lean) · [Verification transcript](output/structure-verification.txt) · [Earlier papers](PAPER.md)**
 
 This guide gives the hypotheses, outputs and proof links for the 32 pages. Each link to Lean opens at the declaration. Names beginning with `A57.` are fully qualified. The shorter names, including `Modes`, `Layers` and `Alphabet`, are in `SpectralMixing`. The dependencies after “uses” may pass through intermediate project theorems.
 
@@ -37,14 +37,14 @@ This guide gives the hypotheses, outputs and proof links for the 32 pages. Each 
 
 The [source](Structure.tex) gives one or more `% proof` lines per page. The [dependency audit](DependencyAudit.lean) checks that every named assertion is a project theorem and that every indicated supporting theorem is reachable through the proof body. It also checks the absence of graph and mixing inputs in the constructions. Matching the mathematical content to the formal definitions remains a reading task.
 
-**[Page 1](output/pdf/Structure.pdf#page=1) · Classification and listing**
+**[Page 1](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=1) · Classification and listing**
 
 Theorem A joins the coefficient, scalar and subgroup construction, family readout, quotient and arbitrary-basis result. Theorem B is separate so the fixed-band quantifier and the charge are explicit. The graph and average matrix in both formulations refer to the physical walk.
 
 - [`A57.catalogue`](A57/Structure.lean#L96) uses [`A57.which_bases`](A57/Structure.lean#L53), [`A57.arbitrary_basis`](A57/Structure.lean#L67), [`A57.scalar_outputs`](A57/Structure.lean#L76), [`A57.Order.all_for_basis`](A57/Packets.lean#L33), [`A57.Order.Packet.bijection`](A57/Packets.lean#L152), [`A57.rational_outputs`](A57/Structure.lean#L40), [`A57.primitive_walk`](A57/Statement.lean#L149)
 - [`A57.listing`](A57/Structure.lean#L145) uses [`A57.Compute.listed_eq`](A57/Rational/List.lean#L90), [`A57.Compute.work_bound`](A57/Rational/Work.lean#L110), [`A57.Compute.fewer_than_census`](A57/Rational/Comparison.lean#L90)
 
-**[Page 2](output/pdf/Structure.pdf#page=2) · Occurrence of a prescribed basis**
+**[Page 2](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=2) · Occurrence of a prescribed basis**
 
 Positive products in a common column mean all its entries have one strict sign. The line hypothesis uses diagonal evaluations on the whole span. [`A57.Marked.Nonzero`](A57/Obstruction.lean#L75) quantifies over cliques of atoms. The first expression of [`A57.which_bases`](A57/Structure.lean#L53) has no existential variable for a graph, an adjacency matrix or a candidate spectrum.
 
@@ -52,7 +52,7 @@ Positive products in a common column mean all its entries have one strict sign. 
 - [`A57.Order.coefficient_test`](A57/Obstruction.lean#L112) uses [`A57.Marked.reduction`](A57/Obstruction.lean#L77), [`A57.Order.occurrence`](A57/Structural.lean#L136), [`A57.Order.separates`](A57/Obstruction.lean#L94)
 - [`A57.Order.list_outputs`](A57/LatticeList.lean#L138) uses [`A57.Order.realizes`](A57/Structural.lean#L110), [`A57.Order.selects_of_split`](A57/Structural.lean#L123)
 
-**[Page 3](output/pdf/Structure.pdf#page=3) · The circle of four-cycle bases**
+**[Page 3](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=3) · The circle of four-cycle bases**
 
 [`A57.FourFrame.Q`](A57/FourFrame.lean#L25) and [`A57.FourFrame.z`](A57/FourFrame.lean#L31) use indices 0 through 3 in the displayed order. Every point on the circle diagonalizes the cycle. The split basis works precisely on the axes. [`A57.FourFrame.shape`](A57/FourFrame.lean#L55) treats the four equal-square exceptions separately. The signed values of the two coefficients are theorems over the reals.
 
@@ -64,7 +64,7 @@ Positive products in a common column mean all its entries have one strict sign. 
 - [`A57.FourFrame.obstruction`](A57/FourTest.lean#L84) uses [`A57.Order.coefficient_test`](A57/Obstruction.lean#L112)
 - [`A57.FourFrame.extracted`](A57/FourKey.lean#L48) uses [`A57.FourFrame.key_eq`](A57/FourKey.lean#L38), [`A57.Compute.family_eq`](A57/Rational/Extract.lean#L74)
 
-**[Page 4](output/pdf/Structure.pdf#page=4) · From the integral to the split basis**
+**[Page 4](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=4) · From the integral to the split basis**
 
 The proof retains all terms within the same energy block. The Gram argument uses trace one. A repeated block forces two states, which permits a simultaneous splitting. Uniqueness concerns column lines with their energies. A nonsplit eigenbasis can still rotate inside a repeated block.
 
@@ -74,7 +74,7 @@ The proof retains all terms within the same energy block. The Gram argument uses
 - [`Modes.exists_split`](math/MixingBasis.lean#L160) uses [`Modes.cross_zero`](math/MixingBasis.lean#L132)
 - [`Modes.Split.unique`](math/MixingFamilies.lean#L55) uses [`Modes.Split.match_line`](math/MixingFamilies.lean#L35)
 
-**[Page 5](output/pdf/Structure.pdf#page=5) · Local interpolation and connectivity**
+**[Page 5](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=5) · Local interpolation and connectivity**
 
 The columns of every member of the space must lie in the corresponding local power spans. This characterizes splitting and converts the one-sign column into walks between all ordered pairs. The converse obtains such a column from connectedness. The condition on the squared rows then gives rank exactly two.
 
@@ -84,7 +84,7 @@ The columns of every member of the space must lie in the corresponding local pow
 - [`Modes.Split.feature_eq`](math/MixingFamilies.lean#L70)
 - [`A57.recover_layers`](A57/Construction.lean#L72) uses [`Layers.recover_iff`](math/MixingRecovery.lean#L56)
 
-**[Page 6](output/pdf/Structure.pdf#page=6) · Shortest vectors and assembly**
+**[Page 6](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=6) · Shortest vectors and assembly**
 
 [`A57.Marked.assembly`](A57/Geometry.lean#L143) works in the abstract integral geometry. A nontrivial shortest-vector tie splits a nearest vector into smaller nearest vectors. [`A57.Order.RootCode.limit_nearest`](A57/Short.lean#L22) and [`A57.Order.RootCode.finite_ball`](A57/Short.lean#L59) justify the finite search. The triangle-inequality step is also checked when passing from finite tests to all competitors.
 
@@ -94,7 +94,7 @@ The columns of every member of the space must lie in the corresponding local pow
 - [`A57.Order.clique_iff`](A57/UnitLattice.lean#L109) uses [`A57.Order.metric_eq`](A57/UnitLattice.lean#L57), [`A57.Order.mark_eq`](A57/UnitLattice.lean#L47), [`A57.Marked.assembly`](A57/Geometry.lean#L143)
 - [`A57.Order.RootCode.mem_pieces`](A57/Short.lean#L98) uses [`A57.Order.RootCode.mem_pairs`](A57/Short.lean#L83)
 
-**[Page 7](output/pdf/Structure.pdf#page=7) · Coefficient expansion, inverse and size**
+**[Page 7](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=7) · Coefficient expansion, inverse and size**
 
 The finite product is grouped by the exact image of each assignment. Induction on subsets recovers the vanishing of all coefficients from the vanishing of all evaluations. Equality of the two nonvanishing conditions is existential. It need not hold at the same clique. The bound counts distinct spectra, even when sums have multiple representations.
 
@@ -105,7 +105,7 @@ The finite product is grouped by the exact image of each assignment. Induction o
 - [`A57.recover_layers`](A57/Construction.lean#L72) uses [`Layers.recover_iff`](math/MixingRecovery.lean#L56)
 - [`A57.Order.count_exact`](A57/LatticeList.lean#L135) uses [`A57.Order.form_injective`](A57/LatticeList.lean#L77)
 
-**[Page 8](output/pdf/Structure.pdf#page=8) · Finite scalar alphabet and rational tests**
+**[Page 8](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=8) · Finite scalar alphabet and rational tests**
 
 [`Alphabet.weights`](math/MixingAlphabet.lean#L42) includes zero. Lean’s real square root at a negative argument and its division by zero both give zero. This adds nothing beyond the explicit zero of page 8. [`A57.Order.Pool.Closed`](A57/Diagram.lean#L25) imposes saturation on the chosen pool. It does not repeatedly enlarge a pool while changing its rational span.
 
@@ -114,7 +114,7 @@ The finite product is grouped by the exact image of each assignment. Induction o
 - [`Alphabet.square_mem`](math/MixingAlphabet.lean#L127) uses [`Alphabet.charpoly_mem`](math/MixingAlphabet.lean#L52), [`Alphabet.proj_mem`](math/MixingAlphabet.lean#L105)
 - [`A57.Order.Diagram.bounds`](A57/Supply.lean#L69) uses [`A57.Order.RootCode.ratios_neg`](A57/Supply.lean#L27)
 
-**[Page 9](output/pdf/Structure.pdf#page=9) · Generating a pool from scalars**
+**[Page 9](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=9) · Generating a pool from scalars**
 
 The data in [`A57.Order.Seed`](A57/Seeds.lean#L30) consist of $d$ and at most $2n$ scalar entries. [`A57.Order.Seed.Makes`](A57/Seeds.lean#L114) matches the entire pool, the signs of the scales and the exact squared profiles for the labels. [`A57.Order.Seed.determines`](A57/Seeds.lean#L142) allows a common permutation of coordinates. Only [`A57.Order.Seed.signed`](A57/Seeds.lean#L64) makes the level-dependent sign choices, one per field. All real embeddings of the field see the same sign.
 
@@ -124,7 +124,7 @@ The data in [`A57.Order.Seed`](A57/Seeds.lean#L30) consist of $d$ and at most $2
 - [`A57.Order.Seed.degree_sum`](A57/Seeds.lean#L126)
 - [`A57.Order.Seed.finite_makes`](A57/ScalarList.lean#L53) uses [`A57.Order.Seed.finite_pools`](A57/ScalarList.lean#L37), [`A57.Order.Diagram.finite_diagrams`](A57/Supply.lean#L83)
 
-**[Page 10](output/pdf/Structure.pdf#page=10) · Restrictions before choosing a subgroup**
+**[Page 10](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=10) · Restrictions before choosing a subgroup**
 
 [`A57.Order.Seed.slot`](A57/SeedPlaces.lean#L33) assigns each real place to a field using the factor idempotents. The block estimate uses agreement up to one sign on the whole block. The tests in [`A57.Order.Seed.Screen`](A57/ScalarList.lean#L22) refer only to the scalar inputs. They are necessary conditions. Passing them still leaves the pairing and coefficient tests.
 
@@ -133,7 +133,7 @@ The data in [`A57.Order.Seed`](A57/Seeds.lean#L30) consist of $d$ and at most $2
 - [`A57.Order.Seed.row_sign`](A57/SeedPlaces.lean#L73) uses [`A57.Order.Seed.signed_row`](A57/SeedPlaces.lean#L57), [`A57.Order.Seed.sees`](A57/SeedPlaces.lean#L35), [`A57.Order.Seed.single_factor`](A57/SeedPlaces.lean#L23)
 - [`A57.Order.Seed.room`](A57/Capacity.lean#L92) uses [`A57.Order.Seed.total_load`](A57/Capacity.lean#L82), [`A57.Order.Seed.capacity`](A57/Capacity.lean#L74)
 
-**[Page 11](output/pdf/Structure.pdf#page=11) · The paired group**
+**[Page 11](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=11) · The paired group**
 
 [`A57.Order.Pool.R`](A57/Discriminant.lean#L46) is the integral span of the finite pool, and [`A57.Order.Pool.radical`](A57/Discriminant.lean#L53) is the subgroup pairing integrally with it. [`A57.Order.Pool.lift`](A57/Perp.lean#L49) takes the full preimage of a subgroup. Integrality and strict orientation force orthogonality before the graph is drawn.
 
@@ -144,7 +144,7 @@ The data in [`A57.Order.Seed`](A57/Seeds.lean#L30) consist of $d$ and at most $2
 - [`A57.Order.RootCode.norm_one`](A57/Saturation.lean#L61)
 - [`A57.Order.Diagram.arithmetic`](A57/Diagram.lean#L89) uses [`A57.Order.Diagram.span`](A57/Diagram.lean#L82)
 
-**[Page 12](output/pdf/Structure.pdf#page=12) · All spectra in one diagram**
+**[Page 12](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=12) · All spectra in one diagram**
 
 [`A57.Order.RootCode.obstruction`](A57/Short.lean#L109) consists of the cliques with nonzero coefficient. [`A57.Order.RootCode.sums`](A57/Short.lean#L112) uses [`A57.Marked.accumulate`](A57/LatticeList.lean#L20). The separate filter [`A57.Order.RootCode.distinctValues`](A57/Actions.lean#L33) tests the values on visible pairs. The construction reads out all spectra without constructing an adjacency matrix to choose the basis.
 
@@ -154,7 +154,7 @@ The data in [`A57.Order.Seed`](A57/Seeds.lean#L30) consist of $d$ and at most $2
 - [`A57.Order.RootCode.mem_sums`](A57/Short.lean#L125) uses [`A57.Order.RootCode.mem_pieces`](A57/Short.lean#L98)
 - [`A57.Order.count_basis`](A57/Packets.lean#L42) uses [`A57.Order.RootCode.read_injective`](A57/Descent.lean#L85)
 
-**[Page 13](output/pdf/Structure.pdf#page=13) · Rational descent**
+**[Page 13](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=13) · Rational descent**
 
 The earlier integral spanning theorem is used here as an existence lemma. For a chosen split realization the rational matrices in the diagonal algebra determine the rational structure. A linear retraction and the column equalities prove that the normalized rows lie in it. Rationality concerns elements of an algebra, not individual real coordinates.
 
@@ -163,7 +163,7 @@ The earlier integral spanning theorem is used here as an existence lemma. For a 
 - [`A57.Order.roots_of_pattern`](A57/RootInverse.lean#L51) uses [`A57.Order.integral_dual`](A57/RootInverse.lean#L32)
 - [`Layers.integer_span`](math/MixingIntegers.lean#L125) uses [`Layers.sign_layer`](math/MixingIntegers.lean#L82), [`Layers.power_palette`](math/MixingIntegers.lean#L43)
 
-**[Page 14](output/pdf/Structure.pdf#page=14) · Recovering the exact diagram**
+**[Page 14](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=14) · Recovering the exact diagram**
 
 The inverse obtains rational levels and a rational weight vector in the algebra. The full sign pool recovers the unit lattice by its subgroup. The bounded alphabet contains the original signs, so the construction recovers the specified matrix itself.
 
@@ -174,7 +174,7 @@ The inverse obtains rational levels and a rational weight vector in the algebra.
 - [`A57.Order.RootCode.lift_eq`](A57/Saturation.lean#L144) uses [`A57.Order.Pool.lift_encode`](A57/Perp.lean#L86)
 - [`A57.Order.basis_criterion`](A57/Packets.lean#L27) uses [`A57.Order.Diagram.frames`](A57/Supply.lean#L135), [`A57.Order.RootCode.catalogue_frames`](A57/Catalogue.lean#L119)
 
-**[Page 15](output/pdf/Structure.pdf#page=15) · Field factors, embeddings and traces**
+**[Page 15](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=15) · Field factors, embeddings and traces**
 
 [`A57.Order.RootCode.K`](A57/RationalAlgebra.lean#L33) is a rational subalgebra of the coordinate functions. The proof separates the kernels of its coordinate evaluations and shows that all complex embeddings are represented. The weighted and unweighted trace calculations recover the matrix and its average.
 
@@ -185,7 +185,7 @@ The inverse obtains rational levels and a rational weight vector in the algebra.
 - [`A57.Order.RootCode.trace_read`](A57/Trace.lean#L82) uses [`A57.Order.RootCode.trace_sum`](A57/Trace.lean#L51)
 - [`A57.Order.RootCode.trace_average`](A57/Trace.lean#L92) uses [`A57.Order.RootCode.trace_sum`](A57/Trace.lean#L51), [`Modes.Split.feature_eq`](math/MixingFamilies.lean#L70)
 
-**[Page 16](output/pdf/Structure.pdf#page=16) · Recovering the scalar inputs**
+**[Page 16](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=16) · Recovering the scalar inputs**
 
 [`A57.Order.RootCode.record`](A57/SeedInverse.lean#L56) recovers the scalars from the diagram. [`A57.Order.RootCode.radicalEquiv`](A57/SeedInverse.lean#L94) identifies the algebra with their field product and [`A57.Order.RootCode.places`](A57/SeedInverse.lean#L123) orders its real places. The inverse recovers the full vector pool, including unused roots, and each scale with its given sign. This proves completeness for the specified basis itself.
 
@@ -200,7 +200,7 @@ The inverse obtains rational levels and a rational weight vector in the algebra.
 - [`A57.Order.RootCode.all_scales`](A57/SeedCatalogue.lean#L60) uses [`A57.Order.RootCode.scale_eq`](A57/SeedCatalogue.lean#L53), [`A57.Order.RootCode.weight_identity`](A57/Arithmetic.lean#L66)
 - [`A57.scalar_outputs`](A57/Structure.lean#L76) uses [`A57.Order.scalarList_graphs`](A57/ScalarList.lean#L88), [`A57.Order.all_graphs`](A57/Packets.lean#L60)
 
-**[Page 17](output/pdf/Structure.pdf#page=17) · Graph isomorphism and changes of eigenbasis**
+**[Page 17](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=17) · Graph isomorphism and changes of eigenbasis**
 
 [`A57.Order.Packet.realize`](A57/Packets.lean#L148) maps the quotient by the parameter relation to the quotient of connected rank-two graphs by isomorphism. Dropping the energy condition identifies whole nonempty families. [`A57.Order.OneBlock`](A57/AllBases.lean#L24) checks the support of each column of the change of basis. [`A57.Order.InBlocks`](A57/AllBases.lean#L21) records the assigned energy as well.
 
@@ -211,7 +211,7 @@ The inverse obtains rational levels and a rational weight vector in the algebra.
 - [`A57.Order.RootCode.field_iso_iff`](A57/Identification.lean#L167) uses [`A57.Order.RootCode.identification`](A57/Identification.lean#L119), [`A57.Order.RootCode.permutes`](A57/Identification.lean#L95)
 - [`A57.Order.RootCode.family_iff`](A57/Families.lean#L83) uses [`A57.Order.RootCode.Aligned.family`](A57/Families.lean#L62), [`A57.Order.RootCode.identification`](A57/Identification.lean#L119)
 
-**[Page 18](output/pdf/Structure.pdf#page=18) · Restrictions on levels and symmetries**
+**[Page 18](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=18) · Restrictions on levels and symmetries**
 
 The graph theorem counts the distinct rows of the actual limiting matrix. The sharper statement counts only levels on which a given coordinate is nonzero. The action on vertices is free under the extra hypothesis of at least three levels. [`A57.Order.symmetries`](A57/StateTheorems.lean#L71) consists exactly of the adjacency-preserving permutations.
 
@@ -222,7 +222,7 @@ The graph theorem counts the distinct rows of the actual limiting matrix. The sh
 - [`A57.Order.order_two_power`](A57/StateTheorems.lean#L110) uses [`A57.Order.free_action`](A57/StateTheorems.lean#L86)
 - [`A57.Order.order_dvd_level`](A57/StateTheorems.lean#L148) uses [`A57.Order.divides_of_free`](A57/StateTheorems.lean#L116)
 
-**[Page 19](output/pdf/Structure.pdf#page=19) · Square-class balance**
+**[Page 19](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=19) · Square-class balance**
 
 In each coordinate field the base is [`A57.Order.RootCode.base`](A57/Balance.lean#L21), generated by the square at the second endpoint. The statements require a nonzero element whose square belongs to that base field. [`A57.Order.Quadratic.part`](A57/Quadratic.lean#L106) uses the test that its product with the row coordinate belongs to the base and the coordinate is nonzero.
 
@@ -230,7 +230,7 @@ In each coordinate field the base is [`A57.Order.RootCode.base`](A57/Balance.lea
 - [`A57.Order.RootCode.power_two`](A57/Balance.lean#L77) uses [`A57.Order.Quadratic.Roots.degree_power`](A57/Quadratic.lean#L83), [`A57.Order.Quadratic.Roots.galois`](A57/Quadratic.lean#L41)
 - [`A57.Order.RootCode.class_levels`](A57/Balance.lean#L87) uses [`A57.Order.Quadratic.Roots.many_levels`](A57/Classes.lean#L46), [`A57.Order.Quadratic.Roots.spans_class`](A57/Classes.lean#L18), [`A57.Order.Quadratic.Roots.average`](A57/Quadratic.lean#L90)
 
-**[Page 20](output/pdf/Structure.pdf#page=20) · The characteristic polynomial must factor**
+**[Page 20](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=20) · The characteristic polynomial must factor**
 
 [`A57.factors`](A57/Structure.lean#L85) takes connectedness and a rank-two physical limit. Over the rationals the conclusion is `¬Irreducible`. Connected rank-two examples have at least two vertices and hence a monic polynomial of degree at least two. In the nonregular case [`A57.degree_formula`](A57/Consequences.lean#L35) gives the average in terms of centered degrees.
 
@@ -239,7 +239,7 @@ In each coordinate field the base is [`A57.Order.RootCode.base`](A57/Balance.lea
 - [`A57.Order.nonregular_bound`](A57/Reducible.lean#L37) uses [`A57.Order.equal_degrees`](A57/Reducible.lean#L21), [`A57.degree_formula`](A57/Consequences.lean#L35)
 - [`A57.degree_formula`](A57/Consequences.lean#L35) uses [`Modes.degree_formula`](math/MixingDegrees.lean#L105), [`Modes.degree_line`](math/MixingDegrees.lean#L82)
 
-**[Page 21](output/pdf/Structure.pdf#page=21) · A separating integer matrix**
+**[Page 21](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=21) · A separating integer matrix**
 
 [`A57.Search.Key`](A57/Search/Keys.lean#L18) gives a simple orthogonal diagonalization. The construction of a bounded integral key from an occurring basis shifts one side of each tie while preserving the basis. The proof does not assume an original family member of simple spectrum. [`A57.FourFrame.key`](A57/FourKey.lean#L15) is the displayed integer example represented over the rationals.
 
@@ -249,7 +249,7 @@ In each coordinate field the base is [`A57.Order.RootCode.base`](A57/Balance.lea
 - [`A57.FourFrame.extracted`](A57/FourKey.lean#L48) uses [`A57.FourFrame.key_eq`](A57/FourKey.lean#L38), [`A57.FourFrame.outputs`](A57/FourTest.lean#L66)
 - [`A57.Compute.record_key`](A57/Rational/List.lean#L56) uses [`A57.Compute.family_eq`](A57/Rational/Extract.lean#L74)
 
-**[Page 22](output/pdf/Structure.pdf#page=22) · Extracting the exact family**
+**[Page 22](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=22) · Extracting the exact family**
 
 [`A57.Compute.chart`](A57/Rational/Coordinates.lean#L17) uses a list of positions with repetitions allowed. [`A57.Compute.inputs`](A57/Rational/Ball.lean#L42) forces prescribed diagonal entries to zero. [`A57.Compute.ball`](A57/Rational/Ball.lean#L45) uses exact Cramer systems. [`A57.Compute.grow`](A57/Rational/Sums.lean#L24) starts at zero and keeps its current set on every round. The last two tests are [`A57.Compute.Covers`](A57/Rational/Profile.lean#L29) and [`A57.Compute.Include`](A57/Rational/Span.lean#L31). An empty extraction produces no record.
 
@@ -261,7 +261,7 @@ In each coordinate field the base is [`A57.Order.RootCode.base`](A57/Balance.lea
 - [`A57.Compute.include_iff`](A57/Rational/Span.lean#L67) uses [`A57.Compute.dependent_iff`](A57/Rational/Span.lean#L42)
 - [`A57.Compute.record_key`](A57/Rational/List.lean#L56) uses [`A57.Search.extract_eq`](A57/Search/Keys.lean#L77)
 
-**[Page 23](output/pdf/Structure.pdf#page=23) · Mesh, signs and records**
+**[Page 23](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=23) · Mesh, signs and records**
 
 [`A57.Compute.rawQ`](A57/Rational/Grid.lean#L22) uses integer square root. [`A57.Compute.magQ`](A57/Rational/Grid.lean#L27) discards magnitudes below the current threshold. [`A57.Compute.GoodQ`](A57/Rational/Grid.lean#L42) checks each prefix and forces the positive sign at zero. [`A57.Compute.walk`](A57/Rational/Stream.lean#L22) is the multiset of prefixes. [`A57.Compute.readKey`](A57/Rational/Grid.lean#L70) rounds the final entries. The multiset in [`A57.Compute.stream`](A57/Rational/Stream.lean#L33) retains duplicate keys.
 
@@ -271,7 +271,7 @@ In each coordinate field the base is [`A57.Order.RootCode.base`](A57/Balance.lea
 - [`A57.Search.grid_card`](A57/Search/Count.lean#L31)
 - [`A57.rational_outputs`](A57/Structure.lean#L40) uses [`A57.Compute.listed_eq`](A57/Rational/List.lean#L90), [`A57.Order.all_graphs`](A57/Packets.lean#L60)
 
-**[Page 24](output/pdf/Structure.pdf#page=24) · Error control and coverage**
+**[Page 24](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=24) · Error control and coverage**
 
 The proof orders sufficiently flat columns first, approximates the two endpoint profiles, levels and shifted energies, and chooses a passing band. The numerical inequalities are uniform for $n\ge2$. Approximation occurs only before rounding to an exact key. Empty orders are handled separately in the listing.
 
@@ -281,7 +281,7 @@ The proof orders sufficiently flat columns first, approximates the two endpoint 
 - [`A57.Compute.listed_eq`](A57/Rational/List.lean#L90) uses [`A57.Search.generates`](A57/Search/Keys.lean#L125), [`A57.Compute.stream_eq`](A57/Rational/Stream.lean#L94), [`A57.Compute.family_eq`](A57/Rational/Extract.lean#L74)
 - [`A57.rational_walk`](A57/Structure.lean#L33) uses [`A57.Order.physical`](A57/Packets.lean#L65)
 
-**[Page 25](output/pdf/Structure.pdf#page=25) · Disjoint blocks of rows**
+**[Page 25](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=25) · Disjoint blocks of rows**
 
 The pivot estimate is applied once with no forbidden rows and four times in the early range with the preceding blocks forbidden. The coefficients in the rigidity statement are either zero or have a lower bound on their absolute values. No nonzero lower bound on the original eigenvector coordinates is assumed.
 
@@ -290,7 +290,7 @@ The pivot estimate is applied once with no forbidden rows and four times in the 
 - [`A57.Search.Early.budget`](A57/Search/Selection.lean#L94)
 - [`A57.Search.Test.early`](A57/Search/Branch.lean#L74) uses [`A57.Search.Strong.rigid_block`](A57/Search/Branch.lean#L28)
 
-**[Page 26](output/pdf/Structure.pdf#page=26) · Counting successful signs**
+**[Page 26](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=26) · Counting successful signs**
 
 The bipartite inequality counts ordered pairs, including the equal pairs with a common neighbor. Equal sign differences give six possible quadruples at each coordinate. The proof uses both stages of the pair argument and charges intermediate magnitudes separately.
 
@@ -298,7 +298,7 @@ The bipartite inequality counts ordered pairs, including the equal pairs with a 
 - [`A57.Search.Test.extensions`](A57/Search/Branch.lean#L87) uses [`A57.Search.Test.ordinary`](A57/Search/Branch.lean#L68), [`A57.Search.Test.early`](A57/Search/Branch.lean#L74)
 - [`A57.Search.Strong.rigid_block`](A57/Search/Branch.lean#L28)
 
-**[Page 27](output/pdf/Structure.pdf#page=27) · Prefix and attempt counts**
+**[Page 27](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=27) · Prefix and attempt counts**
 
 The proof counts prefixes at each depth. The unused entries have a fixed value, and different parents give disjoint children. [`A57.Compute.attempts`](A57/Rational/Attempts.lean#L16) charges one for a failed band and a full batch of $2^n$ at every surviving prefix, including the leaves. [`A57.Compute.totalAttempts`](A57/Rational/Attempts.lean#L21) adds the charges over all mesh data and bands.
 
@@ -308,7 +308,7 @@ The proof counts prefixes at each depth. The unused entries have a fixed value, 
 - [`A57.Compute.total_le`](A57/Rational/Attempts.lean#L59) uses [`A57.Compute.attempts_le`](A57/Rational/Attempts.lean#L49)
 - [`A57.Search.trials_bound`](A57/Search/Count.lean#L65) uses [`A57.Search.Plan.visits_bound`](A57/Search/Width.lean#L83)
 
-**[Page 28](output/pdf/Structure.pdf#page=28) · Extraction cost on every visit**
+**[Page 28](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=28) · Extraction cost on every visit**
 
 [`A57.Compute.chartTrials`](A57/Rational/Work.lean#L26) charges initial validity, all prescribed positions in the box, short-vector comparisons, orientations, growth attempts, coverage and determinant tests. [`A57.Compute.keyTrials`](A57/Rational/Work.lean#L35) adds every chart. The sum in [`A57.Compute.work`](A57/Rational/Work.lean#L37) runs over the multiset of visits to candidate keys. [`A57.Compute.factor`](A57/Rational/Work.lean#L40) is $F(n,K)$ in the bound.
 
@@ -318,7 +318,7 @@ The proof counts prefixes at each depth. The unused entries have a fixed value, 
 - [`A57.Compute.choices`](A57/Rational/Work.lean#L43)
 - [`A57.Compute.leading`](A57/Rational/Growth.lean#L90) uses [`A57.Compute.Bound.exactPrice`](A57/Rational/Growth.lean#L84)
 
-**[Page 29](output/pdf/Structure.pdf#page=29) · Strict comparison to every connected census**
+**[Page 29](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=29) · Strict comparison to every connected census**
 
 The proof embeds every bit string on the other $n-1$ vertices by adding a universal vertex. A representative together with a permutation recovers the string. The cutoff can depend on $K$ and the extra exponent $d$. It is independent of the choice of representatives. The result concerns the trial count and includes no assertion about the running time of compiled Lean code.
 
@@ -327,7 +327,7 @@ The proof embeds every bit string on the other $n-1$ vertices by adding a univer
 - [`A57.Compute.Comparison.census`](A57/Rational/Comparison.lean#L67) uses [`A57.Compute.Comparison.connected`](A57/Rational/Comparison.lean#L44), [`A57.Compute.Comparison.distinct`](A57/Rational/Comparison.lean#L61)
 - [`A57.Compute.beats`](A57/Rational/Saving.lean#L52) uses [`A57.Compute.fixed_extra`](A57/Rational/Saving.lean#L41), [`A57.Compute.log_small`](A57/Rational/Saving.lean#L20), [`A57.Compute.edge_room`](A57/Rational/Saving.lean#L28)
 
-**[Page 30](output/pdf/Structure.pdf#page=30) · Primitive distance-regular graphs**
+**[Page 30](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=30) · Primitive distance-regular graphs**
 
 The hypotheses use the distance relation on the original simple graph. The commuting matrix built at each center is used to obtain the diagonal identity, then a sign change at maximal distance. The connected distance graphs eliminate a row relation in orders at least three. The singleton and the edge are included.
 
@@ -335,7 +335,7 @@ The hypotheses use the distance relation on the original simple graph. The commu
 - [`A57.primitive_rank`](A57/Distance.lean#L18) uses [`Intersections.commutes`](math/DistanceRegularGraphs.lean#L396), [`Intersections.green_lap`](math/DistanceRegularGraphs.lean#L339), [`Intersections.flux`](math/DistanceRegularGraphs.lean#L306)
 - [`A57.primitive_time_rank`](A57/Statement.lean#L80) uses [`Intersections.diagonal_lap`](math/DistanceRegularGraphs.lean#L373), [`Intersections.green_diff`](math/DistanceRegularGraphs.lean#L362), [`Intersections.alternates`](math/DistanceRegularGraphs.lean#L460), [`Modes.diagonal_zero`](math/DistanceRegularGraphs.lean#L35), [`no_alternation`](math/DistanceRegularGraphs.lean#L513), [`order_two`](math/DistanceRegularGraphs.lean#L549)
 
-**[Page 31](output/pdf/Structure.pdf#page=31) · Verification**
+**[Page 31](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=31) · Verification**
 
 The entry point for the classification is `import A57.Structure`. Both statement files are compiled explicitly by [verify.sh](verify.sh). [Audit.lean](Audit.lean) prints declarations and axiom reports. [DependencyAudit.lean](DependencyAudit.lean) separately examines theorem bodies and replays the full safe dependency closure. The [demonstration](research/structure/Demo.lean) runs just the specified four-vertex segment, along with checks at orders zero and one.
 
@@ -345,7 +345,7 @@ The entry point for the classification is `import A57.Structure`. Both statement
 - [`A57.FourFrame.cycle_bases`](A57/AllBases.lean#L100) uses [`A57.FourFrame.occurs`](A57/FourTest.lean#L78)
 - [`A57.FourFrame.extracted`](A57/FourKey.lean#L48) uses [`A57.Compute.family_eq`](A57/Rational/Extract.lean#L74)
 
-**[Page 32](output/pdf/Structure.pdf#page=32) · Scope and credit**
+**[Page 32](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=32) · Scope and credit**
 
 The bibliography and priority statements concern the literature. The links below identify the mathematical statements that are being compared. No computational census, prior claim or unpublished paper is assumed by the Lean proofs.
 

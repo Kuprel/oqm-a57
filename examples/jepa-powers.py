@@ -106,7 +106,7 @@ if __name__ == "__main__":
         for group in (DIRECT, SEED):
             for n, row in group.items():
                 assert "&".join(map(str, (n, *row))) in text
-    print("All seven binary rows match both manuscripts and Lean.")
+    print("All seven binary rows match the overview, detailed tables and Lean.")
     for n, row in DIRECT.items():
         verify(*bits(n, row))
     for n, row in SEED.items():

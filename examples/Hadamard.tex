@@ -2,8 +2,8 @@
 % proof A57.four_state_orders A57.Witness.all_orders A57.Witness.scale_exists A57.Witness.general
 % proof A57.Witness.all_powers A57.Witness.Short.Start.powers A57.Witness.Short.Start.distinct
 % proof A57.Witness.triple A57.Witness.Has.twelve A57.Witness.extend_order
+\paperlabel{hadamard}
 \pstart{Orders with any prescribed odd part}{A uniform construction checked in Lean}
-\label{hadamard}
 \slab{\lead{Theorem H.} Let $d$ be odd and positive. For every integer $k$
 at least the following bound there is a connected simple graph of order
 $d\,2^k$ with average mixing rank two, four distinct average states and
@@ -39,7 +39,7 @@ of 256 to the shifts. We have to realize these multiples by binary edges and
 prevent all collisions.
 
 The next page explains how to find space for the new edges and gives an
-alternative base graph for large odd exponents. Pages 29--31 describe the
+alternative base graph for large odd exponents. Pages~\pageref{multiplication}--\pageref{bound} describe the
 change of order. Finally we construct the required Hadamard matrices using
 complementary sequences. All inputs to \code{A57.four\_state\_orders} are
 numerical, including the bound.
@@ -51,12 +51,12 @@ numerical, including the bound.
 % proof A57.Witness.Signals.separate A57.Witness.Signals.last_back A57.Witness.Signals.track_eq A57.Witness.Signals.early_exact
 % proof A57.Witness.Long.constructed A57.Witness.Pivots.make A57.Witness.Seed.equation A57.Witness.Seed.agreement
 % proof A57.Witness.quartic_powers A57.Witness.Long.constructed A57.Witness.Base.four
+\paperlabel{parities}
 \pstart{Finding unused bits}{Two internal connections with the same decoding property}
-\label{parities}
 \tightpage
 
 Use $N$ bits within each part, for $2^{N+2}$ vertices. At every $N\ge15$,
-Theorem Q and the calculation on page 24 give
+Theorem Q and the calculation on page~\pageref{quartic-end} give
 \[
              \big(e(u)\bmod256,\ \{A(u),C(u)\}\big)
                       \quad\text{determines }u.                       \tag{H1}
@@ -99,6 +99,7 @@ as well. See \code{A57.Witness.quartic\_powers} for a separate Lean proof.
 % page | Multiplying the order
 % proof A57.Witness.Base.multiplication A57.Witness.Base.unique A57.Witness.Resolution.simple A57.Witness.FourTypes.connected
 % proof A57.Witness.Base.action A57.Witness.Displacements.eigen A57.Witness.Hadamard.action
+\paperlabel{multiplication}
 \pstart{Multiplying the order}{New edges change only the scalar shifts}
 
 Let $H$ be a Hadamard matrix of even order $h$ with sign columns
@@ -141,8 +142,8 @@ eigenvector at the trivial frequency and constant column, as in Q.
 % proof A57.Witness.Tiles.encode A57.Witness.Tiles.bent_sum A57.Witness.Tiles.next
 % proof A57.Witness.Placement.constant_sum A57.Witness.Tiles.even_sum A57.Witness.Word.separate
 % proof A57.Witness.Base.hadamard A57.Witness.Placement.exists_of_card A57.Witness.Encoded.distinct A57.Witness.Placement.clear
+\paperlabel{address}
 \pstart{Disjoint sets of displacements}{How to encode a column in a shift}
-\label{address}
 
 Write $h=d\,2^s$ with $s\ge1$. Take $g=\lceil\log_2d\rceil$ and $b=g+s$
 so $h\le2^b$.
@@ -151,7 +152,7 @@ $t$-bit word for $j$. This gives disjoint sets outside $E$.
 
 \heading{One choice of supports for all columns}
 Put $L=\max(1,9-s)$ and take $w=2(L+b)+1$ remaining bits.
-Since $L+s\ge9$ we have $w\ge19$, as needed on page 28.
+Since $L+s\ge9$ we have $w\ge19$, as needed on page~\pageref{parities}.
 Treat these as a nonnegative
 integer and use the following aligned intervals
 \[
@@ -186,6 +187,7 @@ same units. All shifts are distinct and divisible by 256 since $s-1+L\ge8$.
 % proof A57.Witness.all_orders A57.Witness.extend_order A57.Witness.general A57.Witness.scale_exists
 % proof A57.Witness.extend_order A57.Witness.Has.apply A57.Witness.Short.Start.supply
 % proof A57.Witness.scale_exists A57.Witness.Jordan.construct A57.Witness.Golay.best
+\paperlabel{bound}
 \pstart{From the shifts to the orders}{All surplus bits can go into the prefix}
 
 Write $g=\lceil\log_2d\rceil$. Given a Hadamard matrix of order $h=d\,2^s$
@@ -223,8 +225,8 @@ Using the shorter list of sequences gives both bounds simultaneously.
 % proof A57.Witness.Golay.golay A57.Witness.Golay.concatenate A57.Witness.Golay.shift_gram
 % proof A57.Witness.Golay.best A57.Witness.Golay.fill A57.Witness.Golay.shorter A57.Witness.Golay.high_bits A57.Witness.Golay.compact
 % proof A57.Witness.Golay.compact A57.Witness.Golay.grow_ten A57.Witness.Golay.ten A57.Witness.Golay.transfer A57.Witness.Golay.ten_coeff
+\paperlabel{golay}
 \pstart{An auxiliary Hadamard construction}{Disjoint complementary sequences on a cyclic group}
-\label{golay}
 
 \tightpage
 See Craigen [C] for Hadamard matrices from signed groups and complementary
@@ -269,6 +271,7 @@ $g\ge3$. For $g=2$ the binary bound suffices.
 % page | Anticommuting matrices
 % proof A57.Witness.Jordan.Operators.op_ortho A57.Witness.Jordan.Operators.sum_square A57.Witness.Jordan.Operators.diagonal
 % proof A57.Witness.Jordan.System.exists_system A57.Witness.Jordan.extend
+\paperlabel{anticommuting}
 \pstart{The orthogonality calculation}{One bit per sequence and one shared bit}
 
 Use $p$ binary coordinates, followed by one more bit. Put
@@ -310,6 +313,7 @@ $U_i$ will be cancelled exactly by summing over the final bit.
 % proof A57.Witness.Jordan.construct A57.Witness.Jordan.Operators.ortho_matrix A57.Witness.Jordan.Operators.signs_matrix A57.Witness.Jordan.normalize
 % proof A57.Witness.Jordan.Operators.signs_matrix A57.Witness.Jordan.Operators.entry
 % proof A57.Witness.Jordan.grow_sign A57.Witness.Jordan.half_sum
+\paperlabel{hadamard-signs}
 \pstart{Turning the entries into signs}{Completing the auxiliary lemma and Theorem H}
 
 Let $\pi(x)$ be the parity of a $p$-bit word. Use the following matrix

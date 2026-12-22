@@ -5,8 +5,8 @@
 % proof A57.bipartite_matching A57.Parts.match_of_perm A57.Parts.match_of_involution
 % proof A57.bipartite_odd A57.bipartite_matching A57.Parts.three_path A57.Parts.three_tree A57.rank_two_trees
 % proof A57.odd_simple A57.Parts.odd_simple A57.repeated_gap A57.repeated_order
+\paperlabel{parts}
 \pstart{A spanning permutation}{A necessary condition on the edges}
-\label{parts}
 \tightpage
 
 For a vertex set $S$ let $N(S)$ be the union of the open
@@ -60,7 +60,7 @@ first show that $N(X)=Y$ and $|X|=|Y|+1$.
 The rectangular matrix $A_{N(X),X}$ has more columns than rows.
 Extend a nonzero kernel vector by zero off $X$. The result lies
 in the kernel of $A$. Expand it in a split eigenbasis $Q$ as on
-page 3. Only zero modes occur. Their supports are disjoint, so any
+page~\pageref{two-marks}. Only zero modes occur. Their supports are disjoint, so any
 column used in this expansion vanishes on $Y$. Fix one, called $z$.
 
 In fact $|X|=|N(X)|+1$. Otherwise delete a vertex $x$ from $X$ with
@@ -79,7 +79,7 @@ and independence of $X$ would make it vanish everywhere.
 
 \heading{A noninteger root for $n\ge6$}
 If all eigenvalues were integers, the $n-1$ columns other than
-the positive one would satisfy the bounds on page \pageref*{symmetry}.
+the positive one would satisfy the bounds on page \pageref{symmetry}.
 For simple spectrum the two lists are given by the signs of
 $2\theta+1$. In the repeated case use the two-state argument there.
 We would have

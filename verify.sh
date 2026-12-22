@@ -19,7 +19,7 @@ git -C .lake/packages/mathlib rev-parse HEAD
 test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = db584cd6d46c92f209a44c0f1c829460d327499d
 
 # Compile the actual statement files explicitly as well as their Lake targets.
-for file in A57/Walk.lean A57/Statement.lean A57/Structure.lean A57/Boundary.lean A57/Hankel.lean A57/Signs.lean A57/Gap.lean A57/Sizes.lean A57/Parity.lean A57/Peak.lean A57/Triple.lean A57/Spin.lean A57/Parts.lean A57/Lift.lean A57/Powers.lean A57/Twelve.lean A57/Twenty.lean A57/Growth.lean A57/Sixteen.lean A57/Questions.lean Witness.lean; do
+for file in A57/Walk.lean A57/Statement.lean A57/Structure.lean A57/Boundary.lean A57/Hankel.lean A57/Signs.lean A57/Gap.lean A57/Sizes.lean A57/Parity.lean A57/Peak.lean A57/Triple.lean A57/Spin.lean A57/Parts.lean A57/Lift.lean A57/Powers.lean A57/Twelve.lean A57/Twenty.lean A57/Growth.lean A57/Sixteen.lean A57/Questions.lean Witness.lean examples/Paper.lean; do
     echo "lake env lean $file"
     lake env lean "$file"
     echo "$file passed."
@@ -28,7 +28,7 @@ done
 { echo A57.lean; echo Witness.lean; find math A57 Witness -name '*.lean' -type f; } | sort > "$workspace/files"
 sed 's/\.lean$//; s|/|.|g' "$workspace/files" | sort > "$workspace/expected"
 test "$(awk 'END {print NR}' "$workspace/expected")" -eq 577
-if grep -En '(^|[^[:alnum:]_])(sorry|admit|sorryAx|axiom|native_decide|unsafe|implemented_by|ofReduceBool)([^[:alnum:]_]|$)' $(cat "$workspace/files"); then
+if grep -En '(^|[^[:alnum:]_])(sorry|admit|sorryAx|axiom|native_decide|unsafe|implemented_by|ofReduceBool)([^[:alnum:]_]|$)' $(cat "$workspace/files") examples/Paper.lean; then
     echo "Review unexpected proof-source markers above." >&2
     exit 1
 fi
@@ -42,7 +42,7 @@ fi
 cat "$workspace/audit"
 awk '/^#print axioms / {print $3}' Audit.lean | sort -u > "$workspace/names"
 count=$(awk 'END {print NR}' "$workspace/names")
-test "$count" -eq 1625
+test "$count" -eq 1636
 while read -r name; do
     case "$name" in
         A57.TwoLayer.range|A57.TwoLayer.next_mod|A57.TwoLayer.square_odd|A57.TwoLayer.nonsquare|A57.TwoLayer.sign_odd|\

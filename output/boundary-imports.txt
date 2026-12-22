@@ -9,5 +9,5 @@ Pinned plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
 Pinned proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
 Lean paths confined to this checkout, its pinned packages and the toolchain.
 All 577 proof modules reachable from Witness and present as local source.
-Checked compiler import resolution for 583 files, including 777 local imports.
+Checked compiler import resolution for 584 files, including 778 local imports.
 Standalone A57 import check passed.

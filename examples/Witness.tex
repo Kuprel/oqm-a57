@@ -4,8 +4,8 @@
 % proof A57.Witness.Example.degrees A57.Witness.Masks.Valid.valency A57.Witness.trivial_entry
 % proof A57.Witness.Block.minimal A57.Witness.NonSquares.four
 % proof A57.Witness.Block.Good.valid A57.Witness.Block.Good.nonsquare
+\paperlabel{witness}
 \pstart{The first example in Lean}{An independent proof for the five connection sets at $r=5$}
-\label{witness}
 \slab{\lead{Theorem Q$_5$.} A connected simple graph on $131\,072$ vertices
 has exactly four distinct rows in its continuous-time average, of rank two.
 Every adjacency eigenvalue is simple and of degree four over $\Q$.}
@@ -13,7 +13,7 @@ Every adjacency eigenvalue is simple and of degree four over $\Q$.}
 The vertices are pairs consisting of a 15-bit word and a part in
 $\{0,1,2,3\}$. Five bit strings in \code{Witness/Example.lean} give the
 four cross connections and the common internal set. The construction on
-page \pageref*{quartic} specifies their use. The degrees in order are
+page \pageref{quartic} specifies their use. The degrees in order are
 $43\,733$, $43\,709$, $43\,715$ and $43\,727$. This case can be checked
 without the general decoding argument of Theorem Q.
 
@@ -46,6 +46,7 @@ give a simple spectrum.
 % proof A57.Witness.Example.valid A57.Witness.Example.verified A57.Witness.Masks.verify_sound
 % proof A57.Witness.Masks.Valid.rank A57.Witness.Block.profile A57.Witness.Transform.columns A57.Witness.Transform.action
 % proof A57.Witness.Masks.Valid.connected A57.Witness.FourTypes.interior Modes.moments_zero
+\paperlabel{certificate}
 \pstart{How to check $32\,768$ blocks}{Exact integer calculations inside the Lean kernel}
 
 \lead{Transforms.} For a transform on $m$ bits store all the entries,

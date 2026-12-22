@@ -1,22 +1,22 @@
 # The first two submissions
 
-[Current result](README.md) · [Construction](output/pdf/Construction.pdf) · [Companion note](output/pdf/A57.pdf) · [Earlier proof index](PAPER.md)
+[Current result](README.md) · [Construction](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf) · [Companion note](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/A57.pdf) · [Earlier proof index](PAPER.md)
 
 The first two manuscripts cover the walk-count criterion and the integer parametrization. The [review of #157](https://github.com/jpbruneton/open_quantum_problems/issues/157#issuecomment-7848262439) asked which bases occur. [Submission #161](https://github.com/jpbruneton/open_quantum_problems/issues/161) gave a test for a single basis and several structural restrictions. The [latest paper](output/pdf/Questions.pdf) corrects the interpretation of that test and answers questions from the subsequent review.
 
 ## Parametrization reviewed in issue 157
 
-For every finite vertex set the [integer recipe](output/pdf/Construction.pdf#page=2) generates exactly the connected simple undirected graphs for which the time-averaged matrix of transition probabilities has rank two. There is no assumption on the order, spectrum, degrees or number of distinct average states. The construction is finite at each order and can be large.
+For every finite vertex set the [integer recipe](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=2) generates exactly the connected simple undirected graphs for which the time-averaged matrix of transition probabilities has rank two. There is no assumption on the order, spectrum, degrees or number of distinct average states. The construction is finite at each order and can be large.
 
 The enumeration is empty at orders zero and one. For $n\geq 2$ the recipe has three steps.
 
 1. Choose $n$ independent commuting symmetric matrices with integer entries from $-1$ through $n^{n-1}$. Use their real span. Require coverage of every vertex pair. The diagonal labels must lie on a line and take at least two values.
 2. Choose two distinct loop labels and extend them to coordinates using $n-2$ pairs incident to the marks. Fixing the marked loops to zero makes all entries rational linear functions of these free bits.
-3. Use the integer layers alone to prepare the [matrix pencil](output/pdf/Construction.pdf#page=6). Each set bit adds one fixed matrix. Require the sum to have independent columns and the edge scores to be binary. Draw precisely the pairs of score one.
+3. Use the integer layers alone to prepare the [matrix pencil](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=6). Each set bit adds one fixed matrix. Require the sum to have independent columns and the edge scores to be binary. Draw precisely the pairs of score one.
 
-The [finite calculation in Lean](output/pdf/Construction.pdf#page=11) checks raw data before accepting any word. The input contains digits, two vertices, the coordinate positions and a subset of the skew generators. It supplies no proof of validity. The program tests the chosen basis, solves the interpolation equations by Cramer’s rule and checks column independence with rational Gram determinants. It never takes a graph or computes a mixing rank.
+The [finite calculation in Lean](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=11) checks raw data before accepting any word. The input contains digits, two vertices, the coordinate positions and a subset of the skew generators. It supplies no proof of validity. The program tests the chosen basis, solves the interpolation equations by Cramer’s rule and checks column independence with rational Gram determinants. It never takes a graph or computes a mixing rank.
 
-Each labelled output determines one layer space by the [linear inverse](output/pdf/Construction.pdf#page=9). Each space generates at most $2^{n-2}$ labelled graphs with commuting adjacency matrices and the same full average mixing matrix. A vertex permutation identifies two codes exactly when it transports the space and matches the target free coordinates. Taking the quotient yields a bijection with isomorphism classes.
+Each labelled output determines one layer space by the [linear inverse](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=9). Each space generates at most $2^{n-2}$ labelled graphs with commuting adjacency matrices and the same full average mixing matrix. A vertex permutation identifies two codes exactly when it transports the space and matches the target free coordinates. Taking the quotient yields a bijection with isomorphism classes.
 
 ## Formal statements in the submitted revision
 
@@ -69,7 +69,7 @@ The [additional example](crosscheck.py) builds one integer table on two copies o
 
 ## Typesetting
 
-To typeset the manuscripts, install Tectonic (tested with 0.17.0) and run `uv run render.py`. The sources are [Construction.tex](Construction.tex) and [A57.tex](A57.tex). Page footers name the first proof reference on the page.
+To typeset the manuscripts, install Tectonic (tested with 0.17.0) and run `uv run render.py`. The historical PDFs are written to `tmp/pdfs/historical/`. The sources are [Construction.tex](Construction.tex) and [A57.tex](A57.tex). Page footers name the first proof reference on the page.
 
 ## Priority and extent of the earlier review
 

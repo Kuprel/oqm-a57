@@ -1,8 +1,8 @@
 % page | Many distinct orders
 % proof A57.four_state_count A57.Witness.Many.many A57.Witness.Many.distinct A57.continuous_time_limit
 % proof A57.Witness.Many.distinct A57.Witness.Many.many_factors A57.Witness.Many.accumulate
+\paperlabel{many}
 \pstart{How many orders work?}{Independent choices of odd factors}
-\label{many}
 Call an order \emph{successful} here if it supports a connected simple graph
 with $\rk\M=2$, four distinct average states and simple spectrum entirely
 of degree four over $\Q$. Let $F(X)$ count successful orders at most $X$.
@@ -15,7 +15,7 @@ large integer $X$,
 Several nonisomorphic graphs on the same number of vertices contribute
 just once to $F(X)$.}
 
-This improves the counting consequence of J on page 56. It uses a
+This improves the counting consequence of J on page~\pageref{asymptotic}. It uses a
 different construction for selected odd parts. The uniform bound in J
 still applies to \emph{every} odd part.
 
@@ -38,7 +38,7 @@ $r$ & $C$ & $D$ & $D/C$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-The rounding argument on page \pageref*{manyend} covers all large cutoffs.
+The rounding argument on page \pageref{manyend} covers all large cutoffs.
 
 \heading{Where the exponent comes from}
 Use $4r$ Hadamard factors. The diagonal shift reads $2r$ column
@@ -54,6 +54,7 @@ available for distinguishing the orders.
 % proof A57.Witness.Many.many_factors A57.Witness.Many.normalize_length A57.Witness.Many.Sized.order A57.Witness.Many.Sized.top
 % proof A57.Witness.Many.normalize_length A57.Witness.JointLift.multiplier A57.Witness.JointLift.rise
 % proof A57.Witness.Many.Sized.order A57.Witness.Many.Sized.gap A57.Witness.Many.Route.reserve A57.Witness.Many.Route.tickets
+\paperlabel{factors}
 \pstart{Sizing the factors}{From odd integers to a product of Hadamard matrices}
 \tightpage
 Put $g=32ru$, $B=g+2u$ and $m=(2r+11)B$. Give the factors names
@@ -61,7 +62,7 @@ Put $g=32ru$, $B=g+2u$ and $m=(2r+11)B$. Give the factors names
      E_0,\ldots,E_{2r-1},\quad S_0,\ldots,S_{r-1},\quad T_0,\ldots,T_{r-1}.
 \]
 For each factor $a$ choose any positive odd $d_a\le2^g$. Put $b_j=g+u+5j$ for
-a factor of subscript $j$. By page 56 with $w=256r$ we can
+a factor of subscript $j$. By page~\pageref{asymptotic} with $w=256r$ we can
 make a normalized Hadamard matrix of order
 \[
  h_a=d_a\,2^{b_j-\lceil\log_2 d_a\rceil},\qquad
@@ -106,6 +107,7 @@ $h/p_j$ is even and exceeds $8\cdot2^B$.
 % proof A57.Witness.Many.Grid.action A57.Witness.Many.Grid.node_action A57.Witness.Many.Grid.local_action
 % proof A57.Witness.Many.Grid.changed A57.Witness.Many.Grid.coincide A57.Witness.Many.Grid.possibilities
 % proof A57.Witness.Many.Grid.tile_binary A57.Witness.Many.Grid.possibilities
+\paperlabel{partial}
 \pstart{Partial column matrices}{Changing a block while retaining the whole eigenbasis}
 \tightpage
 Index a tensor column by $i=(i_a)_a$, and write $i_A$ for its restriction
@@ -171,7 +173,7 @@ that both totals use identical indices on the list.
 \heading{Realizing the odd values}
 At level $j$ assign different $b_j$-bit words to the possible newest
 indices. Pad with high zeros to $B$ bits. Use the subset on $2(B+2)$
-bits from page 50 and its bent sign restricted to that subset. Call the
+bits from page~\pageref{points} and its bent sign restricted to that subset. Call the
 signed function $P_k$. It depends on $k_*$ and the level. Its Walsh
 transform at fixed frequency is
 \[
@@ -189,6 +191,7 @@ is below $4\cdot 2^{b_j}$.
 % proof A57.Witness.Many.Route.Book.transform A57.Witness.Many.W.sum A57.Witness.Many.W.test
 % proof A57.Witness.Many.Route.Book.recover A57.Witness.Many.Route.adjust_read A57.Witness.Many.Route.Book.matched A57.Witness.Many.Route.extract
 % proof A57.Witness.Many.Route.even_total A57.Witness.Many.Route.even_rest
+\paperlabel{signs}
 \pstart{The two modified signs}{Reading $S$ and $T$ after $E$}
 \tightpage
 Use the signal $S$ of Q on $m$ coordinates. In this section $S,T$
@@ -202,11 +205,11 @@ Use only pairs with $k_*\ne0$. At the specified address select the support
 of $P_k$ on the remaining bits. Write $X_{jk}$ for the transform of $S$
 restricted to those points, zero at unused pairs. At a nonzero address
 the signal on the remaining bits is a fixed sign times the bent sign,
-as on page 50. Thus $|X_{jk}|=|\widehat P_k|$ at the corresponding
+as on page~\pageref{points}. Thus $|X_{jk}|=|\widehat P_k|$ at the corresponding
 frequency for each used pair.
 
 Choose a column $d$ that differs from 0 on exactly one coordinate in
-$R$. Replace $S(z)$ by $S(z)M_d$, using the changed matrix on page 59
+$R$. Replace $S(z)$ by $S(z)M_d$, using the changed matrix on page~\pageref{partial}
 for $(A_j,k)$ wherever that pair is selected. Put
 \[
  Z_j(k)=X_{jk}-[k=d_{A_j}]\sum_l X_{jl},\qquad
@@ -231,16 +234,17 @@ has form (M1), and $s_0=s$ since $d_R\ne0$. Likewise $t_0=t$.
 % proof A57.Witness.Many.Route.Book.readable_shift A57.Witness.Many.Route.Book.reading A57.Witness.Many.Route.Book.unsigned A57.Witness.Many.Route.Book.readable
 % proof A57.Witness.Many.Route.Book.distinguish A57.Witness.Many.Route.Book.readable_shift A57.Witness.Many.Route.extract
 % proof A57.Witness.Many.Paths.layout A57.Witness.Many.Paths.fit A57.Witness.JointLift.prepare A57.Witness.Short.Start.clear
+\paperlabel{shift}
 \pstart{The common internal shift}{Reading the $E$ indices with no previous information}
 \tightpage
 Keep the old internal edges of Q at equal labels. Use the $E$ list
 with empty base. There are $N=m+4$ Walsh bits in total. Reserve
 $w=2(B+2)+2$ of them for a signed function. This leaves $a+2$ bits
 for distinct nonzero addresses of the pairs $(j,k)$, enough by the
-same bound as on page 61.
+same bound as on page~\pageref{signs}.
 
-Use the coordinate permutation of page 28. In these coordinates a
-nonzero address is free of old internal edges, since $w\ge16$. Here the short window of page 28 has $w-12$ inner bits before its
+Use the coordinate permutation of page~\pageref{parities}. In these coordinates a
+nonzero address is free of old internal edges, since $w\ge16$. Here the short window of page~\pageref{parities} has $w-12$ inner bits before its
 twelve additional bits. The same permutation applies to all cross
 connections and frequencies.
 Only pairs with $k_*\ne0$ are used. On a used address take
@@ -249,7 +253,7 @@ Only pairs with $k_*\ne0$ are used. On a used address take
 \]
 with the last two bits denoted by $v$. Put this function equal to zero
 elsewhere and use the zero function at unused pairs. Insert the internal
-binary matrices of page 59 for these functions. At most one is nonzero
+binary matrices of page~\pageref{partial} for these functions. At most one is nonzero
 at any displacement. The zero displacement is untouched.
 
 \heading{The transformed shift}
@@ -274,40 +278,40 @@ be read modulo 256 before any label is known.
 % proof A57.Witness.Many.Paths.realize A57.Witness.Many.Paths.read_both A57.Witness.Many.Pairing.crossings A57.Witness.JointLift.Crossings.graph_four
 \pstart{Putting the three lists together}{Distinct quartic blocks and the resulting graph}
 \tightpage
-Apply the four cross formulas on page 51 to the symmetric sign
-matrices on page 61. They give binary connections. Since the matrix
+Apply the four cross formulas on page~\pageref{new-cross} to the symmetric sign
+matrices on page~\pageref{signs}. They give binary connections. Since the matrix
 transforms act by $4s_i,4t_i$, the four entries in each block have the
-same formulas as on page 51. The shift is now $e+\Delta_i$. Put
+same formulas as on page~\pageref{new-cross}. The shift is now $e+\Delta_i$. Put
 $K=p_R/4$ and $L=(h/4)2^N+15$.
 
 \heading{Two bounds}
 We have $s_i\equiv s\bmod K$ and $t_i\equiv t\bmod K$, since $p_R$
 divides every relevant $p_j$ and $h$. Thus the entries are odd. By
-page 58 and the signal bound, $2|s|,2|t|<K$. Also
+page~\pageref{factors} and the signal bound, $2|s|,2|t|<K$. Also
 \[
  \sum_{j,k}|X_{jk}|\le 2^a\,4\cdot2^B\le 2^m/8,\qquad
  32|s|\le 2^m .
 \]
-From the formula on page 61,
+From the formula on page~\pageref{signs},
 $4|s_i|\le4|s|+h(2\sum|X_{jk}|+2|s|)$.
 It follows that $18|s_i|<L$, and similarly for $t_i$.
 
 \heading{Recovering the whole block}
 The trivial block still has $s_0=1$, $t_0=3$ at frequency zero.
 The size bound distinguishes this block, and the radicand and
-irreducibility arguments on pages 51--52 apply. Reduction modulo $K$
+irreducibility arguments on pages~\pageref{new-cross}--\pageref{word-data} apply. Reduction modulo $K$
 recovers the original magnitudes. Together with the shift modulo 256
 they determine the frequency. At that frequency the nonzero original
 entries determine the signs of $s_i,t_i$ from the same congruences.
 
-Subtract the old shift and read $E$ by page 62. This supplies the
-base $R$ for reading $S,T$ by page 61. Thus the block polynomials
-are distinct. The flat basis and the argument on pages 20 and 53 give
+Subtract the old shift and read $E$ by page~\pageref{shift}. This supplies the
+base $R$ for reading $S,T$ by page~\pageref{signs}. Thus the block polynomials
+are distinct. The flat basis and the argument on pages~\pageref{profiles} and \pageref{coordinates} give
 connectedness, rank two and four states. We have a successful order
 \[
        h\,2^{m+6}\le 2^{4rB+m+6}=2^{Cu+6}
 \]
-with odd part $\prod_a d_a$, for every choice allowed on page 58.
+with odd part $\prod_a d_a$, for every choice allowed on page~\pageref{factors}.
 Here $m+6$ accounts for the $m$ signal bits, four seed bits and the
 choice of one of the four parts.
 
@@ -348,14 +352,14 @@ $2g(4r+1)\le u^2\le2^u$ by the choice of $u$.
 Assign one of the disjoint sets to each factor. Choose a single prime
 from each as its odd part. Unique factorization recovers each choice
 from the resulting order, even when the power of two varies. There are
-$2^{(g-u)4r}=2^{Du}$ choices. This proves the finite bound on page 57.
+$2^{(g-u)4r}=2^{Du}$ choices. This proves the finite bound on page~\pageref{many}.
 
 \newpage
 % page | Every sufficiently large cutoff
 % proof A57.Witness.Many.many A57.Witness.Many.ratio A57.Witness.Many.round_down A57.Witness.Many.compare_order A57.Witness.Many.distinct
 % proof A57.four_state_count A57.Witness.Many.Paths.realize A57.Witness.Many.Sized.order A57.Witness.Many.accumulate
+\paperlabel{manyend}
 \pstart{Every sufficiently large cutoff}{Completing the proof of Theorem M}
-\label{manyend}
 Let $\varepsilon>0$. Choose $r\ge12$ so that $\varepsilon r\ge2$ and
 set $\alpha=\max\{2/3-\varepsilon,0\}$. Then
 \[

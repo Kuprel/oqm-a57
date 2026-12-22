@@ -111,7 +111,7 @@ FXQgg has average rank three. Divisibility exponents [4, 18, 2, 14, 16, 2, 18, 3
 Atlas at orders five and seven {'connected': 874, 'binary': 49, 'lift': 31, 'binary and simple': 3, 'lift and simple': 0}
 Earlier census survivors at odd orders five through eleven {'connected': 235, 'binary': 67, 'lift': 52, 'binary and simple': 0, 'lift and simple': 0}
 Checking all powers of two from four through 2^20
-All seven binary rows match both manuscripts and Lean.
+All seven binary rows match the overview, detailed tables and Lean.
 Order 4. Degrees 1 and 2. Distinct irreducible blocks 2.
 Order 8. Degrees 2 and 3. Distinct irreducible blocks 4.
 Order 16. Degrees 6 and 7. Distinct irreducible blocks 8.

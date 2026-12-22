@@ -1,12 +1,12 @@
 # Worked examples for the earlier occurrence test
 
-> This is the worked examples for [submission #161](https://github.com/jpbruneton/open_quantum_problems/issues/161). The coefficient gives a finite test for one basis. The claim that it alone determines which bases occur has been withdrawn. See the [current results](README.md) and [proof guide](BOUNDARY.md).
+> These are the worked examples for [submission #161](https://github.com/jpbruneton/open_quantum_problems/issues/161). The coefficient gives a finite test for one basis. The claim that it alone determines which bases occur has been withdrawn. See the [current results](README.md) and [proof guide](BOUNDARY.md).
 
-[Manuscript](output/pdf/Structure.pdf) · [Proof guide](STRUCTURE.md) · [Exact arithmetic transcript](output/structure-examples.txt)
+[Manuscript](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf) · [Proof guide](STRUCTURE.md) · [Exact arithmetic transcript](output/structure-examples.txt)
 
 ## What is proved about the four-cycle
 
-The [circle example](output/pdf/Structure.pdf#page=3) distinguishes diagonalization from occurrence as a split basis. Even with the binary matrices held fixed, the answer changes. Under $a^2+b^2=1/2$, [`A57.FourFrame.cycle_bases`](A57/AllBases.lean#L100) characterizes the occurring bases in the circle by $ab=0$. At an axis point [`A57.FourFrame.coefficient_cycle`](A57/CoefficientExample.lean#L66) gives $-4096$ and [`A57.FourFrame.coefficient_both`](A57/CoefficientExample.lean#L104) gives $4096$. A nonzero coefficient on a pair can come from a proper subcollection that works even when the pair's sum fails. [`A57.FourFrame.extracted`](A57/FourKey.lean#L48) identifies the full family of the specified integer key.
+The [circle example](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=3) distinguishes diagonalization from occurrence as a split basis. Even with the binary matrices held fixed, the answer changes. Under $a^2+b^2=1/2$, [`A57.FourFrame.cycle_bases`](A57/AllBases.lean#L100) characterizes the occurring bases in the circle by $ab=0$. At an axis point [`A57.FourFrame.coefficient_cycle`](A57/CoefficientExample.lean#L66) gives $-4096$ and [`A57.FourFrame.coefficient_both`](A57/CoefficientExample.lean#L104) gives $4096$. A nonzero coefficient on a pair can come from a proper subcollection that works even when the pair's sum fails. [`A57.FourFrame.extracted`](A57/FourKey.lean#L48) identifies the full family of the specified integer key.
 
 The [Lean example](research/structure/Demo.lean) runs the complete rational listing at orders zero and one. At order four it checks **one** choice of parameters at $K=1$, band zero. It searches every sign extension for that choice and checks that the target key occurs among the 128 leaves. For one chart it verifies a ball of size nine, two atoms and four sums, of which exactly one survives. It rejects the unshifted input and a singular chart. This tests parts of the computation at a small band count. The all-orders completeness proof uses $K\ge245760$.
 
@@ -34,7 +34,7 @@ uv run research/structure/examples.py --sweep
 | $0,1$ | $2,1$ | $1,0,4$ | An orthogonal basis with no output |
 | $0,3/8,1$ | $1,1,1$ | $1,9,1/25$ | An orthogonal basis with no output |
 
-In the first row each level has unit total mass and at least two active fields. The first field at level zero has mass $3/4$. Two rows would require $3/2$ there, violating [page 10](output/pdf/Structure.pdf#page=10). In the last row the pairing group has invariant factors $21,21$. The mass at the interior level is $(1/3,2/7,8/21)$. Here a subgroup and labelling exist but all coefficients vanish.
+In the first row each level has unit total mass and at least two active fields. The first field at level zero has mass $3/4$. Two rows would require $3/2$ there, violating [page 10](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Structure.pdf#page=10). In the last row the pairing group has invariant factors $21,21$. The mass at the interior level is $(1/3,2/7,8/21)$. Here a subgroup and labelling exist but all coefficients vanish.
 
 [The scalar calculation](research/structure/codes.py) fixes a sign representative for the first row. [The subgroup calculation](research/structure/subgroups.py) enumerates using Hermite normal form and checks self-perpendicularity. For the five passing cases, direct enumeration of integral pairings between roots gives the same anchored basis. [Field arithmetic](research/structure/algebra.py), [lattice enumeration](research/structure/lattice.py) and [coefficient reduction](research/structure/coefficient.py) then determine the outcomes. The script compares the signed reduction with direct products and checks surviving graphs by solving the symmetric commutant equations.
 

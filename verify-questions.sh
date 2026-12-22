@@ -1,5 +1,5 @@
 #!/bin/sh
-# Check the paper's main results without building the technical supplement.
+# Check the four main results with the focused set of Lean modules.
 set -eu
 cd "$(dirname "$0")"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"

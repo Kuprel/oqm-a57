@@ -1,4 +1,4 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[12pt,letterpaper]{article}
 \usepackage[letterpaper,top=1.02in,bottom=1.04in,left=1in,right=1in]{geometry}
 \usepackage{amsmath,amssymb,mathtools,booktabs,array,xcolor,hyperref}
 \definecolor{ink}{HTML}{152938}
@@ -7,21 +7,21 @@
 \hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
   pdfauthor={Brett Kuprel},pdftitle={Four questions about rank-two average mixing}}
 \pagestyle{empty}
-\linespread{1.08}
+\linespread{1.12}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
 \setlength{\emergencystretch}{1em}
 \newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}}
 \newcommand{\heading}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
 \newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
-\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\code}[1]{\textnormal{\small\ttfamily #1}}
 \newcommand{\claim}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par}
 \newcommand{\done}{\hfill$\square$}
 \newcommand{\M}{\widehat M}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
-\newcommand{\F}{\mathbb F_2}
+\newcommand{\F}{\mathbb F}
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\rk}{\operatorname{rank}}
 \newcommand{\diag}{\operatorname{diag}}
@@ -29,15 +29,25 @@
 \newcommand{\wh}[1]{\widehat{#1}}
 \newcommand{\review}{\href{https://github.com/jpbruneton/open_quantum_problems/issues/161\#issuecomment-7897698777}{review of issue 161}}
 \newcommand{\setups}{\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\newcommand{\paperlabel}[1]{\phantomsection\label{#1}}
 \begin{document}
 \color{ink}
+\begingroup
+\linespread{1.08}
+\renewcommand{\normalsize}{\fontsize{10.95}{13.6}\selectfont}
+\renewcommand{\small}{\fontsize{10}{12}\selectfont}
+\renewcommand{\large}{\fontsize{12}{14}\selectfont}
+\renewcommand{\F}{\mathbb F_2}
+\normalsize
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setups
 % page | The four questions
 % proof A57.Questions.orders A57.Questions.eventual A57.Questions.count_test
 % proof A57.Questions.four_and_four A57.Witness.Example.verified A57.Witness.Masks.Valid.states A57.Witness.Example.degrees
 % proof A57.Questions.beyond_cycle A57.Witness.Double.powers
+\paperlabel{questions}
 \titleline{Four questions about rank-two average mixing}
-{\sffamily\color{accent} Brett Kuprel \quad / \quad Open Quantum Problems A57 \quad / \quad December 2026\par}
+{\sffamily\color{accent} Brett Kuprel \quad / \quad \href{https://openquantumproblems.com/p/A57}{Open Quantum Problems A57} \quad / \quad December 2026\par}
 
 A graph can have a rank-two average mixing matrix and four different rows.
 In one example every adjacency eigenvalue has degree four over $\Q$.
@@ -63,17 +73,17 @@ of vertices. We ask which graphs have $\rk\M=2$.
 \midrule
 Can there be three or more states? &
 \textbf{Yes.} Four states, each shared by $32\,768$ vertices, occur in a
-graph of order $131\,072$ (p.~3).\\[3pt]
+graph of order $131\,072$ (p.~\pageref{four}).\\[3pt]
 Can an eigenvalue have degree at least three over $\Q$? &
 \textbf{Yes.} Every eigenvalue of that graph is simple and quartic.
-Both state counts and degrees are unbounded (p.~10).\\[3pt]
+Both state counts and degrees are unbounded (p.~\pageref{remaining}).\\[3pt]
 Is $C_4$ the only graph with a repeated eigenvalue? &
 \textbf{No.} There are regular examples at every $2^k$ with
-$k\ge51$ (pp.~4--6).\\[3pt]
+$k\ge51$ (pp.~\pageref{two-layers}--\pageref{separation}).\\[3pt]
 Which orders work? &
 \textbf{Partial answer.} Every power of two from four, every
 $3\cdot2^k$ from 192 and every $5\cdot2^k$ from 1280.
-Each odd part works for all sufficiently large exponents (pp.~7--10).\\
+Each odd part works for all sufficiently large exponents (pp.~\pageref{families}--\pageref{remaining}).\\
 \bottomrule
 \end{tabular}
 
@@ -82,10 +92,10 @@ exact but impractical counting test. A simple description of all orders
 is still missing. In particular, the constructions do not settle all
 even orders or decide whether an odd order greater than three works.}
 
-The main proofs use small spectral blocks. The technical supplement
-gives the auxiliary constructions, further bounds and a proposed
-parametrization. Page 11 explains the correction to the earlier work
-and where to find the proofs and data.
+The \hyperref[guide]{guide} on page~\pageref{guide} links each result to its
+detailed proof, the numerical checks and the correction to the earlier
+work. The construction for odd part five begins on page~\pageref{fold}.
+The new restrictions on orders begin on page~\pageref{equalclasses}.
 
 \newpage
 % page | A common proof of rank two
@@ -93,6 +103,7 @@ and where to find the proofs and data.
 % proof Modes.mixing_line Modes.gram
 % proof A57.Witness.Masks.Valid.rank A57.Witness.Block.profile
 % proof A57.Witness.Double.Design.rank A57.Witness.Double.Design.same_side
+\paperlabel{walk}
 \titleline{What the walk sees}
 The limit has a useful exact form. It lets us study two or four layers
 of vertices by diagonalizing blocks of size two or four.
@@ -148,6 +159,7 @@ $\wh\epsilon=2^b\epsilon$ by checking one pair.
 % proof A57.Witness.Example.degrees A57.Witness.Masks.Valid.valency
 % proof A57.Witness.Block.minimal A57.Witness.NonSquares.four
 % proof A57.Witness.Masks.Valid.connected A57.Witness.FourTypes.interior
+\paperlabel{four}
 \titleline{One graph answers two questions}
 \claim{\lead{Theorem 1.} There is a connected graph of order $131\,072$
 with average rank two, four distinct states and simple adjacency spectrum
@@ -193,7 +205,7 @@ The diagonals of $I,K,K^2,K^3$ are respectively $\one,0$,
 $(s/2)\one+(a^2-d^2)(2,-2,-1,1)^\top,0$. Each eigenprojection is
 a polynomial of degree at most three in $K$. Thus all squared columns
 have this common affine form across layers. The four degree values distinguish
-the rows. Page 2 now gives rank two.
+the rows. Page~\pageref{walk} now gives rank two.
 
 In layer 3 the parameter $-1$ lies strictly between $-2$ and $2$. A squared
 entry vanishing there would force both endpoints of a nonnegative affine
@@ -207,6 +219,7 @@ $Q$, proving connectivity by contradiction.\done
 % proof A57.Questions.beyond_cycle A57.Witness.Double.powers A57.Witness.Double.family
 % proof A57.Witness.Double.W_mark A57.Witness.Double.W_bits
 % proof A57.Witness.Double.Design.read_back A57.Witness.Double.score_prefix A57.Witness.Double.number_pair
+\paperlabel{two-layers}
 \titleline{How to allow repeated eigenvalues}
 \claim{\lead{Theorem 2.} For every $k\ge51$ there is a connected regular
 graph of order $2^k$ with average rank two, two states and at least
@@ -218,7 +231,7 @@ $r\ge23$, $c\in\{2,3\}$ and $k=2r+3+c$. Denote the frequencies by
 $(\alpha,\beta,\nu,\pi)$. This covers both parities of $k$ with
 $r+c=\lfloor k/2\rfloor$. We make some blocks scalar and keep different
 blocks spectrally disjoint. In each scalar block we can choose the two
-coordinate vectors and apply page 2.
+coordinate vectors and apply page~\pageref{walk}.
 
 Use disjointly supported functions $L,D,K$ with $L\in\{0,2\}$ and
 $D,K\in\{0,1,-1\}$, all zero at the origin. Put $F=D+K$ and
@@ -265,10 +278,11 @@ same rule gives that prefix of $\beta$ and the signed suffix sum.
 % proof A57.Witness.Double.Design.common_support A57.Witness.Double.Design.boost_binary
 % proof A57.Witness.Double.Design.cover_valid
 % proof A57.Witness.Double.Design.magnitudes
+\paperlabel{connections}
 \titleline{Three functions specify all the edges}
 Read $p,t$ as integers with successive bit weights $1,2,4,\ldots$.
 Write $\delta=[\nu=0]$, $q=c+2$ and $M=2^{r+2}$. Outside the sets
-specified below every value is zero. The sign $\epsilon$ is from page 2.
+specified below every value is zero. The sign $\epsilon$ is from page~\pageref{walk}.
 
 \heading{The trace term $L$}
 At $p=0$ set $L=1-B+2B\one_V(v,z)\,[t=0]$. On the indicated subset
@@ -322,6 +336,7 @@ first or second unit at labels 1 and 2 respectively.
 % proof A57.Witness.Double.Design.double_roots A57.Witness.Double.Design.twice A57.Witness.Double.label_count
 % proof A57.Witness.Double.Design.connected A57.Witness.Double.Design.projection
 % proof A57.Witness.Double.Design.rank A57.Witness.Double.Design.distinct_sides
+\paperlabel{separation}
 \titleline{Recovering a frequency from one root}
 Let $J=\wh{|F|}$. The supports of $D,K$ use every $v,t$, so $J=0$ unless
 $\alpha=\nu=0$. It is a multiple of $8M$ since each unsigned piece
@@ -332,8 +347,8 @@ The first differing sign at $i$ changes the sum by $2^{i+1}$ modulo $2^{i+2}$.
 
 \heading{Nonzero $\alpha$ gives an irreducible quadratic}
 Summing over $v_1,\ldots,v_j$ leaves only the first one $j$ of $\alpha$,
-with multiplier $2^j$. Put $A=2^a$. Primes denote suffix data from page 4.
-Factoring the transforms on page 5 gives
+with multiplier $2^j$. Put $A=2^a$. Primes denote suffix data from page~\pageref{two-layers}.
+Factoring the transforms on page~\pageref{connections} gives
 \[
  \begin{aligned}
  |\wh D|&=2^{j+1}|X|,&
@@ -359,7 +374,7 @@ $\wh T/4=Z-2^r\chi\delta$ recover $Z$ since $|Z|<2^r$ and, for $\delta=1$, the s
 side is $-\chi$.
 The known prefix of $\alpha$ now gives the prefix of $\beta$ and $Z'$.
 For $a>0$, $X\equiv A-1+2\delta\pmod4$ fixes its sign. Knowing $\chi'$ now gives $P'$.
-Page 4 recovers the suffixes. Now all $\eta_i$ are known. The sign of
+Page~\pageref{two-layers} recovers the suffixes. Now all $\eta_i$ are known. The sign of
 $Y$ follows from $Y\equiv\eta_\ast+2\bmod4$ if $\delta=1$, or
 $Y/2\equiv\eta_0+2\bmod4$ otherwise.
 The sign rule gives $\nu,\pi$.
@@ -375,7 +390,7 @@ signs of $\nu$. Thus blocks never share a root.
 The $3\cdot2^{r+c}$ blocks with $\alpha=0,\nu\ne0$ are scalar.
 The constant block has equal diagonal entries and positive cross entry
 $J/2$, so the graph is regular with simple top eigenvalue, hence connected.
-Page 2 gives rank two and two states.\done
+Page~\pageref{walk} gives rank two and two states.\done
 
 \newpage
 % page | Question 4 · A shared construction
@@ -388,6 +403,7 @@ Page 2 gives rank two and two states.\done
 % proof A57.TwoLayer.Board.quadratic A57.TwoLayer.degree_of_block A57.TwoLayer.Board.irrational
 % proof A57.TwoLayer.Seed.series A57.TwoLayer.Seed.injective A57.TwoLayer.Seed.fold_injective A57.TwoLayer.Board.actual
 % proof A57.TwoLayer.Seed.fold_injective A57.TwoLayer.open_key A57.TwoLayer.Seed.fold_core
+\paperlabel{families}
 \titleline{Three families from two layers}
 \claim{\lead{Theorem 3.} The powers of two that work are exactly $2^k$ for
 $k\ge2$. Every $3\cdot2^k$ for $k\ge6$ and every $5\cdot2^k$ for $k\ge8$
@@ -405,7 +421,7 @@ $b,\delta$ odd and distinct pairs
 across the columns. Each pair gives a trace and a discriminant $5\bmod8$,
 so the quadratics are irreducible and disjoint. Since $b\ne0$, each simple
 eigenvector has full support, implying connectivity. The constant column
-has $\delta\ne0$, so the degrees differ. Page 2 gives the states and rank.
+has $\delta\ne0$, so the degrees differ. Page~\pageref{walk} gives the states and rank.
 
 \heading{One table gives orders $4m,8m,16m,\ldots$}
 Take symmetric sign matrices $S,T,R$ of even size $m$ with diagonal one
@@ -440,7 +456,7 @@ In the one-bit case $A'=A-s(B-1)$ and $B'=B+s(A-1)$. For two
 nonconstant columns $u,v$ giving the same pair, opposite signs for $b$
 would give $A_u+sB_v=1$, impossible by parity. Equal signs recover the
 old triple. The bound on $A$ and parity separate the constant column
-(supplement, p.~119). Thus after $r$ growth steps we can finish at
+(page~\pageref{fold}). Thus after $r$ growth steps we can finish at
 $m2^{2+2r}$ or $m2^{3+2r}$, covering every exponent from two.
 
 \newpage
@@ -451,7 +467,9 @@ $m2^{2+2r}$ or $m2^{3+2r}$, covering every exponent from two.
 % proof A57.powers_of_two A57.Powers.panels A57.Powers.Ready.achieved
 % proof A57.Powers.initial A57.Powers.start4 A57.Powers.start5
 % proof A57.three_orders A57.Twelve.available A57.Twelve.started A57.Twelve.direct3 A57.Twelve.direct4 A57.Twelve.seed3 A57.Twelve.seed4
+\paperlabel{tables}
 \titleline{Starting matrices for the three families}
+\renewcommand{\arraystretch}{1.02}
 A direct row specifies $F,G,C$. A seed row specifies $S,T,R$. The
 binary labels are $n$-bit words, with displacements given by XOR.
 
@@ -517,9 +535,9 @@ $R_0$ & \code{KEHACfBnCtHpkEHsjdKOJLtjtlrqaDKr} & \code{B8D38066}\\
 \end{tabular}
 \end{center}
 Each letter acts on $c_l$ by $r\sigma[j=l]-2e$. Integer Walsh sums
-verify the tests on page 7. The direct rows start at $4,192,1280$.
+verify the tests on page~\pageref{families}. The direct rows start at $4,192,1280$.
 The last seed has $640$ labels, giving every $640\cdot2^j$ for $j\ge2$.
-The supplement (pp.~111--120) gives the checks.\done
+Pages~\pageref{powers}--\pageref{twenty} give the checks.\done
 
 \newpage
 % page | Question 4 · Any fixed odd part
@@ -527,25 +545,25 @@ The supplement (pp.~111--120) gives the checks.\done
 % proof A57.Witness.Base.multiplication A57.Witness.Base.unique A57.Witness.Resolution.simple
 % proof A57.Witness.Base.hadamard A57.Witness.Placement.exists_of_card A57.Witness.Encoded.distinct
 % proof A57.Witness.scale_exists A57.Witness.Jordan.construct A57.Witness.Golay.best
+\paperlabel{odd-parts}
 \titleline{Every odd part occurs}
 \claim{\lead{Theorem 4.} Let $d$ be positive and odd, $g=\lceil\log_2d\rceil$.
 Every $d\,2^k$ with $k\ge7g+17$ works, even with four states and every
 eigenvalue simple and quartic.}
 
-We give the construction using two auxiliary results proved in the
-supplement. The idea is to add copies of a four-layer graph and change
-only the scalar $e$ of each block. The changes must distinguish the copies
+The construction uses two auxiliary results. We take copies of a
+four-layer graph and change only the scalar $e$ of each block. The changes must distinguish the copies
 without losing the original frequency.
 
 \heading{Two inputs}
-\lead{Base graph (supplement, pp.~18--24, 28).}
+\lead{Base graph (pp.~\pageref{quartic}--\pageref{quartic-end}, \pageref{parities}).}
 For every $N\ge15$ there is a four-layer graph on $2^N$ labels per layer
-as on page 3. Its centered quartics are determined by $s,t$ there, and
+as on page~\pageref{four}. Its centered quartics are determined by $s,t$ there, and
 $(e\bmod256,s,t)$ determines the frequency. If $N=w+u$ with $w\ge16$,
 the internal displacements can all be taken to have zero prefix of length
 $u$. This settles $d=1$ by taking $N=k-2$.
 
-\lead{Hadamard matrix (supplement, pp.~32--34).}
+\lead{Hadamard matrix (pp.~\pageref{golay}--\pageref{hadamard-signs}).}
 For $d>1$ there is a sign matrix with orthogonal columns of size
 $h=d\,2^a$ for some $1\le a\le\min(2g-2,g+3)$. Normalize the first
 column $c_0$ to be constant. Set $b=g+a$, $L=\max(1,9-a)$ and
@@ -571,11 +589,11 @@ On $c_j$ it is, up to the prefix sign,
 \]
 with common signs $\eta_i$ from the Walsh transform. These are odd and
 agree modulo four before the prefix sign. They cannot be negatives.
-The first differing bit prevents equality by the sign rule on page 6. Since
+The first differing bit prevents equality by the sign rule on page~\pageref{separation}. Since
 $a+L-1\ge8$, all shifts are divisible by 256. Each translated quartic
 therefore identifies its original frequency, then its column.
 Squaring the normalized column entries replaces $\M$ by
-$\M\otimes(J/h)$. Page 3 gives connectivity.
+$\M\otimes(J/h)$. Page~\pageref{four} gives connectivity.
 The order is $h2^{N+2}=d\,2^k$.\done
 
 \newpage
@@ -593,6 +611,7 @@ The order is $h2^{N+2}=d\,2^k$.\done
 % supplement A57.quartic_order A57.full_degree_order
 % supplement A57.quadratic_order A57.Signs.Sides.orders A57.Signs.Sides.at_most_ten
 % supplement A57.quadratic_classes A57.Signs.Sides.halves
+\paperlabel{remaining}
 \titleline{Which orders are left?}
 Write $n=d\,2^k$ with $d$ positive and odd. Theorems 3 and 4 give
 examples for every $k\ge K(d)$. Only the first row is known to be sharp.
@@ -623,7 +642,7 @@ to the identity, so each class has as many vertices as there are families.
 The resulting orthogonal sign rows force the divisibility when $m>2$.
 A single family would give every vertex a different state. A regular
 graph has an integer eigenvalue, and in a nonregular graph two vertices
-share a degree and hence a state (supplement, p.~121).
+share a degree and hence a state (page~\pageref{equalclasses}).
 
 \claim{For two states and no integer eigenvalue, $n=4$, $n=8$ or
 $16\mid n$. For four states and all eigenvalues quartic, $n=8$ or
@@ -631,81 +650,83 @@ $16\mid n$. Thus neither construction can settle order 24.}
 
 With two states and no integer root, if $m\equiv4\bmod8$ then within
 each class all triples span the same number of edges modulo two. This
-leaves too few quadratic factors unless $m=4$ (supplement, pp.~122--123).
+leaves too few quadratic factors unless $m=4$ (pp.~\pageref{sixteen}--\pageref{planes-count}).
 These tests leave order 24 open for other spectra.
 
 \heading{An exact test}
 The exceptional exponents for $d$ are precisely the $k<K(d)$ with
 $U(d\,2^k,2)=0$, where $U(n,2)$ counts connected labelled examples
-(supplement, pp.~66--71). For $C(Y)=AY-YA$ and $D$ the diagonal
+(pp.~\pageref{sizes}--\pageref{sizecost}). For $C(Y)=AY-YA$ and $D$ the diagonal
 embedding, $\rk\M=\rk[\,C\ D\,]-\rk C$. Indeed, modulo the image of $C$
 only equal-eigenvalue coordinates survive in an eigenbasis, giving the
-array on page 2. The integer formula encodes all binary edge choices,
+array on page~\pageref{walk}. The integer formula encodes all binary edge choices,
 so it gives no practical search bound.
 
-For large $d$ the supplement improves the exponent to
+For large $d$ Theorem J improves the exponent to
 $(5/3+\varepsilon)\lceil\log_2d\rceil$ for each fixed $\varepsilon>0$
-(p.~49). At odd orders from 11 onward at least four states, simple
-spectrum and a trivial automorphism group are necessary (p.~80).
-State counts and eigenvalue degrees are unbounded (p.~87).
+(p.~\pageref{joint}). At odd orders from 11 onward at least four states, simple
+spectrum and a trivial automorphism group are necessary (p.~\pageref{triple}).
+State counts and eigenvalue degrees are unbounded (p.~\pageref{spin}).
 
 \newpage
-% page | Scope and verification
+% page | Guide to the proofs
 % supplement A57.Hankel.criterion A57.Hankel.total_eq A57.Boundary.criterion
 % supplement A57.Boundary.criterion A57.Boundary.orders A57.Boundary.positive_iff
 % proof A57.Witness.Masks.verify_sound A57.Witness.fft_correct A57.Witness.inspect_correct
-\titleline{Scope and verification}
-\heading{Correction to \href{https://github.com/jpbruneton/open_quantum_problems/issues/161}{submission \#161}}
-I withdraw the claim that the coefficient test alone classifies which
-bases occur. As the \review{} points out, expanding $c(S)$ returns us
-to the original question. Does a given basis $Q$ diagonalize a loopless
-binary adjacency matrix with distinct eigenvalues on overlapping columns?
-The test answers this for one basis at a time. The earlier listing
-bound counts trials and gives no practical speed guarantee.
+\paperlabel{guide}
+\titleline{Guide to the proofs}
+The first ten pages give the four results and their main arguments.
+The table links each question to the detailed proofs and the numerical
+checks. The letters identify the theorems used in those proofs.
 
-The constructions here specify the edges and prove the properties of
-the resulting graphs. They use neither the occurrence coefficient nor
-the earlier sign-rigidity and four-block estimates. The supplement
-(pp.~1--14, 42--45) separately proposes a parametrization by two marked
-vertices, integer walk moments and lattice extensions. Its shift is fixed
-before any extension is selected. The constructions in this paper do not require that proposal.
+\begingroup
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}p{.602\linewidth}p{.175\linewidth}r@{}}
+\toprule
+\lead{Question or method} & \lead{Theorems} & \lead{Pages}\\
+\midrule
+\hyperref[quartic]{Four states and quartic eigenvalues} & Q, Q$_5$ & \pageref{quartic}--\pageref{certificate}\\
+\hyperref[spin]{Unbounded state counts and degrees} & D & \pageref{spin}--\pageref{count-spin}\\
+\hyperref[repeated]{Regular graphs with repeated roots} & R & \pageref{repeated}--\pageref{scalar-blocks}\\
+\hyperref[lowerbound]{The gap above the four-cycle} & G & \pageref{lowerbound}--\pageref{discounts}\\
+\midrule
+\hyperref[powers]{Powers of two and odd parts three and five} & W, V, X & \pageref{powers}--\pageref{twenty}\\
+\hyperref[equalclasses]{Order restrictions from the spectrum} & Y, Z & \pageref{equalclasses}--\pageref{planes-count}\\
+\hyperref[hadamard]{A construction for every odd part} & H & \pageref{hadamard}--\pageref{hadamard-signs}\\
+\hyperref[joint]{Smaller exponents and counting orders} & J, M & \pageref{joint}--\pageref{manyend}\\
+\hyperref[sizes]{An exact integer test for each order} & U & \pageref{sizes}--\pageref{sizecost}\\
+\midrule
+\hyperref[marks]{Two marked vertices and worked examples} & A, B & \pageref{marks}--\pageref{enumeration}\\
+\hyperref[executable]{Computing the marked count} & C & \pageref{executable}--\pageref{agreement}\\
+\hyperref[symmetry]{Restrictions on symmetries} & S & \pageref{symmetry}--\pageref{fixed-points}\\
+\hyperref[parity]{Tests for odd orders and bounds on states} & P, E, T & \pageref{parity}--\pageref{three-end}\\
+\hyperref[parts]{Matchings and the odd-order polynomial test} & F, L & \pageref{parts}--\pageref{lift-end}\\
+\bottomrule
+\end{tabular}
+\endgroup
 
-\heading{Proofs and data}
-\lead{Theorem 1.} The five masks are the only external input on page 3.
-The \href{https://github.com/Kuprel/oqm-a57}{source repository} includes
-the masks and a short independent check of all $32\,768$ blocks. The
-supplement (pp.~25--26) explains the finite calculation.
-
-\lead{Theorems 2 and 3.} Pages 4--6 derive the repeated roots symbolically.
-The supplement (pp.~35--41) expands the calculation. The starting
-tables for all three families appear on page 8. The supplement
-(pp.~111--120) proves the two ways to finish the construction.
-The script \code{examples/jepa-twenty.py} checks the last table,
-the graph on 1280 vertices and six successive doublings through $81\,920$.
-
-\lead{Theorem 4 and the order test.} Page 9 uses two auxiliary
-constructions from the supplement. Page 10 uses its exact counting
-formula. The supplement proves the restrictions on page 10, the
-lower bound of 128 for a repeated case beyond $C_4$ (p.~46) and the
-odd-order restrictions (pp.~80, 102).
+\heading{Checking the constructions}
+The \href{https://github.com/Kuprel/oqm-a57}{source repository} contains the
+five masks from page~\pageref{four} and an independent check of all
+$32\,768$ blocks. The script \code{examples/jepa-twenty.py} checks the
+last table on page~\pageref{tables}, the graph on 1280 vertices and six
+doublings through $81\,920$. The infinite families are proved in Lean.
 
 The \href{https://github.com/Kuprel/oqm-a57/blob/main/BOUNDARY.md}{proof guide}
-connects the four questions to the formal statements. Each footer names
-a related theorem. The full Lean proofs, verification commands and logs
-are in the repository. The formal checks do not verify the prose.
+connects the results to the formal statements. The file
+\code{examples/Paper.lean} checks the main claims using the integral
+on page~\pageref{questions}. The footers name related
+theorems. Page~\pageref{verification} describes the checks and their limits.
+References and acknowledgments are on page~\pageref{revision}.
 
-\heading{Sources and authorship}
-The problem is \href{https://openquantumproblems.com/p/A57}{A57}, from
-G. Coutinho and K. Guo,
-\href{https://doi.org/10.1515/spma-2024-0025}{\emph{Selected open problems in continuous-time quantum walks}} (2024).
-Earlier families are due to
-\href{https://doi.org/10.5281/zenodo.24995075}{B. Liu} and
-\href{https://github.com/n1stal/conjecture-lab/blob/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/rank-two-average-mixing/PROOF.md}{J. Nistal}.
-The two-layer method and sign recursion build on this work.
-See the supplement, p.~125, for further references.
+\heading{Correction to \href{https://github.com/jpbruneton/open_quantum_problems/issues/161}{submission \#161}}
+I withdraw the claim that the coefficient test alone classifies the bases
+that occur. It tests one proposed basis at a time. The earlier listing
+bound counts trials and gives no practical speed guarantee. The graph
+constructions above are independent of that test, the sign-rigidity and
+four-block estimates, and the parametrization by two marked vertices.
 
-Brett Kuprel directed the work. OpenAI Codex assisted with the literature
-search, proofs, computations, verification and writing. Anthropic Claude
-developed the one-bit construction, the family with odd part five and the
-divisibility arguments, including their Lean proofs.
+\clearpage
+\endgroup
+\input{Boundary.tex}
 \end{document}

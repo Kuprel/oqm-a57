@@ -55,7 +55,7 @@ def verify():
     check(len(modules) == len(srcs) == 577, "Expected 577 project modules")
     tools = [Path(p) for p in ("Audit.lean", "DependencyAudit.lean", "Demo.lean",
                               "research/structure/Demo.lean", "examples/Checks.lean",
-                              "examples/Calc.lean")]
+                              "examples/Calc.lean", "examples/Paper.lean")]
     for path in srcs + tools:
         check(local(path) == path and path.is_file(), f"Missing or external {path}")
 

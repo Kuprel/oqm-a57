@@ -2,7 +2,7 @@ A57 verification record, 21 December 2026
 Lean toolchain  leanprover/lean4:v4.33.0
 Mathlib commit  db584cd6d46c92f209a44c0f1c829460d327499d
 
-Main paper   ./verify-questions.sh
+Overview     ./verify-questions.sh
 ----------------------------------
 Checked the separate source set for the short archive with cached dependencies.
 32768 distinct irreducible quartics. Vertex degrees (43733, 43709, 43715, 43727).
@@ -19,8 +19,9 @@ A57 short proof replay passed.
 
 Full project   A57_PARALLEL_REPLAY=1 ./verify.sh
 -------------------------------------------------
+examples/Paper.lean passed.
 Proof-source scan passed.
-All 1625 named axiom checks and all 577 module scans passed.
+All 1636 named axiom checks and all 577 module scans passed.
 All 577 module replays passed.
 Checked 11766 declarations in 577 modules.
 Five entries repeat four generated equation or congruence lemmas.
@@ -28,7 +29,10 @@ The audit checks every copy's type, universe parameters and proof
 against the imported theorem before counting the name once.
 Project: 577 modules, 11761 declarations, 8258 theorems
 Questions.tex: checked 59 theorem references and 107 proof links on 11 pages.
-These include eleven supplementary references on pages 10 and 11.
+The overview includes eleven references on pages 10 and 11 checked only by the full build.
+Paper total across 22 TeX files, including the overview
+494 theorem references and 1170 supporting links on pages 1-19 and 26-134.
+Pages 20-25 contain written arguments and examples. Pages 135-136 cover verification and sources.
 examples/jepa-Twenty.tex: checked 10 theorem references and 28 proof links on 2 pages.
 examples/jepa-Sixteen.tex: checked 15 theorem references and 35 proof links on 3 pages.
 The counts, constructions and new order restrictions exclude the old occurrence coefficient, listing bound, sign-rigidity and four-block estimates.
@@ -43,9 +47,9 @@ A57 verification passed.
 Imports and examples   python3 -I check_imports.py and ./verify-boundary.sh
 ---------------------------------------------------------------------------
 All 577 proof modules reachable from Witness and present as local source.
-Checked compiler import resolution for 583 files, including 777 local imports.
+Checked compiler import resolution for 584 files, including 778 local imports.
 Standalone A57 import check passed.
-All seven binary rows match both manuscripts and Lean.
+All seven binary rows match the overview, detailed tables and Lean.
 Order 1048576. Degrees 524286 and 524287. Distinct irreducible blocks 524288.
 Order 192. Degrees 95, 92. Quadratics 96.
 Order 384. Degrees 197, 198. Quadratics 192.
@@ -59,8 +63,11 @@ All 37 marked classes give nine integer tables with the correct automorphism cou
 Order 16. Both canonical tables recovered. Automorphism counts [8, 8]
 A57 boundary examples passed.
 
-Separate computation   examples/jepa-orders.py --rank
+Separate computations   census.py and examples/jepa-orders.py --rank
 -----------------------------------------------------
+The exact rank checks on all 566 saved candidates through order 11
+and all 1655 saved classes at orders 12 and 13 reproduced output/census.txt
+and output/jepa-orders.txt. The original enumerations were not repeated.
 See examples/jepa-orders.md and output/jepa-orders.txt for the
 enumerator, the checks on the saved records and the exact ranks.
 These searches are outside the Lean proof.

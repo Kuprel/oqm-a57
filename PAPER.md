@@ -2,7 +2,7 @@
 
 [Current results](README.md) · [Proof guide for the four questions](BOUNDARY.md)
 
-The [statement file](A57/Statement.lean) is the entry point for both targets. The [audit log](output/verification.txt) prints the definitions, statements, axioms and replay results. All paths below are relative to this directory. Names without the prefix `A57.` belong to `SpectralMixing`.
+The [statement file](A57/Statement.lean) is the entry point for both targets. The [audit log](output/verification.txt) prints the definitions, statements, axioms and replay results. PDF links point to the archived copies of these papers. Names without the prefix `A57.` belong to `SpectralMixing`.
 
 ## What the quantifiers mean
 
@@ -29,30 +29,30 @@ The [statement file](A57/Statement.lean) is the entry point for both targets. Th
 
 ## A construction for rank-two average mixing
 
-**[Page 1](output/pdf/Construction.pdf#page=1)** · Theorem 1 covers all finite vertex sets and gives a bijection on isomorphism classes.
+**[Page 1](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=1)** · Theorem 1 covers all finite vertex sets and gives a bijection on isomorphism classes.
 
 - [`A57.classification`](A57/Statement.lean#L25) uses [`Layers.Code.generates`](math/MixingCodes.lean#L79), [`timeAverage_eq`](math/MixingAverage.lean#L171)
 - [`A57.unlabelled_classification`](A57/Statement.lean#L75) uses [`Layers.realize_bijective`](math/MixingCodes.lean#L199), [`Layers.Code.equivalent_iff`](math/MixingCodes.lean#L149)
 
-**[Page 2](output/pdf/Construction.pdf#page=2)** · Integer generators and coordinates exist for every valid pair of distinct loop labels. The word tests use one linear map per free pair.
+**[Page 2](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=2)** · Integer generators and coordinates exist for every valid pair of distinct loop labels. The word tests use one linear map per free pair.
 
 - [`A57.coordinates`](A57/Statement.lean#L34) uses [`Layers.Full.coordinates`](math/MixingCoordinates.lean#L81), [`Layers.Full.bounded_basis`](math/MixingCoordinates.lean#L136)
 - [`Layers.Table.Valid.word_count`](math/MixingTables.lean#L75)
 - [`Layers.Table.Valid.pencil_sum`](math/MixingPencil.lean#L213)
 - [`A57.pencil_classification`](A57/Statement.lean#L43) uses [`Layers.Table.Valid.accept_iff`](math/MixingPencil.lean#L228)
 
-**[Page 3](output/pdf/Construction.pdf#page=3)** · The specified four-vertex table is valid and covered. Its unique accepted word gives a four-cycle.
+**[Page 3](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=3)** · The specified four-vertex table is valid and covered. Its unique accepted word gives a four-cycle.
 
 - [`Layers.Four.unique_word`](math/MixingFour.lean#L201) uses [`Layers.Four.word_iff`](math/MixingFour.lean#L176), [`Layers.Four.completed`](math/MixingFour.lean#L111)
 - [`Layers.Four.example_result`](math/MixingFour.lean#L220) uses [`Layers.Four.example_cycle`](math/MixingFour.lean#L193), [`Layers.Four.example_matrix`](math/MixingFour.lean#L190), [`Layers.Four.valid`](math/MixingFour.lean#L85), [`Layers.Four.covers`](math/MixingFour.lean#L103)
 
-**[Page 4](output/pdf/Construction.pdf#page=4)** · The exponential has the asserted Cesàro limit, including coincident energies. The Gram representation and the two-state lemma apply.
+**[Page 4](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=4)** · The exponential has the asserted Cesàro limit, including coincident energies. The Gram representation and the two-state lemma apply.
 
 - [`A57.continuous_time_limit`](A57/Walk.lean#L17) uses [`Modes.amplitude`](math/MixingAverage.lean#L42), [`Modes.probability`](math/MixingAverage.lean#L83), [`Modes.mean_probability`](math/MixingAverage.lean#L119)
 - [`Modes.mixing_independent`](math/MixingBasis.lean#L57) uses [`Modes.proj_independent`](math/MixingBasis.lean#L43)
 - [`Modes.repeated_iff`](math/SpectralMixing.lean#L249) uses [`Modes.gram`](math/SpectralMixing.lean#L142), [`Modes.outer_det`](math/SpectralMixing.lean#L227), [`Modes.mixing_line`](math/SpectralMixing.lean#L176)
 
-**[Page 5](output/pdf/Construction.pdf#page=5)** · Splitting follows from a minimum-support row. The two marked rows determine the whole space.
+**[Page 5](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=5)** · Splitting follows from a minimum-support row. The two marked rows determine the whole space.
 
 - [`Modes.exists_split`](math/MixingBasis.lean#L160) uses [`Modes.cross_zero`](math/MixingBasis.lean#L132)
 - [`Layers.Full.frame`](math/MixingLayers.lean#L110)
@@ -60,23 +60,23 @@ The [statement file](A57/Statement.lean) is the entry point for both targets. Th
 - [`Pattern.Valid.one_center`](math/MixingSeeds.lean#L36)
 - [`Pattern.Valid.choose_chart`](math/MixingSeeds.lean#L115) uses [`Pattern.Valid.star_span`](math/MixingSeeds.lean#L85)
 
-**[Page 6](output/pdf/Construction.pdf#page=6)** · The commutator test is independent of the generating set. Injectivity is equivalent to the power condition and disjoint support.
+**[Page 6](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=6)** · The commutator test is independent of the generating set. Injectivity is equivalent to the power condition and disjoint support.
 
 - [`Layers.alternating_span`](math/MixingPencil.lean#L34)
 - [`Layers.Table.Valid.pencil_iff`](math/MixingPencil.lean#L218) uses [`Layers.separated_iff`](math/MixingPencil.lean#L141), [`Layers.alternating_entry`](math/MixingPencil.lean#L83), [`Layers.local_iff`](math/MixingLocal.lean#L60)
 
-**[Page 7](output/pdf/Construction.pdf#page=7)** · Soundness, completeness, coverage and constancy within a family hold at every order.
+**[Page 7](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=7)** · Soundness, completeness, coverage and constancy within a family hold at every order.
 
 - [`A57.integer_classification`](A57/Construction.lean#L43) uses [`Layers.integer_span`](math/MixingIntegers.lean#L125), [`Layers.sign_layer`](math/MixingIntegers.lean#L82), [`Layers.power_palette`](math/MixingIntegers.lean#L43), [`Layers.sound`](math/MixingLocal.lean#L116), [`Layers.rank_of_loops`](math/MixingLocal.lean#L96), [`pattern_exists`](math/MixingPatterns.lean#L217)
 - [`A57.components`](A57/Construction.lean#L54) uses [`Layers.Table.Valid.reachable_iff`](math/MixingLinear.lean#L29), [`count_walks`](math/SpectralMixing.lean#L508)
 - [`A57.same_family`](A57/Statement.lean#L60) uses [`Layers.Table.Valid.same_mixing`](math/MixingPartition.lean#L74), [`Layers.Table.Valid.commute`](math/MixingPartition.lean#L81)
 
-**[Page 8](output/pdf/Construction.pdf#page=8)** · Rational comparisons preserve acceptance and all edge scores, including at rejected words.
+**[Page 8](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=8)** · Rational comparisons preserve acceptance and all edge scores, including at rejected words.
 
 - [`A57.linear_words`](A57/Construction.lean#L48) uses [`Layers.Table.Valid.linear_conditions`](math/MixingLinear.lean#L96), [`Layers.Table.Valid.rules_spec`](math/MixingLinear.lean#L212)
 - [`Layers.Table.Valid.rational_unit`](math/MixingRational.lean#L85) uses [`Layers.Table.Valid.score_exact`](math/MixingRational.lean#L77), [`Layers.project_space`](math/MixingRational.lean#L26)
 
-**[Page 9](output/pdf/Construction.pdf#page=9)** · The space is recovered by linear equations. Coordinate changes preserve outputs. Isomorphism is equivalent to transport of spaces and matching free coordinates.
+**[Page 9](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=9)** · The space is recovered by linear equations. Coordinate changes preserve outputs. Isomorphism is equivalent to transport of spaces and matching free coordinates.
 
 - [`A57.recover_layers`](A57/Construction.lean#L72) uses [`Layers.recover_iff`](math/MixingRecovery.lean#L56)
 - [`A57.unique_layer_space`](A57/Construction.lean#L59) uses [`Layers.Table.Valid.intrinsic`](math/MixingPartition.lean#L33), [`Modes.Split.unique`](math/MixingFamilies.lean#L55)
@@ -86,12 +86,12 @@ The [statement file](A57/Statement.lean) is the entry point for both targets. Th
 - [`A57.codes_iso`](A57/Statement.lean#L69) uses [`Layers.Code.carries_iff`](math/MixingCodes.lean#L114), [`Layers.compatible_reindex`](math/MixingCodes.lean#L21)
 - [`A57.unlabelled_classification`](A57/Statement.lean#L75) uses [`Layers.realize_bijective`](math/MixingCodes.lean#L199)
 
-**[Page 10](output/pdf/Construction.pdf#page=10)** · Signed patterns and a finite, graph-independent alphabet give the alternative recipe.
+**[Page 10](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=10)** · Signed patterns and a finite, graph-independent alphabet give the alternative recipe.
 
 - [`A57.connected_rank_two`](A57/Construction.lean#L26) uses [`Pattern.mem_allGraphs`](math/MixingSeeds.lean#L295), [`Pattern.Chart.sound`](math/MixingSeeds.lean#L220), [`Pattern.Chart.recover`](math/MixingSeeds.lean#L236), [`Alphabet.square_mem`](math/MixingAlphabet.lean#L127), [`Alphabet.charpoly_mem`](math/MixingAlphabet.lean#L52), [`Modes.endpoints`](math/MixingPatterns.lean#L183)
 - [`Pattern.Chart.bit_count`](math/MixingSeeds.lean#L142)
 
-**[Page 11](output/pdf/Construction.pdf#page=11)** · The rational procedure implements the construction word for word. The digit arrays, positions, basis subset and bits are all finite.
+**[Page 11](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=11)** · The rational procedure implements the construction word for word. The digit arrays, positions, basis subset and bits are all finite.
 
 - [`A57.exact_classification`](A57/Statement.lean#L89) uses [`Layers.Exact.mem_enumerate`](math/MixingRecipe.lean#L124), [`Layers.Exact.Recipe.generates`](math/MixingExecute.lean#L135)
 - [`A57.exact_outputs`](A57/Statement.lean#L98) uses [`Layers.Exact.Recipe.outputs`](math/MixingExecute.lean#L120), [`Layers.Code.matrix_eq`](math/MixingCodes.lean#L94)
@@ -101,7 +101,7 @@ The [statement file](A57/Statement.lean) is the entry point for both targets. Th
 - [`Layers.Exact.Recipe.test_iff`](math/MixingExecute.lean#L103) uses [`Layers.Exact.Recipe.gram_iff`](math/MixingExecute.lean#L91), [`Layers.Exact.Recipe.skew_span`](math/MixingExecute.lean#L74), [`Layers.Exact.image_iff`](math/MixingGram.lean#L169), [`Layers.Exact.gramDet_iff`](math/MixingGram.lean#L103)
 - [`Layers.Exact.gramDet_iff`](math/MixingGram.lean#L103) uses [`Layers.Exact.exactDet_eq`](math/MixingGram.lean#L84), [`Layers.Exact.rowDet_eq`](math/MixingGram.lean#L70)
 
-**[Page 12](output/pdf/Construction.pdf#page=12)** · The two formal targets share the proved time-average identity.
+**[Page 12](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/Construction.pdf#page=12)** · The two formal targets share the proved time-average identity.
 
 - [`A57.classification`](A57/Statement.lean#L25) uses [`timeAverage_eq`](math/MixingAverage.lean#L171)
 - [`A57.primitive_time_rank`](A57/Statement.lean#L80) uses [`timeAverage_eq`](math/MixingAverage.lean#L171)
@@ -111,33 +111,33 @@ The [statement file](A57/Statement.lean) is the entry point for both targets. Th
 
 ## Rank two and full rank in quantum walks
 
-**[Page 1](output/pdf/A57.pdf#page=1)** · Theorem 1 is a recognition criterion for every nonempty finite simple graph. Both directions use the same swap polynomial.
+**[Page 1](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/A57.pdf#page=1)** · Theorem 1 is a recognition criterion for every nonempty finite simple graph. Both directions use the same swap polynomial.
 
 - [`A57.rank_two`](A57.lean#L9) uses [`symmetric_classification`](math/SpectralMixing.lean#L485)
 - [`A57.continuous_time_limit`](A57/Walk.lean#L17) uses [`meanWalk_tendsto`](math/MixingAverage.lean#L158)
 - [`count_walks`](math/SpectralMixing.lean#L508)
 
-**[Page 2](output/pdf/A57.pdf#page=2)** · Both spectral cases, polynomial swaps and the general multiplicity bound include their converses.
+**[Page 2](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/A57.pdf#page=2)** · Both spectral cases, polynomial swaps and the general multiplicity bound include their converses.
 
 - [`A57.rank_two`](A57.lean#L9) uses [`Modes.simple_iff`](math/SpectralMixing.lean#L458), [`Modes.repeated_iff`](math/SpectralMixing.lean#L249), [`Modes.swap_iff`](math/SpectralMixing.lean#L382)
 - [`A57.multiplicity`](A57/Consequences.lean#L21) uses [`Modes.full_projections`](math/MixingMultiplicity.lean#L50), [`Modes.independent_states`](math/MixingMultiplicity.lean#L82), [`Modes.represented_state`](math/MixingMultiplicity.lean#L92)
 
-**[Page 3](output/pdf/A57.pdf#page=3)** · Repeated energies, parity, degree dependence, leaves and the exact tree classification use their displayed hypotheses.
+**[Page 3](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/A57.pdf#page=3)** · Repeated energies, parity, degree dependence, leaves and the exact tree classification use their displayed hypotheses.
 
 - [`A57.repeated_structure`](A57/Consequences.lean#L29) uses [`Modes.connected_column`](math/MixingClasses.lean#L101), [`Modes.Split.integer_energy`](math/MixingClasses.lean#L200), [`Modes.Split.even_classes`](math/MixingClasses.lean#L269)
 - [`A57.degree_formula`](A57/Consequences.lean#L35) uses [`Modes.degree_line`](math/MixingDegrees.lean#L82), [`Modes.sum_mixing`](math/MixingDegrees.lean#L38)
 - [`A57.leaf_simple`](A57/Consequences.lean#L42) uses [`Modes.leaf_injective`](math/MixingLeaves.lean#L97)
 - [`A57.rank_two_trees`](A57/Consequences.lean#L47) uses [`Leaf.two_arm`](math/MixingLeaves.lean#L200), [`Leaf.no_twins`](math/MixingLeaves.lean#L180), [`Modes.arm_equation`](math/MixingLeaves.lean#L105), [`Modes.arm_bound`](math/MixingLeaves.lean#L122)
 
-**[Page 4](output/pdf/A57.pdf#page=4)** · Theorem 2 uses actual graph distances. Centered balls give the commuting witness.
+**[Page 4](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/A57.pdf#page=4)** · Theorem 2 uses actual graph distances. Centered balls give the commuting witness.
 
 - [`A57.primitive_rank`](A57/Distance.lean#L18) uses [`Intersections.commutes`](math/DistanceRegularGraphs.lean#L396), [`Intersections.green_lap`](math/DistanceRegularGraphs.lean#L339), [`Intersections.flux`](math/DistanceRegularGraphs.lean#L306)
 
-**[Page 5](output/pdf/A57.pdf#page=5)** · The endpoint identity yields alternation. Primitivity excludes every nonzero relation except at order two.
+**[Page 5](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/A57.pdf#page=5)** · The endpoint identity yields alternation. Primitivity excludes every nonzero relation except at order two.
 
 - [`A57.primitive_time_rank`](A57/Statement.lean#L80) uses [`A57.primitive_rank`](A57/Distance.lean#L18), [`Intersections.diagonal_lap`](math/DistanceRegularGraphs.lean#L373), [`Intersections.green_diff`](math/DistanceRegularGraphs.lean#L362), [`Intersections.alternates`](math/DistanceRegularGraphs.lean#L460), [`Modes.diagonal_zero`](math/DistanceRegularGraphs.lean#L35), [`no_alternation`](math/DistanceRegularGraphs.lean#L513), [`order_two`](math/DistanceRegularGraphs.lean#L549)
 
-**[Page 6](output/pdf/A57.pdf#page=6)** · The original criterion and the distance-regular result, including the formulation with actual cardinalities, are in the statement build.
+**[Page 6](https://github.com/Kuprel/oqm-a57/blob/a454dc713acff1335bc88544d433d9e8a62aa459/output/pdf/A57.pdf#page=6)** · The original criterion and the distance-regular result, including the formulation with actual cardinalities, are in the statement build.
 
 - [`A57.rank_two`](A57.lean#L9) uses [`symmetric_classification`](math/SpectralMixing.lean#L485)
 - [`A57.primitive_rank`](A57/Distance.lean#L18) uses [`A57.primitive_full_rank`](A57/Distance.lean#L10)

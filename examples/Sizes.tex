@@ -2,8 +2,8 @@
 % proof A57.which_orders A57.Sizes.positive A57.Sizes.number_eq A57.walk_rank_iff
 % proof A57.order_count A57.Sizes.number_eq A57.continuous_time_limit
 % proof A57.Sizes.below_eq A57.Sizes.coefficient_eq A57.Sizes.zeros_eq A57.Sizes.joint_bound
+\paperlabel{sizes}
 \pstart{Which orders work?}{An arithmetic formula in the order alone}
-\label{sizes}
 \tightpage
 
 \slab{\lead{Theorem U.} For every $n,r\ge0$, the integer $U(n,r)$ defined
@@ -14,7 +14,7 @@ in A57 are precisely those with $U(n,2)>0$.}
 Six ordinary integer determinants of size $n^2$ suffice for \emph{all}
 the ranks at one order. There are no input words, graphs or spectral data.
 The formula uses a polynomial number of arithmetic operations on
-integers of enormous size. See page \pageref*{sizecost} for the distinction
+integers of enormous size. See page \pageref{sizecost} for the distinction
 between arithmetic and bit costs.
 
 \heading{One array at each order}
@@ -52,8 +52,8 @@ that no tie in rounding can occur.
 % proof A57.Sizes.number_eq A57.Sizes.numberAt_eq A57.Sizes.count_cell
 % proof A57.Sizes.count_cell A57.Sizes.count_rowBelow A57.Sizes.count_connectedBelow A57.Sizes.count_below A57.Sizes.physical_gain A57.Sizes.anchored_rank
 % proof A57.Sizes.shortcut A57.repeated_gap A57.repeated_order A57.Sizes.repeated_eq A57.Sizes.simple_eq A57.Sizes.cross_max
+\paperlabel{sixdet}
 \pstart{Six determinants}{The rest of the formula}
-\label{sixdet}
 \tightpage
 
 All three matrices have rows indexed by ordered pairs $ij$ of vertices,
@@ -129,7 +129,7 @@ For each two vertices $u,v$ their inner product is
 Taking the rank of the Gram matrix gives
 $\rk W-\rk C=\rk\M$. This is the commutant projection description of
 \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v25i4p14/0}{Coutinho, Godsil, Guo and Zhan}
-in coordinates. Page 3 proves agreement with the physical limit.
+in coordinates. Page~\pageref{two-marks} proves agreement with the physical limit.
 
 \heading{Where the simple spectra occur}
 The first rank equals $n^2-\sum_\theta m_\theta^2$, where
@@ -154,7 +154,7 @@ size $k$ in the Gram matrix. Each is nonnegative for real inputs. A
 positive one exists exactly when some $k$ rows of $M$ are independent.
 This includes $k=0$ and gives zero for $k>n^2$. For integer inputs
 the sum of all coefficients is $b_M-1$. Hence the base-$b_M$ digits of
-$s_M$ are precisely these coefficients, as claimed on page \pageref*{sixdet}.
+$s_M$ are precisely these coefficients, as claimed on page \pageref{sixdet}.
 
 \heading{A polynomial of controlled size}
 Let the upper entries $x_e$ now be indeterminates and consider
@@ -194,7 +194,7 @@ each $x_e$ by $u^{w_e}$ and multiply by
      \prod_{e\in E}\left(\sum_{j=0}^{d} u^{jw_e}+u^{dw_e}\right).
 \]
 Denote the resulting univariate polynomial by $P_*(u)$. Its value at
-$R$ is exactly $P(f(X))$ of page \pageref*{sizes}.
+$R$ is exactly $P(f(X))$ of page \pageref{sizes}.
 
 \heading{The coefficient at $T$}
 Consider one monomial $\prod_e x_e^{i_e}$, $0\le i_e\le d$.
@@ -226,8 +226,8 @@ completes Theorem U.\done
 % page | Arithmetic and bit costs
 % proof A57.Sizes.simple_eq A57.Sizes.cross_max A57.Sizes.count_cell
 % proof A57.Sizes.repeated_eq A57.Sizes.simple_eq A57.Sizes.number_eq
+\paperlabel{sizecost}
 \pstart{How large is the formula?}{Cost and independent checks}
-\label{sizecost}
 \tightpage
 
 \heading{Arithmetic cost}

@@ -4,8 +4,8 @@
 % proof A57.TwoLayer.Seed.fold_injective A57.TwoLayer.open_key A57.TwoLayer.Seed.fold_core A57.TwoLayer.Seed.odd_fold
 % proof A57.TwoLayer.open_key A57.TwoLayer.range A57.TwoLayer.Wide.square A57.TwoLayer.square_odd
 % proof A57.TwoLayer.decode A57.TwoLayer.open_key
+\paperlabel{fold}
 \pstart{One more bit}{How one starting table covers both parities}
-\label{fold}
 \tightpage
 
 \slab{\lead{Theorem X.} A starting table on $m$ labels as below gives
@@ -17,7 +17,7 @@ Use the sign matrices of V with $D=(S-R)/2$, $m$ even and distinct
 triples $(A,B,d)$ giving eigenvalues $2A,2B,d$. Assume $A,B$ odd,
 $2|A|<m$ and $d\in\{0,\pm h\}$ for a fixed positive $h$ with
 $h\equiv4\bmod8$ or $h\equiv\pm6\bmod16$. Then $1,(h-1)^2,(h+1)^2$
-are distinct modulo 32. The argument on page 118 recovers $d$ and
+are distinct modulo 32. The argument on page~\pageref{three-orders} recovers $d$ and
 the sign added to it for every such $h$. It gives order $8m$.
 
 \heading{A graph on $4m$ vertices}
@@ -33,7 +33,7 @@ diagonal, cross entry and difference of the block are
 \[
  a=L-A_u+s(B_u-1),\quad b=L-B_u-s(A_u-1),\quad \delta=d_u+s .
 \]
-All are odd. As on page 118 the trace and discriminant recover
+All are odd. As on page~\pageref{three-orders} the trace and discriminant recover
 $\delta,d_u,s,a,|b|$. Consider two columns $u,v$ with the same data.
 
 If both have $L=0$, equal cross entries give two independent linear
@@ -44,7 +44,7 @@ strict bound. Opposite entries give $A_u+B_v-1=m$, also impossible.
 If both are constant they coincide. Thus the original triple and
 column are unique.
 
-The test on page 115 now applies. Each two-bit step of page 117 gives
+The test on page~\pageref{twelve} now applies. Each two-bit step of page~\pageref{triples} gives
 a new starting table on $4m$ labels. Finishing either way after $r$
 steps gives exponents $2+2r$ and $3+2r$.
 
@@ -55,8 +55,8 @@ steps gives exponents $2+2r$ and $3+2r$.
 % proof A57.Twelve.pathPrepared A57.Twelve.preparedAt A57.Twelve.rising_inj
 % proof A57.Twelve.pathCertified A57.Twelve.certified A57.Twelve.rising_inj
 % proof A57.Twelve.rising_inj A57.Twelve.rising_pairwise A57.Twelve.before_ne
+\paperlabel{twenty}
 \pstart{The odd part five}{A direct graph and a starting table on the same labels}
-\label{twenty}
 \tightpage
 
 Use five binary bits and one of twenty labels, giving $m=640$.
@@ -66,7 +66,7 @@ For $i,j=1,\ldots,19$ its entry is positive exactly when
           i-j\bmod19\in\{1,4,5,6,7,9,11,16,17\}.
 \]
 The columns $c_0,\ldots,c_{19}$ have Gram matrix $20I$ by direct
-multiplication. As on page 116 we use these columns and Walsh signs.
+multiplication. As on page~\pageref{columns} we use these columns and Walsh signs.
 
 \heading{Specifying the edges}
 Read from left to right at displacements $z=0,\ldots,31$. A through T
@@ -93,7 +93,7 @@ For each table $U$, compute its half-eigenvalues
 \]
 Set $A=W_S$, $B=W_T$. The $640$ triples $(A,B,A-W_R)$ are
 distinct. Both $A,B$ are odd, $2|A|<640$ and $A-W_R$ is $0$ or
-$\pm10$. Page 119 gives all $640\cdot2^j$ for $j\ge2$.
+$\pm10$. Page~\pageref{fold} gives all $640\cdot2^j$ for $j\ge2$.
 
 \heading{The missing first exponent}
 For $k=8$, take $F,G,C$ to be $(J-U)/2$ for $U=S,T,R_0$ respectively.

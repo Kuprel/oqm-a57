@@ -5,8 +5,8 @@
 % proof A57.TwoLayer.Board.simple A57.TwoLayer.Board.equation A57.TwoLayer.Board.delta A57.TwoLayer.Board.distinct
 % proof A57.TwoLayer.Board.connected A57.TwoLayer.Board.nonzero A57.TwoLayer.Board.projection A57.TwoLayer.Board.full
 % proof A57.TwoLayer.Board.rank A57.TwoLayer.Board.valency A57.TwoLayer.Board.same_side A57.TwoLayer.Board.entry_square
+\paperlabel{twelve}
 \pstart{The odd part three}{Starting at 192 vertices}
-\label{twelve}
 \tightpage
 
 \slab{\lead{Theorem V.} Every order $3\cdot 2^k$ with $k\ge6$
@@ -16,7 +16,8 @@ spectrum is simple and every eigenvalue is quadratic over $\Q$.}
 
 The formula in H gives $k\ge31$ with four states. The present
 result uses two. Its threshold is sufficient. The orders $3$ and $6$ also work.
-The cases $12,24,48,96$ require other arguments.
+A separate search found no example at order $12$. The orders
+$24,48,96$ remain undecided (page~\pageref{remaining}).
 
 \heading{Two layers on a more general set}
 Start with a real orthogonal basis $U$ on $m$ labels, all entries
@@ -46,6 +47,7 @@ each row of one layer completes each larger graph.
 % proof A57.Twelve.Code.action A57.Twelve.Mark.reads A57.TwoLayer.Reads.shifted A57.Powers.fast_eq
 % proof A57.Twelve.Code.sign A57.Twelve.Mark.is_sign A57.Twelve.Mark.diag
 % proof A57.Twelve.available A57.Twelve.direct3 A57.Twelve.direct4 A57.Witness.Twelve.inner
+\paperlabel{columns}
 \pstart{Twelve sign columns}{The two direct graphs}
 \tightpage
 
@@ -87,7 +89,7 @@ using this binary conversion.
  4&\code{utqXTSFUhpoufItV}&\code{jrUqaomXuuluqWsV}&\code{JuTgUvQxnFmQMpnW}
 \end{array}
 \]
-The tests on page \pageref*{twelve} give $96$ and $192$ distinct
+The tests on page \pageref{twelve} give $96$ and $192$ distinct
 irreducible blocks. The degrees are $95,92$ and $197,198$.
 
 \newpage
@@ -97,6 +99,7 @@ irreducible blocks. The degrees are $95,92$ and $197,198$.
 % proof A57.Twelve.Started.next A57.TwoLayer.rev_ok A57.TwoLayer.Seed.identify A57.TwoLayer.Seed.upper A57.TwoLayer.Reads.raise A57.TwoLayer.Reads.carry
 % proof A57.TwoLayer.Reads.raise A57.TwoLayer.bent A57.TwoLayer.Reads.tip
 % proof A57.TwoLayer.Seed.identify A57.TwoLayer.unpack_pair
+\paperlabel{triples}
 \pstart{The starting triples}{Three matrices on the same labels}
 \tightpage
 
@@ -146,6 +149,7 @@ even, $|A'|\le m-1$, a bound we also use in the final step.
 % proof A57.TwoLayer.Seed.injective A57.TwoLayer.decode A57.TwoLayer.Seed.cross_mod A57.TwoLayer.Seed.detect
 % proof A57.TwoLayer.decode A57.TwoLayer.square_odd A57.TwoLayer.range
 % proof A57.TwoLayer.Seed.cross_mod A57.TwoLayer.next_mod A57.TwoLayer.Seed.mod_four
+\paperlabel{three-orders}
 \pstart{Finishing the larger graphs}{Recovering signed differences of size up to seven}
 \tightpage
 
@@ -163,7 +167,7 @@ to make a graph and is never fed back into the induction.
 
 \heading{Reading a signed difference}
 With $h=2m$ at the constant column and $h=0$ elsewhere, the
-parameters on page \pageref*{twelve} are
+parameters on page \pageref{twelve} are
 \[
              a=h-A',\qquad b=h-B',\qquad \delta=d+q .
 \]

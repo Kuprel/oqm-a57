@@ -28,18 +28,29 @@ import Witness
 #print axioms A57.TwoLayer.Seed.fold_injective
 #print axioms A57.TwoLayer.Seed.series
 #print axioms A57.Peak.states_lt_order
-#print axioms A57.full_degree_order
-#print axioms A57.quartic_order
-#print axioms A57.quadratic_order
-#print axioms A57.quadratic_classes
+#print axioms A57.Peak.equal_classes
+#print axioms A57.Peak.four_dvd
 #print axioms A57.Peak.resolution
 #print axioms A57.Peak.sign_rows
-#print axioms A57.Peak.equal_classes
-#print axioms A57.Signs.Sides.halves
-#print axioms A57.Signs.Sides.triple_parity
+#print axioms A57.Peak.size_eq
 #print axioms A57.Signs.Sides.at_most_ten
+#print axioms A57.Signs.Sides.equal_cross
+#print axioms A57.Signs.Sides.family_complete
+#print axioms A57.Signs.Sides.family_le
+#print axioms A57.Signs.Sides.few
+#print axioms A57.Signs.Sides.flat
+#print axioms A57.Signs.Sides.four_dvd
+#print axioms A57.Signs.Sides.halves
+#print axioms A57.Signs.Sides.not_single
 #print axioms A57.Signs.Sides.orders
+#print axioms A57.Signs.Sides.spectral_int
+#print axioms A57.Signs.Sides.triple_parity
 #print axioms A57.four_dvd_of_sign_rows
+#print axioms A57.full_degree_order
+#print axioms A57.quadratic_classes
+#print axioms A57.quadratic_order
+#print axioms A57.quadratic_sides
+#print axioms A57.quartic_order
 
 #print SpectralMixing.modes
 #print SpectralMixing.Modes.proj
