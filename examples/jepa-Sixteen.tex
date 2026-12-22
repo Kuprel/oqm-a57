@@ -1,0 +1,160 @@
+% page | Equal state classes
+% proof A57.full_degree_order A57.Peak.equal_classes A57.Peak.states_lt_order A57.Order.RootCode.rows_iff A57.Order.recover
+% proof A57.Peak.states_lt_order A57.Order.regular_root A57.Order.nonregular_bound
+% proof A57.Peak.equal_classes A57.Peak.size_eq A57.Peak.sign_rows A57.Peak.four_dvd
+% proof A57.Peak.sign_rows A57.Peak.formula A57.Peak.resolution
+% proof A57.Peak.four_dvd A57.four_dvd_of_sign_rows
+% proof A57.quartic_order A57.full_degree_order
+\pstart{Equal state classes}{When every eigenvalue attains the degree bound}
+\label{equalclasses}
+\tightpage
+
+\slab{\lead{Theorem Y.} Let a connected graph have average rank two
+and $s$ distinct states. If every adjacency eigenvalue has degree $s$
+over $\Q$, all classes have the same size $m$, where $m=2$ or $4\mid m$.
+In particular, four states with all roots quartic require $n=8$ or
+$16\mid n$.}
+
+Theorem E uses a single root of full degree when $s\ge3$. Here we
+assume equality for every root and allow $s=2$. For $s\ge3$ the spectrum
+is simple by [K]. If $s=2$, columns of a split eigenbasis at the same
+root have disjoint supports. Each such support is a union of whole
+classes, so a repeated root would have a column supported on one class.
+There it has constant absolute value, making its eigenvalue an integer.
+That contradicts degree two. Thus the spectrum is simple in either case.
+
+\heading{Counting conjugate families}
+Group the eigenvalues by minimal polynomial. For each family $b$, let
+$P_b$ project onto its $s$ columns. On a class $T$ of size $m_T$, the
+calculation on pages 76--77 gives signs $\sigma_b(u)$ such that
+\[
+   (P_b)_{uv}=\frac{\sigma_b(u)\sigma_b(v)}{m_T}
+      \quad(u,v\in T).
+\]
+Entries between classes vanish. The calculation uses simplicity and
+the fact that the $s$ class amplitudes form a rational basis of the
+eigenvalue field. Both hold also for $s=2$ here.
+
+Let $m$ be the number of families. Since $\sum_b P_b=I$, each diagonal
+entry gives $1=m/m_T$. Thus $m_T=m$ on every class and $n=sm$.
+
+If $m=1$, every vertex gives a different state. The graph cannot be
+regular because the common degree would be an integer eigenvalue
+and $s\ge2$. In a connected nonregular graph, two vertices share a
+degree since the degrees lie in $\{1,\ldots,n-1\}$. At rank two they
+have the same state. Indeed the degrees vary affinely along the line
+of states, by the diagonal of $A^2$, so this function is injective
+when nonconstant. Thus $m>1$.
+
+\heading{Three rows of signs}
+On $T$, the square matrix $(\sigma_b(u))_{u,b}$ has orthogonal rows by
+the off-diagonal entries of the same identity. When $m>2$, take three
+rows $a,b,c$. Their orthogonality gives
+\[
+           \sum_j(1+a_jb_j)(1+a_jc_j)=m .
+\]
+Each summand is four if all signs agree and zero otherwise. Therefore
+$4\mid m$. Taking $s=4$ gives the asserted alternatives for $n$.\done
+
+\newpage
+% page | Two states without integer roots
+% proof A57.quadratic_classes A57.quadratic_sides A57.Signs.Sides.halves
+% proof A57.Signs.Sides.halves A57.Signs.Sides.below_orthogonal A57.Signs.Sides.above_orthogonal A57.Signs.Sides.family_le
+% proof A57.Signs.Sides.spectral_int A57.Signs.Sides.spectral_real A57.Signs.Sides.family_complete
+% proof A57.Signs.Sides.four_dvd A57.four_dvd_of_sign_rows A57.Signs.Sides.rows_int
+% proof A57.Signs.Sides.not_single A57.Signs.Sides.equal_cross
+\pstart{Two states without integer roots}{A stronger restriction on the common size}
+\label{sixteen}
+\tightpage
+
+\slab{\lead{Theorem Z.} Suppose a connected graph of average rank two
+has two distinct states and no integer adjacency eigenvalue. Each class
+has $n/2$ vertices. The order $n$ is four, eight or a multiple of sixteen.}
+
+Let $X,Y$ be the classes. Write the adjacency matrix as
+\[
+ A=\begin{pmatrix}F&C\\C^\top&H\end{pmatrix}.
+\]
+The degree bound and integrality of
+rational roots imply that all roots are quadratic irrationals.
+They are simple. Theorem Y gives equal sizes $m$, with $m=2$ or
+$4\mid m$. We will rule out $m\equiv4\bmod8$ above four.
+
+\heading{One plane per pair of roots}
+As on pages 15--16 each eigenvector is $(a s,b t)$ for signs $s,t$
+on the two classes. Both amplitudes are nonzero, since a sign vector
+supported on one class gives an integer eigenvalue. The ratio $b/a$
+is irrational, since a rational eigenvector up to scaling would give a
+rational eigenvalue. Comparing the two coefficients at each vertex
+gives integers $x,y,B,D$ with
+\[
+ Fs=xs,\qquad Ht=yt,\qquad Ct=Bs,\qquad C^\top s=Dt .
+\]
+Indeed the coefficients of $a,b$ in the signed equation are the
+same at every vertex of a class. Thus $(s,0),(0,t)$ span an invariant
+plane. Its two eigenvalues are conjugate and $Bm=s^\top Ct=Dm$.
+In the normalized basis, its characteristic polynomial is therefore
+\[
+                   (z-x)(z-y)-B^2.
+\]
+
+Choose the smaller root from each pair. The $m$ planes are mutually
+orthogonal, so the $m$ sign vectors on each side are orthogonal.
+For example, put $S=(s_1,\ldots,s_m)$. Then
+\[
+         SS^\top=mI,\qquad mF=S\diag(x_1,\ldots,x_m)S^\top.
+\]
+All $x_j$ have one parity $\pi\in\{0,1\}$ by reducing $Fs_j=x_js_j$
+modulo two at a fixed vertex. Similarly all $B_j$ have one parity.
+The Lean proof also obtains equal sizes directly. The smaller and
+larger roots separately give orthogonal sign vectors on each side,
+so $n\le2\min(|X|,|Y|)$.
+
+\newpage
+% page | Counting the quadratic planes
+% proof A57.quadratic_order A57.Signs.Sides.orders A57.Signs.Sides.at_most_ten A57.Signs.Sides.four_dvd A57.Signs.Sides.not_single
+% proof A57.Signs.Sides.triple_parity A57.Signs.Sides.spectral_int A57.Signs.Sides.rows_int A57.four_dvd_agreement
+% proof A57.Signs.Sides.few A57.Signs.Sides.triple_parity A57.Signs.Sides.opposite
+% proof A57.Signs.Sides.at_most_ten A57.Signs.Sides.few A57.Signs.Sides.same_plane A57.Signs.Sides.coeff_abs
+\pstart{Counting the quadratic planes}{Why a class of size four modulo eight has size four}
+\tightpage
+
+Assume $m\equiv4\bmod8$. For distinct $u,v,w$ in $X$, let $J$ consist
+of the columns in which all three signs agree. The three-row identity
+on page 121 gives $|J|=m/4$, an odd number. Weight that identity by
+$x_j$. Since $\sum_j x_j=\tr F=0$, the expression for $mF$ gives
+\[
+     \frac m4\,(F_{uv}+F_{uw}+F_{vw})=\sum_{j\in J}x_j .
+\]
+Every triple therefore spans a number of edges of parity $\pi$.
+
+\heading{At most two exceptional columns per side}
+Fix $u$ and put $r_v=F_{uv}$ for $v\ne u$, $r_u=\pi$. Then
+$F_{vw}\equiv \pi+r_v+r_w\pmod2$ for distinct $v,w$. If $\pi=0$
+the graph on $X$ is complete bipartite for this partition, possibly
+empty. If $\pi=1$ it is the union of two cliques, allowing an empty
+part.
+
+For example, when $\pi=1$, two vertices lie in the same part exactly
+when they are adjacent or equal. In both cases the rows of $F+\pi I$
+are identical within each part. Hence every $s_j$
+with $x_j\ne-\pi$ is constant on each part. These vectors belong to
+a space of dimension at most two, so at most two mutually orthogonal
+columns are exceptional. The same proof on $Y$ gives a value $y_*$ with
+at most two exceptions.
+
+\heading{The remaining planes}
+At least $m-4$ planes have the same two diagonal entries $-\pi,y_*$.
+Their polynomials
+\[
+                    (z+\pi)(z-y_*)-B_j^2
+\]
+must be distinct by simplicity. The numbers $|B_j|$ have one parity
+and lie between zero and $m$, by $Ct_j=B_js_j$. Thus
+$m-4\le m/2+1$, so $m\le10$. The congruence forces $m=4$.
+This proves Theorem Z.\done
+
+\slab{For instance, $24$ vertices would give $m=12$ in Theorem Z
+or $m=6$ in the quartic case of Theorem Y. Both are impossible.
+Other state counts or lower-degree eigenvalues are outside these
+two exclusions. The general order-$24$ question remains open.}

@@ -52,7 +52,7 @@ def verify():
     for folder in ("math", "A57", "Witness"):
         srcs.extend(sorted(Path(folder).rglob("*.lean")))
     modules = {str(p.with_suffix("")).replace(os.sep, "."): p for p in srcs}
-    check(len(modules) == len(srcs) == 561, "Expected 561 project modules")
+    check(len(modules) == len(srcs) == 577, "Expected 577 project modules")
     tools = [Path(p) for p in ("Audit.lean", "DependencyAudit.lean", "Demo.lean",
                               "research/structure/Demo.lean", "examples/Checks.lean",
                               "examples/Calc.lean")]

@@ -52,7 +52,8 @@ theorem bent (w : Plane) (r : ℤ) :
   simp only [fourier,sum_zero,char,bend]
   ring
 
-def deltaAt (w : Plane) (z : Plane) (x y : X) : ℤ :=
+/-- The identity block at one displacement, for any number of new bits. -/
+def deltaAt {n : ℕ} (w z : Word n) (x y : X) : ℤ :=
   if x=y then (if z=w then 1 else 0) else 0
 
 def raise (S : Table X) (w z : Plane) (x y : X) :=
@@ -61,11 +62,11 @@ def raise (S : Table X) (w z : Plane) (x y : X) :=
 def next (a : X → ℤ) (w : Plane) (u : Plane × X) : ℤ :=
   2*bend u.1*a u.2-char u.1 w
 
-def carry (D : Table X) (z : Plane) (x y : X) :=
+def carry {n : ℕ} (D : Table X) (z : Word n) (x y : X) :=
   (if z = Word.zero _ then 1 else 0) * D x y
 
-theorem Reads.tip (F : Frame X) (w : Plane) :
-    Reads (F.extend 2) (shift (deltaAt w)) (fun u => char u.1 w) := by
+theorem Reads.tip {n : ℕ} (F : Frame X) (w : Word n) :
+    Reads (F.extend n) (shift (deltaAt w)) (fun u => char u.1 w) := by
   refine (Reads.shifted _ (fun z _ => if z=w then 1 else 0)
     (fun _ => Reads.diagonal F _)).congr ?_
   intro u
@@ -84,9 +85,9 @@ theorem Reads.raise {S : Table X} {a : X → ℤ}
   unfold next
   ring
 
-theorem Reads.carry {D : Table X} {d : X → ℤ} (h : Reads F D d) :
-    Reads (F.extend 2) (shift (A57.TwoLayer.carry D)) (fun u => d u.2) := by
-  refine (Reads.shifted _ (fun z u => (if z = Word.zero 2 then 1 else 0)*d u)
+theorem Reads.carry {n : ℕ} {D : Table X} {d : X → ℤ} (h : Reads F D d) :
+    Reads (F.extend n) (shift (A57.TwoLayer.carry D)) (fun u => d u.2) := by
+  refine (Reads.shifted _ (fun z u => (if z = Word.zero n then 1 else 0)*d u)
     (fun z => h.scale _)).congr ?_
   intro u
   simp [fourier,ite_mul,mul_ite,Word.symmetric u.1]

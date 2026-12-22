@@ -1,6 +1,6 @@
 Lean toolchain  leanprover/lean4:v4.33.0
 lake build Witness
-Build completed successfully (3963 jobs).
+Build completed successfully (3979 jobs).
 Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
 Mathlib commit  db584cd6d46c92f209a44c0f1c829460d327499d
 lake env lean A57/Walk.lean
@@ -35,6 +35,12 @@ lake env lean A57/Powers.lean
 A57/Powers.lean passed.
 lake env lean A57/Twelve.lean
 A57/Twelve.lean passed.
+lake env lean A57/Twenty.lean
+A57/Twenty.lean passed.
+lake env lean A57/Growth.lean
+A57/Growth.lean passed.
+lake env lean A57/Sixteen.lean
+A57/Sixteen.lean passed.
 lake env lean A57/Questions.lean
 A57/Questions.lean passed.
 lake env lean Witness.lean
@@ -52,6 +58,33 @@ lake env lean Audit.lean
 'A57.Questions.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Questions.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.Questions.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Questions.from_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Questions.quintuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.five_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.five_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Twenty.seed5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Twenty.direct5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Twelve.pathPrepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Twelve.pathCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Twelve.preparedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Twelve.rising_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.TwoLayer.open_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.TwoLayer.Seed.fold_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.TwoLayer.Seed.fold_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.TwoLayer.Seed.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Peak.states_lt_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.full_degree_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.quartic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.quadratic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.quadratic_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Peak.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Peak.sign_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Peak.equal_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.triple_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.at_most_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.Signs.Sides.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A57.four_dvd_of_sign_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 def SpectralMixing.modes.{u_1} : {V : Type u_1} →
   [inst : Fintype V] → [inst_1 : DecidableEq V] → {A : Matrix V V ℝ} → A.IsHermitian → SpectralMixing.Modes A :=
 fun {V} [Fintype V] [DecidableEq V] {A} hA =>
@@ -2462,14 +2495,15 @@ A57.TwoLayer.right_value (a b : Bool) :
   A57.Witness.Word.char (A57.TwoLayer.digits a b) A57.TwoLayer.right = A57.Witness.Signals.pm b
 A57.TwoLayer.bent (w : A57.TwoLayer.Plane) (r : ℤ) :
   A57.Witness.Word.fourier (fun z => A57.TwoLayer.bend z * (2 * r)) w = 2 * (2 * A57.TwoLayer.bend w * r)
-A57.TwoLayer.Reads.tip {X : Type} [Fintype X] [DecidableEq X] (F : A57.TwoLayer.Frame X) (w : A57.TwoLayer.Plane) :
-  A57.TwoLayer.Reads (F.extend 2) (A57.TwoLayer.shift (A57.TwoLayer.deltaAt w)) fun u => u.1.char w
+A57.TwoLayer.Reads.tip {X : Type} [Fintype X] [DecidableEq X] {n : ℕ} (F : A57.TwoLayer.Frame X)
+  (w : A57.Witness.Word n) :
+  A57.TwoLayer.Reads (F.extend n) (A57.TwoLayer.shift (A57.TwoLayer.deltaAt w)) fun u => u.1.char w
 A57.TwoLayer.Reads.raise {X : Type} [Fintype X] [DecidableEq X] {F : A57.TwoLayer.Frame X} {S : A57.TwoLayer.Table X}
   {a : X → ℤ} (h : A57.TwoLayer.Reads F S fun u => 2 * a u) (w : A57.TwoLayer.Plane) :
   A57.TwoLayer.Reads (F.extend 2) (A57.TwoLayer.shift (A57.TwoLayer.raise S w)) fun u => 2 * A57.TwoLayer.next a w u
-A57.TwoLayer.Reads.carry {X : Type} [Fintype X] [DecidableEq X] {F : A57.TwoLayer.Frame X} {D : A57.TwoLayer.Table X}
-  {d : X → ℤ} (h : A57.TwoLayer.Reads F D d) :
-  A57.TwoLayer.Reads (F.extend 2) (A57.TwoLayer.shift (A57.TwoLayer.carry D)) fun u => d u.2
+A57.TwoLayer.Reads.carry {X : Type} [Fintype X] [DecidableEq X] {F : A57.TwoLayer.Frame X} {n : ℕ}
+  {D : A57.TwoLayer.Table X} {d : X → ℤ} (h : A57.TwoLayer.Reads F D d) :
+  A57.TwoLayer.Reads (F.extend n) (A57.TwoLayer.shift (A57.TwoLayer.carry D)) fun u => d u.2
 A57.Twelve.Code.action {X : Type} [Fintype X] [DecidableEq X] {n : ℕ} (H : A57.Witness.Hadamard X)
   (L : A57.Twelve.Code n X) :
   A57.TwoLayer.Reads (A57.Twelve.Code.frame H n) (A57.Twelve.Code.raw H L) fun u => 2 * A57.Twelve.Code.wave H.q L u
@@ -2603,9 +2637,9 @@ A57.TwoLayer.Reads.shifted {X : Type} [Fintype X] [DecidableEq X] {F : A57.TwoLa
   A57.TwoLayer.Reads (F.extend n) (A57.TwoLayer.shift S) fun u => A57.Witness.Word.fourier (fun z => a z u.2) u.1
 A57.TwoLayer.Sym.shifted {X : Type} {n : ℕ} {S : A57.Witness.Word n → A57.TwoLayer.Table X}
   (h : ∀ (z : A57.Witness.Word n), A57.TwoLayer.Sym (S z)) : A57.TwoLayer.Sym (A57.TwoLayer.shift S)
-A57.TwoLayer.range {w d p : ℤ} (hw : w = 4 ∨ w = 6) (hd : A57.TwoLayer.Short w d) (hp : A57.TwoLayer.Possible p) :
-  (d + p) % 2 = 1 ∧ ((d + p) ^ 2 = 1 ∨ (d + p) ^ 2 = 9 ∨ (d + p) ^ 2 = 25 ∨ (d + p) ^ 2 = 49)
-A57.TwoLayer.decode {w a b d p x y z q : ℤ} (hw : w = 4 ∨ w = 6) (ha : a % 2 = 1) (hb : b % 4 = (p + 2) % 4)
+A57.TwoLayer.range {w d p : ℤ} (hw : A57.TwoLayer.Wide w) (hd : A57.TwoLayer.Short w d) (hp : A57.TwoLayer.Possible p) :
+  (d + p) % 2 = 1 ∧ ((d + p) ^ 2 = 1 ∨ (d + p) ^ 2 = w ^ 2 - 2 * w + 1 ∨ (d + p) ^ 2 = w ^ 2 + 2 * w + 1)
+A57.TwoLayer.decode {w a b d p x y z q : ℤ} (hw : A57.TwoLayer.Wide w) (ha : a % 2 = 1) (hb : b % 4 = (p + 2) % 4)
   (hd : A57.TwoLayer.Short w d) (hp : A57.TwoLayer.Possible p) (hx : x % 2 = 1) (hy : y % 4 = (q + 2) % 4)
   (hz : A57.TwoLayer.Short w z) (hq : A57.TwoLayer.Possible q)
   (he : A57.TwoLayer.key a b (d + p) = A57.TwoLayer.key x y (z + q)) : a = x ∧ b = y ∧ d = z
@@ -2726,7 +2760,7 @@ A57.Twelve.seed4 : A57.Twelve.seedTest 6 A57.Twelve.seed4L A57.Twelve.seed4M A57
 'A57.TwoLayer.Reads.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.TwoLayer.Reads.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.TwoLayer.Sym.shifted' depends on axioms: [propext]
-'A57.TwoLayer.range' depends on axioms: [propext]
+'A57.TwoLayer.range' depends on axioms: [propext, Quot.sound]
 'A57.TwoLayer.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A57.TwoLayer.possible' depends on axioms: [propext]
 'A57.TwoLayer.next_mod' depends on axioms: [propext, Quot.sound]
@@ -7408,7 +7442,23 @@ auditing A57.Twelve.Table13
 auditing A57.Twelve.Table14
 auditing A57.Twelve.Initial
 auditing A57.Twelve
+auditing A57.Twelve.Path
+auditing Witness.Twenty
+auditing A57.Twenty.Table05
+auditing A57.TwoLayer.Fold
+auditing A57.TwoLayer.Orders
+auditing A57.Twenty
+auditing A57.Growth
 auditing A57.Questions
+auditing A57.Sixteen.Rows
+auditing A57.Sixteen.Frame
+auditing A57.Sixteen.Halves
+auditing A57.Sixteen.Blocks
+auditing A57.Sixteen.Triple
+auditing A57.Sixteen.Count
+auditing A57.Sixteen.Classes
+auditing A57.Sixteen.Degree
+auditing A57.Sixteen
 auditing Witness.Axis
 auditing Witness.Mirrors
 auditing Witness.Routes
@@ -7442,8 +7492,219 @@ auditing Witness.OddFactors
 auditing Witness.Distinct
 auditing Witness.Exponents
 auditing Witness
-Checked 11460 declarations in 561 modules.
-All 1598 named axiom checks and all 561 module scans passed.
+Checked 11766 declarations in 577 modules.
+All 1625 named axiom checks and all 577 module scans passed.
+lake env lean --run DependencyAudit.lean
+Lean 4.33.0
+Init declaration matches propext
+Init declaration matches Classical.choice
+Init declaration matches Quot.sound
+Identical generated proof in math.MixingPatterns: SpectralMixing.averageMixing.eq_1
+Identical generated proof in A57.Distance: SpectralMixing.averageMixing.congr_simp
+Identical generated proof in A57.Sizes.Differences: SpectralMixing.timeAverage.congr_simp
+Identical generated proof in Witness.FourTypes: SpectralMixing.timeAverage.congr_simp
+Identical generated proof in A57.Spin.Translate: A57.Witness.Flat.walsh.eq_1
+Project: 577 modules, 11761 declarations, 8258 theorems
+Questions.tex: checked 59 theorem references and 107 proof links on 11 pages.
+Structure.tex: checked 156 theorem references and 293 proof links on 32 pages.
+Construction.tex: checked 44 theorem references and 81 proof links on 12 pages.
+A57.tex: checked 15 theorem references and 34 proof links on 6 pages.
+Boundary.tex: checked 25 theorem references and 35 proof links on 8 pages.
+examples/Symmetry.tex: checked 12 theorem references and 28 proof links on 3 pages.
+examples/Quartic.tex: checked 21 theorem references and 46 proof links on 7 pages.
+examples/Witness.tex: checked 9 theorem references and 21 proof links on 2 pages.
+examples/Hadamard.tex: checked 25 theorem references and 59 proof links on 8 pages.
+examples/Repeated.tex: checked 24 theorem references and 65 proof links on 7 pages.
+examples/Hankel.tex: checked 16 theorem references and 36 proof links on 4 pages.
+examples/Gap.tex: checked 12 theorem references and 31 proof links on 3 pages.
+examples/Joint.tex: checked 22 theorem references and 59 proof links on 8 pages.
+examples/Many.tex: checked 29 theorem references and 74 proof links on 9 pages.
+examples/Sizes.tex: checked 18 theorem references and 56 proof links on 6 pages.
+examples/jepa-Parity.tex: checked 17 theorem references and 36 proof links on 4 pages.
+examples/jepa-Peak.tex: checked 18 theorem references and 41 proof links on 4 pages.
+examples/jepa-Triple.tex: checked 35 theorem references and 78 proof links on 7 pages.
+examples/jepa-Spin.tex: checked 51 theorem references and 92 proof links on 15 pages.
+examples/jepa-Parts.tex: checked 21 theorem references and 65 proof links on 4 pages.
+examples/jepa-Lift.tex: checked 20 theorem references and 60 proof links on 5 pages.
+examples/jepa-Powers.tex: checked 15 theorem references and 54 proof links on 4 pages.
+examples/jepa-Twelve.tex: checked 20 theorem references and 64 proof links on 4 pages.
+examples/jepa-Twenty.tex: checked 10 theorem references and 28 proof links on 2 pages.
+examples/jepa-Sixteen.tex: checked 15 theorem references and 35 proof links on 3 pages.
+A57.classification: 47136 reachable constants, 35270 theorems, 9608 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.pencil_classification: 47166 reachable constants, 35296 theorems, 9612 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.unlabelled_classification: 47175 reachable constants, 35295 theorems, 9622 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.primitive_time_rank: 45858 reachable constants, 34279 theorems, 9366 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.exact_classification: 47755 reachable constants, 35740 theorems, 9746 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.exact_outputs: 47758 reachable constants, 35743 theorems, 9746 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.enumeration_walk: 47764 reachable constants, 35749 theorems, 9746 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.primitive_walk: 45883 reachable constants, 34300 theorems, 9369 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+Code parameters, rules and transport have no graph or average-mixing dependency.
+The pencil uses no modes, common frame or compressed rules.
+The finite enumeration uses rational arithmetic with no Real, graph, abstract table or mixing target.
+Generated recursion helpers outside replay: 53
+The structural data, tests, output matrices and comparison use no graph, mixing, modes, old integer tables or signed patterns.
+The scalar screen and pool formulas precede any subgroup choice. The scalar list does not call the earlier pool search.
+Rational listing and charge use no Real, graph, spectrum, mixing target, earlier enumeration or abstract catalogue.
+The word count, subgroup selection, canonical tables and labelled total use no graph, frame, mixing target or previous search.
+Rational count uses no Real, graph, spectrum, mixing target, output matrix or previous enumeration.
+The counts, constructions and new order restrictions exclude the old occurrence coefficient, listing bound, sign-rigidity and four-block estimates.
+The order formula uses integer determinants and arithmetic. No graph, binary input sum, search, polynomial ring, rank, Real or spectrum is used in its definition.
+A57.Questions.four_and_four: 47680 reachable constants, 35580 theorems, 9826 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Questions.beyond_cycle: 47057 reachable constants, 35165 theorems, 9654 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Questions.orders: 50363 reachable constants, 37698 theorems, 10338 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.five_orders: 48262 reachable constants, 36069 theorems, 9927 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.quartic_order: 48451 reachable constants, 36295 theorems, 9879 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.quadratic_classes: 46613 reachable constants, 34843 theorems, 9528 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.quadratic_order: 46785 reachable constants, 35002 theorems, 9541 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.four_state_powers: 48122 reachable constants, 35965 theorems, 9869 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.three_orders: 48195 reachable constants, 36026 theorems, 9903 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.powers_of_two: 48140 reachable constants, 36006 theorems, 9872 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.power_orders: 48201 reachable constants, 36058 theorems, 9881 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.odd_lift: 49917 reachable constants, 37448 theorems, 10159 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.spanning_permutation: 47233 reachable constants, 35351 theorems, 9628 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.bipartite_odd: 48566 reachable constants, 36402 theorems, 9882 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.odd_cover: 47238 reachable constants, 35356 theorems, 9628 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.prescribed_states: 56684 reachable constants, 43052 theorems, 11221 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.many_orders: 57083 reachable constants, 43395 theorems, 11277 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.odd_states: 55357 reachable constants, 41848 theorems, 11102 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.full_degree_even: 53360 reachable constants, 40240 theorems, 10766 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.binary_rank: 50865 reachable constants, 38243 theorems, 10301 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.odd_spectrum: 49236 reachable constants, 36942 theorems, 9998 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.which_orders: 46977 reachable constants, 35117 theorems, 9618 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.order_count: 46973 reachable constants, 35113 theorems, 9618 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Sizes.shortcut: 48401 reachable constants, 36236 theorems, 9889 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.repeated_gap: 47328 reachable constants, 35380 theorems, 9690 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.repeated_endpoint: 47118 reachable constants, 35212 theorems, 9651 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.symmetry_order: 49901 reachable constants, 37429 theorems, 10154 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.two_state_order: 46769 reachable constants, 34949 theorems, 9567 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.repeated_order: 46947 reachable constants, 35099 theorems, 9595 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Hankel.top_eq: 47308 reachable constants, 35330 theorems, 9726 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Hankel.criterion: 47387 reachable constants, 35390 theorems, 9744 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Hankel.labelled_count: 47354 reachable constants, 35365 theorems, 9737 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Boundary.unmarked_count: 46184 reachable constants, 34495 theorems, 9463 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Boundary.automorphism_count: 46175 reachable constants, 34489 theorems, 9460 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Boundary.labelled_graphs: 46233 reachable constants, 34532 theorems, 9473 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.repeated_orders: 47057 reachable constants, 35165 theorems, 9654 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.four_state_bound: 49007 reachable constants, 36645 theorems, 10038 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.four_state_asymptotic: 49011 reachable constants, 36656 theorems, 10035 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.four_state_count: 49835 reachable constants, 37340 theorems, 10169 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.four_state_orders: 48701 reachable constants, 36419 theorems, 9976 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Witness.Base.hadamard: 47512 reachable constants, 35497 theorems, 9737 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.four_state_witness: 47657 reachable constants, 35561 theorems, 9822 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Boundary.criterion: 46210 reachable constants, 34521 theorems, 9462 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Boundary.labelled_count: 46177 reachable constants, 34495 theorems, 9456 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Boundary.Data.marked_classes: 21095 reachable constants, 14136 theorems, 5535 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.scalar_outputs: 48281 reachable constants, 36146 theorems, 9848 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.factors: 48518 reachable constants, 36308 theorems, 9918 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.Seed.determines: 18456 reachable constants, 12121 theorems, 4960 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.scalarList_eq: 48129 reachable constants, 36038 theorems, 9811 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.listing: 49031 reachable constants, 36733 theorems, 9999 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.FourFrame.extracted: 46708 reachable constants, 34890 theorems, 9588 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.FourFrame.atoms: 19538 reachable constants, 12976 theorems, 5196 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.arbitrary_basis: 47584 reachable constants, 35610 theorems, 9698 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.FourFrame.cycle_bases: 47731 reachable constants, 35718 theorems, 9736 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.FourFrame.coefficient_both: 13752 reachable constants, 8818 theorems, 3807 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.catalogue: 49760 reachable constants, 37301 theorems, 10152 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Compute.listed_eq: 48656 reachable constants, 36429 theorems, 9933 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Compute.work_bound: 35599 reachable constants, 25700 theorems, 7945 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.basis_criterion: 47506 reachable constants, 35556 theorems, 9674 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.physical: 47569 reachable constants, 35601 theorems, 9692 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.Packet.bijection: 47615 reachable constants, 35629 theorems, 9709 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.independent_signs: 47137 reachable constants, 35273 theorems, 9602 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.trace_average: 47067 reachable constants, 35244 theorems, 9571 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.field_iso_iff: 47258 reachable constants, 35400 theorems, 9606 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.family_iff: 47322 reachable constants, 35446 theorems, 9624 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.eigenvalue_degree: 48382 reachable constants, 36193 theorems, 9897 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.order_dvd_level: 47671 reachable constants, 35677 theorems, 9718 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.balance: 51227 reachable constants, 38533 theorems, 10366 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A57.Order.RootCode.class_levels: 51203 reachable constants, 38513 theorems, 10362 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+All project declarations, including generated code: 73350 reachable constants, 55453 theorems, 15074 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+All project theorem roots: 72800 reachable constants, 55452 theorems, 14558 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+No project theorem depends on partial or unsafe code.
+11708 safe project roots: 73297 reachable constants, 55453 theorems, 15021 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+Replaying in an empty kernel, trust level 0
+All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
+Replay verified every one of 73297 declarations.
 lake env leanchecker -v math A57 Witness
 replaying Witness.Addressing
 replaying Witness.Words
@@ -7582,6 +7843,7 @@ replaying Witness.Hadamard
 replaying Witness.Cube
 replaying Witness.Slots
 replaying Witness.Traces
+replaying Witness.Twenty
 replaying Witness.Chunks
 replaying Witness.Totals
 replaying Witness.Crossings
@@ -7768,6 +8030,14 @@ replaying A57.Symmetry
 replaying A57.Trace
 replaying A57.Seeds
 replaying A57.Sizes
+replaying A57.Sixteen.Count
+replaying A57.Sixteen.Classes
+replaying A57.Sixteen.Rows
+replaying A57.Sixteen.Frame
+replaying A57.Sixteen.Degree
+replaying A57.Sixteen.Halves
+replaying A57.Sixteen.Blocks
+replaying A57.Sixteen.Triple
 replaying A57.Discriminant
 replaying A57.Parts.Account
 replaying A57.Parts.Color
@@ -7789,6 +8059,8 @@ replaying A57.Parts.Nonintegral
 replaying A57.Parts.Three
 replaying A57.Families
 replaying A57.Obstruction
+replaying A57.Growth
+replaying A57.Twenty.Table05
 replaying A57.RationalAlgebra
 replaying A57.Diagram
 replaying A57.Lift
@@ -7823,6 +8095,7 @@ replaying A57.Powers
 replaying A57.Statement
 replaying A57.Perp
 replaying A57.TwoLayer.Roots
+replaying A57.TwoLayer.Fold
 replaying A57.TwoLayer.Recover
 replaying A57.TwoLayer.Spectrum
 replaying A57.TwoLayer.Relabel
@@ -7832,6 +8105,7 @@ replaying A57.TwoLayer.Block
 replaying A57.TwoLayer.Graph
 replaying A57.TwoLayer.Edges
 replaying A57.TwoLayer.States
+replaying A57.TwoLayer.Orders
 replaying A57.TwoLayer.Finish
 replaying A57.TwoLayer.Read
 replaying A57.TwoLayer.Actual
@@ -7914,6 +8188,7 @@ replaying A57.Lift.Shift
 replaying A57.Lift.Corner
 replaying A57.Lift.Disjoint
 replaying A57.Lift.Normalize
+replaying A57.Twelve.Path
 replaying A57.Twelve.Mark
 replaying A57.Twelve.Initial
 replaying A57.Twelve.Lists
@@ -7972,10 +8247,12 @@ replaying A57.Triple.Single
 replaying A57.Triple.Wedge
 replaying A57.Triple.Impossible
 replaying A57.Triple.Patterns
+replaying A57.Twenty
 replaying A57.Packets
 replaying A57.FourKey
 replaying A57.RootInverse
 replaying A57.SeedPlaces
+replaying A57.Sixteen
 replaying A57
 replaying math.MixingPatterns
 replaying math.MixingExecute
@@ -8006,208 +8283,7 @@ replaying math.MixingFamilies
 replaying math.MixingAverage
 replaying math.MixingLayers
 replaying math.MixingMultiplicity
-All 561 module replays passed.
-lake env lean --run DependencyAudit.lean
-Lean 4.33.0
-Init declaration matches propext
-Init declaration matches Classical.choice
-Init declaration matches Quot.sound
-Identical generated proof in math.MixingPatterns: SpectralMixing.averageMixing.eq_1
-Identical generated proof in A57.Distance: SpectralMixing.averageMixing.congr_simp
-Identical generated proof in A57.Sizes.Differences: SpectralMixing.timeAverage.congr_simp
-Identical generated proof in Witness.FourTypes: SpectralMixing.timeAverage.congr_simp
-Identical generated proof in A57.Spin.Translate: A57.Witness.Flat.walsh.eq_1
-Project: 561 modules, 11455 declarations, 8007 theorems
-Questions.tex: checked 49 theorem references and 85 proof links on 11 pages.
-Structure.tex: checked 156 theorem references and 293 proof links on 32 pages.
-Construction.tex: checked 44 theorem references and 81 proof links on 12 pages.
-A57.tex: checked 15 theorem references and 34 proof links on 6 pages.
-Boundary.tex: checked 25 theorem references and 35 proof links on 8 pages.
-examples/Symmetry.tex: checked 12 theorem references and 28 proof links on 3 pages.
-examples/Quartic.tex: checked 21 theorem references and 46 proof links on 7 pages.
-examples/Witness.tex: checked 9 theorem references and 21 proof links on 2 pages.
-examples/Hadamard.tex: checked 25 theorem references and 59 proof links on 8 pages.
-examples/Repeated.tex: checked 24 theorem references and 65 proof links on 7 pages.
-examples/Hankel.tex: checked 16 theorem references and 36 proof links on 4 pages.
-examples/Gap.tex: checked 12 theorem references and 31 proof links on 3 pages.
-examples/Joint.tex: checked 22 theorem references and 59 proof links on 8 pages.
-examples/Many.tex: checked 29 theorem references and 74 proof links on 9 pages.
-examples/Sizes.tex: checked 18 theorem references and 56 proof links on 6 pages.
-examples/jepa-Parity.tex: checked 17 theorem references and 36 proof links on 4 pages.
-examples/jepa-Peak.tex: checked 18 theorem references and 41 proof links on 4 pages.
-examples/jepa-Triple.tex: checked 35 theorem references and 78 proof links on 7 pages.
-examples/jepa-Spin.tex: checked 51 theorem references and 92 proof links on 15 pages.
-examples/jepa-Parts.tex: checked 21 theorem references and 65 proof links on 4 pages.
-examples/jepa-Lift.tex: checked 20 theorem references and 60 proof links on 5 pages.
-examples/jepa-Powers.tex: checked 15 theorem references and 54 proof links on 4 pages.
-examples/jepa-Twelve.tex: checked 20 theorem references and 64 proof links on 4 pages.
-A57.classification: 47136 reachable constants, 35270 theorems, 9608 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.pencil_classification: 47166 reachable constants, 35296 theorems, 9612 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.unlabelled_classification: 47175 reachable constants, 35295 theorems, 9622 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.primitive_time_rank: 45858 reachable constants, 34279 theorems, 9366 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.exact_classification: 47755 reachable constants, 35740 theorems, 9746 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.exact_outputs: 47758 reachable constants, 35743 theorems, 9746 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.enumeration_walk: 47764 reachable constants, 35749 theorems, 9746 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.primitive_walk: 45883 reachable constants, 34300 theorems, 9369 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-Code parameters, rules and transport have no graph or average-mixing dependency.
-The pencil uses no modes, common frame or compressed rules.
-The finite enumeration uses rational arithmetic with no Real, graph, abstract table or mixing target.
-Generated recursion helpers outside replay: 51
-The structural data, tests, output matrices and comparison use no graph, mixing, modes, old integer tables or signed patterns.
-The scalar screen and pool formulas precede any subgroup choice. The scalar list does not call the earlier pool search.
-Rational listing and charge use no Real, graph, spectrum, mixing target, earlier enumeration or abstract catalogue.
-The word count, subgroup selection, canonical tables and labelled total use no graph, frame, mixing target or previous search.
-Rational count uses no Real, graph, spectrum, mixing target, output matrix or previous enumeration.
-The new counts and graph results exclude the old occurrence coefficient, listing bound, sign-rigidity and four-block estimates.
-The order formula uses integer determinants and arithmetic. No graph, binary input sum, search, polynomial ring, rank, Real or spectrum is used in its definition.
-A57.Questions.four_and_four: 47680 reachable constants, 35580 theorems, 9826 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Questions.beyond_cycle: 47057 reachable constants, 35165 theorems, 9654 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Questions.orders: 50225 reachable constants, 37602 theorems, 10296 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.four_state_powers: 48122 reachable constants, 35965 theorems, 9869 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.three_orders: 48171 reachable constants, 36004 theorems, 9901 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.powers_of_two: 48118 reachable constants, 35986 theorems, 9870 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.power_orders: 48179 reachable constants, 36038 theorems, 9879 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.odd_lift: 49917 reachable constants, 37448 theorems, 10159 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.spanning_permutation: 47233 reachable constants, 35351 theorems, 9628 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.bipartite_odd: 48566 reachable constants, 36402 theorems, 9882 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.odd_cover: 47238 reachable constants, 35356 theorems, 9628 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.prescribed_states: 56684 reachable constants, 43052 theorems, 11221 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.many_orders: 57083 reachable constants, 43395 theorems, 11277 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.odd_states: 55357 reachable constants, 41848 theorems, 11102 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.full_degree_even: 53360 reachable constants, 40240 theorems, 10766 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.binary_rank: 50865 reachable constants, 38243 theorems, 10301 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.odd_spectrum: 49236 reachable constants, 36942 theorems, 9998 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.which_orders: 46977 reachable constants, 35117 theorems, 9618 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.order_count: 46973 reachable constants, 35113 theorems, 9618 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Sizes.shortcut: 48401 reachable constants, 36236 theorems, 9889 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.repeated_gap: 47328 reachable constants, 35380 theorems, 9690 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.repeated_endpoint: 47118 reachable constants, 35212 theorems, 9651 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.symmetry_order: 49901 reachable constants, 37429 theorems, 10154 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.two_state_order: 46769 reachable constants, 34949 theorems, 9567 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.repeated_order: 46947 reachable constants, 35099 theorems, 9595 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Hankel.top_eq: 47308 reachable constants, 35330 theorems, 9726 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Hankel.criterion: 47387 reachable constants, 35390 theorems, 9744 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Hankel.labelled_count: 47354 reachable constants, 35365 theorems, 9737 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Boundary.unmarked_count: 46184 reachable constants, 34495 theorems, 9463 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Boundary.automorphism_count: 46175 reachable constants, 34489 theorems, 9460 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Boundary.labelled_graphs: 46233 reachable constants, 34532 theorems, 9473 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.repeated_orders: 47057 reachable constants, 35165 theorems, 9654 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.four_state_bound: 49007 reachable constants, 36645 theorems, 10038 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.four_state_asymptotic: 49011 reachable constants, 36656 theorems, 10035 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.four_state_count: 49835 reachable constants, 37340 theorems, 10169 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.four_state_orders: 48701 reachable constants, 36419 theorems, 9976 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Witness.Base.hadamard: 47512 reachable constants, 35497 theorems, 9737 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.four_state_witness: 47657 reachable constants, 35561 theorems, 9822 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Boundary.criterion: 46210 reachable constants, 34521 theorems, 9462 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Boundary.labelled_count: 46177 reachable constants, 34495 theorems, 9456 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Boundary.Data.marked_classes: 21095 reachable constants, 14136 theorems, 5535 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.scalar_outputs: 48281 reachable constants, 36146 theorems, 9848 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.factors: 48518 reachable constants, 36308 theorems, 9918 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.Seed.determines: 18456 reachable constants, 12121 theorems, 4960 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.scalarList_eq: 48129 reachable constants, 36038 theorems, 9811 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.listing: 49031 reachable constants, 36733 theorems, 9999 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.FourFrame.extracted: 46708 reachable constants, 34890 theorems, 9588 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.FourFrame.atoms: 19538 reachable constants, 12976 theorems, 5196 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.arbitrary_basis: 47584 reachable constants, 35610 theorems, 9698 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.FourFrame.cycle_bases: 47731 reachable constants, 35718 theorems, 9736 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.FourFrame.coefficient_both: 13752 reachable constants, 8818 theorems, 3807 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.catalogue: 49760 reachable constants, 37301 theorems, 10152 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Compute.listed_eq: 48656 reachable constants, 36429 theorems, 9933 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Compute.work_bound: 35599 reachable constants, 25700 theorems, 7945 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.basis_criterion: 47506 reachable constants, 35556 theorems, 9674 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.physical: 47569 reachable constants, 35601 theorems, 9692 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.Packet.bijection: 47615 reachable constants, 35629 theorems, 9709 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.RootCode.independent_signs: 47137 reachable constants, 35273 theorems, 9602 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.RootCode.trace_average: 47067 reachable constants, 35244 theorems, 9571 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.RootCode.field_iso_iff: 47258 reachable constants, 35400 theorems, 9606 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.RootCode.family_iff: 47322 reachable constants, 35446 theorems, 9624 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.eigenvalue_degree: 48382 reachable constants, 36193 theorems, 9897 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.order_dvd_level: 47671 reachable constants, 35677 theorems, 9718 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.RootCode.balance: 51227 reachable constants, 38533 theorems, 10366 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-A57.Order.RootCode.class_levels: 51203 reachable constants, 38513 theorems, 10362 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-All project declarations, including generated code: 73036 reachable constants, 55194 theorems, 15019 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-All project theorem roots: 72492 reachable constants, 55193 theorems, 14509 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-No project theorem depends on partial or unsafe code.
-11404 safe project roots: 72985 reachable constants, 55194 theorems, 14968 definitions
-  Axioms: #[propext, Classical.choice, Quot.sound]
-Replaying in an empty kernel, trust level 0
-All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
-Replay verified every one of 72985 declarations.
+All 577 module replays passed.
 lake env lean --run Demo.lean
 The entire enumerations at orders 0 and 1 are empty.
 Rejected all seven altered inputs.

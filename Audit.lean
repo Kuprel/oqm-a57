@@ -13,6 +13,34 @@ import Witness
 #print axioms A57.Questions.eventual
 #print axioms A57.Questions.orders
 
+#print axioms A57.Questions.from_table
+#print axioms A57.Questions.quintuple
+#print axioms A57.five_direct
+#print axioms A57.five_orders
+#print axioms A57.Twenty.seed5
+#print axioms A57.Twenty.direct5
+#print axioms A57.Twelve.pathPrepared
+#print axioms A57.Twelve.pathCertified
+#print axioms A57.Twelve.preparedAt
+#print axioms A57.Twelve.rising_inj
+#print axioms A57.TwoLayer.open_key
+#print axioms A57.TwoLayer.Seed.fold_core
+#print axioms A57.TwoLayer.Seed.fold_injective
+#print axioms A57.TwoLayer.Seed.series
+#print axioms A57.Peak.states_lt_order
+#print axioms A57.full_degree_order
+#print axioms A57.quartic_order
+#print axioms A57.quadratic_order
+#print axioms A57.quadratic_classes
+#print axioms A57.Peak.resolution
+#print axioms A57.Peak.sign_rows
+#print axioms A57.Peak.equal_classes
+#print axioms A57.Signs.Sides.halves
+#print axioms A57.Signs.Sides.triple_parity
+#print axioms A57.Signs.Sides.at_most_ten
+#print axioms A57.Signs.Sides.orders
+#print axioms A57.four_dvd_of_sign_rows
+
 #print SpectralMixing.modes
 #print SpectralMixing.Modes.proj
 #print SpectralMixing.Modes.mixing
@@ -3342,5 +3370,5 @@ run_cmd do
       for a in ← collectAxioms n do
         unless #[``propext, ``Classical.choice, ``Quot.sound].contains a do
           throwError "{n} depends on {a}"
-  if nMods != 561 || nDecls == 0 then throwError "Wrong project module count or empty audit"
+  if nMods != 577 || nDecls == 0 then throwError "Wrong project module count or empty audit"
   IO.println s!"Checked {nDecls} declarations in {nMods} modules."

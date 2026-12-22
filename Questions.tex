@@ -42,8 +42,8 @@
 A graph can have a rank-two average mixing matrix and four different rows.
 In one example every adjacency eigenvalue has degree four over $\Q$.
 We also construct regular graphs with repeated eigenvalues at infinitely
-many orders. Both constructions use the same observation about the
-squares of eigenvector entries.
+many orders. A separate construction gives graphs on $1280,2560,5120,\ldots$
+vertices. We prove restrictions on the orders for two and four states.
 
 \heading{The problem}
 Let $A$ be the adjacency matrix of a finite connected simple undirected
@@ -72,8 +72,8 @@ Is $C_4$ the only graph with a repeated eigenvalue? &
 $k\ge51$ (pp.~4--6).\\[3pt]
 Which orders work? &
 \textbf{Partial answer.} Every power of two from four, every
-$3\cdot2^k$ from 192 and every fixed odd part times a sufficiently
-large power of two work (pp.~7--10).\\
+$3\cdot2^k$ from 192 and every $5\cdot2^k$ from 1280.
+Each odd part works for all sufficiently large exponents (pp.~7--10).\\
 \bottomrule
 \end{tabular}
 
@@ -379,88 +379,87 @@ Page 2 gives rank two and two states.\done
 
 \newpage
 % page | Question 4 · A shared construction
+% proof A57.Questions.from_table A57.TwoLayer.Seed.series A57.Questions.count_test
 % proof A57.Questions.binary A57.power_orders
 % proof A57.Questions.triple A57.three_orders
+% proof A57.Questions.quintuple A57.five_orders
 % proof A57.powers_of_two A57.TwoLayer.Board.realization A57.TwoLayer.Seed.injective
 % proof A57.three_orders A57.TwoLayer.Board.realization A57.TwoLayer.Seed.injective
 % proof A57.TwoLayer.Board.quadratic A57.TwoLayer.degree_of_block A57.TwoLayer.Board.irrational
-% proof A57.TwoLayer.Seed.injective A57.TwoLayer.decode
-\titleline{A single construction for two families}
-\claim{\lead{Theorem 3.} The powers of two that work are exactly $2^k$
-for $k\ge2$. Every $3\cdot2^k$ with $k\ge6$ also works. At each such
-order we construct a graph with two equal-sized state classes distinguished
-by degree and with every adjacency eigenvalue simple and quadratic.}
+% proof A57.TwoLayer.Seed.series A57.TwoLayer.Seed.injective A57.TwoLayer.Seed.fold_injective A57.TwoLayer.Board.actual
+% proof A57.TwoLayer.Seed.fold_injective A57.TwoLayer.open_key A57.TwoLayer.Seed.fold_core
+\titleline{Three families from two layers}
+\claim{\lead{Theorem 3.} The powers of two that work are exactly $2^k$ for
+$k\ge2$. Every $3\cdot2^k$ for $k\ge6$ and every $5\cdot2^k$ for $k\ge8$
+also work. Our examples have two equally large state classes distinguished
+by degree. All eigenvalues are simple and quadratic over $\Q$.}
 
-On one or two vertices the connected graph has average rank one. For the
-positive cases take two layers. Write $F,C$ for internal adjacency matrices
-and $G$ for a symmetric cross matrix. In a common flat basis with constant
-column, denote their eigenvalues by $a,a+\delta,b$, respectively.
-
-\heading{A test on each column}
-Require $a,b,\delta$ integral, $b,\delta$ odd and the pairs
+The connected graphs on one or two vertices have rank one. For the
+constructions take two layers with internal adjacency matrices $F,C$ and
+symmetric cross matrix $G$. In a common flat basis with a constant column,
+let $a,a+\delta,b$ be their respective eigenvalues. Require integers with
+$b,\delta$ odd and distinct pairs
 \[
-                (2a+\delta,\ \delta^2+4b^2)
+                   (2a+\delta,\ \delta^2+4b^2)
 \]
-distinct across columns. These are the trace and discriminant of the block.
-The discriminant is $5\bmod8$, so the quadratic is irreducible. Different
-pairs give disjoint spectra. Both coordinates of every eigenvector are
-nonzero since $b\ne0$. Thus its full rank-one projection never vanishes,
-which implies connectivity. In the constant column $\delta\ne0$ separates
-the degrees. Page 2 proves the rank and state claims.
+across the columns. Each pair gives a trace and a discriminant $5\bmod8$,
+so the quadratics are irreducible and disjoint. Since $b\ne0$, each simple
+eigenvector has full support, implying connectivity. The constant column
+has $\delta\ne0$, so the degrees differ. Page 2 gives the states and rank.
 
-\lead{Example.} The first row of the table on page 8 gives the path on
-four vertices. Here $F=0$, $G=I$ and $C$ swaps the two labels. The
-constant and alternating columns give $(a,b,\delta)=(0,1,\pm1)$.
-The two quadratics $x^2-x-1$ and $x^2+x-1$ have no common root.
+\heading{One table gives orders $4m,8m,16m,\ldots$}
+Take symmetric sign matrices $S,T,R$ of even size $m$ with diagonal one
+and a common flat basis as above. Put $D=(S-R)/2$. Suppose $S,T,D$ have
+eigenvalues $2A,2B,d$ with $A,B$ odd, $2|A|<m$, $d\in\{0,\pm h\}$ and
+all triples distinct. We use $h=4,6,10$, respectively.
 
-\heading{One induction for both families}
-Begin with symmetric sign matrices $S,T,R$ of even size $m$, each with
-diagonal one and diagonalized by the same flat basis with a constant column. Put $D=(S-R)/2$. Suppose $S,T,D$ have eigenvalues $2A,2B,d$
-with $A,B$ odd, $|A|<m/2$, $d\in\{0,\pm h\}$ and all triples distinct.
-Use $h=4$ for powers of two and $h=6$ for the other family.
+\lead{Add two bits.} For new displacement $ij$ multiply $S,T$ by $(-1)^{ij}$.
+Reverse the diagonal of that copy of $S$ at $10$ and of $T$ at $01$.
+Keep $D$ only at $00$. At frequency $uv$ put $p=(-1)^u,q=(-1)^v,t=(-1)^{uv}$.
+The new triple $(2tA-p,2tB-q,d)$ recovers $p,q$ modulo four, then
+$A,B,d$. Its first entry has magnitude below $m$. This gives a new
+starting table on $4m$ labels.
 
-Add two bits to each label. At new displacement $(i,j)$ multiply $S,T$ by
-$(-1)^{ij}$. At $10$ reverse the diagonal of that copy of $S$, and at
-$01$ reverse that of $T$. Keep $D$ only at $00$. This gives $S',T',D'$.
-Then $R'=S'-2D'$ is again a sign matrix. At new frequency $(u,v)$ let
-$p=(-1)^u,q=(-1)^v,s=(-1)^{uv}$. The triple becomes
-\[
-             (A',B',d')=(2sA-p,\,2sB-q,\,d).
-\]
-Modulo four the first two entries give $p,q$. Inverting recovers the old
-triple. Also $|A'|\le m-1$ since our starting sizes are even.
+\lead{Finish with one or two bits.} In the two-bit step add $I$ to the
+new difference at $01$. Alternatively, add just one bit, with diagonal
+blocks $S,T,D$ and off-diagonal blocks $2I-T,S-2I,I$, respectively.
+In both cases write the resulting tables as $S',T',D'$. Set
+$F=(J-S')/2$, $G=(J-T')/2$, $C=F+D'$. The added identity lies where
+$S'=1$, so $C$ stays binary and loopless.
 
-After any positive number of steps let $Y$ flip the second of the two
-bits just added (displacement $01$). Use the all-ones matrix $J$ to set
-\[
-              F=(J-S')/2,\qquad G=(J-T')/2,\qquad C=F+D'+Y .
-\]
-On its support $D'$ toggles a bit. On $Y$ the entry of $F$ is zero.
-The supports are disjoint and both internal diagonals are zero.
+\heading{Recovering the column}
+Write $2A',2B'$ for the new sign eigenvalues. If the new tables have
+size $M$, set $L=M/2$ on the constant column and zero elsewhere.
+Then $a=L-A'$, $b=L-B'$ are odd and $\delta=d+s$, where $s=q$ or the new
+one-bit sign. The trace gives $\delta\bmod4$ and the discriminant minus
+four gives $\delta^2\bmod32$. For fixed $h$ this recovers $\delta$, hence
+$d,s,a,|b|$. In the two-bit case $b\equiv s-2\bmod4$ fixes its sign
+and $a>m$ detects the constant column.
+
+In the one-bit case $A'=A-s(B-1)$ and $B'=B+s(A-1)$. For two
+nonconstant columns $u,v$ giving the same pair, opposite signs for $b$
+would give $A_u+sB_v=1$, impossible by parity. Equal signs recover the
+old triple. The bound on $A$ and parity separate the constant column
+(supplement, p.~119). Thus after $r$ growth steps we can finish at
+$m2^{2+2r}$ or $m2^{3+2r}$, covering every exponent from two.
 
 \newpage
 % page | Question 4 · The starting matrices
+% proof A57.five_orders A57.five_direct A57.Twenty.seed5 A57.TwoLayer.Seed.series
+% proof A57.five_direct A57.Twenty.direct5 A57.Twelve.pathCertified A57.Witness.Twenty.inner
+% proof A57.Twelve.pathPrepared A57.Twelve.rising_inj A57.Twelve.preparedAt
 % proof A57.powers_of_two A57.Powers.panels A57.Powers.Ready.achieved
 % proof A57.Powers.initial A57.Powers.start4 A57.Powers.start5
 % proof A57.three_orders A57.Twelve.available A57.Twelve.started A57.Twelve.direct3 A57.Twelve.direct4 A57.Twelve.seed3 A57.Twelve.seed4
-\titleline{Why the induction works}
-Write $H=2m$ at the constant column of the new basis and $H=0$ elsewhere.
-Then $a=H-A'$, $b=H-B'$ and $\delta=d+q$ are odd. The trace gives
-$\delta\bmod4$. Subtract four from the discriminant to get
-$\delta^2\bmod32$. The possible magnitudes $1,3,5,7$ have distinct
-squares modulo 32. The residue modulo four fixes the sign. Within each
-family $\delta$ determines $d,q$ uniquely.
+\titleline{Starting matrices for the three families}
+A direct row specifies $F,G,C$. A seed row specifies $S,T,R$. The
+binary labels are $n$-bit words, with displacements given by XOR.
 
-This gives $a$ and $b^2$. Since $b\equiv q-2\bmod4$ we know $b$ as well.
-The bound $|A'|<m$ shows $a>m$ exactly when $H=2m$. We recover the triple
-and thus the whole column. This proves the test on page 7.
-
-\heading{Starting data for $2^k$}
-On $n$-bit words, bit $j$ of a mask, starting at the low bit, gives the
-entry at displacement $j$. The first five rows supply $F,G,C$ directly.
-In the final two rows turn the three masks into $S,T,R$ by replacing
-each bit $x$ by $1-2x$.
+\heading{Powers of two}
+Read bit $j$ of each integer at displacement $j$, starting at the
+low bit. For seeds replace each bit $x$ by $1-2x$.
 \begin{center}
+\small
 \begin{tabular}{@{}llrrr@{}}
 \toprule
 Use & $n$ & First & Second & Third\\
@@ -471,21 +470,22 @@ Direct &1&0&1&2\\
 &4&29964&5914&29138\\
 &5&789142978&161742372&727039244\\
 \midrule
-Induction &4&53830&36656&11590\\
+Seed &4&53830&36656&11590\\
 &5&1698375554&1815479788&1698420866\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\heading{Starting data for $3\cdot2^k$}
-Adjoin one of twelve labels. Use a Hadamard matrix of order 12 with
-first row and column all ones. Elsewhere entry $ij$ is positive exactly
-when $i-j\bmod11\in\{1,3,4,5,9\}$. Write its columns as $c_0,\ldots,c_{11}$.
-At each binary displacement a letter specifies
-$s c_j c_j^\top-2eI$. Upper and lower case give $s=1,-1$.
-Letters A--L give $j=0,\ldots,11$ with $e=0$, M--X the same with $e=s$.
-Read in increasing displacement order. Convert direct signs to bits by
-$x\mapsto(1-x)/2$.
+\heading{Three or five times a power of two}
+Adjoin a label from a Hadamard matrix of order $r=12$ or $20$. Its
+first row and column are ones. Elsewhere entry $ij$ is positive exactly
+when $i-j$ is a nonzero square modulo $r-1$. Write $c_j$ for column $j$,
+starting at zero. At each displacement use
+$\sigma c_jc_j^\top-2eI$. Upper and lower case give $\sigma=1,-1$.
+For direct rows convert signs to bits by $x\mapsto(1-x)/2$.
+
+\lead{Twelve columns.} Letters A--L specify $j=0,\ldots,11$ with $e=0$,
+and M--X repeat the indices with $e=\sigma$. Read left to right.
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{\quad}lll@{}}
@@ -494,15 +494,32 @@ Use & $n$ & First & Second & Third\\
 \midrule
 Direct &3&\code{DSssLNoW}&\code{trRJOUnx}&\code{rWIMUTnX}\\
 &4&\code{utqXTSFUhpoufItV}&\code{jrUqaomXuuluqWsV}&\code{JuTgUvQxnFmQMpnW}\\
-Induction &3&\code{DnJAQalo}&\code{nNnPRTwj}&\code{HrJGQalq}\\
+Seed &3&\code{DnJAQalo}&\code{nNnPRTwj}&\code{HrJGQalq}\\
 &4&\code{pVQBhSrLOCiNtMvS}&\code{HGpIMVVKhnWPOQbK}&\code{rVQBhSrLSCiTtQvS}\\
 \bottomrule
 \end{tabular}
 \end{center}
-Each letter acts on $c_l$ by $12s[j=l]-2e$. Walsh sums therefore check
-both tables by integer arithmetic, also verified in Lean. The direct rows
-start at 4 and 192 vertices respectively. Each induction multiplies the
-order by four, and the two starts cover both exponent parities.\done
+
+\lead{Twenty columns.} Use $n=5$. Letters A--T give $j=0,\ldots,19$.
+Set $e=\sigma$ where the corresponding bit of the hexadecimal mask is
+one, and zero elsewhere. Use $S,T,R_0$ directly and $S,T,R$ as a seed.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Table & Columns in displacement order & Mask\\
+\midrule
+$S$ & \code{KEOACqBnCtHpkCHsjdKOJDtbtlrqiDKr} & \code{B8D38026}\\
+$T$ & \code{qMamRqraaFSsfApPiIPPiissfrQrgfgq} & \code{FADEF5F7}\\
+$R$ & \code{KEHACfBnCtHpkEHsjdKOJLtjtlrqaDKr} & \code{B8D38026}\\
+$R_0$ & \code{KEHACfBnCtHpkEHsjdKOJLtjtlrqaDKr} & \code{B8D38066}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each letter acts on $c_l$ by $r\sigma[j=l]-2e$. Integer Walsh sums
+verify the tests on page 7. The direct rows start at $4,192,1280$.
+The last seed has $640$ labels, giving every $640\cdot2^j$ for $j\ge2$.
+The supplement (pp.~111--120) gives the checks.\done
 
 \newpage
 % page | Question 4 · Any fixed odd part
@@ -563,7 +580,7 @@ The order is $h2^{N+2}=d\,2^k$.\done
 
 \newpage
 % page | Question 4 · The remaining exponents
-% proof A57.Questions.orders A57.Questions.eventual A57.Questions.count_test
+% proof A57.Questions.orders A57.Questions.eventual A57.Questions.count_test A57.Questions.quintuple
 % proof A57.which_orders A57.Sizes.positive A57.Sizes.number_eq A57.walk_rank_iff
 % proof A57.order_count A57.Sizes.number_eq A57.continuous_time_limit
 % proof A57.Sizes.physical_gain A57.Sizes.rank_gain A57.Sizes.compress_ker
@@ -572,56 +589,65 @@ The order is $h2^{N+2}=d\,2^k$.\done
 % supplement A57.bipartite_odd A57.bipartite_matching
 % supplement A57.repeated_gap A57.repeated_modes
 % supplement A57.prescribed_states A57.Spin.arbitrary
+% supplement A57.full_degree_order A57.Peak.equal_classes A57.Peak.states_lt_order
+% supplement A57.quartic_order A57.full_degree_order
+% supplement A57.quadratic_order A57.Signs.Sides.orders A57.Signs.Sides.at_most_ten
+% supplement A57.quadratic_classes A57.Signs.Sides.halves
 \titleline{Which orders are left?}
-Write the order uniquely as $n=d\,2^k$ with $d$ positive and odd. Combining
-Theorems 3 and 4 gives the following cutoff. Every exponent at or above it
-works. For $d=1$ it is sharp.
-\[
-   K(d)=
-   \begin{cases}
-     2 & d=1,\\
-     6 & d=3,\\
-     7\lceil\log_2d\rceil+17 & d\ge5 .
-   \end{cases}
-\]
-For instance, $d=3$ leaves $3,6,12,24,48,96$ below the cutoff. The
-earlier census finds examples at 3 and 6. The cutoff by itself says
-nothing about the other four. Even with a finite list for each $d$,
-there are infinitely many odd parts to consider.
+Write $n=d\,2^k$ with $d$ positive and odd. Theorems 3 and 4 give
+examples for every $k\ge K(d)$. Only the first row is known to be sharp.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Odd part $d$ & $K(d)$ & Orders still undecided below this bound\\
+\midrule
+1 & 2 & None\\
+3 & 6 & $24,48,96$\\
+5 & 8 & $20,40,80,160,320,640$\\
+$d\ge7$ & $7\lceil\log_2d\rceil+17$ & No general pattern known\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses the \href{https://github.com/Kuprel/oqm-a57/blob/c4f661fad5fdca4356e8cf65d1c267349a81d8a9/output/census.txt}{census through 11} and a
+\href{https://github.com/Kuprel/oqm-a57/blob/c4f661fad5fdca4356e8cf65d1c267349a81d8a9/examples/jepa-orders.md}{separate search at 12}, both outside Lean.
+Orders 3 and 6 work. The searches found no example at 5, 10 or 12.
+For $d=5$, the new two-state examples cover 30 additional exponents,
+$8\le k\le37$. Theorem 4 still guarantees four states from $k=38$.
 
-\heading{An exact test for the remaining cases}
-Let $U(n,2)$ be the integer of Theorem U in the supplement (pp.~66--71).
-It counts connected labelled graphs of order $n$ and average rank two.
-Thus the exceptional exponents for $d$ are precisely
-\[
-           \{k<K(d)\mid U(d\,2^k,2)=0\}.
-\]
-Here is why ordinary matrix ranks enter this count. On the space of
-matrices let $C(Y)=AY-YA$, and let $D$ put a vector on the diagonal.
-In an eigenbasis, $C$ multiplies coordinate $ij$ by $\lambda_i-\lambda_j$.
-Modulo its image, the columns of $D$ retain just the equal-eigenvalue
-coordinates. These are the rows of the array on page 2. Therefore
-\[
-                  \rk\M=\rk[\,C\ D\,]-\rk C .
-\]
-A third matrix records differences along edges and the value at vertex
-zero. Its kernel consists of vectors constant on each component and zero
-at vertex zero. It has full column rank exactly for a connected graph. The formula uses six determinants
-of size $n^2$ and integer arithmetic to encode the counts by these ranks.
-The digits encode a sum over all binary edge assignments, and the integers
-are enormous. This identity gives no practical search bound.
+\heading{What the spectrum rules out}
+Suppose there are $s$ states and every eigenvalue has degree $s$ over
+$\Q$. All state classes then have the same size $m$, where $m=2$ or
+$4\mid m$. Indeed each family of conjugate eigenvalues gives a projection
+with diagonal $1/m_T$ on a class $T$ of size $m_T$. The projections sum
+to the identity, so each class has as many vertices as there are families.
+The resulting orthogonal sign rows force the divisibility when $m>2$.
+A single family would give every vertex a different state. A regular
+graph has an integer eigenvalue, and in a nonregular graph two vertices
+share a degree and hence a state (supplement, p.~121).
 
-\heading{Further results in the supplement}
-\lead{Orders.} For every fixed $\varepsilon>0$ and all sufficiently large
-$g=\lceil\log_2d\rceil$, already $k\ge(5/3+\varepsilon)g$ suffices (p.~49).
-At odd order $n\ge11$ one needs at least four states, simple spectrum
-and trivial automorphism group (p.~80). The only odd bipartite example
-is the three-vertex path (p.~102).
+\claim{For two states and no integer eigenvalue, $n=4$, $n=8$ or
+$16\mid n$. For four states and all eigenvalues quartic, $n=8$ or
+$16\mid n$. Thus neither construction can settle order 24.}
 
-\lead{Spectra.} Below 128 vertices $C_4$ is the only repeated case (p.~46).
-The least order of a second example is unknown. For each $r\ge43$ and
-each positive odd $d$, every sufficiently large $d\,2^k$ admits a regular
-graph with $2^r$ states and a root of degree $2^r$ (p.~87).
+With two states and no integer root, if $m\equiv4\bmod8$ then within
+each class all triples span the same number of edges modulo two. This
+leaves too few quadratic factors unless $m=4$ (supplement, pp.~122--123).
+These tests leave order 24 open for other spectra.
+
+\heading{An exact test}
+The exceptional exponents for $d$ are precisely the $k<K(d)$ with
+$U(d\,2^k,2)=0$, where $U(n,2)$ counts connected labelled examples
+(supplement, pp.~66--71). For $C(Y)=AY-YA$ and $D$ the diagonal
+embedding, $\rk\M=\rk[\,C\ D\,]-\rk C$. Indeed, modulo the image of $C$
+only equal-eigenvalue coordinates survive in an eigenbasis, giving the
+array on page 2. The integer formula encodes all binary edge choices,
+so it gives no practical search bound.
+
+For large $d$ the supplement improves the exponent to
+$(5/3+\varepsilon)\lceil\log_2d\rceil$ for each fixed $\varepsilon>0$
+(p.~49). At odd orders from 11 onward at least four states, simple
+spectrum and a trivial automorphism group are necessary (p.~80).
+State counts and eigenvalue degrees are unbounded (p.~87).
 
 \newpage
 % page | Scope and verification
@@ -651,15 +677,17 @@ the masks and a short independent check of all $32\,768$ blocks. The
 supplement (pp.~25--26) explains the finite calculation.
 
 \lead{Theorems 2 and 3.} Pages 4--6 derive the repeated roots symbolically.
-The supplement (pp.~35--41) expands the calculation. The two families
-on pages 7--8 use the same induction. Their starting tables are printed
-in full on page 8. The supplement treats each family separately
-(pp.~111--118).
+The supplement (pp.~35--41) expands the calculation. The starting
+tables for all three families appear on page 8. The supplement
+(pp.~111--120) proves the two ways to finish the construction.
+The script \code{examples/jepa-twenty.py} checks the last table,
+the graph on 1280 vertices and six successive doublings through $81\,920$.
 
 \lead{Theorem 4 and the order test.} Page 9 uses two auxiliary
 constructions from the supplement. Page 10 uses its exact counting
-formula. These results give bounds and a test for each order. They leave
-the general pattern of exceptions open.
+formula. The supplement proves the restrictions on page 10, the
+lower bound of 128 for a repeated case beyond $C_4$ (p.~46) and the
+odd-order restrictions (pp.~80, 102).
 
 The \href{https://github.com/Kuprel/oqm-a57/blob/main/BOUNDARY.md}{proof guide}
 connects the four questions to the formal statements. Each footer names
@@ -674,8 +702,10 @@ Earlier families are due to
 \href{https://doi.org/10.5281/zenodo.24995075}{B. Liu} and
 \href{https://github.com/n1stal/conjecture-lab/blob/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/rank-two-average-mixing/PROOF.md}{J. Nistal}.
 The two-layer method and sign recursion build on this work.
-See the supplement, p.~120, for further references.
+See the supplement, p.~125, for further references.
 
 Brett Kuprel directed the work. OpenAI Codex assisted with the literature
-search, mathematical arguments, Lean formalization, computations and text.
+search, proofs, computations, verification and writing. Anthropic Claude
+developed the one-bit construction, the family with odd part five and the
+divisibility arguments, including their Lean proofs.
 \end{document}

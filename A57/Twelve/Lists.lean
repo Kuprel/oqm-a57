@@ -25,16 +25,17 @@ def baseTest (q : ℕ) (j : X) (L M R : Code n X) : Bool :=
     (∀ u, g u%2=1 ∧ d u%2=1) ∧
     (∀ u v, keys u = keys v → u=v))
 
-abbrev Small (x : ℤ) := x=0 ∨ x=6 ∨ x= -6
-
-def seedTest (q : ℕ) (L M R : Code n X) : Bool :=
+def seedTestAt (w : ℤ) (q : ℕ) (L M R : Code n X) : Bool :=
   let a := wave q L
   let b := wave q M
   let d := fun u => a u - wave q R u
   let keys := fun u => ((a u,b u),d u)
   decide (Legal L ∧ Legal M ∧ Legal R ∧ Loop L ∧ Loop M ∧ Loop R ∧
-    (∀ u, a u%2=1 ∧ b u%2=1 ∧ Small (d u) ∧ 2*|a u| < (2:ℤ)^n * (2*q)) ∧
+    (∀ u, a u%2=1 ∧ b u%2=1 ∧ (d u = 0 ∨ d u = w ∨ d u = -w) ∧ 2*|a u| < (2:ℤ)^n * (2*q)) ∧
     (∀ u v, keys u = keys v → u=v))
+
+/-- The twelve-column tables use width six. -/
+abbrev seedTest (q : ℕ) (L M R : Code n X) := seedTestAt 6 q L M R
 
 theorem certified {L M R : Code n X} (h : baseTest H.q H.unit L M R = true) :
     Nonempty (Board (Word n × X)) := by
@@ -59,9 +60,10 @@ theorem certified {L M R : Code n X} (h : baseTest H.q H.unit L M R = true) :
     unique := fun _ _ => hu _ _
   }⟩
 
-theorem prepared {L M R : Code n X} (h : seedTest H.q L M R = true) :
+theorem preparedAt {w : ℤ} (hw : Wide w) {L M R : Code n X}
+    (h : seedTestAt w H.q L M R = true) :
     Nonempty (Seed (Word n × X)) := by
-  simp only [seedTest,decide_eq_true_eq] at h
+  simp only [seedTestAt,decide_eq_true_eq] at h
   obtain ⟨hl,hm,hr,hf,hg,hc,ho,hu⟩ := h
   have sz : Fintype.card (Word n × X) = 2^n*(2*H.q) := by
     rw [Fintype.card_prod,Word.card,H.size]
@@ -79,13 +81,17 @@ theorem prepared {L M R : Code n X} (h : seedTest H.q L M R = true) :
     h := fun u => wave H.q L u-wave H.q R u
     action := ⟨action H L,action H M,action_diff H hl hr⟩
     even := by rw [sz]; exact Even.mul_left ⟨H.q,by omega⟩ _
-    width := 6
-    allowed := Or.inr rfl
+    width := w
+    allowed := hw
     small := fun u => (ho u).2.2.1
     bound := fun u => by rw [sz]; exact_mod_cast (ho u).2.2.2
     odd := fun u => ⟨(ho u).1,(ho u).2.1⟩
     unique := fun _ _ => hu _ _
   }⟩
+
+theorem prepared {L M R : Code n X} (h : seedTest H.q L M R = true) :
+    Nonempty (Seed (Word n × X)) :=
+  preparedAt H (w := 6) (by norm_num [Wide]) h
 
 end A57.Twelve
 end

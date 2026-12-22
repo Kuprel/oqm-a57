@@ -77,8 +77,10 @@ pages \pageref*{lowerbound} and \pageref*{repeated}).
 Every $d\,2^k$ with $k\ge7g+17$ works. For fixed $\varepsilon>0$
 and large $g$, $k\ge(5/3+\varepsilon)g$ suffices (H and J, pages
 \pageref*{hadamard} and \pageref*{joint}). For $d=1$ the exact range is $k\ge2$.
-For $d=3$, $k\ge6$ suffices, and orders 3 and 6 also work
-(W and V, pages \pageref*{powers} and \pageref*{twelve}).
+For $d=3$ we give $k\ge6$ and for $d=5$ we give $k\ge8$ (W, V and X,
+pages \pageref*{powers}, \pageref*{twelve} and \pageref*{fold}).
+When every eigenvalue has degree equal to the state count, all classes
+have the same size (Y and Z, pages \pageref*{equalclasses}--123).
 
 \lead{Odd orders.} At odd $n\ge11$ at least four states are necessary (T, page
 \pageref*{triple}). The only odd bipartite example is $P_3$ (F, page \pageref*{parts}).
@@ -86,7 +88,7 @@ For $d=3$, $k\ge6$ suffices, and orders 3 and 6 also work
 \lead{Scope.} C computes the marked count (page \pageref*{executable}).
 U gives an exact test for every order (page \pageref*{sizes}). Its integers
 encode a sum over binary inputs. A simple description of all orders remains
-open. See page 120 for the correction to the earlier occurrence test.
+open. See page \pageref*{revision} for the correction to the earlier occurrence test.
 
 \newpage
 % page | Parameters and output
@@ -688,6 +690,10 @@ unmarked graphs. No estimate of efficiency at large orders is intended.
 \input{examples/jepa-Powers.tex}
 \newpage
 \input{examples/jepa-Twelve.tex}
+\newpage
+\input{examples/jepa-Twenty.tex}
+\newpage
+\input{examples/jepa-Sixteen.tex}
 
 \newpage
 % page | Scope of verification
@@ -720,9 +726,10 @@ the double-root count, two states and the time-average rank.
 \code{A57/Signs.lean} proves S. \code{A57/Gap.lean} proves G, including
 the order-four case and the arithmetic bounds. \code{A57/Sizes.lean}
 proves U. \code{A57/Parity.lean}, \code{A57/Peak.lean} and \code{A57/Triple.lean} prove P, E and T. \code{A57/Spin.lean}, \code{A57/Parts.lean},
-\code{A57/Lift.lean}, \code{A57/Powers.lean} and \code{A57/Twelve.lean} prove D, F, L, W and V. Run \code{./verify.sh}.
-The audit checks proof links on pages 1--8 and 15--118. These are checks
-of theorem dependencies. Mathematical interpretation still requires a reader.
+\code{A57/Lift.lean}, \code{A57/Powers.lean} and \code{A57/Twelve.lean} prove D, F, L, W and V.
+\code{A57/Twenty.lean} proves X and \code{A57/Sixteen.lean} imports Y and proves Z.
+Run \code{./verify.sh} to check the theorem dependencies on pages 1--8 and 15--123.
+The prose still requires human review.
 
 \lead{Examples.} Run \code{./verify-boundary.sh} for the arithmetic checks,
 including direct execution of C and regeneration of the Q$_5$ certificate.
@@ -734,8 +741,8 @@ at orders $2^{17}$ through $2^{23}$ among powers of two. For R, \code{repeated.p
 local identities, regions and sampled frequencies. The proof for $2^{51}$ uses
 symbolic transforms throughout. For J and M, \code{joint.py} and
 \code{many.py} check small matrices, transforms, decoding and bounds.
-For D, F, L, W and V see \code{jepa-spin.py}, \code{jepa-parts.py},
-\code{jepa-lift.py}, \code{jepa-powers.py} and \code{jepa-twelve.py}.
+For D, F, L, W, V and X see \code{jepa-spin.py}, \code{jepa-parts.py},
+\code{jepa-lift.py}, \code{jepa-powers.py}, \code{jepa-twelve.py} and \code{jepa-twenty.py}.
 
 \slab{\lead{Open scope.} U gives an exact arithmetic test without
 enumerating words. A simple pattern for the orders and a practical
@@ -745,6 +752,7 @@ proofs and of the proposed classification is pending.}
 \newpage
 % page | Context and sources
 \pstart{Context and sources}{Open Quantum Problems A57}
+\label{revision}
 \tightpage
 
 \lead{Revision.} The \href{https://github.com/jpbruneton/open_quantum_problems/issues/161\#issuecomment-7897698777}{review of issue 161}
@@ -794,7 +802,7 @@ December 2026. Includes the split-basis and distance-regular results.
 
 \heading{Provenance}
 Brett Kuprel selected the problem and directed the work. OpenAI Codex
-assisted with the literature search, mathematical arguments, Lean proofs,
-programs, checks and manuscript. This is an AI-assisted research draft
-awaiting independent review.
+assisted with the literature search, proofs, software, checks and writing.
+Anthropic Claude developed the one-bit construction, the family with odd
+part five and the divisibility arguments, including Lean proofs.
 \end{document}

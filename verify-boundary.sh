@@ -59,6 +59,8 @@ echo 'Checking all powers of two from four through 2^20'
 run_example examples/jepa-powers.py
 echo 'Checking the two starts with odd part three'
 run_example examples/jepa-twelve.py
+echo 'Checking the odd part five and both final steps'
+run_example examples/jepa-twenty.py
 echo "Checking local identities and sampled blocks of the repeated family"
 run_example examples/repeated.py
 echo "Checking the spectral cost tables and margins"

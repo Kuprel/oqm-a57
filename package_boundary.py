@@ -57,7 +57,7 @@ def release(refresh):
         for path in (ROOT / folder).rglob("*.lean")
     } | {"A57.lean", "Witness.lean"}
     check(
-        len(proof_files) == 561 and proof_files <= files.keys(),
+        len(proof_files) == 577 and proof_files <= files.keys(),
         "Incomplete proof source",
     )
     check(
@@ -68,6 +68,14 @@ def release(refresh):
             "verify-questions.sh",
             "A57/TwoLayer/Actual.lean",
             "A57/TwoLayer/Finish.lean",
+            "A57/TwoLayer/Fold.lean",
+            "A57/TwoLayer/Orders.lean",
+            "A57/Twenty.lean",
+            "A57/Sixteen.lean",
+            "A57/Growth.lean",
+            "examples/jepa-Twenty.tex",
+            "examples/jepa-Sixteen.tex",
+            "examples/jepa-twenty.py",
             "output/questions-verification.txt",
             "Questions.tex",
             "render_questions.py",
@@ -187,7 +195,7 @@ def release(refresh):
 
 
 def questions(files):
-    """The transitive local imports of the seven main statements."""
+    """The transitive local imports of the main statements."""
     short = {
         name: files[name]
         for name in (
@@ -200,6 +208,8 @@ def questions(files):
             "verify-questions.sh",
             "DependencyAudit.lean",
             "examples/jepa-witness.py",
+            "examples/jepa-Twenty.tex",
+            "examples/jepa-twenty.py",
             "output/questions-verification.txt",
         )
     }
@@ -219,7 +229,7 @@ def questions(files):
                 re.MULTILINE,
             )
         )
-    check(len(seen) == 154, "Unexpected number of short-proof modules")
+    check(len(seen) == 161, "Unexpected number of short-proof modules")
     config = files["lakefile.toml"].split(b"[[lean_lib]]", 1)[0]
     config = config.replace(b'["A57", "Witness"]', b'["A57"]')
     short["lakefile.toml"] = (
@@ -239,7 +249,7 @@ globs = ["A57.+"]
     )
     short["README.md"] = b"""# Four questions about rank-two average mixing
 
-Brett Kuprel. See [the paper](output/pdf/Questions.pdf) and the seven
+Brett Kuprel. See [the paper](output/pdf/Questions.pdf) and the
 [main statements](A57/Questions.lean). This is partial progress on A57.
 The possible orders still have no known simple description.
 
@@ -250,13 +260,13 @@ lake exe cache get
 ./verify-questions.sh
 ```
 
-The script checks the five graph inputs with Python, builds the local
+The script checks the five masks and the order-20 tables with Python, builds the local
 dependencies of A57.Questions, checks the main theorem references on all
 eleven pages and replays the Lean proofs in an empty kernel. See the
 [verification record](output/questions-verification.txt).
 
 The [full repository](https://github.com/Kuprel/oqm-a57) includes the
-technical supplement, the additional results cited on pages 10 and 11,
+technical supplement, the order restrictions cited on page 10,
 the earlier papers and the full audit. Only the full audit checks the
 references tagged as supplementary in Questions.tex.
 """

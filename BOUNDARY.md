@@ -4,23 +4,24 @@
 
 ## Main paper
 
-The four questions come from the [review](https://github.com/jpbruneton/open_quantum_problems/issues/161#issuecomment-7897698777) of [submission #161](https://github.com/jpbruneton/open_quantum_problems/issues/161). The paper gives mathematical arguments. The formal proofs live in the repository. For the main results, start with `import A57.Questions`. Its seven theorems use the namespace `A57.Questions`.
+The four questions come from the [review](https://github.com/jpbruneton/open_quantum_problems/issues/161#issuecomment-7897698777) of [submission #161](https://github.com/jpbruneton/open_quantum_problems/issues/161). The paper gives mathematical arguments. The formal proofs live in the repository. For the main results, start with `import A57.Questions`. The nine theorems in the namespace `A57.Questions` are in [Questions](A57/Questions.lean) and [Growth](A57/Growth.lean).
 
 | Pages | What to check | Lean statements and proofs |
 | --- | --- | --- |
 | [1–2](output/pdf/Questions.pdf#page=2) | The time average equals the sum of the squared projector entries. Ties retain all cross terms. | [`meanWalk_tendsto`](math/MixingAverage.lean) and [`walk_property`](A57/Walk.lean) identify the unique limit. [`Modes.gram`](math/SpectralMixing.lean) gives the rank test. |
 | [3](output/pdf/Questions.pdf#page=3) | The same explicit graph answers the first two questions. It has four states of size 32,768, four specified degrees, rank two and simple quartic spectrum. | [`four_and_four`](A57/Questions.lean) uses the [five masks](Witness/Example.lean), [certificate](Witness/Certificate.lean) and [`Example.solution`](Witness/Conclusion.lean). [`four_state_witness`](Witness/Conclusion.lean) includes the time integral. |
 | [4–6](output/pdf/Questions.pdf#page=4) | Regular examples with repeated eigenvalues exist at every binary exponent from 51. | [`beyond_cycle`](A57/Questions.lean) uses [`Double.powers`](Witness/Regular.lean). The definition `Regular` specifies two states and a set of distinct double roots of the stated size. |
-| [7–8](output/pdf/Questions.pdf#page=7) | Every power of two from four works, as does every $3\cdot 2^k$ from 192. | [`binary` and `triple`](A57/Questions.lean) give the orders. [`powers_of_two`](A57/Powers.lean) and [`three_orders`](A57/Twelve.lean) give the spectra and states via [the same induction](A57/TwoLayer/Grow.lean) and [walk theorem](A57/TwoLayer/Actual.lean). |
-| [9](output/pdf/Questions.pdf#page=9) | For each odd part $d$, four states and simple quartic spectrum occur for $k\ge7\lceil\log_2d\rceil+17$. | [`Witness.all_orders`](Witness/Infinite.lean) proves the stronger conclusion. [`eventual`](A57/Questions.lean) combines the sufficient order bounds, including the smaller thresholds for $d=1,3$. |
-| [10](output/pdf/Questions.pdf#page=10) | Below each cutoff, an exact integer test determines the finite set of exceptions. | [`count_test` and `orders`](A57/Questions.lean) use [`Sizes.positive`](A57/Sizes/Orders.lean). [`order_count` and `which_orders`](A57/Sizes.lean) include the actual walk. Computing the count is impractical at large orders. |
+| [7–8](output/pdf/Questions.pdf#page=7) | Every power of two from four works, as does every $3\cdot 2^k$ from 192 and every $5\cdot 2^k$ from 1,280. | [`binary`, `triple` and `quintuple`](A57/Questions.lean) give the orders. [`powers_of_two`](A57/Powers.lean), [`three_orders`](A57/Twelve.lean) and [`five_orders`](A57/Twenty.lean) give the spectra and states. [`from_table`](A57/Growth.lean) gives all exponents from a single seed. |
+| [9](output/pdf/Questions.pdf#page=9) | For each odd part $d$, four states and simple quartic spectrum occur for $k\ge7\lceil\log_2d\rceil+17$. | [`Witness.all_orders`](Witness/Infinite.lean) proves the stronger conclusion. [`eventual`](A57/Questions.lean) combines the sufficient order bounds, including the smaller thresholds for $d=1,3,5$. |
+| [10](output/pdf/Questions.pdf#page=10) | Below each cutoff, an exact integer test determines the finite set of exceptions. | [`count_test`](A57/Growth.lean) and [`orders`](A57/Questions.lean) use [`Sizes.positive`](A57/Sizes/Orders.lean). [`order_count` and `which_orders`](A57/Sizes.lean) include the actual walk. Computing the count is impractical at large orders. |
+| [10](output/pdf/Questions.pdf#page=10) | The restrictions at two and four states each assume a specific spectrum. | [`full_degree_order` and `quartic_order`](A57/Sixteen/Degree.lean), [`quadratic_classes` and `quadratic_order`](A57/Sixteen.lean) are checked by the full build. |
 | [10–11](output/pdf/Questions.pdf#page=11) | Additional bounds and the independent proposal using two marks are in the supplement. The earlier claim about the coefficient test is withdrawn. | [`Witness`](Witness.lean), [`Triple`](A57/Triple.lean), [`Parts`](A57/Parts.lean), [`Gap`](A57/Gap.lean), [`Spin`](A57/Spin.lean), [`Hankel`](A57/Hankel.lean) and [`Boundary`](A57/Boundary.lean) are checked by the full build. |
 
-Run [`./verify-questions.sh`](verify-questions.sh) for the main results. The [short audit](output/questions-verification.txt) checks the 42 main theorem references and 73 supporting links in the TeX source. It imports 154 project modules. The [full audit](output/boundary-verification.txt) includes the seven supplementary references on pages 10 and 11, for 49 references and 85 supporting links in total. Each link checks that the indicated supporting theorem occurs in the proof of its target. The correspondence with the prose still needs human review.
+Run [`./verify-questions.sh`](verify-questions.sh) for the main results. The [short audit](output/questions-verification.txt) checks the 48 main theorem references and 89 supporting links in the TeX source. It imports 161 project modules. The [full audit](output/boundary-verification.txt) covers 577 project modules and includes the eleven supplementary references on pages 10 and 11, for 59 references and 107 supporting links in the paper. Each link checks that the indicated supporting theorem occurs in the proof of its target. The correspondence with the prose still needs human review.
 
 ## Technical supplement
 
-All page numbers below refer to the [120-page supplement](output/pdf/Boundary.pdf). Use `import Witness` for the whole project or `import A57.Hankel` for the construction from two marked vertices and the executable count. [`A57.walk_rank_iff`](A57/Walk.lean) relates the rank to the unique limiting matrix. See the [examples](output/boundary-examples.txt) for independent calculations.
+All page numbers below refer to the [125-page supplement](output/pdf/Boundary.pdf). Use `import Witness` for the whole project or `import A57.Hankel` for the construction from two marked vertices and the executable count. [`A57.walk_rank_iff`](A57/Walk.lean) relates the rank to the unique limiting matrix. See the [examples](output/boundary-examples.txt) for independent calculations.
 
 ### A concrete graph
 
@@ -219,7 +220,7 @@ The next possible odd-order case would have at least four states. The theorem gi
 
 ### All powers of two
 
-Theorems W and V share a single proof for two layers. [`Board`](A57/TwoLayer/Data.lean) specifies a common orthogonal basis and three connection matrices. [`Seed`](A57/TwoLayer/Data.lean) supplies the data for a two-bit extension. The families differ in their initial tables and the spacing of the spectral data.
+Theorems W, V and X share a single proof for two layers. [`Board`](A57/TwoLayer/Data.lean) specifies a common orthogonal basis and three connection matrices. [`Seed`](A57/TwoLayer/Data.lean) supplies the data for the one-bit and two-bit steps. The families differ in their initial tables and the spacing of the spectral data.
 
 By [Theorem W](output/pdf/Boundary.pdf#page=111), $U(2^k,2)>0$ if and only if $k\ge2$. For an order $N=2^k$ in this range, a graph exists with two degree classes of equal size. These are exactly its average states. The degrees are $1,2$ at order four, then $N/2-2,N/2-1$. Every eigenvalue is simple and quadratic.
 
@@ -244,6 +245,28 @@ The two-bit step adapts [Nistal's sign recursion](https://github.com/n1stal/conj
 | 118 | The signed gaps and the induction over exponents | [Recover](A57/TwoLayer/Recover.lean), [Edges](A57/TwoLayer/Edges.lean), [Finish](A57/TwoLayer/Finish.lean), [Series](A57/Twelve/Series.lean), [Initial](A57/Twelve/Initial.lean), [Twelve](A57/Twelve.lean) |
 
 The [independent script](examples/jepa-twelve.py) compares the strings on pages 116 and 117 with the Lean lists, constructs the matrices from the individual signs and checks each transform against the actual action on the twelve columns. It also checks connectivity for both direct graphs and tests the recursion through $3\cdot2^{16}$.
+
+### One starting table and the odd part five
+
+[Theorem X](output/pdf/Boundary.pdf#page=119) gives examples at $m2^j$ for every $j\ge2$ from one starting table on $m$ labels. The one-bit step supplies the first order $4m$ and the two-bit step supplies $8m$. Growing the table multiplies $m$ by four, so the same induction covers both parities. For $m=640$ this starts at 2,560. Changing one mask bit gives the direct graph on 1,280 vertices. These graphs have two equally large state classes of distinct degrees and simple quadratic eigenvalues.
+
+| Page | Step | Lean sources |
+| --- | --- | --- |
+| 119 | Recover the signed difference from the trace and discriminant, then distinguish all columns in the one-bit step | [Recover](A57/TwoLayer/Recover.lean), [Fold](A57/TwoLayer/Fold.lean), [Bits](A57/TwoLayer/Bits.lean), [Edges](A57/TwoLayer/Edges.lean) |
+| 119 | The induction and its statement for graph orders | [Orders](A57/TwoLayer/Orders.lean), [Growth](A57/Growth.lean) |
+| 120 | Paley matrix of order 20, two sorted lists of 640 keys, the direct graph and all subsequent doublings | [Twenty matrix](Witness/Twenty.lean), [Path](A57/Twelve/Path.lean), [Table05](A57/Twenty/Table05.lean), [Twenty](A57/Twenty.lean) |
+
+The [independent script](examples/jepa-twenty.py) reads the Lean data, compares the four rows in both manuscripts, checks the two orderings and traverses the direct graph. It checks all quadratic factors at the first seven orders, from 1,280 to 81,920. The Lean proof covers every exponent.
+
+### Restrictions on the order from the spectrum
+
+[Theorem Y](output/pdf/Boundary.pdf#page=121) assumes every eigenvalue has degree equal to the number of states. Each state class then has the same size $m$, with $m=2$ or $4\mid m$. For four states with all roots quartic this gives $n=8$ or $16\mid n$. [Theorem Z](output/pdf/Boundary.pdf#page=122) treats two states with no integer eigenvalue and gives $n=4$, $n=8$ or $16\mid n$. These hypotheses matter. Neither result decides order 24 in general.
+
+| Page | Step | Lean sources |
+| --- | --- | --- |
+| 121 | Count conjugate families, resolve the identity and compare three orthogonal sign rows | [Classes](A57/Sixteen/Classes.lean), [Rows](A57/Sixteen/Rows.lean), [Degree](A57/Sixteen/Degree.lean) |
+| 122 | Split the conjugate pairs, prove equal class sizes and recover each internal matrix | [Frame](A57/Sixteen/Frame.lean), [Halves](A57/Sixteen/Halves.lean), [Blocks](A57/Sixteen/Blocks.lean) |
+| 123 | Use the parity of triples and count the remaining quadratic factors | [Triple](A57/Sixteen/Triple.lean), [Count](A57/Sixteen/Count.lean), [Sixteen](A57/Sixteen.lean) |
 
 ### The order criterion and marked count
 

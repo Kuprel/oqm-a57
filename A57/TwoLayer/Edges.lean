@@ -23,20 +23,28 @@ theorem Reads.j (F : Frame X) :
 def boost (F : Frame X) (u : Plane × X) : ℤ :=
   if u=(F.extend 2).origin then 2*(Fintype.card X:ℤ) else 0
 
+/-- Convert signs to bits by (J - S) / 2. The two constructions differ
+only in the size of the contribution from the constant column. -/
+theorem Reads.indicator_of_size {S : Table X} {a : X → ℤ} (m : ℤ)
+    (hm : (Fintype.card X : ℤ) = 2 * m)
+    (h : Reads F S (fun u => 2 * a u)) (hs : ∀ x y, |S x y| = 1) :
+    Reads F (fun x y => indicator (S x y))
+      (fun u => (if u = F.origin then m else 0) - a u) := by
+  apply Reads.cancel
+  refine ((Reads.j F).minus h).congr ?_ |>.same ?_
+  · intro u
+    rw [hm]
+    split_ifs <;> ring
+  · intro x y
+    rcases (abs_eq (by decide : (0 : ℤ) ≤ 1)).mp (hs x y) with e|e <;>
+      simp [indicator, e]
+
 theorem Reads.indicate {S : Table (Plane × X)} {a : Plane × X → ℤ}
     (h : Reads (F.extend 2) S (fun u => 2*a u)) (hs : ∀ x y, |S x y| = 1) :
     Reads (F.extend 2) (fun x y => indicator (S x y)) (fun u => boost F u - a u) := by
-  apply Reads.cancel
-  refine ((Reads.j (F.extend 2)).minus h).congr ?_ |>.same ?_
-  · intro u
-    rw [four_card,Nat.cast_mul,Nat.cast_ofNat]
-    unfold boost
-    split_ifs <;> ring
-  · intro x y
-    have he := hs x y
-    rcases (show S x y = 1 ∨ S x y = -1 by
-      simpa only [abs_eq (by decide : (0:ℤ) ≤ 1)] using he) with e|e <;>
-        simp [indicator,e]
+  refine Reads.indicator_of_size (2 * (Fintype.card X : ℤ)) ?_ h hs
+  rw [four_card, Nat.cast_mul, Nat.cast_ofNat]
+  ring
 
 namespace Seed
 variable (P : Seed X)

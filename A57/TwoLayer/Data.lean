@@ -62,6 +62,10 @@ structure Board (X : Type) [Fintype X] [DecidableEq X] where
 Mixing the two values in a single table would spoil the decoding. -/
 def Short (w d : ℤ) : Prop := d = 0 ∨ d = w ∨ d = -w
 
+/-- The widths for which the block polynomial still reveals the difference:
+the squares of 1, w-1 and w+1 are distinct modulo 32. -/
+def Wide (w : ℤ) : Prop := w%8=4 ∨ w%16=6 ∨ w%16=10
+
 structure Seed (X : Type) [Fintype X] [DecidableEq X] where
   F : Frame X
   S : Table X
@@ -77,7 +81,7 @@ structure Seed (X : Type) [Fintype X] [DecidableEq X] where
   action : Reads F S (fun u => 2*a u) ∧ Reads F T (fun u => 2*b u) ∧ Reads F D h
   even : Even (Fintype.card X)
   width : ℤ
-  allowed : width = 4 ∨ width = 6
+  allowed : Wide width
   small : ∀ u, Short width (h u)
   bound : ∀ u, 2*|a u| < (Fintype.card X:ℤ)
   odd : ∀ u, a u%2 = 1 ∧ b u%2 = 1

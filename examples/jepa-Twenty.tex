@@ -1,0 +1,108 @@
+% page | One more bit
+% proof A57.Questions.from_table A57.TwoLayer.Seed.series A57.Questions.count_test
+% proof A57.TwoLayer.Seed.series A57.TwoLayer.Seed.fold_injective A57.TwoLayer.Seed.injective A57.TwoLayer.Seed.identify A57.TwoLayer.Board.actual
+% proof A57.TwoLayer.Seed.fold_injective A57.TwoLayer.open_key A57.TwoLayer.Seed.fold_core A57.TwoLayer.Seed.odd_fold
+% proof A57.TwoLayer.open_key A57.TwoLayer.range A57.TwoLayer.Wide.square A57.TwoLayer.square_odd
+% proof A57.TwoLayer.decode A57.TwoLayer.open_key
+\pstart{One more bit}{How one starting table covers both parities}
+\label{fold}
+\tightpage
+
+\slab{\lead{Theorem X.} A starting table on $m$ labels as below gives
+a connected graph of average rank two at every $m2^j$ for $j\ge2$.
+In particular every $5\cdot2^k$ with $k\ge8$ works. The two classes
+have equal size and distinct degrees. Every root is simple and quadratic.}
+
+Use the sign matrices of V with $D=(S-R)/2$, $m$ even and distinct
+triples $(A,B,d)$ giving eigenvalues $2A,2B,d$. Assume $A,B$ odd,
+$2|A|<m$ and $d\in\{0,\pm h\}$ for a fixed positive $h$ with
+$h\equiv4\bmod8$ or $h\equiv\pm6\bmod16$. Then $1,(h-1)^2,(h+1)^2$
+are distinct modulo 32. The argument on page 118 recovers $d$ and
+the sign added to it for every such $h$. It gives order $8m$.
+
+\heading{A graph on $4m$ vertices}
+For order $4m$ use diagonal blocks $S,T,D$ twice, with off-diagonal
+blocks $2I-T,S-2I,I$ respectively. Call the results $S',T',D'$.
+Set $F=(J-S')/2$, $G=(J-T')/2$, $C=F+D'$. Since $2I-T$ has diagonal
+one, the new matching adds edges where $F$ vanishes. All three
+matrices are binary and symmetric, and both internal diagonals vanish.
+
+At new frequency sign $s=\pm1$ and old column $u$, write $L=m$ for
+the constant column of the enlarged basis and zero otherwise. The
+diagonal, cross entry and difference of the block are
+\[
+ a=L-A_u+s(B_u-1),\quad b=L-B_u-s(A_u-1),\quad \delta=d_u+s .
+\]
+All are odd. As on page 118 the trace and discriminant recover
+$\delta,d_u,s,a,|b|$. Consider two columns $u,v$ with the same data.
+
+If both have $L=0$, equal cross entries give two independent linear
+equations for $A_u-A_v,B_u-B_v$, forcing both to vanish. Opposite
+entries give $A_u+sB_v=1$, impossible by parity. If only $u$ has
+$L=m$, then $s=1$. Equal entries give $A_u-A_v=m$, contrary to the
+strict bound. Opposite entries give $A_u+B_v-1=m$, also impossible.
+If both are constant they coincide. Thus the original triple and
+column are unique.
+
+The test on page 115 now applies. Each two-bit step of page 117 gives
+a new starting table on $4m$ labels. Finishing either way after $r$
+steps gives exponents $2+2r$ and $3+2r$.
+
+\newpage
+% page | The odd part five
+% proof A57.five_orders A57.five_direct A57.Twenty.seed5 A57.Twelve.pathPrepared A57.TwoLayer.Seed.series A57.TwoLayer.Board.realization
+% proof A57.five_direct A57.Twenty.direct5 A57.Twelve.pathCertified A57.Witness.Twenty.inner A57.TwoLayer.Board.actual
+% proof A57.Twelve.pathPrepared A57.Twelve.preparedAt A57.Twelve.rising_inj
+% proof A57.Twelve.pathCertified A57.Twelve.certified A57.Twelve.rising_inj
+% proof A57.Twelve.rising_inj A57.Twelve.rising_pairwise A57.Twelve.before_ne
+\pstart{The odd part five}{A direct graph and a starting table on the same labels}
+\label{twenty}
+\tightpage
+
+Use five binary bits and one of twenty labels, giving $m=640$.
+Take the sign matrix of order 20 with first row and column all ones.
+For $i,j=1,\ldots,19$ its entry is positive exactly when
+\[
+          i-j\bmod19\in\{1,4,5,6,7,9,11,16,17\}.
+\]
+The columns $c_0,\ldots,c_{19}$ have Gram matrix $20I$ by direct
+multiplication. As on page 116 we use these columns and Walsh signs.
+
+\heading{Specifying the edges}
+Read from left to right at displacements $z=0,\ldots,31$. A through T
+denote the column index $j=0,\ldots,19$. Case gives $\sigma=1$ for
+upper and $-1$ for lower. If bit $z$ of the hexadecimal mask is set,
+put $e=\sigma$, otherwise $e=0$. The block at $z$ is
+$\sigma c_jc_j^\top-2eI$.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Table & Columns in displacement order & Mask\\
+\midrule
+$S$ & \code{KEOACqBnCtHpkCHsjdKOJDtbtlrqiDKr} & \code{B8D38026}\\
+$T$ & \code{qMamRqraaFSsfApPiIPPiissfrQrgfgq} & \code{FADEF5F7}\\
+$R$ & \code{KEHACfBnCtHpkEHsjdKOJLtjtlrqaDKr} & \code{B8D38026}\\
+$R_0$ & \code{KEHACfBnCtHpkEHsjdKOJLtjtlrqaDKr} & \code{B8D38066}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each table $U$, compute its half-eigenvalues
+\[
+   W_U(u,l)=\sum_z(-1)^{u\cdot z}\big(10\sigma_z[j_z=l]-e_z\big).
+\]
+Set $A=W_S$, $B=W_T$. The $640$ triples $(A,B,A-W_R)$ are
+distinct. Both $A,B$ are odd, $2|A|<640$ and $A-W_R$ is $0$ or
+$\pm10$. Page 119 gives all $640\cdot2^j$ for $j\ge2$.
+
+\heading{The missing first exponent}
+For $k=8$, take $F,G,C$ to be $(J-U)/2$ for $U=S,T,R_0$ respectively.
+Only bit 6 of the third mask changes. With $L=320$ at $(0,0)$ and
+zero elsewhere, put $a=L-A$, $b=L-B$, $\delta=A-W_{R_0}$.
+Both $b,\delta$ are odd. The $640$ pairs $(2a+\delta,\delta^2+4b^2)$
+are distinct. The degrees are $636$ and $647$. This gives order $1280$.\done
+
+The Lean certificate lists the columns in increasing order separately
+for the triples and pairs. Strict increase proves distinctness. Length
+$640$ then proves coverage. The script \code{examples/jepa-twenty.py}
+checks both lists and traverses the direct graph.

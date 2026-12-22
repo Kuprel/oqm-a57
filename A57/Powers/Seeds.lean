@@ -60,7 +60,7 @@ theorem start {a b c : ℕ} (h : seedTest n a b c = true) : Initial n := by
       by rw [← funext (fun u => (hs u).2)]; exact reads _, reads _⟩
     even := by rw [Word.card]; exact hl
     width := 4
-    allowed := Or.inl rfl
+    allowed := .inl rfl
     small := hd'
     bound := fun u => by rw [Word.card]; exact_mod_cast hb u
     odd := ho

@@ -3,12 +3,15 @@ import Witness.Infinite
 import Witness.Regular
 import A57.Powers
 import A57.Twelve
+import A57.Twenty
+import A57.Growth
 
 /-!
 # The four questions in the review of A57
 
 The first result uses the five masks on page 3. The full walk statements
-are four_state_witness, Double.Regular, powers_of_two, three_orders and all_orders.
+are four_state_witness, Double.Regular, powers_of_two, three_orders,
+five_orders and all_orders.
 The last theorem leaves only a finite set of exponents to test per odd part.
 It makes no claim about the efficiency of computing those tests.
 -/
@@ -45,20 +48,18 @@ theorem beyond_cycle (k : ℕ) (hk : 51 ≤ k) :
     Double.Regular (2^k) (3*2^(k/2)) :=
   Double.powers k hk
 
-def Occurs (n : ℕ) : Prop :=
-  ∃ G : SimpleGraph (Fin n), G.Connected ∧ (timeAverage G).rank = 2
-
-theorem count_test (n : ℕ) : Occurs n ↔ 0 < Sizes.number n 2 :=
-  (Sizes.positive n 2).symm
-
 theorem binary (k : ℕ) : Occurs (2^k) ↔ 2 ≤ k :=
   (count_test _).trans (power_orders k)
 
 theorem triple (k : ℕ) (hk : 6 ≤ k) : Occurs (3*2^k) :=
   (count_test _).mpr (three_orders k hk).2
 
+theorem quintuple (k : ℕ) (hk : 8 ≤ k) : Occurs (5 * 2^k) :=
+  (count_test _).mpr (five_orders k hk).2
+
 /-- A sufficient exponent, without a claim of minimality. -/
-def cutoff (d : ℕ) := if d = 1 then 2 else if d = 3 then 6 else 7 * Nat.clog 2 d + 17
+def cutoff (d : ℕ) : ℕ :=
+  if d = 1 then 2 else if d = 3 then 6 else if d = 5 then 8 else 7 * Nat.clog 2 d + 17
 
 theorem eventual (d k : ℕ) (hd : Odd d) (hk : cutoff d ≤ k) : Occurs (d*2^k) := by
   by_cases one : d = 1
@@ -68,8 +69,11 @@ theorem eventual (d k : ℕ) (hd : Odd d) (hk : cutoff d ≤ k) : Occurs (d*2^k)
   by_cases three : d = 3
   · subst d
     exact triple k (by simpa [cutoff] using hk)
+  by_cases five : d = 5
+  · subst d
+    exact quintuple k (by simpa [cutoff] using hk)
   obtain ⟨V,_,_,hn,G,hc,_,_,hm⟩ :=
-    all_orders d k hd (by simpa [cutoff,one,three,threshold] using hk)
+    all_orders d k hd (by simpa [cutoff, one, three, five, threshold] using hk)
   rw [← walk_property] at hm
   exact (count_test _).mpr (TwoLayer.positive hn hc hm.1)
 

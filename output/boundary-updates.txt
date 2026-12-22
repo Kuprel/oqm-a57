@@ -4,45 +4,56 @@ Mathlib commit  db584cd6d46c92f209a44c0f1c829460d327499d
 
 Main paper   ./verify-questions.sh
 ----------------------------------
+Checked the separate source set for the short archive with cached dependencies.
 32768 distinct irreducible quartics. Vertex degrees (43733, 43709, 43715, 43727).
-Imported 154 project modules for the four questions.
-Questions.tex: checked 42 theorem references and 73 proof links on 11 pages.
-Used 2934 project declarations in 143 project modules.
-Four questions, including dependencies: 51282 reachable constants, 38346 theorems, 10591 definitions
-Replay verified every one of 51282 declarations.
+Order 1280. Degrees 636, 647. Quadratics 640.
+Connected direct graph. Both sorted lists of 640 keys verified.
+Order 81920. Degrees 40942, 40953. Quadratics 40960.
+Odd part five checks passed.
+Imported 161 project modules for the four questions.
+Questions.tex: checked 48 theorem references and 89 proof links on 11 pages.
+Used 3070 project declarations in 150 project modules.
+Four questions, including dependencies: 51421 reachable constants, 38443 theorems, 10633 definitions
+Replay verified every one of 51421 declarations.
 A57 short proof replay passed.
 
-Full project   ./verify.sh
----------------------------
+Full project   A57_PARALLEL_REPLAY=1 ./verify.sh
+-------------------------------------------------
 Proof-source scan passed.
-All 1598 named axiom checks and all 561 module scans passed.
-All 561 module replays passed.
-Checked 11460 declarations in 561 modules.
+All 1625 named axiom checks and all 577 module scans passed.
+All 577 module replays passed.
+Checked 11766 declarations in 577 modules.
 Five entries repeat four generated equation or congruence lemmas.
 The audit checks every copy's type, universe parameters and proof
 against the imported theorem before counting the name once.
-Project: 561 modules, 11455 declarations, 8007 theorems
-Questions.tex: checked 49 theorem references and 85 proof links on 11 pages.
-These include seven supplementary references on pages 10 and 11.
-The new counts and graph results exclude the old occurrence coefficient, listing bound, sign-rigidity and four-block estimates.
+Project: 577 modules, 11761 declarations, 8258 theorems
+Questions.tex: checked 59 theorem references and 107 proof links on 11 pages.
+These include eleven supplementary references on pages 10 and 11.
+examples/jepa-Twenty.tex: checked 10 theorem references and 28 proof links on 2 pages.
+examples/jepa-Sixteen.tex: checked 15 theorem references and 35 proof links on 3 pages.
+The counts, constructions and new order restrictions exclude the old occurrence coefficient, listing bound, sign-rigidity and four-block estimates.
 No project theorem depends on partial or unsafe code.
-Generated recursion helpers outside replay: 51
-11404 safe project roots: 72985 reachable constants, 55194 theorems, 14968 definitions
+Generated recursion helpers outside replay: 53
+11708 safe project roots: 73297 reachable constants, 55453 theorems, 15021 definitions
 Replaying in an empty kernel, trust level 0
 All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
-Replay verified every one of 72985 declarations.
+Replay verified every one of 73297 declarations.
 A57 verification passed.
 
 Imports and examples   python3 -I check_imports.py and ./verify-boundary.sh
 ---------------------------------------------------------------------------
-All 561 proof modules reachable from Witness and present as local source.
-Checked compiler import resolution for 567 files, including 749 local imports.
+All 577 proof modules reachable from Witness and present as local source.
+Checked compiler import resolution for 583 files, including 777 local imports.
 Standalone A57 import check passed.
 All seven binary rows match both manuscripts and Lean.
 Order 1048576. Degrees 524286 and 524287. Distinct irreducible blocks 524288.
 Order 192. Degrees 95, 92. Quadratics 96.
 Order 384. Degrees 197, 198. Quadratics 192.
 Order 196608. Degrees 98366, 98373. Quadratics 98304.
+Order 1280. Degrees 636, 647. Quadratics 640.
+Connected direct graph. Both sorted lists of 640 keys verified.
+Order 81920. Degrees 40942, 40953. Quadratics 40960.
+Odd part five checks passed.
 All sampled frequencies recovered. Lean proves separation at every frequency.
 All 37 marked classes give nine integer tables with the correct automorphism counts.
 Order 16. Both canonical tables recovered. Automorphism counts [8, 8]

@@ -1,6 +1,8 @@
 # A57 · What remains
 
-[Main paper](pdf/Questions.pdf) · [Technical supplement](pdf/Boundary.pdf) · [Proof guide](../BOUNDARY.md) · [Previous submission](https://github.com/jpbruneton/open_quantum_problems/issues/161) · [Review](https://github.com/jpbruneton/open_quantum_problems/issues/161#issuecomment-7897698777)
+[Main paper](pdf/Questions.pdf) · [Technical supplement](pdf/Boundary.pdf) · [Proof guide](../BOUNDARY.md) · [Issue #180](https://github.com/jpbruneton/open_quantum_problems/issues/180) · [Original submission](https://github.com/jpbruneton/open_quantum_problems/issues/161) · [Review](https://github.com/jpbruneton/open_quantum_problems/issues/161#issuecomment-7897698777)
+
+Since [the version submitted in #180](https://github.com/Kuprel/oqm-a57/tree/c4f661fad5fdca4356e8cf65d1c267349a81d8a9), the sufficient exponent for odd part five has dropped from 38 to 8. The [two-state family](../A57/Twenty.lean) covers 30 additional exponents. The four-state result still starts at 38 for this odd part.
 
 ## The four questions from the review
 
@@ -19,10 +21,17 @@ Write $n=d\,2^k$ with $d$ positive and odd. The [census through 11](census.txt) 
 | --- | --- | --- |
 | $d=1$ | Exactly $k\ge2$. | Complete. |
 | $d=3$ | Orders 3 and 6 work, as does every $3\cdot2^k$ with $k\ge6$. | After the search at 12, the undecided orders are 24, 48 and 96. |
+| $d=5$ | [Theorem X](pdf/Boundary.pdf#page=119) covers every $5\cdot 2^k$ for $k\ge8$. The census excludes 5 and 10. | The undecided orders are 20, 40, 80, 160, 320 and 640. |
 | Other odd parts | The sufficient exponent $7\lceil\log_2 d\rceil+17$ works uniformly. [Theorem J](../BOUNDARY.md#smaller-exponents) improves it for large $d$. | Find a practical rule for exponents below the bounds. |
 | Odd orders | The only odd bipartite example is the three-vertex path by [Theorem F](pdf/Boundary.pdf#page=102). | Construct or exclude nonbipartite examples at odd orders above three. The first odd order beyond the searches is 15. |
 
 [Theorem U](pdf/Boundary.pdf#page=66) proves that $U(n,2)$ counts the connected labelled examples. The test $U(n,2)>0$ is exact. Its large integers encode a sum over all binary edge choices. The result gives no practical algorithm for the remaining orders.
+
+## What the new restrictions exclude
+
+If there are $s$ states and every eigenvalue has degree $s$ over the rationals, [Theorem Y](pdf/Boundary.pdf#page=121) forces all state classes to have the same size $m$, where $m=2$ or $4\mid m$. With four states and all roots quartic this requires $n=8$ or $16\mid n$.
+
+With two states and no integer eigenvalue, [Theorem Z](pdf/Boundary.pdf#page=122) gives equal classes and requires $n=4$, $n=8$ or $16\mid n$. At order 24 the two-state case would therefore need an integer eigenvalue, and the four-state case would need a root of degree below four. These necessary conditions leave the order open.
 
 ## Correction and verification
 

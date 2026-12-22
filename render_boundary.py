@@ -14,7 +14,7 @@ from pypdf import PdfReader, PdfWriter
 
 from render import ROOT, marks
 
-SOURCES = ["Symmetry", "Quartic", "Witness", "Hadamard", "Repeated", "Hankel", "Gap", "Joint", "Many", "Sizes", "jepa-Parity", "jepa-Peak", "jepa-Triple", "jepa-Spin", "jepa-Parts", "jepa-Lift", "jepa-Powers", "jepa-Twelve"]
+SOURCES = ["Symmetry", "Quartic", "Witness", "Hadamard", "Repeated", "Hankel", "Gap", "Joint", "Many", "Sizes", "jepa-Parity", "jepa-Peak", "jepa-Triple", "jepa-Spin", "jepa-Parts", "jepa-Lift", "jepa-Powers", "jepa-Twelve", "jepa-Twenty", "jepa-Sixteen"]
 SECTIONS = {
     "Main results": "Theorems A and B",
     "Exact computation": "Algorithms and examples",
@@ -36,6 +36,9 @@ SECTIONS = {
     "A stronger test at odd orders": "Theorem L    /    A stronger test at odd orders",
     "All powers of two": "Theorem W    /    All powers of two",
     "The odd part three": "Theorem V    /    The odd part three",
+    "One more bit": "Theorem X    /    The odd part five",
+    "Equal state classes": "Theorem Y    /    Equal state classes",
+    "Two states without integer roots": "Theorem Z    /    Two states",
     "Scope of verification": "Verification and references",
 }
 
@@ -133,6 +136,11 @@ def render():
             "Twelve sign columns",
             "The starting triples",
             "Three times every large power of two",
+            "One more bit",
+            "The odd part five",
+            "Equal state classes",
+            "Two states without integer roots",
+            "Counting the quadratic planes",
             "Selecting the residues", "Correctness of the algorithm",
         }
         if mapped != ("\n% proof " in page):

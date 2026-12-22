@@ -143,6 +143,16 @@ Order 1536. Degrees 762, 769. Quadratics 768.
 Order 6144. Degrees 3062, 3069. Quadratics 3072.
 Order 24576. Degrees 12270, 12277. Quadratics 12288.
 Order 98304. Degrees 49118, 49125. Quadratics 49152.
+Checking the odd part five and both final steps
+Order 1280. Degrees 636, 647. Quadratics 640.
+Connected direct graph. Both sorted lists of 640 keys verified.
+Order 2560. Degrees 1250, 1261. Quadratics 1280.
+Order 5120. Degrees 2554, 2565. Quadratics 2560.
+Order 10240. Degrees 5062, 5073. Quadratics 5120.
+Order 20480. Degrees 10230, 10241. Quadratics 10240.
+Order 40960. Degrees 20366, 20377. Quadratics 20480.
+Order 81920. Degrees 40942, 40953. Quadratics 40960.
+Odd part five checks passed.
 Checking local identities and sampled blocks of the repeated family
 Direct Walsh sums, signed digits, shifted signs, trace pulses and odd square lifts passed.
 Order 2^51, 167 disjoint cylinders. Tested 416 integer blocks (332 scalar), 1616 irreducible quadratics.

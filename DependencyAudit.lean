@@ -127,7 +127,9 @@ def verifyManuscripts (k : Kernel.Environment) (project : Array Name)
                          ("examples/jepa-Parts.tex",4),
                          ("examples/jepa-Lift.tex",5),
                          ("examples/jepa-Powers.tex",4),
-                         ("examples/jepa-Twelve.tex",4)] do
+                         ("examples/jepa-Twelve.tex",4),
+                         ("examples/jepa-Twenty.tex",2),
+                         ("examples/jepa-Sixteen.tex",3)] do
     if focused && file != "Questions.tex" then continue
     let source ← IO.FS.readFile file
     let paper ← if file == "Boundary.tex" then do
@@ -205,7 +207,7 @@ def project (env : Environment) : IO (Array ConstantInfo × Nat) := do
       decls := decls.push ci
   return (decls, files)
 
-/-- Replay the seven public results of the short entry point and the stronger
+/-- Replay the public results of the short entry point and the stronger
 construction statements they cite, including the five-mask certificate. -/
 def questions : IO Unit := do
   initSearchPath (← findSysroot)
@@ -215,6 +217,7 @@ def questions : IO Unit := do
   verifyFoundations k
   let targets := #[`A57.Questions.four_and_four, `A57.Questions.beyond_cycle,
     `A57.Questions.count_test, `A57.Questions.binary, `A57.Questions.triple,
+    `A57.Questions.from_table, `A57.Questions.quintuple, `A57.five_orders,
     `A57.Questions.eventual, `A57.Questions.orders, `A57.Witness.all_orders,
     `A57.powers_of_two, `A57.three_orders, `A57.which_orders, `A57.four_state_witness]
   for n in targets do
@@ -228,7 +231,9 @@ def questions : IO Unit := do
   for n in #[`A57.Witness.Example.verified, `A57.Witness.Example.degrees,
       `A57.Witness.Masks.Valid.states, `A57.layer_size, `A57.walk_property, `A57.continuous_time_limit,
       `A57.Witness.Double.Design.double_roots, `A57.TwoLayer.Board.realization,
-      `A57.TwoLayer.Seed.injective, `A57.TwoLayer.degree_of_block] do
+      `A57.TwoLayer.Seed.injective, `A57.TwoLayer.degree_of_block,
+      `A57.Twenty.direct5, `A57.Twenty.seed5, `A57.Twelve.rising_inj,
+      `A57.TwoLayer.Seed.fold_injective, `A57.TwoLayer.Seed.series] do
     unless ds.contains n do fail s!"Missing dependency at {n}"
   for n in previous ++ #[`A57.Boundary.criterion, `A57.Hankel.criterion] do
     if imported.contains n then fail s!"Unexpected import of {n}"
@@ -277,7 +282,7 @@ def audit : IO Unit := do
   IO.println s!"Project: {modules} modules, {roots.size} declarations, {theorems} theorems"
   if roots.isEmpty || thmRoots.isEmpty then fail "Missing project declarations"
   unless roots.toList.eraseDups.length == roots.size do fail "Duplicate declaration names"
-  unless modules == 561 do fail "Unexpected project module count"
+  unless modules == 577 do fail "Unexpected project module count"
   let _ ← verifyManuscripts k roots
   (← IO.getStdout).flush
   let endpoints := #[`A57.classification, `A57.pencil_classification, `A57.unlabelled_classification, `A57.primitive_time_rank,
@@ -427,11 +432,12 @@ def audit : IO Unit := do
       `A57.four_state_orders, `A57.four_state_asymptotic, `A57.four_state_count,
       `A57.repeated_orders, `A57.repeated_gap, `A57.unbounded_states,
       `A57.prescribed_states, `A57.many_orders, `A57.power_orders, `A57.powers_of_two,
-      `A57.three_orders, `A57.order_count, `A57.which_orders]
+      `A57.three_orders, `A57.five_orders, `A57.order_count, `A57.which_orders,
+      `A57.quadratic_order, `A57.quadratic_classes, `A57.full_degree_order, `A57.quartic_order]
   let families ← scan k results
   for n in previous do
     if families.contains n then fail s!"Unexpected previous search in the graph results at {n}"
-  IO.println "The new counts and graph results exclude the old occurrence coefficient, listing bound, sign-rigidity and four-block estimates."
+  IO.println "The counts, constructions and new order restrictions exclude the old occurrence coefficient, listing bound, sign-rigidity and four-block estimates."
   let singleOrder ← scan k #[`A57.Sizes.number]
   for n in forbidden ++ #[`A57.Sizes.total,
       `A57.Sizes.draw,
@@ -486,7 +492,22 @@ def audit : IO Unit := do
     (`A57.Questions.beyond_cycle, #[`A57.Witness.Double.powers, `A57.continuous_time_limit]),
     (`A57.Questions.orders, #[`A57.Questions.eventual, `A57.Questions.binary,
       `A57.Questions.triple, `A57.Questions.count_test, `A57.Witness.all_orders,
+      `A57.Questions.quintuple, `A57.five_orders,
       `A57.power_orders, `A57.three_orders, `A57.TwoLayer.degree_of_block]),
+    (`A57.five_orders, #[`A57.five_direct, `A57.Witness.Twenty.inner,
+      `A57.Twenty.direct5, `A57.Twenty.seed5, `A57.Twelve.pathCertified,
+      `A57.Twelve.pathPrepared, `A57.Twelve.rising_inj, `A57.Twelve.preparedAt,
+      `A57.TwoLayer.Seed.series, `A57.TwoLayer.Seed.fold_injective,
+      `A57.TwoLayer.Seed.fold_core, `A57.TwoLayer.Seed.injective, `A57.TwoLayer.Seed.identify,
+      `A57.TwoLayer.open_key, `A57.TwoLayer.Board.realization, `A57.TwoLayer.Board.connected,
+      `A57.TwoLayer.Board.quadratic, `A57.TwoLayer.Board.equal_size, `A57.continuous_time_limit]),
+    (`A57.quartic_order, #[`A57.full_degree_order, `A57.Peak.formula, `A57.Peak.resolution,
+      `A57.Peak.equal_classes, `A57.Peak.sign_rows, `A57.four_dvd_of_sign_rows,
+      `A57.Peak.states_lt_order, `A57.Order.recover, `A57.Order.nonregular_bound, `A57.Order.regular_root]),
+    (`A57.quadratic_classes, #[`A57.quadratic_sides, `A57.Signs.Sides.halves]),
+    (`A57.quadratic_order, #[`A57.quadratic_sides, `A57.Signs.Sides.orders,
+      `A57.Signs.Sides.halves, `A57.Signs.Sides.triple_parity, `A57.Signs.Sides.few,
+      `A57.Signs.Sides.at_most_ten, `A57.four_dvd_of_sign_rows]),
     (`A57.four_state_powers, #[`A57.quartic_valencies, `A57.Witness.all_powers,
       `A57.Order.regular_root, `A57.degree_formula, `A57.continuous_time_limit]),
     (`A57.three_orders, #[`A57.Twelve.available,
