@@ -48,13 +48,13 @@ SECTIONS = {
 
 def paper_pages():
     """Expand just the page-bearing inputs, preserving each source proof record."""
-    overview = (ROOT / "Questions.tex").read_text()
+    overview = (ROOT / "Questions.tex").read_text(encoding="utf-8")
     if overview.count(r"\input{Boundary.tex}") != 1:
         raise ValueError("Expected one set of detailed proofs")
     proofs = re.sub(
         r"\\input\{(examples/[^}]+\.tex)\}",
-        lambda m: (ROOT / m[1]).read_text(),
-        (ROOT / "Boundary.tex").read_text(),
+        lambda m: (ROOT / m[1]).read_text(encoding="utf-8"),
+        (ROOT / "Boundary.tex").read_text(encoding="utf-8"),
     )
     start, end = overview.split(r"\newpage"), proofs.split(r"\newpage")
     if (len(start), len(end)) != (11, 127):
@@ -83,7 +83,7 @@ def render():
             cwd=ROOT,
             check=True,
         )
-        log = (Path(temp) / "Questions.log").read_text()
+        log = (Path(temp) / "Questions.log").read_text(encoding="utf-8")
         if re.search(
             r"Overfull \\[hv]box|undefined references|Missing character|multiply defined",
             log,

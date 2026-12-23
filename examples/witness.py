@@ -178,8 +178,8 @@ def main():
     data = subprocess.check_output([args.program.resolve(), "--masks"], text=True)
     lean = generate(data.splitlines())
     if args.write:
-        args.write.write_text(lean)
-    elif lean != (ROOT / "Witness" / "Example.lean").read_text():
+        args.write.write_text(lean, encoding="utf-8")
+    elif lean != (ROOT / "Witness" / "Example.lean").read_text(encoding="utf-8"):
         sys.exit("Lean witness is not reproducible")
     else:
         print("Reproduced the complete Lean witness from the five connection sets.")

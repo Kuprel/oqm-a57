@@ -23,7 +23,7 @@ def check_hadamard():
 
 
 def parse(n, seed):
-    text = (ROOT / f"Table{int(seed)}{n}.lean").read_text()
+    text = (ROOT / f"Table{int(seed)}{n}.lean").read_text(encoding="utf-8")
     tables = []
     for line in text.split("let t : List")[1:]:
         code = re.findall(r"⟨(-?\d+),(-?1),(\d+)⟩", line.split("t.getD")[0])
@@ -37,7 +37,7 @@ def parse(n, seed):
         )
         row.append(r"\code{" + letters + "}")
     for source in ("Questions.tex", "examples/jepa-Twelve.tex"):
-        paper = (ROOT.parents[1] / source).read_text()
+        paper = (ROOT.parents[1] / source).read_text(encoding="utf-8")
         assert str(n) + "&" + "&".join(row) in paper
     return tables
 

@@ -7561,7 +7561,7 @@ auditing Witness.OddFactors
 auditing Witness.Distinct
 auditing Witness.Exponents
 auditing Witness
-Checked 11931 declarations in 582 modules.
+Checked 11933 declarations in 582 modules.
 All 1683 named axiom checks and all 582 module scans passed.
 lake env lean --run DependencyAudit.lean
 Lean 4.33.0
@@ -7573,7 +7573,7 @@ Identical generated proof in A57.Distance: SpectralMixing.averageMixing.congr_si
 Identical generated proof in A57.Sizes.Differences: SpectralMixing.timeAverage.congr_simp
 Identical generated proof in Witness.FourTypes: SpectralMixing.timeAverage.congr_simp
 Identical generated proof in A57.Spin.Translate: A57.Witness.Flat.walsh.eq_1
-Project: 582 modules, 11926 declarations, 8382 theorems
+Project: 582 modules, 11928 declarations, 8384 theorems
 Questions.tex: checked 62 theorem references and 113 proof links on 11 pages.
 Structure.tex: checked 156 theorem references and 293 proof links on 32 pages.
 Construction.tex: checked 44 theorem references and 81 proof links on 12 pages.
@@ -7640,7 +7640,7 @@ A57.quadratic_classes: 46613 reachable constants, 34843 theorems, 9528 definitio
   Axioms: #[propext, Classical.choice, Quot.sound]
 A57.quadratic_order: 46785 reachable constants, 35002 theorems, 9541 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-A57.prime_order: 46760 reachable constants, 34955 theorems, 9557 definitions
+A57.prime_order: 46762 reachable constants, 34957 theorems, 9557 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 A57.eight_or_three: 47054 reachable constants, 35157 theorems, 9645 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
@@ -7768,16 +7768,16 @@ A57.Order.RootCode.balance: 51227 reachable constants, 38533 theorems, 10366 def
   Axioms: #[propext, Classical.choice, Quot.sound]
 A57.Order.RootCode.class_levels: 51203 reachable constants, 38513 theorems, 10362 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-All project declarations, including generated code: 73534 reachable constants, 55593 theorems, 15112 definitions
+All project declarations, including generated code: 73536 reachable constants, 55595 theorems, 15112 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-All project theorem roots: 72977 reachable constants, 55592 theorems, 14590 definitions
+All project theorem roots: 72979 reachable constants, 55594 theorems, 14590 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 No project theorem depends on partial or unsafe code.
-11873 safe project roots: 73481 reachable constants, 55593 theorems, 15059 definitions
+11875 safe project roots: 73483 reachable constants, 55595 theorems, 15059 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 Replaying in an empty kernel, trust level 0
 All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
-Replay verified every one of 73481 declarations.
+Replay verified every one of 73483 declarations.
 lake env leanchecker -v math A57 Witness
 replaying Witness.Fast
 replaying Witness.Words

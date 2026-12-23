@@ -658,24 +658,34 @@ theorem twenty (hp : Positive D f) (hn : Fintype.card V = 20)
 
 end Sides
 
-/-- Class sizes p,q of a two-state graph. All but at most 2+2⌊g²/4⌋ eigenvalues
-are integers for g = gcd(p,q), and the energy bound limits their number s. -/
+/-- The classes of u and v are the two state classes, with sizes p and q. All but
+at most 2+2⌊g²/4⌋ eigenvalues are integers for g = gcd(p,q), and the energy bound
+limits their number s. -/
 theorem two_state_sizes (hc : G.Connected) (hr : (timeAverage G).rank = 2)
     (hn : 11 ≤ Fintype.card V) (ht : (univ.image (timeAverage G).row).card ≤ 2) :
-    ∃ p q s : ℕ, 0 < p ∧ 0 < q ∧ 4 ∣ p ∧ 4 ∣ q ∧ p+q = Fintype.card V ∧
+    ∃ p q s : ℕ, (∃ u v, (timeAverage G).row u ≠ (timeAverage G).row v ∧
+        (univ.filter fun w => (timeAverage G).row w = (timeAverage G).row u).card = p ∧
+        (univ.filter fun w => (timeAverage G).row w = (timeAverage G).row v).card = q) ∧
+      0 < p ∧ 0 < q ∧ 4 ∣ p ∧ 4 ∣ q ∧ p+q = Fintype.card V ∧
       Fintype.card V ≤ s + 2 + 2 * ((Nat.gcd p q)^2 / 4) ∧
       s * (s^2-1) ≤ 3 * (Fintype.card V * (Fintype.card V - 1)) := by
   let _ := hc.nonempty
   rw [timeAverage_eq] at hr
   obtain ⟨D,hs,hd⟩ := (modes (adjacency_hermitian G)).exists_split hr
-  rw [actual D] at ht
+  rw [actual D] at ht ⊢
   obtain ⟨S⟩ := sides hs hd ht
   obtain ⟨i,j,P⟩ := S.patterns hc hn
   obtain ⟨f,hf⟩ := D.connected_column hc
   obtain ⟨s,h1,h2⟩ := S.integer_bound hf
   have h3 := S.irrational_few hf
-  refine ⟨S.size false,S.size true,s,S.size_pos false,S.size_pos true,
-    P.divisible _,P.divisible _,S.sizes,by omega,?_⟩
+  have hv (b : Bool) : (univ.filter fun w =>
+      D.mixing.row w = D.mixing.row (S.rep b)).card = S.size b := by
+    refine congrArg card (ext fun w => ?_)
+    simp only [mem_filter,mem_univ,true_and,S.mem,← S.same,S.chosen]
+  refine ⟨S.size false,S.size true,s,⟨S.rep false,S.rep true,?_,hv false,hv true⟩,
+    S.size_pos false,S.size_pos true,P.divisible _,P.divisible _,S.sizes,by omega,?_⟩
+  · rw [ne_eq,← S.same,S.chosen,S.chosen]
+    exact Bool.false_ne_true
   rcases Nat.eq_zero_or_pos s with h|h
   · simp [h]
   · have a : 1 ≤ s^2 := Nat.one_le_pow _ _ h
@@ -710,7 +720,7 @@ theorem prime_order {r : ℕ} (hp : r.Prime) (h5 : 5 ≤ r) (hn : Fintype.card V
     · exact Or.inr h
   · exact Signs.twenty_order hn hc hr
   by_contra! ht
-  obtain ⟨p,q,s,hp0,hq0,⟨a,rfl⟩,⟨b,rfl⟩,hs,hk,he⟩ :=
+  obtain ⟨p,q,s,_,hp0,hq0,⟨a,rfl⟩,⟨b,rfl⟩,hs,hk,he⟩ :=
     Signs.two_state_sizes hc hr (by omega) (by omega : _ ≤ 2)
   have hab : a+b = r := by omega
   have hg : Nat.gcd a b = 1 := by

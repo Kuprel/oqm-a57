@@ -167,10 +167,13 @@ example (hc : G.Connected) (hl : Limit G M) (hr : M.rank = 2)
 -- Theorem N. No assumption on the eigenvalues.
 example (hc : G.Connected) (hl : Limit G M) (hr : M.rank = 2)
     (hn : 11 ≤ Fintype.card V) (hs : (univ.image M.row).card = 2) :
-    ∃ p q s : ℕ, 0 < p ∧ 0 < q ∧ 4 ∣ p ∧ 4 ∣ q ∧ p+q = Fintype.card V ∧
+    ∃ p q s : ℕ, (∃ u v, M.row u ≠ M.row v ∧
+        (univ.filter fun w => M.row w = M.row u).card = p ∧
+        (univ.filter fun w => M.row w = M.row v).card = q) ∧
+      0 < p ∧ 0 < q ∧ 4 ∣ p ∧ 4 ∣ q ∧ p+q = Fintype.card V ∧
       Fintype.card V ≤ s + 2 + 2 * ((Nat.gcd p q)^2 / 4) ∧
       s * (s^2-1) ≤ 3 * (Fintype.card V * (Fintype.card V - 1)) := by
-  rw [average_eq hl] at hr hs
+  rw [average_eq hl] at hr hs ⊢
   exact Signs.two_state_sizes hc hr hn hs.le
 
 example (r : ℕ) (hp : r.Prime) (h5 : 5 ≤ r) (hn : Fintype.card V = 4*r)

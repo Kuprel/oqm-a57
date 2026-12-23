@@ -39,7 +39,7 @@ def transform(mask):
 
 
 def main():
-    source = (Path(__file__).resolve().parents[1] / "Witness/Example.lean").read_text()
+    source = (Path(__file__).resolve().parents[1] / "Witness/Example.lean").read_text(encoding="utf-8")
     prefix = source.split("def graphData", 1)[0]
     rows = re.findall(
         r"^def src([a-e]) : Nat :=\s*(.*?)\n\n", prefix, re.MULTILINE | re.DOTALL

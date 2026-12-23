@@ -280,7 +280,7 @@ The [independent script](examples/jepa-twenty.py) reads the Lean data, compares 
 | --- | --- | --- |
 | [135](output/pdf/Questions.pdf#page=135) | Bessel's inequality for one row of cross edges, the count of irrational columns and the energy bound for the rest. At order 20, the equality case and the count of orthogonal sign vectors on each class | [PrimeOrders](A57/PrimeOrders.lean), [Flow](A57/Gap/Flow.lean), [Rows](A57/Signs/Rows.lean), [Parity](A57/Signs/Parity.lean) |
 
-[`twenty_order`](A57/PrimeOrders.lean) proves the case of order 20, and [`prime_order`](A57/PrimeOrders.lean) combines it with every prime from seven.
+[`two_state_sizes`](A57/PrimeOrders.lean) states both inequalities for the sizes $p,q$ of the two state classes. [`twenty_order`](A57/PrimeOrders.lean) proves the case of order 20, and [`prime_order`](A57/PrimeOrders.lean) combines it with every prime from seven.
 
 ### Two states up to order 128
 

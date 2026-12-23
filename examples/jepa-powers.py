@@ -19,7 +19,7 @@ SEED = {4: (53830, 36656, 11590), 5: (1698375554, 1815479788, 1698420866)}
 
 
 def masks(source, test):
-    body = (ROOT / (source + ".lean")).read_text()
+    body = (ROOT / (source + ".lean")).read_text(encoding="utf-8")
     rows = re.findall(r": " + test + r" (\d+) (\d+) (\d+) (\d+) = true", body)
     return {int(n): tuple(map(int, row)) for n, *row in rows}
 
@@ -102,7 +102,7 @@ if __name__ == "__main__":
     assert masks("Tables", "test") == DIRECT
     assert masks("Seeds", "seedTest") == SEED
     for source in ("Questions.tex", "examples/jepa-Powers.tex"):
-        text = (ROOT.parents[1] / source).read_text()
+        text = (ROOT.parents[1] / source).read_text(encoding="utf-8")
         for group in (DIRECT, SEED):
             for n, row in group.items():
                 assert "&".join(map(str, (n, *row))) in text

@@ -28,8 +28,8 @@ def local(p):
 
 def verify():
     # An inherited path cannot supply missing sources.
-    cfg = (ROOT / "lakefile.toml").read_text()
-    manifest = json.loads((ROOT / "lake-manifest.json").read_text())
+    cfg = (ROOT / "lakefile.toml").read_text(encoding="utf-8")
+    manifest = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
     check(cfg.count("[[require]]") == 1 and
           '[[require]]\nname = "mathlib"\ngit = "https://github.com/leanprover-community/mathlib4.git"' in cfg,
           "Expected Mathlib as the only direct package")
@@ -75,7 +75,7 @@ def verify():
     edges = 0
     for path in srcs + tools:
         name = str(path.with_suffix("")).replace(os.sep, ".")
-        imports = re.findall(r"^import\s+([\w.]+)\s*$", path.read_text(), re.MULTILINE)
+        imports = re.findall(r"^import\s+([\w.]+)\s*$", path.read_text(encoding="utf-8"), re.MULTILINE)
         check(imports, f"No imports in {path}")
         graph[name] = set(imports).intersection(modules)
         # Ask the compiler to resolve the imports. Some versions report Init twice.

@@ -163,7 +163,7 @@ def render(stem, titles, title, subject, *, show_bits=False):
         src = PdfReader(BytesIO((Path(scratch) / (stem + ".pdf")).read_bytes()))
     if len(src.pages) != len(titles):
         raise ValueError(f"Expected {len(titles)} pages, got {len(src.pages)}")
-    pages = (ROOT / (stem + ".tex")).read_text().split(r"\newpage")
+    pages = (ROOT / (stem + ".tex")).read_text(encoding="utf-8").split(r"\newpage")
     if len(pages) != len(titles):
         raise ValueError("Please put one section on each page.")
     writer = PdfWriter()

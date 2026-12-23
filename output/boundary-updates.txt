@@ -1,4 +1,4 @@
-A57 verification record, 22 December 2026
+A57 verification record, 23 December 2026
 Lean toolchain  leanprover/lean4:v4.33.0
 Mathlib commit  db584cd6d46c92f209a44c0f1c829460d327499d
 
@@ -21,15 +21,17 @@ A57 short proof replay passed.
 
 Full project   A57_PARALLEL_REPLAY=1 ./verify.sh
 -------------------------------------------------
+Rerun after the statement of two_state_sizes gained the class sizes.
+The steps of verify.sh and verify-boundary.sh ran side by side.
 examples/Paper.lean passed.
 Proof-source scan passed.
 All 1683 named axiom checks and all 582 module scans passed.
 All 582 module replays passed.
-Checked 11931 declarations in 582 modules.
+Checked 11933 declarations in 582 modules.
 Five entries repeat four generated equation or congruence lemmas.
 The audit checks every copy's type, universe parameters and proof
 against the imported theorem before counting the name once.
-Project: 582 modules, 11926 declarations, 8382 theorems
+Project: 582 modules, 11928 declarations, 8384 theorems
 Questions.tex: checked 62 theorem references and 113 proof links on 11 pages.
 The overview includes thirteen references on pages 10 and 11 checked only by the full build.
 Paper total across 22 TeX files, including the overview
@@ -42,10 +44,10 @@ The table of plane costs on page 136 is evaluated in the Lean kernel for Theorem
 The counts, constructions and new order restrictions exclude the old occurrence coefficient, listing bound, sign-rigidity and four-block estimates.
 No project theorem depends on partial or unsafe code.
 Generated recursion helpers outside replay: 53
-11873 safe project roots: 73481 reachable constants, 55593 theorems, 15059 definitions
+11875 safe project roots: 73483 reachable constants, 55595 theorems, 15059 definitions
 Replaying in an empty kernel, trust level 0
 All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
-Replay verified every one of 73481 declarations.
+Replay verified every one of 73483 declarations.
 A57 verification passed.
 
 Imports and examples   python3 -I check_imports.py and ./verify-boundary.sh

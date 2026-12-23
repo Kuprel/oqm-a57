@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "".join(
-    (ROOT / f"A57/Twenty/Table0{bits}.lean").read_text() for bits in (4, 5)
+    (ROOT / f"A57/Twenty/Table0{bits}.lean").read_text(encoding="utf-8") for bits in (4, 5)
 )
 P = 20
 
@@ -39,8 +39,8 @@ def printed(table):
 
 
 def check_printed(small, tables):
-    overview = (ROOT / "Questions.tex").read_text()
-    details = (ROOT / "examples/jepa-Twenty.tex").read_text()
+    overview = (ROOT / "Questions.tex").read_text(encoding="utf-8")
+    details = (ROOT / "examples/jepa-Twenty.tex").read_text(encoding="utf-8")
     for label, table in zip(("S", "T", "R_0"), small, strict=True):
         letters, mask = printed(table)
         check(rf"\code{{{letters} {mask}}}" in overview, f"Small {label} in overview")
@@ -76,7 +76,7 @@ def check_graph(tables, expected):
     words = len(tables[0])
     size = P * words
     squares = {a * a % 19 for a in range(1, 19)}
-    source = (ROOT / "Witness/Twenty.lean").read_text()
+    source = (ROOT / "Witness/Twenty.lean").read_text(encoding="utf-8")
     residues = source.split("% 19 ∈ [", 1)[1].split("]", 1)[0]
     check(set(map(int, residues.split(","))) == squares, "Paley residues")
     h = [
@@ -145,7 +145,7 @@ def check_direct(tables, path):
     keys, degrees = graph_keys(triples)
     check_path(path, keys)
     check_graph(tables, degrees)
-    text = " ".join((ROOT / "examples/jepa-Twenty.tex").read_text().split())
+    text = " ".join((ROOT / "examples/jepa-Twenty.tex").read_text(encoding="utf-8").split())
     statement = f"are ${degrees[0]}$ and ${degrees[1]}$ at order ${2 * len(keys)}$."
     check(statement in text, "printed degrees")
     print(f"Connected direct graph. The sorted list of {len(keys)} keys verified.")
