@@ -274,13 +274,13 @@ The [independent script](examples/jepa-twenty.py) reads the Lean data, compares 
 
 ### Two states at four times a prime
 
-[Theorem N](output/pdf/Questions.pdf#page=135) assumes two states and $n\ge11$, with no condition on the eigenvalues. The class sizes $p,q$ are multiples of four. For $g=\gcd(p,q)$ there are at most $2+2\lfloor g^2/4\rfloor$ irrational eigenvalues, and the number $\ell$ of the others satisfies $\ell(\ell^2-1)\le3n(n-1)$. At $n=4r$ with $r$ prime this forces $g=4$, which rules out every $r\ge7$. At order 20 both bounds are tight. Equality in Bessel's inequality then removes the cross coefficients of the integer columns, and at least seven integer energies of one parity exceed the energy bound.
+[Theorem N](output/pdf/Questions.pdf#page=135) assumes two states and $n\ge11$, with no condition on the eigenvalues. The class sizes $p,q$ are multiples of four. For $g=\gcd(p,q)$ there are at most $2+2\lfloor g^2/4\rfloor$ irrational eigenvalues, and the number $\ell$ of integer eigenvalues other than the largest satisfies $\ell(\ell^2-1)\le3n(n-1)$. At $n=4r$ with $r$ prime this forces $g=4$, which rules out every $r\ge7$. At order 20 both bounds are tight. Equality in Bessel's inequality then removes the cross coefficients of the integer columns, and at least seven integer energies of one parity exceed the energy bound.
 
 | Page | Step | Lean sources |
 | --- | --- | --- |
 | [135](output/pdf/Questions.pdf#page=135) | Bessel's inequality for one row of cross edges, the count of irrational columns and the energy bound for the rest. At order 20, the equality case and the count of orthogonal sign vectors on each class | [PrimeOrders](A57/PrimeOrders.lean), [Flow](A57/Gap/Flow.lean), [Rows](A57/Signs/Rows.lean), [Parity](A57/Signs/Parity.lean) |
 
-[`two_state_sizes`](A57/PrimeOrders.lean) states both inequalities for the sizes $p,q$ of the two state classes. [`twenty_order`](A57/PrimeOrders.lean) proves the case of order 20, and [`prime_order`](A57/PrimeOrders.lean) combines it with every prime from seven.
+[`two_state_sizes`](A57/PrimeOrders.lean) states that some integer $\ell\ge0$ satisfies $n\le\ell+2+2\lfloor g^2/4\rfloor$ and $\ell(\ell^2-1)\le3n(n-1)$ for the sizes $p,q$ of the two state classes. The counts of eigenvalues are `irrational_few` and `integer_bound` in the same file. [`twenty_order`](A57/PrimeOrders.lean) proves the case of order 20, and [`prime_order`](A57/PrimeOrders.lean) combines it with every prime from seven.
 
 ### Two states up to order 128
 

@@ -658,9 +658,9 @@ theorem twenty (hp : Positive D f) (hn : Fintype.card V = 20)
 
 end Sides
 
-/-- The classes of u and v are the two state classes, with sizes p and q. All but
-at most 2+2⌊g²/4⌋ eigenvalues are integers for g = gcd(p,q), and the energy bound
-limits their number s. -/
+/-- The classes of u and v are the two state classes, with sizes p and q. For
+g = gcd(p,q) some s satisfies n ≤ s+2+2⌊g²/4⌋ and s(s²-1) ≤ 3n(n-1). In the proof s
+counts the integer eigenvalues other than the largest. -/
 theorem two_state_sizes (hc : G.Connected) (hr : (timeAverage G).rank = 2)
     (hn : 11 ≤ Fintype.card V) (ht : (univ.image (timeAverage G).row).card ≤ 2) :
     ∃ p q s : ℕ, (∃ u v, (timeAverage G).row u ≠ (timeAverage G).row v ∧
