@@ -3,10 +3,12 @@ import A57.ScalarList
 import A57.Reducible
 
 /-!
-# A57. Classification from the continuous-time walk
+# A57. Listing from the continuous-time walk
 
-The catalogue statement joins the structural classification, the
-rational listing and the primitive distance-regular conclusion.
+The catalogue statement joins a finite test for one given orthonormal
+eigenbasis, the rational listing and the primitive distance-regular
+conclusion. The test decides whether that basis occurs. It does not
+classify the bases that occur.
 All orders are included. No convergence, simple spectrum, integrality
 of the eigenvalues or bound on the number of states is assumed.
 -/
